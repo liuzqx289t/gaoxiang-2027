@@ -1,3 +1,4 @@
+import { comparisonsFor } from '../data/comparisons';
 import { useState } from 'react';
 import type { ChapterLessonSection, LessonMiniQuiz } from '../types';
 import { SECTION_IMPORTANCE } from '../data/sectionImportance';
@@ -10,10 +11,12 @@ type Exercise = Omit<LessonMiniQuiz, 'options' | 'answer'> & {
 export function exercisesFor(lesson: ChapterLessonSection): Exercise[] {
   const items: Exercise[] = [...(lesson.miniQuizzes || [])];
   const target = [0, 2, 3, 5, 8, 10][SECTION_IMPORTANCE[lesson.id]?.stars || 3];
-  const table = lesson.table;
+  const tables = comparisonsFor(lesson);
   const source = '课程自测 · 对照要点自评';
-  if (table) {
-    for (const row of table.rows) {
+  for (let i = 0; i < Math.max(0, ...tables.map((t) => t.rows.length)) && items.length < target; i++) {
+    for (const table of tables) {
+      const row = table.rows[i];
+      if (!row) continue;
       if (items.length >= target) break;
       const repeated = table.rows.filter((r) => r[0] === row[0]).length > 1;
       const split = repeated && row.length > 2 ? 2 : 1;

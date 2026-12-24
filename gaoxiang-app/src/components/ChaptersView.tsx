@@ -1,3 +1,4 @@
+import { ConceptTable } from './ConceptTable';
 import { MANAGEMENT_PROCESSES, PERFORMANCE_DOMAINS } from '../data/processesAndDomains';
 import { Applications } from './Applications';
 import { LessonPractice, exercisesFor } from './LessonPractice';
@@ -492,62 +493,7 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
                   />
                 </section>
               ))}
-              {activeLesson.table && (
-                <div
-                  className={`rounded-xl border overflow-hidden ${dk ? 'border-slate-700' : 'border-indigo-200/90'}`}
-                >
-                  <div
-                    className={`px-4 py-2.5 font-extrabold text-xs sm:text-sm border-b flex items-center justify-between gap-2 ${dk ? 'bg-indigo-950/50 border-slate-700 text-indigo-200' : 'bg-indigo-50/80 border-indigo-200 text-indigo-900'}`}
-                  >
-                    <span>{activeLesson.table.title}</span>
-                  </div>
-                  <div className="overflow-x-auto">
-                    <table className="w-full min-w-[480px] text-sm border-collapse">
-                      <thead>
-                        <tr className={dk ? 'bg-slate-800/80 text-slate-200' : 'bg-slate-50 text-slate-700'}>
-                          {activeLesson.table.headers.map((h, i) => (
-                            <th
-                              key={i}
-                              className="p-3 text-left font-bold border-b border-slate-200 dark:border-slate-700"
-                            >
-                              {h}
-                            </th>
-                          ))}
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {activeLesson.table.rows.map((row, rIdx) => (
-                          <tr
-                            key={rIdx}
-                            className="border-b last:border-b-0 border-slate-100 dark:border-slate-800"
-                          >
-                            {row.map((cell, cIdx) => {
-                              const isLastCol = cIdx === row.length - 1 && row.length >= 3;
-                              return (
-                                <td
-                                  key={cIdx}
-                                  className={`p-3 align-top leading-relaxed ${
-                                    cIdx === 0
-                                      ? 'font-bold text-indigo-700 dark:text-indigo-300 whitespace-nowrap'
-                                      : isLastCol
-                                        ? dk
-                                          ? 'bg-amber-950/20 text-amber-200'
-                                          : 'bg-amber-50/50 text-slate-800'
-                                        : ''
-                                  }`}
-                                >
-                                  {cIdx === 0 ? cell : renderRichText(cell, `t-${rIdx}-${cIdx}`)}
-                                </td>
-                              );
-                            })}
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
-                </div>
-              )}
-
+              <ConceptTable key={activeLesson.id} lesson={activeLesson} />
               {activeLesson.storyCase && (
                 <aside className="space-y-2 text-sm leading-7 border-l-2 border-indigo-400 pl-4">
                   <b>{activeLesson.storyCase.title}</b>
