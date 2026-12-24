@@ -1,0 +1,15 @@
+# Dependencies & build artifacts
+node_modules/
+gaoxiang-app/node_modules/
+gaoxiang-app/dist/
+gaoxiang-app/tsconfig.tsbuildinfo
+
+# Temporary on-demand TTS cache (keep pre-generated audio-library/*.mp3 tracked!)
+gaoxiang-app/audio-cache/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.log
+.env
+.env.local

@@ -1,0 +1,9 @@
+{
+  "install": "cd gaoxiang-app && npm ci && npm run build",
+  "terminals": [
+    {
+      "name": "Gaoxiang App",
+      "command": "cd gaoxiang-app && node server.mjs"
+    }
+  ]
+}
