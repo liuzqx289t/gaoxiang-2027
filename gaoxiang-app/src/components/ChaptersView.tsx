@@ -1,3 +1,4 @@
+import { BookFigures } from './BookFigures';
 import { ConceptTable } from './ConceptTable';
 import { MANAGEMENT_PROCESSES, PERFORMANCE_DOMAINS } from '../data/processesAndDomains';
 import { Applications } from './Applications';
@@ -493,6 +494,7 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
                   />
                 </section>
               ))}
+              <BookFigures key={ref} scope={ref} />
               <ConceptTable key={activeLesson.id} lesson={activeLesson} />
               {activeLesson.storyCase && (
                 <aside className="space-y-2 text-sm leading-7 border-l-2 border-indigo-400 pl-4">
@@ -584,6 +586,7 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
               ))}
               <p>{activeChapter.analogy}</p>
             </details>
+            <BookFigures key={activeChapter.id} scope={String(activeChapter.id)} />
             <ChapterDiagram chapterId={activeChapter.id} darkMode={dk} />
             <LessonPractice
               title="本章综合测试"
