@@ -1,3 +1,4 @@
+import { SampleGuide } from './SampleGuide';
 import React from 'react';
 import { Eye, Calculator } from 'lucide-react';
 import { PERFORMANCE_DOMAINS } from '../data/processesAndDomains';
@@ -16,6 +17,7 @@ export const ChapterDiagram: React.FC<ChapterDiagramProps> = ({ chapterId, secti
   return (
     <div className="space-y-3">
       {/* 1. Official 4th Edition SVG Vector Figure */}
+      <SampleGuide chapterId={chapterId} sectionRef={sectionRef} />
       <TextbookFigure chapterId={chapterId} darkMode={dk} />
 
       {/* 2. Official 4th Edition Formulas Card (when this chapter contains formulas) */}
@@ -28,10 +30,10 @@ export const ChapterDiagram: React.FC<ChapterDiagramProps> = ({ chapterId, secti
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
             <span className="inline-flex items-center gap-1.5 font-extrabold text-amber-800 dark:text-amber-300">
               <Calculator className="w-4 h-4 text-amber-600 dark:text-amber-400" />
-              本章官方核心公式速查（共 {formulas.length} 组）
+              本章公式速查（共 {formulas.length} 组）
             </span>
             <span className="px-2 py-0.5 rounded-full bg-white/80 dark:bg-slate-800 text-amber-700 dark:text-amber-300 text-[10px] font-bold">
-              依据《教程（第4版）》核验
+              课程整理
             </span>
           </div>
           <div className="space-y-2.5">
@@ -71,7 +73,7 @@ export const ChapterDiagram: React.FC<ChapterDiagramProps> = ({ chapterId, secti
                       )}
                     </div>
                     <span className="text-[10px] font-medium text-emerald-700 dark:text-emerald-400">
-                      出处：{f.source}
+                      关联小节 {f.sectionRef}
                     </span>
                   </div>
                   <div

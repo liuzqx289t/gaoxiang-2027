@@ -13,7 +13,7 @@ export const LESSONS_PART_4: Record<number, ChapterLessonSection[]> = {
       learningGoal: '掌握干系人绩效域的预期目标、促进干系人参与的五步要点、跨域协同关系及执行效果检查标准。',
       paragraphs: [
         {
-          heading: '绩效要点',
+          heading: '18.1.1 绩效要点',
           body: '干系人绩效域聚焦与干系人相关的活动和职能，预期目标包括：①与干系人建立【高效的工作关系】；②干系人认同项目目标；③支持项目的干系人提高了满意度并从中收益；④反对项目的干系人没有对项目产生负面影响。核心工作是“促进干系人参与”，其有效推进贯穿项目全生命周期。',
           bullets: [
             '识别：项目早期识别内部与外部干系人，并在整个生命周期内持续补充新干系人。',
@@ -24,7 +24,7 @@ export const LESSONS_PART_4: Record<number, ChapterLessonSection[]> = {
           ]
         },
         {
-          heading: '与其他绩效域的相互作用',
+          heading: '18.1.2 与其他绩效域的相互作用',
           body: '干系人绩效域与其余七个绩效域相互交织、贯穿始终。项目团队本身也是关键干系人，团队需围绕共同目标与外部干系人协同交付价值。',
           bullets: [
             '与“团队绩效域”：建立高效团队内部与跨边界协作关系。',
@@ -34,7 +34,7 @@ export const LESSONS_PART_4: Record<number, ChapterLessonSection[]> = {
           ]
         },
         {
-          heading: '执行效果检查',
+          heading: '18.1.3 执行效果检查',
           body: '在项目全过程可通过可观察的指标和结果检验干系人绩效域的运行有效性，核心是确认“高效工作关系”与“目标一致性”。',
           bullets: [
             '干系人与项目团队之间保持顺畅、建设性的协作关系，沟通渠道畅通无阻塞。',
@@ -81,7 +81,7 @@ export const LESSONS_PART_4: Record<number, ChapterLessonSection[]> = {
       learningGoal: '掌握团队绩效域的预期目标、团队文化、高绩效团队特征、领导力技能及执行效果检查要点。',
       paragraphs: [
         {
-          heading: '绩效要点',
+          heading: '18.2.1 绩效要点',
           body: '团队绩效域关注负责交付成果的人员活动与职能，预期目标包括：①【共享责任】；②建立高绩效团队；③所有团队成员都展现出相应的领导力和人际关系技能。管理者需区分“集中管理”（固定PM统筹）与“分散管理”（团队成员自组织分工）。',
           bullets: [
             '项目团队文化：建立透明、诚信、尊重、积极讨论、支持与勇气、庆祝成功的文化，确保成员有心理安全感。',
@@ -91,7 +91,7 @@ export const LESSONS_PART_4: Record<number, ChapterLessonSection[]> = {
           ]
         },
         {
-          heading: '与其他绩效域的相互作用',
+          heading: '18.2.2 与其他绩效域的相互作用',
           body: '项目团队是所有项目工作的执行主体，团队绩效域的效能直接决定其他绩效域能否落地见效。',
           bullets: [
             '与“规划绩效域”：由执行工作的成员参与估算与规划，提升计划可行性与承诺度。',
@@ -101,7 +101,7 @@ export const LESSONS_PART_4: Record<number, ChapterLessonSection[]> = {
           ]
         },
         {
-          heading: '执行效果检查',
+          heading: '18.2.3 执行效果检查',
           body: '检查团队绩效域是否有效运行，应重点观察团队是否展现出“共享责任”“心理安全感”与“自驱解决问题”的状态。',
           bullets: [
             '所有团队成员均理解项目愿景与目标，并对成果承担共享责任而非推诿。',
@@ -143,7 +143,7 @@ export const LESSONS_PART_4: Record<number, ChapterLessonSection[]> = {
       learningGoal: '掌握交付节奏与五大开发方法特征、选择影响因素、生命周期阶段协调及执行效果检查要点。',
       paragraphs: [
         {
-          heading: '绩效要点',
+          heading: '18.3.1 绩效要点',
           body: '该绩效域关注与开发方法、交付节奏及项目生命周期相关的活动和职能，预期目标包括：①开发方法与项目可交付物相符合；②将项目交付与干系人价值紧密关联；③项目生命周期由促进交付节奏和开发方法的各阶段组成。',
           bullets: [
             '交付节奏：指项目可交付物的时间安排和频率，分为【一次性交付】、【多次交付】、【定期交付】与【持续交付】四种模式。',
@@ -153,7 +153,7 @@ export const LESSONS_PART_4: Record<number, ChapterLessonSection[]> = {
           ]
         },
         {
-          heading: '与其他绩效域的相互作用',
+          heading: '18.3.2 与其他绩效域的相互作用',
           body: '开发方法和生命周期为项目确定了“如何推进、何时交付”的骨架，深刻影响其余绩效域的运行方式。',
           bullets: [
             '与“规划绩效域”：开发方法决定规划方式——预测型强调前期详尽规划，适应型强调滚动式/按迭代规划。',
@@ -163,7 +163,7 @@ export const LESSONS_PART_4: Record<number, ChapterLessonSection[]> = {
           ]
         },
         {
-          heading: '执行效果检查',
+          heading: '18.3.3 执行效果检查',
           body: '评估本绩效域有效性时，重点检验所选方法与节奏是否真正适配产品属性、干系人价值与组织环境。',
           bullets: [
             '所采用的开发方法（预测、适应或混合）与可交付物的需求确定性、风险及变更频率相匹配。',
@@ -207,7 +207,7 @@ export const LESSONS_PART_4: Record<number, ChapterLessonSection[]> = {
       learningGoal: '掌握规划绩效域的预期目标、估算四要素与估算方法、规划组成部分及执行效果检查要点。',
       paragraphs: [
         {
-          heading: '绩效要点',
+          heading: '18.4.1 绩效要点',
           body: '规划绩效域聚焦对交付成果所需初始、持续与演进的组织与协调活动，预期目标包括：①项目以有条理、协调一致的方式推进；②应用系统的方法交付项目成果；③对演变情况进行详细说明；④规划投入的时间成本适当；⑤规划内容足以管理干系人期望；⑥整个生命周期中可根据新出现的和不断变化的需求或条件进行调整。',
           bullets: [
             '规划的影响因素：开发方法、项目可交付物、组织要求、市场条件、法律或法规制约因素。',
@@ -217,7 +217,7 @@ export const LESSONS_PART_4: Record<number, ChapterLessonSection[]> = {
           ]
         },
         {
-          heading: '与其他绩效域的相互作用',
+          heading: '18.4.2 与其他绩效域的相互作用',
           body: '规划是贯穿全生命周期的动态协调中枢，必须与多个绩效域保持双向联动与一致性。',
           bullets: [
             '与“开发方法和生命周期绩效域”：生命周期与交付节奏决定前期规划粒度与滚动规划频率。',
@@ -227,7 +227,7 @@ export const LESSONS_PART_4: Record<number, ChapterLessonSection[]> = {
           ]
         },
         {
-          heading: '执行效果检查',
+          heading: '18.4.3 执行效果检查',
           body: '检查规划绩效域是否有效运行，重点验证“整体一致性”“投入适度性”及“适应变化能力”。',
           bullets: [
             '项目各子计划（范围、进度、成本、资源、采购、沟通等）之间彼此协调、无矛盾冲突。',
@@ -270,7 +270,7 @@ export const LESSONS_PART_4: Record<number, ChapterLessonSection[]> = {
       learningGoal: '掌握项目工作绩效域的预期目标、八大绩效要点（含显性与隐性知识学习）及执行效果检查要点。',
       paragraphs: [
         {
-          heading: '绩效要点',
+          heading: '18.5.1 绩效要点',
           body: '项目工作绩效域关注建立项目过程、管理实物资源以及营造学习型环境，预期目标包括：①高效且有效的项目绩效；②适合项目和环境的项目过程；③干系人适当的沟通和参与；④对实物资源进行了有效管理；⑤对采购进行了有效管理；⑥有效处理了变更；⑦通过持续学习和过程改进提高了团队能力。',
           bullets: [
             '项目过程：裁剪并持续审视过程，平衡过程规范性与效率，剔除无价值冗余环节。',
@@ -284,7 +284,7 @@ export const LESSONS_PART_4: Record<number, ChapterLessonSection[]> = {
           ]
         },
         {
-          heading: '与其他绩效域的相互作用',
+          heading: '18.5.2 与其他绩效域的相互作用',
           body: '项目工作绩效域是衔接“规划”与“交付”的日常运转引擎，与其他绩效域紧密联动。',
           bullets: [
             '与“规划绩效域”：将计划转化为有序执行，并把执行中的变更与改进反馈给规划更新。',
@@ -294,7 +294,7 @@ export const LESSONS_PART_4: Record<number, ChapterLessonSection[]> = {
           ]
         },
         {
-          heading: '执行效果检查',
+          heading: '18.5.3 执行效果检查',
           body: '检查项目工作绩效域的执行效果，重点核查过程有效性、资源利用率、变更管控与持续学习机制。',
           bullets: [
             '项目过程经过合理裁剪且持续得到遵守与改进，能够产出高质量结果。',
@@ -342,7 +342,7 @@ export const LESSONS_PART_4: Record<number, ChapterLessonSection[]> = {
       learningGoal: '掌握交付绩效域的预期目标、价值的交付、可交付物与完工定义、质量成本（COQ）及执行效果检查要点。',
       paragraphs: [
         {
-          heading: '绩效要点',
+          heading: '18.6.1 绩效要点',
           body: '交付绩效域聚焦交付项目要实现的目标和质量，预期目标包括：①项目有助于实现【业务目标和战略】；②项目实现了预期成果；③在预定时间内实现了项目收益；④项目团队对需求有清晰的理解；⑤干系人接受项目可交付物并表示满意。',
           bullets: [
             '价值的交付：项目不仅交付“产出”（如软件系统），更要驱动“成果”（如办理时长缩短）与“商业价值”（如降本增效）；商业论证是跟踪价值实现的重要依据。',
@@ -352,7 +352,7 @@ export const LESSONS_PART_4: Record<number, ChapterLessonSection[]> = {
           ]
         },
         {
-          heading: '与其他绩效域的相互作用',
+          heading: '18.6.2 与其他绩效域的相互作用',
           body: '交付绩效域是所有项目管理活动的价值落脚点，直接承接规划与执行并接受度量检验。',
           bullets: [
             '与“开发方法和生命周期绩效域”：交付节奏决定了价值实现时机（一次性交付 vs 多次/持续交付）。',
@@ -362,7 +362,7 @@ export const LESSONS_PART_4: Record<number, ChapterLessonSection[]> = {
           ]
         },
         {
-          heading: '执行效果检查',
+          heading: '18.6.3 执行效果检查',
           body: '检验交付绩效域的有效性，应超越“按时交东西”，关注是否真正兑现预期成果、质量与商业价值。',
           bullets: [
             '项目可交付物与组织战略目标及商业论证保持一致，预期收益在预定时间内实现。',
@@ -410,7 +410,7 @@ export const LESSONS_PART_4: Record<number, ChapterLessonSection[]> = {
       learningGoal: '掌握度量绩效域的预期目标、SMART指标原则、六类度量指标、六大度量陷阱及执行效果检查要点。',
       paragraphs: [
         {
-          heading: '绩效要点',
+          heading: '18.7.1 绩效要点',
           body: '度量绩效域聚焦评估项目绩效并采取应对措施维持最佳绩效，预期目标包括：①对项目状况充分理解；②数据充分，可支持决策；③采取适当行动保持项目最佳绩效；④能够根据预测和评估结果做出及时、知情的决策，以实现目标并产生商业价值。',
           bullets: [
             '制定有效的度量指标：遵循【SMART原则】（具体的 Specific、有意义的 Meaningful、可实现的 Achievable、相关的 Relevant、及时的 Timely——教材亦常结合“可测量 Measurable”表述），区分领先指标（预测趋势）与滞后指标（记录结果）。',
@@ -420,7 +420,7 @@ export const LESSONS_PART_4: Record<number, ChapterLessonSection[]> = {
           ]
         },
         {
-          heading: '与其他绩效域的相互作用',
+          heading: '18.7.2 与其他绩效域的相互作用',
           body: '度量绩效域为所有其他绩效域提供客观“仪表盘”与事实依据，驱动知情决策与持续改进。',
           bullets: [
             '与“规划绩效域”：依据规划基准确定度量基线和阈值，并依据度量预测结果滚动修正计划。',
@@ -430,7 +430,7 @@ export const LESSONS_PART_4: Record<number, ChapterLessonSection[]> = {
           ]
         },
         {
-          heading: '执行效果检查',
+          heading: '18.7.3 执行效果检查',
           body: '判断度量绩效域是否有效，不能仅看报表数量，而要看“数据是否驱动了正确的决策与改进”。',
           bullets: [
             '度量指标紧扣商业价值与关键决策需求，避免了虚荣指标与过度度量浪费。',
@@ -475,7 +475,7 @@ export const LESSONS_PART_4: Record<number, ChapterLessonSection[]> = {
       learningGoal: '掌握不确定性绩效域的预期目标、风险/模糊性/复杂性三大概念及应对方法，熟记执行效果检查要点。',
       paragraphs: [
         {
-          heading: '绩效要点',
+          heading: '18.8.1 绩效要点',
           body: '不确定性绩效域关注与风险和不确定性相关的活动和职能，预期目标包括：①了解项目的运行环境（技术、社会、政治、市场、经济）；②积极识别、分析和应对不确定性；③了解项目中多个因素之间的相互依赖关系；④能够对威胁和机会进行预测，了解问题的后果；⑤最小化不确定性对项目交付的负面影响；⑥能够利用机会改进项目的绩效和成果；⑦有效利用成本和进度储备，与项目目标保持一致。',
           bullets: [
             '一般不确定性应对方法：收集信息；为多种结果做好准备（备选方案与储备）；【集合设计】（同时探索多种设计方案，随了解加深逐步收窄优选）；增加【韧性】（快速适应变化并从挫折中恢复的能力）。',
@@ -485,7 +485,7 @@ export const LESSONS_PART_4: Record<number, ChapterLessonSection[]> = {
           ]
         },
         {
-          heading: '与其他绩效域的相互作用',
+          heading: '18.8.2 与其他绩效域的相互作用',
           body: '不确定性渗透于项目全生命周期，与其余绩效域形成“感知—缓冲—适应”的动态防护网。',
           bullets: [
             '与“规划绩效域”：在计划中嵌入应急储备、管理储备、缓冲时间与多种备选方案。',
@@ -495,7 +495,7 @@ export const LESSONS_PART_4: Record<number, ChapterLessonSection[]> = {
           ]
         },
         {
-          heading: '执行效果检查',
+          heading: '18.8.3 执行效果检查',
           body: '评估不确定性绩效域运行成效，重点确认项目是否具备前瞻性风险意识、韧性与有效的储备使用机制。',
           bullets: [
             '团队能持续感知技术、市场、法规等内外部环境变化及其对项目的连锁影响。',

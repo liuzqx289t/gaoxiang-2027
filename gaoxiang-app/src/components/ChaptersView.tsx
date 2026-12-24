@@ -1,3 +1,4 @@
+import { pages, exercises } from '../data/pages';
 import React, { useState, useEffect, useMemo } from 'react';
 import {
   CheckCircle2,
@@ -306,7 +307,7 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
         >
           <div className="flex items-center justify-between px-1">
             <span className="text-xs font-bold text-slate-500">
-              官方第4版目录 · 已学 {completedLessons.length}/{TOTAL_LESSON_COUNT} 节
+              第4版目录 · 已学 {completedLessons.length}/{TOTAL_LESSON_COUNT} 节
             </span>
             <div className="flex gap-1">
               {(['ALL', 'P0'] as const).map((p) => (
@@ -440,6 +441,11 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
                           </button>
                         );
                       })}
+                      <button type="button" className="w-full text-left text-xs px-2 py-2 text-indigo-600 dark:text-indigo-300"
+                        onClick={() => onNavigate('quiz', 'chapter:' + ch.id)}>
+                        {exercises[ch.id]} 本章练习 · 第 {pages[exercises[ch.id]]} 页
+                        <span className="block text-[11px]">进入配套题库（自测） →</span>
+                      </button>
                     </div>
                   )}
                 </div>
@@ -520,6 +526,7 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
             <div className="space-y-1.5">
               <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight leading-snug">
                 {activeChapter.id}.{activeLesson.sectionNo} {activeLesson.title}
+                <small className="ml-2 text-xs font-medium text-indigo-500">教材第 {pages[activeChapter.id + '.' + activeLesson.sectionNo]} 页起</small>
               </h1>
               <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
                 {activeLesson.learningGoal}
@@ -624,7 +631,7 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
             {/* ③ THIRD: Zero-Click Official Textbook SVG Figures, Formulas & Visual Reference Board */}
             <div className="space-y-2">
               <div className="text-xs font-bold text-slate-400">
-                第 3 步 · 官方核心图表与公式（依据第4版教程，已全部展开无需点击）
+                第 3 步 · 图表与公式 · 样章整理及课程补充
               </div>
               <ChapterDiagram
                 chapterId={activeChapter.id}
@@ -636,13 +643,14 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
             {/* ④ FOURTH: Detailed Explanations with Color-Coded Badges & Inline Highlights */}
             <div className="space-y-5 pt-2 border-t border-slate-100 dark:border-slate-800">
               <div className="text-xs font-bold text-slate-400">
-                第 4 步 · 官方教材三级目录精炼正文（已用颜色标出必背词、数字红线与陷阱提示）
+                第 4 步 · 分节精讲 · 页码对应清华大学出版社第4版目录
               </div>
               {activeLesson.paragraphs.map((para, pIdx) => (
                 <section key={pIdx} className="space-y-3">
                   <h2 className="text-base sm:text-lg font-extrabold flex items-center gap-2">
                     <span className="w-1.5 h-5 rounded-full bg-indigo-600 inline-block shrink-0" />
                     {para.heading}
+                    {pages[para.heading.split(' ')[0]] && <small className="text-xs font-normal text-slate-500">第 {pages[para.heading.split(' ')[0]]} 页</small>}
                   </h2>
                   {para.bullets && para.bullets.length > 0 && (
                     <ul className="space-y-2">

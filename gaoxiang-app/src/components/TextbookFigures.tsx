@@ -38,8 +38,8 @@ export const TextbookFigure: React.FC<FigProps> = ({ chapterId, darkMode: dk }) 
   // Ch1: 数字中国“2522”整体架构图
   if (chapterId === 1) {
     return wrap(
-      '图 1-1 · 数字中国建设“2522”整体布局图',
-      '《教程（第4版）》第1.4节',
+      '课程图解 · 数字中国建设“2522”整体布局图',
+      '自绘示意',
       <svg viewBox="0 0 680 215" className="w-full min-w-[540px] h-auto" style={{ fontFamily: F }}>
         <rect width="680" height="215" rx="12" fill={bg} />
         {/* 左右两大环境 */}
@@ -88,8 +88,8 @@ export const TextbookFigure: React.FC<FigProps> = ({ chapterId, darkMode: dk }) 
       ['1 物理层', '比特流 / 光纤网线', '']
     ];
     return wrap(
-      '图 2-1 · OSI 七层参考模型与 TCP/IP 四层模型对照图',
-      '《教程（第4版）》第2.1.2节',
+      '课程图解 · OSI 七层参考模型与 TCP/IP 四层模型对照图',
+      '自绘示意',
       <svg viewBox="0 0 660 220" className="w-full min-w-[520px] h-auto" style={{ fontFamily: F }}>
         <rect width="660" height="220" rx="12" fill={bg} />
         <text x="110" y="22" textAnchor="middle" fill={indigo} fontSize="12" fontWeight="700">OSI 七层模型</text>
@@ -119,8 +119,8 @@ export const TextbookFigure: React.FC<FigProps> = ({ chapterId, darkMode: dk }) 
   // Ch3: IT治理 EDM vs IT管理 PBRM
   if (chapterId === 3) {
     return wrap(
-      '图 3-1 · IT 治理（EDM）与 IT 管理（PBRM）权责双环模型',
-      '《教程（第4版）》第3.1节',
+      '课程图解 · IT 治理（EDM）与 IT 管理（PBRM）权责双环模型',
+      '自绘示意',
       <svg viewBox="0 0 660 155" className="w-full min-w-[500px] h-auto" style={{ fontFamily: F }}>
         <rect width="660" height="155" rx="12" fill={bg} />
         <rect x="24" y="20" width="275" height="115" rx="12" fill={dk ? '#1e1b4b' : '#eef2ff'} stroke={indigo} strokeWidth="1.8" />
@@ -159,8 +159,8 @@ export const TextbookFigure: React.FC<FigProps> = ({ chapterId, darkMode: dk }) 
       { n: '5 优化级', desc: '持续改进创新', h: 124, c: emerald }
     ];
     return wrap(
-      '图 4-1 · DCMM 数据管理能力成熟度五级阶梯图（GB/T 36073）',
-      '《教程（第4版）》第4.2.1节',
+      '课程图解 · DCMM 数据管理能力成熟度五级阶梯图（GB/T 36073）',
+      '自绘示意',
       <svg viewBox="0 0 660 175" className="w-full min-w-[500px] h-auto" style={{ fontFamily: F }}>
         <rect width="660" height="175" rx="12" fill={bg} />
         {lvls.map((lv, i) => {
@@ -184,8 +184,8 @@ export const TextbookFigure: React.FC<FigProps> = ({ chapterId, darkMode: dk }) 
   // Ch5: 容灾 RPO / RTO 时间轴
   if (chapterId === 5) {
     return wrap(
-      '图 5-1 · 灾难恢复双核心指标 RPO 与 RTO 时间轴示意图',
-      '《教程（第4版）》第5.4节',
+      '课程图解 · 灾难恢复双核心指标 RPO 与 RTO 时间轴示意图',
+      '自绘示意',
       <svg viewBox="0 0 660 140" className="w-full min-w-[500px] h-auto" style={{ fontFamily: F }}>
         <rect width="660" height="140" rx="12" fill={bg} />
         <line x1="40" y1="78" x2="620" y2="78" stroke={stroke} strokeWidth="3" />
@@ -219,8 +219,8 @@ export const TextbookFigure: React.FC<FigProps> = ({ chapterId, darkMode: dk }) 
       { n: '项目导向型', p: 96, role: '全职PM(最高权)', c: emerald }
     ];
     return wrap(
-      '图 6-1 · 五种组织结构下项目经理（PM）权力光谱图',
-      '《教程（第4版）》第6.2.6节',
+      '课程图解 · 五种组织结构下项目经理（PM）权力光谱图',
+      '自绘示意',
       <svg viewBox="0 0 660 170" className="w-full min-w-[500px] h-auto" style={{ fontFamily: F }}>
         <rect width="660" height="170" rx="12" fill={bg} />
         {structs.map((s, i) => (
@@ -240,8 +240,8 @@ export const TextbookFigure: React.FC<FigProps> = ({ chapterId, darkMode: dk }) 
   if (chapterId === 7) {
     const steps = ['项目建议与立项申请', '初步可行性研究', '详细可行性研究 ★', '项目评估与决策'];
     return wrap(
-      '图 7-1 · 项目立项管理标准流程示意图',
-      '《教程（第4版）》第7.1–7.3节',
+      '课程图解 · 项目立项管理标准流程示意图',
+      '自绘示意',
       <svg viewBox="0 0 660 110" className="w-full min-w-[500px] h-auto" style={{ fontFamily: F }}>
         <rect width="660" height="110" rx="12" fill={bg} />
         {steps.map((st, i) => (
@@ -260,8 +260,8 @@ export const TextbookFigure: React.FC<FigProps> = ({ chapterId, darkMode: dk }) 
   if (chapterId === 8) {
     const steps = ['1.书面申请', '2.初步影响评估', '3.方案评估', '4.提交CCB审批', '5.更新基线计划', '6.通知干系人', '7.执行并监控', '8.归档经验教训'];
     return wrap(
-      '图 8-1 · 整体变更控制 8 步标准流程 & 绩效信息流转图',
-      '《教程（第4版）》第8.7–8.8节',
+      '课程图解 · 整体变更控制 8 步标准流程 & 绩效信息流转图',
+      '自绘示意',
       <svg viewBox="0 0 660 155" className="w-full min-w-[500px] h-auto" style={{ fontFamily: F }}>
         <rect width="660" height="155" rx="12" fill={bg} />
         {steps.map((st, i) => {
@@ -293,8 +293,8 @@ export const TextbookFigure: React.FC<FigProps> = ({ chapterId, darkMode: dk }) 
   // Ch9: WBS分解与控制质量→确认范围
   if (chapterId === 9) {
     return wrap(
-      '图 9-1 · WBS 层级分解示意图 & 可交付成果流转顺序',
-      '《教程（第4版）》第9.6–9.7节',
+      '课程图解 · WBS 层级分解示意图 & 可交付成果流转顺序',
+      '自绘示意',
       <svg viewBox="0 0 660 158" className="w-full min-w-[500px] h-auto" style={{ fontFamily: F }}>
         <rect width="660" height="158" rx="12" fill={bg} />
         {/* WBS 树 */}
@@ -333,8 +333,8 @@ export const TextbookFigure: React.FC<FigProps> = ({ chapterId, darkMode: dk }) 
   // Ch10: PDM 七格节点图 + 正态分布 1/2/3σ 曲线
   if (chapterId === 10) {
     return wrap(
-      '图 10-1 · PDM 单代号七格节点图 & PERT 正态分布概率曲线',
-      '《教程（第4版）》第10.6–10.7节',
+      '课程图解 · PDM 单代号七格节点图 & PERT 正态分布概率曲线',
+      '自绘示意',
       <svg viewBox="0 0 680 185" className="w-full min-w-[540px] h-auto" style={{ fontFamily: F }}>
         <rect width="680" height="185" rx="12" fill={bg} />
         {/* 左侧七格节点 */}
@@ -378,8 +378,8 @@ export const TextbookFigure: React.FC<FigProps> = ({ chapterId, darkMode: dk }) 
   // Ch11: EVM 经典 S 曲线 + 预算堆叠
   if (chapterId === 11) {
     return wrap(
-      '图 11-1 · 挣值管理（EVM）经典 S 曲线 & 成本预算堆叠图',
-      '《教程（第4版）》第11.5–11.6节',
+      '课程图解 · 挣值管理（EVM）经典 S 曲线 & 成本预算堆叠图',
+      '自绘示意',
       <svg viewBox="0 0 680 195" className="w-full min-w-[540px] h-auto" style={{ fontFamily: F }}>
         <rect width="680" height="195" rx="12" fill={bg} />
         {/* 左侧 EVM S 曲线 */}
@@ -436,8 +436,8 @@ export const TextbookFigure: React.FC<FigProps> = ({ chapterId, darkMode: dk }) 
       { l: '其他', h: 16, p: 100 }
     ];
     return wrap(
-      '图 12-1 · 质量控制图（±3σ 与七点规则） & 帕累托 80/20 图',
-      '《教程（第4版）》第12.5节',
+      '课程图解 · 质量控制图（±3σ 与七点规则） & 帕累托 80/20 图',
+      '自绘示意',
       <svg viewBox="0 0 680 175" className="w-full min-w-[540px] h-auto" style={{ fontFamily: F }}>
         <rect width="680" height="175" rx="12" fill={bg} />
         {/* 左侧控制图 */}
@@ -484,8 +484,8 @@ export const TextbookFigure: React.FC<FigProps> = ({ chapterId, darkMode: dk }) 
   // Ch13: 塔克曼五阶段 + 冲突5策略二维图
   if (chapterId === 13) {
     return wrap(
-      '图 13-1 · 塔克曼五阶段曲线 & 冲突管理 5 策略二维坐标',
-      '《教程（第4版）》第13.6–13.7节',
+      '课程图解 · 塔克曼五阶段曲线 & 冲突管理 5 策略二维坐标',
+      '自绘示意',
       <svg viewBox="0 0 680 175" className="w-full min-w-[540px] h-auto" style={{ fontFamily: F }}>
         <rect width="680" height="175" rx="12" fill={bg} />
         <text x="180" y="22" textAnchor="middle" fill={indigo} fontSize="12" fontWeight="800">塔克曼五阶段团队绩效曲线</text>
@@ -515,8 +515,8 @@ export const TextbookFigure: React.FC<FigProps> = ({ chapterId, darkMode: dk }) 
     const n4 = [[450,60],[520,60],[520,120],[450,120]];
     const n6 = [0,1,2,3,4,5].map(i => [590 + 42*Math.cos(i*Math.PI/3), 90 + 42*Math.sin(i*Math.PI/3)]);
     return wrap(
-      '图 14-1 · 沟通模型 & 沟通渠道数爆炸对比（n=4 → 6条 vs n=6 → 15条）',
-      '《教程（第4版）》第14.1–14.3节',
+      '课程图解 · 沟通模型 & 沟通渠道数爆炸对比（n=4 → 6条 vs n=6 → 15条）',
+      '自绘示意',
       <svg viewBox="0 0 680 155" className="w-full min-w-[540px] h-auto" style={{ fontFamily: F }}>
         <rect width="680" height="155" rx="12" fill={bg} />
         <rect x="26" y="42" width="76" height="36" rx="8" fill={indigo} />
@@ -552,8 +552,8 @@ export const TextbookFigure: React.FC<FigProps> = ({ chapterId, darkMode: dk }) 
     const pVals = [0.9, 0.7, 0.5, 0.3, 0.1];
     const iVals = [0.05, 0.1, 0.2, 0.4, 0.8];
     return wrap(
-      '图 15-1 · 风险概率和影响矩阵（P × I 定性优先级热力图）',
-      '《教程（第4版）》第15.5节',
+      '课程图解 · 风险概率和影响矩阵（P × I 定性优先级热力图）',
+      '自绘示意',
       <div className="overflow-x-auto">
         <table className="w-full min-w-[440px] text-[11px] border-collapse text-center">
           <thead>
@@ -593,8 +593,8 @@ export const TextbookFigure: React.FC<FigProps> = ({ chapterId, darkMode: dk }) 
   // Ch16: 合同风险光谱 + FPIF PTA 折点图
   if (chapterId === 16) {
     return wrap(
-      '图 16-1 · 合同类型风险光谱图 & FPIF 最高限价点（PTA）折点图',
-      '《教程（第4版）》第16.6.1节',
+      '课程图解 · 合同类型风险光谱图 & FPIF 最高限价点（PTA）折点图',
+      '自绘示意',
       <svg viewBox="0 0 680 175" className="w-full min-w-[540px] h-auto" style={{ fontFamily: F }}>
         <rect width="680" height="175" rx="12" fill={bg} />
         <text x="175" y="24" textAnchor="middle" fill={indigo} fontSize="12" fontWeight="800">买卖双方成本风险光谱</text>
@@ -633,8 +633,8 @@ export const TextbookFigure: React.FC<FigProps> = ({ chapterId, darkMode: dk }) 
   // Ch17: 权力利益方格 + 凸显模型韦恩图
   if (chapterId === 17) {
     return wrap(
-      '图 17-1 · 干系人权力/利益方格 & 凸显模型三圆韦恩图',
-      '《教程（第4版）》第17.3节',
+      '课程图解 · 干系人权力/利益方格 & 凸显模型三圆韦恩图',
+      '自绘示意',
       <svg viewBox="0 0 680 175" className="w-full min-w-[540px] h-auto" style={{ fontFamily: F }}>
         <rect width="680" height="175" rx="12" fill={bg} />
         {/* 2x2 权力/利益 */}
@@ -670,8 +670,8 @@ export const TextbookFigure: React.FC<FigProps> = ({ chapterId, darkMode: dk }) 
   if (chapterId === 18) {
     const names = ['干系人', '团队', '开发方法', '规划', '项目工作', '交付', '度量', '不确定性'];
     return wrap(
-      '图 18-1 · 项目八大绩效域协同交互拓扑图（第4版核心）',
-      '《教程（第4版）》第18章',
+      '课程图解 · 项目八大绩效域协同交互拓扑图（第4版核心）',
+      '自绘示意',
       <svg viewBox="0 0 660 220" className="w-full min-w-[500px] h-auto" style={{ fontFamily: F }}>
         <rect width="660" height="220" rx="12" fill={bg} />
         <circle cx="330" cy="110" r="78" fill="none" stroke={stroke} strokeWidth="2" strokeDasharray="5,4" />
@@ -697,8 +697,8 @@ export const TextbookFigure: React.FC<FigProps> = ({ chapterId, darkMode: dk }) 
   // Ch19: 三大配置库权限流转图
   if (chapterId === 19) {
     return wrap(
-      '图 19-1 · 三大配置库权限隔离与版本演进流程图',
-      '《教程（第4版）》第19.1节',
+      '课程图解 · 三大配置库权限隔离与版本演进流程图',
+      '自绘示意',
       <svg viewBox="0 0 660 140" className="w-full min-w-[500px] h-auto" style={{ fontFamily: F }}>
         <rect width="660" height="140" rx="12" fill={bg} />
         {[
@@ -722,8 +722,8 @@ export const TextbookFigure: React.FC<FigProps> = ({ chapterId, darkMode: dk }) 
   // Ch20: 项目/项目集/项目组合/OPM 金字塔图
   if (chapterId === 20) {
     return wrap(
-      '图 20-1 · 组织级项目管理（OPM）层级关系金字塔',
-      '《教程（第4版）》第20.1–20.3节',
+      '课程图解 · 组织级项目管理（OPM）层级关系金字塔',
+      '自绘示意',
       <svg viewBox="0 0 660 158" className="w-full min-w-[500px] h-auto" style={{ fontFamily: F }}>
         <rect width="660" height="158" rx="12" fill={bg} />
         <polygon points="330,12 200,52 460,52" fill={rose} opacity="0.88" />
@@ -741,8 +741,8 @@ export const TextbookFigure: React.FC<FigProps> = ({ chapterId, darkMode: dk }) 
   // Ch21: 现金流量图 + 线性规划可行域交点图
   if (chapterId === 21) {
     return wrap(
-      '图 21-1 · 工程经济现金流量图 & 线性规划可行域最优交点图',
-      '《教程（第4版）》第21.1–21.2节',
+      '课程图解 · 工程经济现金流量图 & 线性规划可行域最优交点图',
+      '自绘示意',
       <svg viewBox="0 0 680 175" className="w-full min-w-[540px] h-auto" style={{ fontFamily: F }}>
         <rect width="680" height="175" rx="12" fill={bg} />
         {/* 左侧现金流量图 */}
@@ -779,8 +779,8 @@ export const TextbookFigure: React.FC<FigProps> = ({ chapterId, darkMode: dk }) 
   // Ch22: BSC 因果链
   if (chapterId === 22) {
     return wrap(
-      '图 22-1 · 平衡计分卡（BSC）四维度战略因果链',
-      '《教程（第4版）》第22.2节',
+      '课程图解 · 平衡计分卡（BSC）四维度战略因果链',
+      '自绘示意',
       <svg viewBox="0 0 660 110" className="w-full min-w-[500px] h-auto" style={{ fontFamily: F }}>
         <rect width="660" height="110" rx="12" fill={bg} />
         {[
@@ -804,8 +804,8 @@ export const TextbookFigure: React.FC<FigProps> = ({ chapterId, darkMode: dk }) 
   // Ch23: SECI 螺旋转化四象限
   if (chapterId === 23) {
     return wrap(
-      '图 23-1 · 野中郁次郎知识转化 SECI 模型（四象限闭环）',
-      '《教程（第4版）》第23.3.3节',
+      '课程图解 · 野中郁次郎知识转化 SECI 模型（四象限闭环）',
+      '自绘示意',
       <svg viewBox="0 0 660 155" className="w-full min-w-[500px] h-auto" style={{ fontFamily: F }}>
         <rect width="660" height="155" rx="12" fill={bg} />
         <rect x="65" y="20" width="245" height="50" rx="10" fill={dk ? '#1e1b4b' : '#eef2ff'} stroke={indigo} strokeWidth="1.6" />
@@ -834,8 +834,8 @@ export const TextbookFigure: React.FC<FigProps> = ({ chapterId, darkMode: dk }) 
 
   // Ch24: 我国五级标准层级金字塔图
   return wrap(
-    '图 24-1 · 我国五级标准体系金字塔（上位约束下位）',
-    '《教程（第4版）》第24.2节',
+    '课程图解 · 我国标准的五种类别',
+    '自绘示意',
     <svg viewBox="0 0 660 160" className="w-full min-w-[500px] h-auto" style={{ fontFamily: F }}>
       <rect width="660" height="160" rx="12" fill={bg} />
       {[
@@ -843,10 +843,10 @@ export const TextbookFigure: React.FC<FigProps> = ({ chapterId, darkMode: dk }) 
         { lbl: '行业标准（如 YD/T、JR/T）', w: 300, c: amber },
         { lbl: '地方标准（DB）', w: 370, c: sky },
         { lbl: '团体标准（T/）', w: 440, c: indigo },
-        { lbl: '企业标准（Q/ · 须严于或等于上级强制标）', w: 510, c: emerald }
+        { lbl: '企业标准（Q/ · 须符合强制性标准）', w: 510, c: emerald }
       ].map((lv, i) => (
         <g key={lv.lbl}>
-          <rect x={330 - lv.w / 2} y={12 + i * 28} width={lv.w} height="24" rx="6" fill={lv.c} opacity={dk ? 0.86 : 0.92} />
+          <rect x={75} y={12 + i * 28} width={510} height="24" rx="6" fill={lv.c} opacity={dk ? 0.86 : 0.92} />
           <text x="330" y={28 + i * 28} textAnchor="middle" fill="#fff" fontSize="11" fontWeight="700">{lv.lbl}</text>
         </g>
       ))}
