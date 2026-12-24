@@ -306,7 +306,7 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
         >
           <div className="flex items-center justify-between px-1">
             <span className="text-xs font-bold text-slate-500">
-              章节目录 · 已学 {completedLessons.length}/{TOTAL_LESSON_COUNT} 节
+              官方第4版目录 · 已学 {completedLessons.length}/{TOTAL_LESSON_COUNT} 节
             </span>
             <div className="flex gap-1">
               {(['ALL', 'P0'] as const).map((p) => (
@@ -632,7 +632,7 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
             {/* ④ FOURTH: Detailed Explanations with Color-Coded Badges & Inline Highlights */}
             <div className="space-y-5 pt-2 border-t border-slate-100 dark:border-slate-800">
               <div className="text-xs font-bold text-slate-400">
-                第 4 步 · 分条精讲正文（已用颜色标出必背词、数字红线与陷阱提示）
+                第 4 步 · 官方教材三级目录精炼正文（已用颜色标出必背词、数字红线与陷阱提示）
               </div>
               {activeLesson.paragraphs.map((para, pIdx) => (
                 <section key={pIdx} className="space-y-3">
@@ -682,12 +682,12 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
               ))}
             </div>
 
-            {/* ⑤ FIFTH: Story Case (Auxiliary Understanding) */}
+            {/* ⑤ FIFTH: Concise Exam Scenario / Distinction */}
             {activeLesson.storyCase && (
               <div className={`rounded-xl p-4 sm:p-5 border space-y-2 ${dk ? 'bg-slate-800/60 border-slate-700' : 'bg-amber-50/60 border-amber-200/80'}`}>
                 <div className="flex items-center gap-2 font-bold text-sm text-amber-800 dark:text-amber-300">
                   <Briefcase className="w-4 h-4" />
-                  第 5 步 · 辅助理解故事：{activeLesson.storyCase.title}
+                  第 5 步 · 典型考例 / 辨析：{activeLesson.storyCase.title}
                 </div>
                 <p className="text-sm leading-7 text-slate-700 dark:text-slate-200">{activeLesson.storyCase.scenario}</p>
                 <div className="text-xs sm:text-sm font-semibold text-amber-900 dark:text-amber-200 pt-2 border-t border-amber-200/60 dark:border-slate-700">
