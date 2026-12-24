@@ -179,14 +179,14 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
 
     if (reviewQueueTarget > 0) {
       list.push({
-        badge: dueCardsCount > 0 ? '艾宾浩斯遗忘警报' : '每日15分钟核心记忆',
+        badge: dueCardsCount > 0 ? '待巩固闪卡提醒' : '每日10分钟高频记忆',
         title:
           dueCardsCount > 0
-            ? `今日有 ${dueCardsCount} 张闪卡到达遗忘临界点`
-            : `开启今日 ${reviewQueueTarget} 张高频核心闪卡（英语/口诀/红线）`,
-        reason: 'SM-2 间隔重复算法精准锁死记忆曲线，绝不重复背已熟卡片。',
+            ? `今日有 ${dueCardsCount} 张闪卡待巩固`
+            : `复习 ${reviewQueueTarget} 张已学章节高频记忆闪卡`,
+        reason: '只保留最精华必背概念、公式、口诀与法规红线，默认优先复习已学章节。',
         minutes: '约 10 分钟',
-        cta: '马上闪卡巩固',
+        cta: '打开高频闪卡',
         tab: 'memory',
         filter: 'flashcards',
         tone: 'amber'
@@ -195,9 +195,9 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
 
     if (nextP0Chapter) {
       list.push({
-        badge: 'P0 必拿分核心课 · 含0秒晓晓音频',
+        badge: 'P0 必拿分核心课',
         title: `学懂 ${nextP0Chapter.ch.title} · 第${nextP0Chapter.lesson.sectionNo}节`,
-        reason: `《${nextP0Chapter.lesson.title}》属三科高分主干，建议先听晓晓语音+看图解+开“主动回忆挖空”检验！`,
+        reason: `《${nextP0Chapter.lesson.title}》属三科高分主干，先看置顶核心与速查表，再做本节随堂练习！`,
         minutes: `约 ${nextP0Chapter.lesson.readMinutes} 分钟`,
         cta: '直达本节微课',
         tab: 'chapters',
@@ -276,7 +276,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           <div className="space-y-1.5">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-xs font-semibold backdrop-blur">
               <Zap className="w-3.5 h-3.5 text-amber-300" />
-              <span>效率优先模式 · 间隔重复 + 主动回忆 + 错题制导</span>
+              <span>效率优先模式 · 章节精讲 + 错题制导 + 闪卡巩固</span>
             </div>
             <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
               距 2027 高项考试还有 <span className="text-amber-300">{daysRemaining}</span> 天
@@ -399,7 +399,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
               现在立刻做什么提分最快？（系统实时诊断 Top 3）
             </h2>
             <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-              不用思考今天学什么——系统按「清零错题 &gt; 艾宾浩斯防忘 &gt; P0核心微课 &gt; 案例计算母题」自动排好最高性价比动作
+              不用思考今天学什么——系统按「清零错题 &gt; 高频闪卡巩固 &gt; P0核心微课 &gt; 案例计算母题」自动排好最高性价比动作
             </p>
           </div>
           <button

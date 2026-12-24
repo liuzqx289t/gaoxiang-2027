@@ -5,8 +5,7 @@ export type AppTab =
   | 'quiz'
   | 'calc'
   | 'cases'
-  | 'essay'
-  | 'game';
+  | 'essay';
 
 export interface DailyTaskBlock {
   id: string;
@@ -130,7 +129,15 @@ export interface ProjectPrinciple {
 
 export interface FlashcardItem {
   id: string;
-  category: '专业英语' | '49过程口诀' | '八大绩效域' | '法律法规红线' | '核心ITTO与辨析' | '公式与计算';
+  chapterIds: number[]; // 关联章节号，用于“默认只复习已学章节”筛选
+  category:
+    | '基础与标准'
+    | '核心辨析与ITTO'
+    | '49过程口诀'
+    | '八大绩效域'
+    | '公式与计算'
+    | '法律法规红线'
+    | '专业英语';
   front: string;
   subFront?: string;
   back: string;

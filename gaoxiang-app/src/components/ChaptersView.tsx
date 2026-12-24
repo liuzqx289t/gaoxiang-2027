@@ -13,8 +13,6 @@ import {
   HelpCircle,
   XCircle,
   Briefcase,
-  EyeOff,
-  Eye,
   PenLine,
   Zap,
   PanelLeftClose,
@@ -28,7 +26,6 @@ import { CHAPTER_LESSONS, TOTAL_LESSON_COUNT } from '../data/lessons';
 import { SECTION_IMPORTANCE, SECTION_STAR_LEGEND, renderStars } from '../data/sectionImportance';
 import { QUIZ_QUESTIONS } from '../data/questions';
 import { ChapterDiagram } from './ChapterDiagram';
-import { NeuralAudioPlayer } from './NeuralAudioPlayer';
 import type { AppTab, ChapterLessonSection, LessonMiniQuiz, StudyProgressState } from '../types';
 
 interface ChaptersViewProps {
@@ -41,9 +38,6 @@ interface ChaptersViewProps {
 }
 
 const OPT_LABELS = ['A', 'B', 'C', 'D'];
-
-const RECALL_REGEX =
-  /(【[^】]{1,22}】|\b(?:EVM|CPM|PERT|WBS|CCB|PMO|DCMM|CMMI|ITSS|RPO|RTO|SMART|RACI|SWOT|EMV|NPV|TCPI|FFP|FPIF|CPFF|CPIF|T&M|FCA|PCA|BSC|BPR|BPI|SECI|IaaS|PaaS|SaaS|OSI|TCP|UDP|RAG|CIA|PV|EV|AC|CV|SV|CPI|SPI|BAC|EAC|ETC)\b|\d+(?:\.\d+)?(?:日内|日前|日|天|年|%|‰|小时|万元|个工作日|人以上|\/3)|±\d+σ)/g;
 
 const HIGHLIGHT_SPLIT_REGEX =
   /(【[^】]{1,28}】|“[^”]{2,18}”|\b(?:EVM|CPM|PERT|WBS|CCB|PMO|DCMM|CMMI|ITSS|RPO|RTO|SMART|RACI|SWOT|EMV|NPV|IRR|TCPI|FFP|FPIF|CPFF|CPIF|T&M|FCA|PCA|BSC|BPR|BPI|SECI|IaaS|PaaS|SaaS|OSI|TCP|UDP|RAG|CIA|COQ|RTM|SOW|RFP|RFQ|RFI|OPM|PDM|ES|EF|LS|LF|TF|FF|PTA|PV|EV|AC|CV|SV|CPI|SPI|BAC|EAC|ETC|VAC)\b|\d+(?:\.\d+)?(?:日内|日前|日|天|年|%|‰|小时|万元|个工作日|人以上|\/3)|±\d+σ)/g;
@@ -123,18 +117,16 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
   onSaveLessonNote,
   onNavigate
 }) => {
-  const [selectedId, setSelectedId] = useState<number>(6);
+  const [selectedId, setSelectedId] = useState<number>(1);
   const [sectionIdx, setSectionIdx] = useState<number>(0);
-  const [expandedChapters, setExpandedChapters] = useState<number[]>([6]);
+  const [expandedChapters, setExpandedChapters] = useState<number[]>([1]);
   const [activeQuizIdx, setActiveQuizIdx] = useState<number>(0);
   const [quizChoices, setQuizChoices] = useState<Record<string, number>>({});
   const [expandAllQuiz, setExpandAllQuiz] = useState<boolean>(false);
 
-  // Clean on-demand toggles (no hidden diagram button anymore!)
+  // Clean on-demand toggles
   const [showCatalog, setShowCatalog] = useState<boolean>(true);
   const [cramMode, setCramMode] = useState<boolean>(false);
-  const [recallMode, setRecallMode] = useState<boolean>(false);
-  const [revealedKeys, setRevealedKeys] = useState<Record<string, boolean>>({});
   const [priorityFilter, setPriorityFilter] = useState<'ALL' | 'P0'>('ALL');
   const [search, setSearch] = useState('');
 
@@ -149,7 +141,6 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
         const firstUnlearnedIdx = lessons.findIndex((l) => !doneList.includes(l.id));
         setSectionIdx(firstUnlearnedIdx >= 0 ? firstUnlearnedIdx : 0);
         setActiveQuizIdx(0);
-        setRevealedKeys({});
         setCramMode(false);
       }
     }
@@ -214,7 +205,6 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
       const firstUnlearnedIdx = lessons.findIndex((l) => !completedLessons.includes(l.id));
       setSectionIdx(firstUnlearnedIdx >= 0 ? firstUnlearnedIdx : 0);
       setActiveQuizIdx(0);
-      setRevealedKeys({});
       setCramMode(false);
       if (!isExpanded) {
         setExpandedChapters((prev) => [...prev, chId]);
@@ -232,7 +222,6 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
     setSectionIdx(idx);
     setExpandedChapters((prev) => (prev.includes(chId) ? prev : [...prev, chId]));
     setActiveQuizIdx(0);
-    setRevealedKeys({});
     setCramMode(false);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -260,32 +249,8 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
     }
   };
 
-  // Smart color highlighter for must-master terms, numbers, acronyms, and recall blank mode
+  // Smart color highlighter for must-master terms, numbers, and acronyms
   const renderRichText = (text: string, prefixKey: string) => {
-    if (recallMode) {
-      const parts = text.split(RECALL_REGEX);
-      return parts.map((part, idx) => {
-        if (idx % 2 === 0) return <React.Fragment key={idx}>{part}</React.Fragment>;
-        const k = `${prefixKey}-${idx}`;
-        const open = !!revealedKeys[k];
-        return (
-          <button
-            key={k}
-            type="button"
-            onClick={() => setRevealedKeys((prev) => ({ ...prev, [k]: !prev[k] }))}
-            title={open ? '点击隐藏' : '先回忆，点击揭晓'}
-            className={`inline-flex items-center mx-0.5 px-1.5 py-0.5 rounded-md font-bold text-xs sm:text-sm transition cursor-pointer align-baseline ${
-              open
-                ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300'
-                : 'bg-indigo-600 text-indigo-600 hover:bg-indigo-500 select-none'
-            }`}
-          >
-            <span className={open ? '' : 'opacity-0'}>{part}</span>
-          </button>
-        );
-      });
-    }
-
     const parts = text.split(HIGHLIGHT_SPLIT_REGEX);
     return parts.map((part, idx) => {
       if (idx % 2 === 0) return <React.Fragment key={idx}>{part}</React.Fragment>;
@@ -534,27 +499,8 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
               )}
             </div>
 
-            {/* Quiet Tools Only (No more hidden Diagram button!) */}
+            {/* Quiet Tools Only */}
             <div className="flex flex-wrap items-center gap-1.5">
-              {!cramMode && (
-                <button
-                  onClick={() => {
-                    setRecallMode((v) => !v);
-                    setRevealedKeys({});
-                  }}
-                  className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer ${
-                    recallMode
-                      ? 'bg-indigo-600 text-white border-indigo-600'
-                      : dk
-                      ? 'border-slate-700 text-slate-300 hover:bg-slate-800'
-                      : 'border-slate-200 text-slate-600 hover:bg-slate-50'
-                  }`}
-                >
-                  {recallMode ? <Eye className="w-3.5 h-3.5" /> : <EyeOff className="w-3.5 h-3.5" />}
-                  挖空背诵
-                </button>
-              )}
-
               <button
                 onClick={() => setCramMode((v) => !v)}
                 className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer ${
@@ -571,25 +517,20 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
           </div>
 
           {!cramMode && activeLesson && (
-            <>
-              <div className="space-y-1.5">
-                <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight leading-snug">
-                  {activeChapter.id}.{activeLesson.sectionNo} {activeLesson.title}
-                </h1>
-                <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
-                  {activeLesson.learningGoal}
-                </p>
-                {activeImportance && (
-                  <div className="text-xs font-semibold text-amber-800 dark:text-amber-300 flex flex-wrap items-center gap-2 pt-0.5">
-                    <span>📌 历年考频：{activeImportance.freqNote}</span>
-                    <span className="text-slate-400 font-normal">· 本章随堂练 {chapterQuizTotal} 题</span>
-                  </div>
-                )}
-              </div>
-
-              {/* Compact Xiaoxiao Audio Strip */}
-              <NeuralAudioPlayer chapter={activeChapter} lesson={activeLesson} darkMode={dk} />
-            </>
+            <div className="space-y-1.5">
+              <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight leading-snug">
+                {activeChapter.id}.{activeLesson.sectionNo} {activeLesson.title}
+              </h1>
+              <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+                {activeLesson.learningGoal}
+              </p>
+              {activeImportance && (
+                <div className="text-xs font-semibold text-amber-800 dark:text-amber-300 flex flex-wrap items-center gap-2 pt-0.5">
+                  <span>📌 历年考频：{activeImportance.freqNote}</span>
+                  <span className="text-slate-400 font-normal">· 本章随堂练 {chapterQuizTotal} 题</span>
+                </div>
+              )}
+            </div>
           )}
         </div>
 

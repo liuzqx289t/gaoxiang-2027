@@ -16,7 +16,6 @@ import { QuizView } from './components/QuizView';
 import { CalcLabView } from './components/CalcLabView';
 import { CasesView } from './components/CasesView';
 import { EssayView } from './components/EssayView';
-import { GameArenaView } from './components/GameArenaView';
 import { FLASHCARDS } from './data/flashcards';
 import type { AppTab } from './types';
 
@@ -54,7 +53,7 @@ export default function App() {
   // Clean 4-bucket top navigation + focused sub-tab inside each bucket
   const [section, setSection] = useState<PrimarySection>('today');
   const [learnSub, setLearnSub] = useState<'chapters' | 'memory-core'>('chapters');
-  const [practiceSub, setPracticeSub] = useState<'quiz' | 'flashcards' | 'game'>('quiz');
+  const [practiceSub, setPracticeSub] = useState<'quiz' | 'flashcards'>('quiz');
   const [subjectiveSub, setSubjectiveSub] = useState<'calc' | 'cases' | 'essay'>('calc');
   const [deepFilter, setDeepFilter] = useState<string | undefined>(undefined);
 
@@ -77,9 +76,6 @@ export default function App() {
     } else if (tab === 'quiz') {
       setSection('practice');
       setPracticeSub('quiz');
-    } else if (tab === 'game') {
-      setSection('practice');
-      setPracticeSub('game');
     } else if (tab === 'calc') {
       setSection('subjective');
       setSubjectiveSub('calc');
@@ -192,7 +188,7 @@ export default function App() {
             <div className="flex items-center justify-center">
               <div className={`inline-flex p-1 rounded-xl border ${dk ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'}`}>
                 {[
-                  { id: 'chapters', label: '24章精讲微课（含晓晓音频）' },
+                  { id: 'chapters', label: '24章精讲微课' },
                   { id: 'memory-core', label: '49过程矩阵 · 八大绩效域 · 12原则' }
                 ].map((t) => (
                   <button
@@ -223,7 +219,9 @@ export default function App() {
               <MemoryView
                 progress={progress}
                 initialSubTab={deepFilter && deepFilter !== 'flashcards' ? deepFilter : 'matrix'}
+                hideFlashcardsTab={true}
                 onSetFlashcardStatus={setFlashcardStatus}
+                onNavigate={navigate}
               />
             )}
           </div>
@@ -235,8 +233,7 @@ export default function App() {
               <div className={`inline-flex flex-wrap justify-center p-1 rounded-xl border ${dk ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'}`}>
                 {[
                   { id: 'quiz', label: `历年真题刷题 / 模考${progress.wrongQuestionIds.length > 0 ? ` (错${progress.wrongQuestionIds.length})` : ''}` },
-                  { id: 'flashcards', label: `艾宾浩斯闪卡${dueFlashcardsCount > 0 ? ` (到期${dueFlashcardsCount})` : ''}` },
-                  { id: 'game', label: '趣味闯关' }
+                  { id: 'flashcards', label: '高频记忆闪卡' }
                 ].map((t) => (
                   <button
                     key={t.id}
@@ -268,10 +265,11 @@ export default function App() {
               <MemoryView
                 progress={progress}
                 initialSubTab="flashcards"
+                flashcardsOnly={true}
                 onSetFlashcardStatus={setFlashcardStatus}
+                onNavigate={navigate}
               />
             )}
-            {practiceSub === 'game' && <GameArenaView progress={progress} />}
           </div>
         )}
 
