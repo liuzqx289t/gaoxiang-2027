@@ -1,3 +1,4 @@
+import { BookReader } from "./BookReader";
 import { pages, exercises } from '../data/pages';
 import React, { useState, useEffect, useMemo } from 'react';
 import {
@@ -531,6 +532,7 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
               <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
                 {activeLesson.learningGoal}
               </p>
+              <BookReader chapter={activeChapter.id} section={activeLesson.sectionNo} />
               {activeImportance && (
                 <div className="text-xs font-semibold text-amber-800 dark:text-amber-300 flex flex-wrap items-center gap-2 pt-0.5">
                   <span>📌 历年考频：{activeImportance.freqNote}</span>

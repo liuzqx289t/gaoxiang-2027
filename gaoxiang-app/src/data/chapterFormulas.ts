@@ -70,7 +70,7 @@ export const CHAPTER_FORMULAS: Record<number, TextbookFormulaItem[]> = {
       id: 'f-7-profit',
       sectionRef: '7.2',
       name: '投资收益率与静态回收期',
-      formula: 'ROI = 年平均净收益 / 投资总额 × 100% ｜ 静态回收期 = 初始投资 / 年净现金流',
+      formula: 'ROI = 正常年份息税前利润 / 项目总投资 × 100% ｜ 静态回收期 = 初始投资 / 年净现金流',
       variables: '回收期简式要求期初一次投入、此后每年净现金流相等且为正，无建设等待期。',
       priority: '常考'
     },
@@ -78,7 +78,7 @@ export const CHAPTER_FORMULAS: Record<number, TextbookFormulaItem[]> = {
   10: [
     {
       id: 'f-10-path',
-      sectionRef: '10.6',
+      sectionRef: '10.7',
       name: 'PERT 路径工期与波动',
       formula: 'E(T) = ∑ tᵢ ｜ σ(T) = √(∑ σᵢ²) ｜ Z = (D − E(T)) / σ(T)',
       variables: '固定路径上活动工期相互独立。D 为目标工期，标准差非零时可用正态近似估计按期完成概率。',
@@ -114,6 +114,14 @@ export const CHAPTER_FORMULAS: Record<number, TextbookFormulaItem[]> = {
     }
   ],
   11: [
+    {
+      id: 'book-343',
+      sectionRef: '11.4',
+      name: '成本三点估算 · 第 343 页',
+      formula: '三角分布 cE = (cO + cM + cP) / 3 ｜ 贝塔分布 cE = (cO + 4cM + cP) / 6',
+      variables: 'cO、cM、cP 分别为最乐观、最可能、最悲观成本。贝塔估算给最可能值四倍权重。',
+      priority: '常考'
+    },
     {
       id: 'f-11-vac',
       sectionRef: '11.6',
@@ -241,6 +249,14 @@ export const CHAPTER_FORMULAS: Record<number, TextbookFormulaItem[]> = {
   ],
   20: [
     {
+      id: 'book-596',
+      sectionRef: '20.4',
+      name: '皮尔逊相关系数 · 第 596 页',
+      formula: 'r = ∑[(xᵢ−x̄)(yᵢ−ȳ)] / √[∑(xᵢ−x̄)² × ∑(yᵢ−ȳ)²]',
+      variables: '两组数据均须有波动。符号表示方向，绝对值越接近 1，线性相关越强。',
+      priority: '常考'
+    },
+    {
       id: 'f-20-cpk',
       sectionRef: '20.4',
       name: '量化项目管理过程能力指数（SPC）',
@@ -251,6 +267,54 @@ export const CHAPTER_FORMULAS: Record<number, TextbookFormulaItem[]> = {
     }
   ],
   21: [
+    {
+      id: 'book-638',
+      sectionRef: '21.2',
+      name: '风险型决策的离散程度 · 第 638 页',
+      formula: 'μ = ∑ pᵢ xᵢ ｜ σ = √[∑ pᵢ (xᵢ − μ)²]',
+      variables: '概率总和为 1。若两方案期望收益相同，风险厌恶者通常选择标准差较小者。',
+      priority: '常考'
+    },
+    {
+      id: 'book-627',
+      sectionRef: '21.2',
+      name: '投资分配的逆序递推 · 第 627 页',
+      formula: 'Fₖ(s) = max₀≤ₓ≤ₛ [vₖ(x) + Fₖ₊₁(s − x)]',
+      variables: 's 是剩余资金，x 是本阶段投入，vₖ 是对应收益。末阶段之后的收益为零，从后往前求解。',
+      priority: '常考'
+    },
+    {
+      id: 'book-614',
+      sectionRef: '21.1',
+      name: '费用现值 · 第 614 页',
+      formula: 'PC = ∑ₜ Cₜ / (1 + i)ᵗ',
+      variables: 'Cₜ 是第 t 期净费用，i 为基准折现率。效益相同且计算期可比时，费用现值越小越好。',
+      priority: '常考'
+    },
+    {
+      id: 'book-613',
+      sectionRef: '21.1',
+      name: '净现值率 · 第 613 页',
+      formula: 'NPVR = NPV / Kₚ',
+      variables: 'Kₚ 为各期投资支出折现到基准时点的现值总和，须大于零。用于比较单位投资的净收益。',
+      priority: '常考'
+    },
+    {
+      id: 'book-611',
+      sectionRef: '21.1',
+      name: '投资收益率 · 第 611 页',
+      formula: 'ROI = EBIT / TI × 100%',
+      variables: 'EBIT 取正常年份息税前利润，年度波动较大时取运营期年平均值。TI 为项目总投资。',
+      priority: '常考'
+    },
+    {
+      id: 'book-608',
+      sectionRef: '21.1',
+      name: '单利与复利终值 · 第 608 页',
+      formula: '单利 F = P(1 + ni) ｜ 复利 F = P(1 + i)ⁿ',
+      variables: 'P 为本金，i 为每期利率，n 为期数。复利将已得利息计入下一期本金。',
+      priority: '常考'
+    },
     {
       id: 'f-21-lp',
       sectionRef: '21.2',
