@@ -1782,7 +1782,7 @@ export const LESSONS_PART_2: Record<number, ChapterLessonSection[]> = {
         }
       ],
       table: {
-        title: '10.7 制订进度计划 核心工具两两对比速查',
+        title: '10.7 制订进度计划 核心工具',
         headers: ['对比组合', '核心操作', '是否改关键路径/延长工期', '典型风险/代价'],
         rows: [
           ['总浮动 TF vs 自由浮动 FF', 'TF=LS-ES=LF-EF；FF=min(紧后ES)-EF', '关键活动通常 TF=FF=0', 'FF ≤ TF（若活动延误超过FF会影响紧后，超TF延误总工期）'],

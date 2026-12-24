@@ -562,7 +562,7 @@ const groups: Record<string, Group[]> = {
 export function comparisonsFor(lesson: ChapterLessonSection): Comparison[] {
   const t = lesson.table;
   if (!t) return [];
-  // These legacy tables store concepts as columns. Normalize them for the two-column view.
+  // These legacy tables store concepts as columns. Normalize them for practice questions.
   if (['ch7-s3', 'ch8-s6', 'ch9-s5', 'ch9-s7', 'ch11-s5', 'ch13-s1', 'ch16-s1', 'ch23-s2'].includes(lesson.id)) {
     return [
       {

@@ -141,10 +141,7 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
     }
     if (safeSectionIdx < chapterLessons.length - 1) {
       selectChapterAndSection(activeChapter.id, safeSectionIdx + 1);
-    } else if (
-      !isChapterDone &&
-      chapterLessons.every((l) => l === activeLesson || completedLessons.includes(l.id))
-    ) {
+    } else if (!isChapterDone && chapterLessons.every((l) => l === activeLesson || completedLessons.includes(l.id))) {
       onToggleChapter(activeChapter.id);
     }
   };
@@ -378,9 +375,7 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
                       className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full border text-[11px] font-bold ${getStarBadgeStyle(activeImportance.stars)}`}
                       title={activeImportance.freqNote}
                     >
-                      <span className="text-amber-500 tracking-tighter">
-                        {renderStars(activeImportance.stars)}
-                      </span>
+                      <span className="text-amber-500 tracking-tighter">{renderStars(activeImportance.stars)}</span>
                       <span>{activeImportance.label}</span>
                     </span>
                   )}
@@ -457,45 +452,45 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
             </section>
             <section id="lesson-body" className="scroll-mt-24 space-y-6 border-t border-slate-200 pt-5">
               <h2 className="font-bold text-lg text-indigo-700 dark:text-indigo-300">正文精讲</h2>
-              {activeLesson.paragraphs.map((para, i) => (
-                <section key={para.heading} className="space-y-3">
-                  <h3 className="font-bold text-base">
-                    {para.heading}
-                    <small className="ml-2 font-normal text-slate-500">
-                      {pages[para.heading.split(' ')[0]] && 'P' + pages[para.heading.split(' ')[0]]}
-                    </small>
-                  </h3>
-                  <p className="text-[15px] leading-8 whitespace-pre-line">{renderRichText(para.body, 'body')}</p>
-                  {para.bullets?.length ? (
-                    <ul className="space-y-2 text-sm leading-7">
-                      {para.bullets.map((b, j) => (
-                        <li
-                          key={j}
-                          className={
-                            TRAP_KEYWORDS.test(b)
-                              ? 'border-l-2 border-amber-500 bg-amber-50 dark:bg-amber-950/50 py-2 px-3'
-                              : 'list-disc ml-5 marker:text-indigo-400'
-                          }
-                        >
-                          {TRAP_KEYWORDS.test(b) && (
-                            <b className="text-amber-700 dark:text-amber-300">易错提醒 · </b>
-                          )}
-                          {renderRichText(b, 'bullet')}
-                        </li>
-                      ))}
-                    </ul>
-                  ) : null}
-                  <ChapterDiagram
-                    chapterId={activeChapter.id}
-                    sectionRef={ref}
-                    paragraph={i + 1}
-                    last={i === activeLesson.paragraphs.length - 1}
-                    darkMode={dk}
-                  />
-                </section>
-              ))}
-              <BookFigures key={ref} scope={ref} />
-              <ConceptTable key={activeLesson.id} lesson={activeLesson} />
+              {activeLesson.paragraphs.map((para, i) => {
+                const location = ref + '.' + (i + 1);
+                return (
+                  <section key={para.heading} className="space-y-3">
+                    <h3 className="font-bold text-base">
+                      {para.heading}
+                      <small className="ml-2 font-normal text-slate-500">
+                        {pages[para.heading.split(' ')[0]] && 'P' + pages[para.heading.split(' ')[0]]}
+                      </small>
+                    </h3>
+                    <p className="text-[15px] leading-8 whitespace-pre-line">{renderRichText(para.body, 'body')}</p>
+                    <BookFigures location={location} afterBullet={0} />
+                    {para.bullets?.length ? (
+                      <ul className="space-y-2 text-sm leading-7">
+                        {para.bullets.map((b, j) => (
+                          <li key={j}>
+                            <div
+                              className={
+                                TRAP_KEYWORDS.test(b)
+                                  ? 'border-l-2 border-amber-500 bg-amber-50 dark:bg-amber-950/50 py-2 px-3'
+                                  : 'list-item list-disc ml-5 marker:text-indigo-400'
+                              }
+                            >
+                              {TRAP_KEYWORDS.test(b) && (
+                                <b className="text-amber-700 dark:text-amber-300">易错提醒 · </b>
+                              )}
+                              {renderRichText(b, 'bullet')}
+                            </div>
+                            <BookFigures location={location} afterBullet={j + 1} />
+                          </li>
+                        ))}
+                      </ul>
+                    ) : null}
+                    <BookFigures location={location} />
+                    <ConceptTable location={location} lesson={activeLesson} />
+                    <ChapterDiagram chapterId={activeChapter.id} sectionRef={ref} paragraph={i + 1} darkMode={dk} />
+                  </section>
+                );
+              })}
               {activeLesson.storyCase && (
                 <aside className="space-y-2 text-sm leading-7 border-l-2 border-indigo-400 pl-4">
                   <b>{activeLesson.storyCase.title}</b>
@@ -586,8 +581,8 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
               ))}
               <p>{activeChapter.analogy}</p>
             </details>
-            <BookFigures key={activeChapter.id} scope={String(activeChapter.id)} />
             <ChapterDiagram chapterId={activeChapter.id} darkMode={dk} />
+            <BookFigures location={exercises[activeChapter.id]} />
             <LessonPractice
               title="本章综合测试"
               items={test.length ? test : chapterLessons.flatMap((l) => l.miniQuizzes || [])}

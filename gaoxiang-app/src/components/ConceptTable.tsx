@@ -1,231 +1,97 @@
-import React, { useState } from 'react';
-import { comparisonsFor, type Comparison } from '../data/comparisons';
+import { comparisonsFor } from '../data/comparisons';
 import type { ChapterLessonSection } from '../types';
 
-// Keep the diagram and the comparison in sync when the reader changes either side.
-function Visual({ title, indices, rows }: { title: string; indices: number[]; rows: string[][] }) {
-  if (title === '云服务模式') {
-    const layers = ['应用程序', '运行环境', '操作系统', '基础设施'];
-    return (
-      <figure className="rounded-lg bg-slate-50 dark:bg-slate-800 p-3 text-xs">
-        <figcaption className="mb-2">典型运维分工 · 用户仍需管理自己的数据和权限</figcaption>
-        <div
-          className="grid gap-1 text-center"
-          style={{ gridTemplateColumns: 'auto repeat(' + indices.length + ', minmax(0, 1fr))' }}
-        >
-          <span />
-          {indices.map((i) => (
-            <b key={i}>{rows[i][0].split(' ')[0]}</b>
-          ))}
-          {layers.map((name, k) => (
-            <React.Fragment key={name}>
-              <span className="py-2 text-left">{name}</span>
-              {indices.map((i) => {
-                const user = k < [3, 1, 0][i];
-                return (
-                  <span
-                    key={i}
-                    className={
-                      'rounded py-2 ' + (user ? 'bg-indigo-100 text-indigo-900' : 'bg-teal-100 text-teal-900')
-                    }
-                  >
-                    {user ? '用户' : '云厂商'}
-                  </span>
-                );
-              })}
-            </React.Fragment>
-          ))}
-        </div>
-      </figure>
-    );
-  }
-  if (title === '备份方式' || title === '开发方法') {
-    const backup = title === '备份方式';
-    const steps = backup
-      ? [['周三全备'], ['周日全备', '周一增量', '周二增量', '周三增量'], ['周日全备', '周三差异']]
-      : [
-          ['确定规格', '开发与测试', '整体验收'],
-          ['挂号原型', '挂号改版', '挂号定稿'],
-          ['上线挂号', '增加缴费', '增加退费'],
-          ['试点上线', '用户反馈', '调整下一轮'],
-          ['机房按计划建设', '患者端多轮试用'],
-        ];
-    return (
-      <figure className="rounded-lg bg-slate-50 dark:bg-slate-800 p-3 text-xs space-y-3">
-        <figcaption>{backup ? '恢复周三数据 · 按箭头顺序还原' : '挂号系统示例 · 看每一轮改变了什么'}</figcaption>
-        {indices.map((i) => (
-          <div key={i} className="flex items-center gap-2">
-            <b className="shrink-0">{rows[i][0]}</b>
-            <div className="flex flex-wrap gap-y-1">
-              {steps[i].map((s, j) => (
-                <span key={s}>
-                  {!!j && <span className="px-1">{!backup && i === 4 ? '＋' : '→'}</span>}
-                  <span className="inline-block bg-indigo-100 text-indigo-900 p-1 rounded">{s}</span>
-                </span>
-              ))}
-            </div>
-          </div>
-        ))}
-      </figure>
-    );
-  }
-  return null;
+// 只列出原书图表未覆盖的概念。每个主题在对应知识点出现一次，其余资料仍供随堂练习使用。
+const supplements: Record<string, string[]> = {
+  '1.1.1': ['信息质量七属性'],
+  '1.3.3': ['两类互联网'],
+  '1.4.1': ['数字经济'],
+  '1.5.2': ['元宇宙特征'],
+  '2.1.2': ['网络七层'],
+  '2.2.2': ['云服务模式', '云部署模式'],
+  '2.2.6': ['现实与虚拟'],
+  '3.1.1': ['IT 治理与管理'],
+  '3.2.3': ['审计阶段'],
+  '4.2.3': ['等级保护'],
+  '5.1.3': ['模块设计'],
+  '5.1.4': ['测试方法'],
+  '5.2.3': ['RPO 与 RTO', '备份方式'],
+  '5.2.4': ['事务与分析'],
+  '6.2.6': ['PMO 三种类型'],
+  '7.1.2': ['项目建议书四项核心内容与立项阶段定位速查'],
+  '7.2.1': ['可行性研究'],
+  '7.3.1': ['详细可行性研究 vs 项目评估 核心区别表'],
+  '9.1.1': ['范围边界'],
+  '9.4.2': ['9.4 收集需求 高频易混工具速查表'],
+  '10.7.2': ['进度压缩', '浮动时间'],
+  '11.1.2': ['成本分类', '估算精度'],
+  '13.4.2': ['估算活动资源核心方法对比表'],
+  '13.5.2': ['获取资源四大核心手段适用场景表'],
+  '13.6.2': ['团队发展阶段', '激励与管理理论'],
+  '13.7.2': ['冲突处理'],
+  '14.3.2': ['沟通方法'],
+  '15.1.3': ['风险分类'],
+  '15.1.4': ['风险与储备'],
+  '15.7.2': ['威胁应对', '机会应对'],
+  '16.1.1': ['采购管理买方与卖方视角定位对比表'],
+  '16.6.1': ['合同七种计价方式'],
+  '17.3.2': ['权力与利益', '凸显模型'],
+  '18.7.1': ['六大常见度量陷阱速查表'],
+  '19.1.1': ['配置库', '版本号'],
+  '19.1.4': ['配置审计'],
+  '19.2.4': ['变更管理8步工作程序速记表'],
+  '20.4.2': ['过程性能基线（PPB）vs 过程性能模型（PPM）对比表'],
+  '22.1.2': ['竞争战略'],
+  '22.1.3': ['战略分析工具'],
+  '22.2.1': ['平衡计分卡（BSC）四大维度与常见指标归类表'],
+  '23.2.5': ['业务流程改进（BPI）vs 业务流程重组（BPR）对比表'],
+  '23.3.3': ['SECI 知识转化'],
+  '24.2.1': ['标准类别'],
+};
+
+function cell(s: string) {
+  return s.split(/【([^】]+)】/g).map((t, i) => (i % 2 ? <strong key={i}>{t}</strong> : t));
 }
 
-function Compare({ data }: { data: Comparison }) {
-  const { title, headers, rows, hint } = data;
-  const [pair, setPair] = useState(false);
-  const [left, setLeft] = useState(0);
-  const [right, setRight] = useState(1);
-  const names = rows.map((row) =>
-    rows.filter((r) => r[0] === row[0]).length > 1 ? row.slice(0, 2).join(' · ') : row[0],
-  );
-  const selector = (side: 0 | 1) => (
-    <select
-      aria-label={side ? '右侧概念' : '左侧概念'}
-      className="min-w-0 rounded-lg border border-indigo-300 bg-white dark:bg-slate-900 px-2 py-2 text-sm"
-      value={side ? right : left}
-      onChange={(e) => {
-        const value = Number(e.target.value);
-        if (side) {
-          if (value === left) setLeft(right);
-          setRight(value);
-        } else {
-          if (value === right) setRight(left);
-          setLeft(value);
-        }
-      }}
-    >
-      {names.map((n, i) => (
-        <option key={i} value={i}>
-          {n}
-        </option>
-      ))}
-    </select>
-  );
-  const cell = (s: string) => s.split(/【([^】]+)】/g).map((t, i) => (i % 2 ? <strong key={i}>{t}</strong> : t));
+export function ConceptTable({ lesson, location }: { lesson: ChapterLessonSection; location: string }) {
+  const titles = supplements[location];
+  if (!titles) return null;
+  const tables = comparisonsFor(lesson).filter((t) => titles.includes(t.title));
   return (
-    <div className="space-y-3 text-sm leading-6">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <h4 className="font-bold text-indigo-800 dark:text-indigo-200">{title}</h4>
-        {rows.length > 2 && (
-          <button
-            className="rounded-lg border border-indigo-300 px-3 py-1 text-xs font-semibold text-indigo-700 dark:text-indigo-300"
-            aria-pressed={pair}
-            onClick={() => setPair(!pair)}
-          >
-            {pair ? '查看全部' : '两两对比'}
-          </button>
-        )}
-      </div>
-      {hint && <p className="text-slate-600 dark:text-slate-300">{hint}</p>}
-      {pair && (
-        <div className="grid grid-cols-2 gap-2">
-          {selector(0)}
-          {selector(1)}
-        </div>
-      )}
-      <Visual title={title} indices={pair ? [left, right] : rows.map((_, i) => i)} rows={rows} />
-      {pair || rows.length === 2 ? (
-        <table className="w-full table-fixed text-left">
-          <thead>
-            <tr>
-              <th className="w-[23%] p-1 text-xs">{headers[0]}</th>
-              {[left, right].map((i) => (
-                <th
-                  key={i}
-                  scope="col"
-                  className="bg-indigo-50 text-indigo-900 dark:bg-indigo-950 dark:text-indigo-200 p-2"
-                >
-                  {cell(rows[i][0])}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {headers.slice(1).map((h, i) => (
-              <tr key={i} className="border-b border-slate-200 dark:border-slate-700 align-top">
-                <th scope="row" className="p-1 pt-2 text-xs leading-5">
-                  {h}
-                </th>
-                {[left, right].map((k) => (
-                  <td key={k} className="p-2 border-l border-slate-200 dark:border-slate-700">
-                    {cell(rows[k][i + 1])}
-                  </td>
-                ))}
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      ) : (
-        <div className="overflow-x-auto rounded-lg border border-slate-200 dark:border-slate-700">
-          <table className="w-full text-left max-sm:block">
-            <thead className="max-sm:sr-only bg-slate-100 dark:bg-slate-800">
-              <tr>
-                {headers.map((h, i) => (
-                  <th scope="col" key={i} className="p-3 text-xs">
-                    {h}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody className="max-sm:block">
-              {rows.map((row, i) => (
-                <tr key={i} className="max-sm:block align-top border-t border-slate-200 dark:border-slate-700">
-                  <th
-                    scope="row"
-                    className="max-sm:block bg-indigo-50 dark:bg-indigo-950 text-indigo-900 dark:text-indigo-200 px-3 py-2 sm:min-w-24"
-                  >
-                    {cell(row[0])}
-                  </th>
-                  {row.slice(1).map((v, j) => (
-                    <td
-                      key={j}
-                      className="max-sm:grid max-sm:grid-cols-[30%_1fr] gap-2 px-3 py-1.5 sm:py-2 sm:min-w-28"
-                    >
-                      <span
-                        aria-hidden="true"
-                        className="sm:hidden text-xs leading-6 text-slate-500 dark:text-slate-400"
-                      >
-                        {headers[j + 1]}
-                      </span>
-                      <span>{cell(v)}</span>
-                    </td>
+    <>
+      {tables.map(({ title, headers, rows, hint }) => (
+        <div key={title} className="min-w-0 space-y-2 text-sm leading-6">
+          <div className="overflow-x-auto rounded-lg border border-slate-200 dark:border-slate-700">
+            <table className="w-full text-left text-xs sm:text-sm leading-5">
+              <caption className="text-left p-2 font-bold">{title}</caption>
+              <thead className="bg-slate-100 dark:bg-slate-800">
+                <tr>
+                  {headers.map((h) => (
+                    <th key={h} scope="col" className="px-2 py-2">
+                      {h}
+                    </th>
                   ))}
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {rows.map(([name, ...values], i) => (
+                  <tr key={i} className="align-top border-t border-slate-200 dark:border-slate-700">
+                    <th scope="row" className="min-w-16 p-2 bg-indigo-50 dark:bg-indigo-950">
+                      {cell(name)}
+                    </th>
+                    {values.map((value, j) => (
+                      <td key={j} className="min-w-20 p-2">
+                        {cell(value)}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          {hint && <p className="text-slate-600 dark:text-slate-300">{hint}</p>}
         </div>
-      )}
-    </div>
-  );
-}
-
-export function ConceptTable({ lesson }: { lesson: ChapterLessonSection }) {
-  const groups = comparisonsFor(lesson);
-  const [current, select] = useState(0);
-  if (!groups.length) return null;
-  return (
-    <div className="space-y-3 border-t border-slate-200 dark:border-slate-700 pt-4">
-      {groups.length > 1 && (
-        <div className="flex flex-wrap gap-2">
-          {groups.map(({ title }, i) => (
-            <button
-              key={i}
-              aria-pressed={current === i}
-              onClick={() => select(i)}
-              className={
-                'text-xs px-3 py-2 rounded-lg ' +
-                (i === current ? 'bg-indigo-600 text-white' : 'bg-slate-100 dark:bg-slate-800')
-              }
-            >
-              {title}
-            </button>
-          ))}
-        </div>
-      )}
-      <Compare key={current} data={groups[current]} />
-    </div>
+      ))}
+    </>
   );
 }
