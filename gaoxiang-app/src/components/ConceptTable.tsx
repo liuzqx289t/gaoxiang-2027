@@ -67,7 +67,7 @@ export function ConceptTable({ lesson, location }: { lesson: ChapterLessonSectio
               <thead className="bg-slate-100 dark:bg-slate-800">
                 <tr>
                   {headers.map((h) => (
-                    <th key={h} scope="col" className="px-2 py-2">
+                    <th key={h} scope="col" className="px-1 sm:px-2 py-2">
                       {h}
                     </th>
                   ))}
@@ -76,11 +76,11 @@ export function ConceptTable({ lesson, location }: { lesson: ChapterLessonSectio
               <tbody>
                 {rows.map(([name, ...values], i) => (
                   <tr key={i} className="align-top border-t border-slate-200 dark:border-slate-700">
-                    <th scope="row" className="min-w-16 p-2 bg-indigo-50 dark:bg-indigo-950">
+                    <th scope="row" className="min-w-14 sm:min-w-16 px-1 sm:px-2 py-2 bg-indigo-50 dark:bg-indigo-950">
                       {cell(name)}
                     </th>
                     {values.map((value, j) => (
-                      <td key={j} className="min-w-20 p-2">
+                      <td key={j} className="min-w-16 sm:min-w-20 px-1 sm:px-2 py-2">
                         {cell(value)}
                       </td>
                     ))}
