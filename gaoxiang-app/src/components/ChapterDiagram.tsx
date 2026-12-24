@@ -8,19 +8,35 @@ import { TextbookFigure } from './TextbookFigures';
 interface ChapterDiagramProps {
   chapterId: number;
   sectionRef?: string;
+  paragraph?: number;
+  last?: boolean;
   darkMode: boolean;
 }
 
-export const ChapterDiagram: React.FC<ChapterDiagramProps> = ({ chapterId, sectionRef, darkMode: dk }) => {
-  const formulas = CHAPTER_FORMULAS[chapterId] || [];
-
+// Each list gives the subsection number for the corresponding chapter illustration.
+const figureSections = [0,4,1,1,2,2,2,2,8,6,7,6,5,6,3,5,6,3,1,1,3,2,2,3,2];
+const formulaParagraph:Record<string,number> = {
+  'f-2-raid':3,'f-5-cc':4,'f-5-rel':2,'f-11-budget':3,'book-596':2,
+  'book-638':7,'book-627':4,'book-614':2,'book-613':2,'book-611':2,
+  'f-21-irr':2,'f-21-npv':2,'f-21-decision':7,'f-21-graph':5,
+  'f-23-pce':4,'f-24-bid':2
+};
+export const ChapterDiagram: React.FC<ChapterDiagramProps> = ({ chapterId, sectionRef, paragraph, last, darkMode: dk }) => {
+  const formulas = (CHAPTER_FORMULAS[chapterId] || []).filter(f=>{
+    if (!sectionRef) return true;
+    const target = formulaParagraph[f.id] ?? (chapterId>=8 && chapterId<=15 ? 2 : 1);
+    return f.sectionRef===sectionRef && (!paragraph || target===paragraph);
+  });
+  const figure = sectionRef === chapterId+'.'+figureSections[chapterId] && last;
+  if(sectionRef && !last && !formulas.length) return null;
   return (
-    <div className="space-y-3">
-      {/* 1. Official 4th Edition SVG Vector Figure */}
-      <SampleGuide chapterId={chapterId} sectionRef={sectionRef} />
-      <TextbookFigure chapterId={chapterId} darkMode={dk} />
-
-      {/* 2. Official 4th Edition Formulas Card (when this chapter contains formulas) */}
+    <div className="space-y-3 empty:hidden">
+      {last && <SampleGuide chapterId={chapterId} sectionRef={sectionRef} />}
+      {figure && <TextbookFigure chapterId={chapterId} darkMode={dk} />}
+      {!sectionRef && <details><summary className="cursor-pointer font-semibold">本章图解与速查表</summary>
+        <TextbookFigure chapterId={chapterId} darkMode={dk} />
+        <ChapterSummaryBoard chapterId={chapterId} darkMode={dk} />
+      </details>}
       {formulas.length > 0 && (
         <div
           className={`rounded-xl border p-3.5 sm:p-4 space-y-2.5 ${
@@ -30,7 +46,7 @@ export const ChapterDiagram: React.FC<ChapterDiagramProps> = ({ chapterId, secti
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
             <span className="inline-flex items-center gap-1.5 font-extrabold text-amber-800 dark:text-amber-300">
               <Calculator className="w-4 h-4 text-amber-600 dark:text-amber-400" />
-              本章公式速查（共 {formulas.length} 组）
+              {sectionRef ? "相关公式" : "本章公式汇总"}（共 {formulas.length} 组）
             </span>
             <span className="px-2 py-0.5 rounded-full bg-white/80 dark:bg-slate-800 text-amber-700 dark:text-amber-300 text-[10px] font-bold">
               课程整理
@@ -38,16 +54,12 @@ export const ChapterDiagram: React.FC<ChapterDiagramProps> = ({ chapterId, secti
           </div>
           <div className="space-y-2.5">
             {formulas.map((f) => {
-              const isCurrentSec = Boolean(sectionRef && sectionRef === f.sectionRef);
+
               return (
                 <div
-                  key={f.id}
+                  key={f.id} data-formula={f.id}
                   className={`rounded-xl border p-3 space-y-1.5 ${
-                    isCurrentSec
-                      ? dk
-                        ? 'bg-indigo-950/50 border-indigo-400 ring-1 ring-indigo-500/40'
-                        : 'bg-white border-indigo-400 ring-1 ring-indigo-200'
-                      : dk
+                    dk
                       ? 'bg-slate-800/80 border-slate-700'
                       : 'bg-white border-amber-200/80'
                   }`}
@@ -66,35 +78,31 @@ export const ChapterDiagram: React.FC<ChapterDiagramProps> = ({ chapterId, secti
                       >
                         {f.priority}
                       </span>
-                      {isCurrentSec && (
-                        <span className="px-1.5 py-0.5 rounded bg-indigo-600 text-white text-[10px] font-bold">
-                          本节重点
-                        </span>
-                      )}
+
                     </div>
                     <span className="text-[10px] font-medium text-emerald-700 dark:text-emerald-400">
                       关联小节 {f.sectionRef}
                     </span>
                   </div>
                   <div
-                    className={`px-3 py-2 rounded-lg font-mono text-xs sm:text-[13px] font-extrabold leading-relaxed overflow-x-auto ${
+                    className={`px-3 py-2 rounded-lg font-mono text-sm font-extrabold leading-relaxed overflow-x-auto ${
                       dk ? 'bg-slate-950 text-indigo-300' : 'bg-indigo-50/80 text-indigo-900'
                     }`}
                   >
-                    {f.formula}
+                    {f.formula.split('｜').map(line=><div key={line}>{line.trim()}</div>)}
                   </div>
-                  <div className="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed">
+                  <div className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
                     <strong className="text-slate-700 dark:text-slate-200">变量说明：</strong>
                     {f.variables}
                   </div>
                   {f.example && (
-                    <div className="text-[11px] text-sky-800 dark:text-sky-300 leading-relaxed">
+                    <div className="text-sm text-sky-800 dark:text-sky-300 leading-relaxed">
                       <strong>示例核算：</strong>
                       {f.example}
                     </div>
                   )}
                   {f.examTip && (
-                    <div className="text-[11px] text-rose-700 dark:text-rose-300 font-semibold leading-relaxed">
+                    <div className="text-sm text-amber-800 dark:text-rose-300 font-semibold leading-relaxed">
                       ⚠️ 考场提示：{f.examTip}
                     </div>
                   )}
@@ -105,8 +113,7 @@ export const ChapterDiagram: React.FC<ChapterDiagramProps> = ({ chapterId, secti
         </div>
       )}
 
-      {/* 3. Structured Zero-Click Summary Board */}
-      <ChapterSummaryBoard chapterId={chapterId} darkMode={dk} />
+
     </div>
   );
 };
@@ -625,8 +632,8 @@ const ChapterSummaryBoard: React.FC<{ chapterId: number; darkMode: boolean }> = 
             <div key={l.name} className={`p-3 rounded-xl border space-y-1.5 ${l.cls}`}>
               <div className="font-extrabold">{l.name}</div>
               <div className="text-[11px] font-mono font-bold text-indigo-600 dark:text-indigo-300">{l.ver}</div>
-              <div className="text-[11px] text-rose-700 dark:text-rose-300 font-semibold">权限：{l.perm}</div>
-              <div className="text-[11px] text-slate-600 dark:text-slate-300 leading-snug">{l.desc}</div>
+              <div className="text-sm text-amber-800 dark:text-rose-300 font-semibold">权限：{l.perm}</div>
+              <div className="text-sm text-slate-600 dark:text-slate-300 leading-snug">{l.desc}</div>
             </div>
           ))}
         </div>

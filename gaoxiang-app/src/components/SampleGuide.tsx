@@ -49,7 +49,7 @@ export function SampleGuide({chapterId, sectionRef}: {chapterId:number; sectionR
   const table = guide ? guide.table : undefined;
   return <div className="space-y-3 rounded-xl border border-indigo-300 p-3 text-sm leading-relaxed">
     {guide && <>
-      <h3 className="font-bold">样章图表要点 · {guide.title}</h3>
+      <h3 className="font-bold">图表解读 · {guide.title}</h3>
       {guide.flows?.map(flow => <div key={flow[0]} className="flex flex-wrap items-center gap-1 text-xs">
         {flow.map((step,i) => <span key={step}>{i > 0 && ' → '}<span className="inline-block rounded bg-indigo-100 px-2 py-1 text-indigo-950">{step}</span></span>)}
       </div>)}
@@ -61,7 +61,7 @@ export function SampleGuide({chapterId, sectionRef}: {chapterId:number; sectionR
       </table>}
     </>}
     {!!processes.length && <h3 className="font-bold">{sectionRef === '17.2' ? '表 17-1 · 第 504～505 页 · ' : ''}管理过程对照 · 课程整理</h3>}
-    {processes.map(p => <details key={p.id} open={processes.length===1}>
+    {processes.map(p => <details key={p.id} >
       <summary className="cursor-pointer font-semibold">{p.group} · {p.name}</summary>
       <dl className="mt-2 grid grid-cols-[5em_1fr] gap-2 text-xs leading-relaxed">
         <dt>主要输入</dt><dd>{p.keyInputs.join('、')}</dd>
