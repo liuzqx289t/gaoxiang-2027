@@ -158,7 +158,7 @@ export const SECTION_IMPORTANCE: Record<string, SectionImportance> = {
 
   // 第20章 高级项目管理（5节）
   'ch20-s1': { stars: 4, label: '高频常考', freqNote: '高频选择：项目集特征、角色职责与5大绩效域（收益协同）' },
-  'ch20-s2': { stars: 4, label: '高频常考', freqNote: '高频选择：项目组合与战略一致性、6大绩效域' },
+  'ch20-s2': { stars: 4, label: '高频常考', freqNote: '高频选择：项目组合与战略一致性、七项绩效域' },
   'ch20-s3': { stars: 3, label: '常考基础', freqNote: '选择常考：OPM框架要素与OPM成熟度模型' },
   'ch20-s4': { stars: 3, label: '常考基础', freqNote: '选择常考：量化项目管理、统计过程控制(SPC)与过程能力' },
   'ch20-s5': { stars: 4, label: '高频常考', freqNote: '高频辨析：CMMI 5级(持续优化)与PRINCE2(7原则/7主题/7流程)' },

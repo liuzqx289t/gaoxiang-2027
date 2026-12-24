@@ -146,13 +146,13 @@ export const EXTRA_LESSON_QUIZZES_PART_1: Record<string, LessonMiniQuiz[]> = {
       options: [
         '一网通办',
         '一网统管',
-        '一网协同',
+        '跨省通办',
         '数据产业化'
       ],
       answer: 1,
-      explanation: '数字政府“三张网”分工：“一网通办”面向企业和群众政务办事；“一网统管”面向城市运行与公共治理一屏统筹处置；“一网协同”面向政府内部跨部门协同办公。选B。',
+      explanation: '题干强调城市运行监测和跨部门调度，属于一网统管。统一办事入口对应一网通办，异地受理和办理对应跨省通办。',
       source: '历年高频真题同源（第4版第1.4节）',
-      knowledgePoint: '数字政府三张网'
+      knowledgePoint: '数字政府的公共服务'
     },
     {
       id: 'ch1-s4-q4',
