@@ -621,12 +621,16 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
               </div>
             )}
 
-            {/* ③ THIRD: Zero-Click Flat Visual Diagram (Directly Visible — No Button, No Clicking!) */}
+            {/* ③ THIRD: Zero-Click Official Textbook SVG Figures, Formulas & Visual Reference Board */}
             <div className="space-y-2">
               <div className="text-xs font-bold text-slate-400">
-                第 3 步 · 本章重点结构图解（已全部展开，无需点击）
+                第 3 步 · 官方核心图表与公式（依据第4版教程，已全部展开无需点击）
               </div>
-              <ChapterDiagram chapterId={activeChapter.id} darkMode={dk} />
+              <ChapterDiagram
+                chapterId={activeChapter.id}
+                sectionRef={`${activeChapter.id}.${activeLesson.sectionNo}`}
+                darkMode={dk}
+              />
             </div>
 
             {/* ④ FOURTH: Detailed Explanations with Color-Coded Badges & Inline Highlights */}
