@@ -486,6 +486,11 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
                       </ul>
                     ) : null}
                     <BookFigures location={location} />
+                    {para.explanations?.map((text, index) => (
+                      <p key={index} className="text-[15px] leading-8">
+                        {renderRichText(text, 'explanation')}
+                      </p>
+                    ))}
                     <ConceptTable location={location} lesson={activeLesson} />
                     <ChapterDiagram chapterId={activeChapter.id} sectionRef={ref} paragraph={i + 1} darkMode={dk} />
                   </section>

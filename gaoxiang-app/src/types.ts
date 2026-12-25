@@ -65,6 +65,7 @@ export interface ChapterLessonSection {
   paragraphs: {
     heading: string;
     body: string;
+    explanations?: string[];
     bullets?: string[];
   }[];
   table?: LessonComparisonTable;
