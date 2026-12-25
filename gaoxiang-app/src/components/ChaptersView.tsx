@@ -36,8 +36,6 @@ interface ChaptersViewProps {
   onNavigate: (tab: AppTab, filter?: string) => void;
 }
 
-const TRAP_KEYWORDS =
-  /(严禁|禁止|不得|不能|绝不能|切忌|易错|陷阱|雷区|红线|错误|不妥|混淆|区别于|不同于|≠|不是“|千万别|千万不要)/;
 function getStarBadgeStyle(stars: number): string {
   if (stars >= 5)
     return 'bg-rose-100 text-rose-700 border-rose-200 dark:bg-rose-950/60 dark:text-rose-300 dark:border-rose-800';
@@ -479,15 +477,12 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
                           <li key={j}>
                             <div
                               className={
-                                TRAP_KEYWORDS.test(b)
-                                  ? 'border-l-2 border-amber-500 bg-amber-50 dark:bg-amber-950/50 py-2 px-3'
+                                /^\s/.test(b)
+                                  ? 'ml-5 pl-3 border-l border-slate-300 dark:border-slate-600'
                                   : 'list-item list-disc ml-5 marker:text-indigo-400'
                               }
                             >
-                              {TRAP_KEYWORDS.test(b) && (
-                                <b className="text-amber-700 dark:text-amber-300">易错提醒 · </b>
-                              )}
-                              {renderRichText(b, 'bullet')}
+                              {renderRichText(b.trim(), 'bullet')}
                             </div>
                             <BookFigures location={location} afterBullet={j + 1} />
                           </li>
@@ -495,11 +490,22 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
                       </ul>
                     ) : null}
                     <BookFigures location={location} />
-                    {para.explanations?.map((text, index) => (
-                      <p key={index} className="text-[15px] leading-8">
-                        {renderRichText(text, 'explanation')}
-                      </p>
-                    ))}
+                    {para.explanations?.map((text, index) => {
+                      // 只有单独占行的标题才分段，保留句内加粗的术语。
+                      const heading = /^【([^】]+)】\n/.exec(text);
+                      return (
+                        <React.Fragment key={index}>
+                          {heading && (
+                            <h4 className="pt-2 font-semibold text-[15px] text-slate-900 dark:text-slate-100">
+                              {heading[1]}
+                            </h4>
+                          )}
+                          <p className="text-[15px] leading-8">
+                            {renderRichText(heading ? text.slice(heading[0].length) : text, 'explanation')}
+                          </p>
+                        </React.Fragment>
+                      );
+                    })}
                     <ConceptTable location={location} lesson={activeLesson} />
                     <ChapterDiagram chapterId={activeChapter.id} sectionRef={ref} paragraph={i + 1} darkMode={dk} />
                   </section>
