@@ -811,7 +811,7 @@ export const EXTRA_LESSON_QUIZZES_PART_2: Record<string, LessonMiniQuiz[]> = {
       id: 'ch10-s5-q3',
       knowledgePoint: '强制性依赖 vs 选择性依赖',
       source: '《教程（第4版）》第10.5节',
-      question: '关于活动依赖关系的四大分类，下列说法错误的是（ ）。',
+      question: '关于活动的依赖关系以及提前量、滞后量，下列说法错误的是（ ）。',
       options: [
         '强制性依赖关系又称硬逻辑，通常受法律、合同或客观物理限制',
         '选择性依赖关系又称软逻辑，在进度压缩时可考虑调整或并行',
@@ -819,7 +819,7 @@ export const EXTRA_LESSON_QUIZZES_PART_2: Record<string, LessonMiniQuiz[]> = {
         '在制作进度网络图时，提前量和滞后量可以完全替代项目的进度应急储备'
       ],
       answer: 3,
-      explanation: '提前量和滞后量是逻辑关系的调整参数，绝不能替代进度应急储备（D错误）。A、B、C表述完全准确。'
+      explanation: '选D。强制性与选择性描述依赖关系的性质，内部与外部描述依赖来源。一个依赖关系可同时是强制性的和外部的。提前量和滞后量调整活动间的逻辑关系，不能代替应对不确定性的储备。'
     }
   ],
   'ch10-s6': [

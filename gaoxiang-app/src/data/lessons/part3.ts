@@ -185,7 +185,7 @@ export const LESSONS_PART_3: Record<number, ChapterLessonSection[]> = {
           '质量审计可确认已批准的变更请求（如纠正措施、预防措施、缺陷补救）的实施情况'
          ],
         answer: 0,
-        explanation: '质量审计要求客观【独立】，应由项目外部的内部审计员、QA团队或第三方执行，不能由开发该模块的程序员自行审计，以确保审查的公正性与有效性。'
+        explanation: '选A。质量审计要独立、客观，通常由项目外的团队开展，例如组织内部审计部门、项目管理办公室或外部审计人员。开发人员自查无法替代独立审计。'
       }
     },
     {
@@ -1366,7 +1366,7 @@ export const LESSONS_PART_3: Record<number, ChapterLessonSection[]> = {
         headers: ['术语', '中文全称', '核心特征与适用场景'],
         rows: [
           ['RFI', '信息邀请书', '早期摸底市场供给与技术可行性，不直接作为授标报价单'],
-          ['RFP', '建议书邀请书', '针对复杂非标IT项目，需供应商提交详细技术方案+商务报价'],
+          ['RFP', '建议邀请书', '针对复杂非标IT项目，需供应商提交详细技术方案+商务报价'],
           ['RFQ', '报价邀请书', '采购标准化硬件/许可/明确规范服务，重点比较价格'],
           ['独立成本估算', '合理标底估算', '由买方独立或聘请第三方编制，甄别围标抬价或恶意低价'],
           ['固定预算选择法', '预算封顶优选法', '采购公告公开最高限价，在预算内优选技术得分最高卖方']
@@ -1375,7 +1375,7 @@ export const LESSONS_PART_3: Record<number, ChapterLessonSection[]> = {
       storyCase: {
         title: 'RFP 与 RFQ 及独立成本估算应用',
         scenario: '某政务云项目既要采购 50 台标准规格服务器，又要外包定制开发一套智慧审批中台，且担心部分供应商虚报高价。',
-        takeaway: '标准服务器应发【RFQ（报价邀请书）】并适用“最低成本”选择；定制审批中台应发【RFP（建议书邀请书）】并适用“基于质量和成本”；防虚报高价须事先编制【独立成本估算】。'
+        takeaway: '标准服务器应发【RFQ（报价邀请书）】并适用“最低成本”选择；定制审批中台应发【RFP（建议邀请书）】并适用“基于质量和成本”；防虚报高价须事先编制【独立成本估算】。'
       },
       miniQuiz: {
         id: 'ch16-s3-q1',
@@ -1384,7 +1384,7 @@ export const LESSONS_PART_3: Record<number, ChapterLessonSection[]> = {
         question: '某集团公司计划升级核心大数据分析平台，由于业务需求复杂且存在多种技术实现路径，公司希望潜在供应商同时提交完整的技术架构方案、实施计划与商务报价。此时最适合发出的招标文件是（ ）。',
         options: [
 
-          '建议书邀请书（RFP）',
+          '建议邀请书（RFP）',
 
           '报价邀请书（RFQ）',
 
@@ -1393,7 +1393,7 @@ export const LESSONS_PART_3: Record<number, ChapterLessonSection[]> = {
           '采购工作说明书（SOW）'
          ],
         answer: 0,
-        explanation: 'RFP（建议书邀请书）用于存在技术/方法等复杂问题且需要卖方提出综合解决方案与报价的采购场景；RFQ 用于需求明确标准、主要比较价格的场景；RFI 用于收集市场信息。'
+        explanation: '解决方法尚未确定，需要卖方提供方案时用建议邀请书（RFP）。想进一步了解货物或服务时用信息邀请书（RFI），需要了解如何满足要求或成本时用报价邀请书（RFQ）。采购工作说明书描述采购内容。'
       }
     },
     {
@@ -1650,7 +1650,7 @@ export const LESSONS_PART_3: Record<number, ChapterLessonSection[]> = {
         id: 'ch17-s3-q1',
         knowledgePoint: '凸显模型三大维度',
         source: '历年高频真题同源（第4版第17.3节）',
-        question: '在“识别干系人”过程中使用的“凸显模型（Salience Model）”是从哪三个维度对干系人进行分类评估的？（ ）',
+        question: '识别干系人时，凸显模型（Salience Model）以参与的适当性为一个维度。该模型在这种情况下使用哪三个维度？',
         options: [
 
           '权力、紧迫性、合法性',
@@ -1662,7 +1662,7 @@ export const LESSONS_PART_3: Record<number, ChapterLessonSection[]> = {
           '不了解、抵制、支持'
          ],
         answer: 0,
-        explanation: '凸显模型根据“权力”（施加意愿的能力）、“紧迫性”（需要立即关注的程度）和“合法性”（参与项目的适当性）三个维度评估干系人优先级。'
+        explanation: '通常按权力、紧迫性和合法性分类。权力看影响能力，紧迫性看是否需要立即关注，合法性看参与是否适当。若需考察参与项目工作的程度，也可用邻近性替代合法性。'
       }
     },
     {

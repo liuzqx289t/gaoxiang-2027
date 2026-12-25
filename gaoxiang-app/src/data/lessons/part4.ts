@@ -42,7 +42,7 @@ export const LESSONS_PART_4: Record<number, ChapterLessonSection[]> = {
         id: 'ch18-s1-q1',
         knowledgePoint: '干系人绩效域参与要点',
         source: '《教程（第4版）》第18.1节',
-        question: '在干系人绩效域中，“促进干系人参与”的规范推进顺序是（ ）。',
+        question: '在干系人绩效域中，按促进干系人参与的五项工作要点，以下排列正确的是（ ）。',
         options: [
           '识别 → 理解和分析 → 优先级排序 → 参与 → 监督',
           '识别 → 优先级排序 → 理解和分析 → 监督 → 参与',
@@ -50,7 +50,7 @@ export const LESSONS_PART_4: Record<number, ChapterLessonSection[]> = {
           '理解和分析 → 识别 → 参与 → 优先级排序 → 监督'
         ],
         answer: 0,
-        explanation: '《教程（第4版）》第18.1.1节明确：促进干系人参与包括识别、理解和分析、优先级排序、参与、监督五个连续要点。'
+        explanation: '依次关注识别、理解和分析、优先级排序、参与及监督。干系人及其态度会变化，应在项目期间反复检查和调整。'
       }
     },
     {
@@ -968,9 +968,9 @@ export const LESSONS_PART_4: Record<number, ChapterLessonSection[]> = {
         knowledgePoint: 'SECI模型四象限判定',
         source: '历年高频真题同源（第4版第23.3节）',
         question: '在知识管理 SECI 模型中，经验丰富的系统架构师将头脑中难以言传的调优诀窍梳理、提炼并编写成图文并茂的《性能调优最佳实践指南》，这一过程属于（ ）。',
-        options: ['潜移默化（Socialization）', '外部明示（Externalization）', '汇总组合（Combination）', '内部升华（Internalization）'],
+        options: ['社会化（Socialization）', '外部化（Externalization）', '组合化（Combination）', '内部化（Internalization）'],
         answer: 1,
-        explanation: '将个人头脑中的“隐性知识”（调优诀窍）编码表达为文档形式的“显性知识”（实践指南），正是隐性→显性的【外部明示（Externalization）】（选B）。'
+        explanation: '架构师把个人经验写成可以传递的指南，是隐性知识转为显性知识，属于外部化（外部明示）。组合化则是把已有的显性材料系统整理为新的显性知识。'
       }
     },
     {

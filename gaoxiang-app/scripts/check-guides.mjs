@@ -26,6 +26,9 @@ for (const [chapter, sections] of Object.entries(CHAPTER_LESSONS)) {
       assert.equal(quiz.options.length, 4, quiz.id);
       assert.equal(new Set(quiz.options.map(option => option.trim())).size, 4, quiz.id);
       assert.ok(Number.isInteger(quiz.answer) && quiz.options[quiz.answer], quiz.id);
+      for (const [, choice] of quiz.explanation.matchAll(/(?:^|[。！；，(（])(?:故|应)?选([ABCD])(?=[。！；，)）]|$)/gu)) {
+        assert.equal(choice, 'ABCD'[quiz.answer], quiz.id);
+      }
     }
     if (lesson.learningGoal.includes('【定义】')) {
       processes++;
@@ -38,6 +41,17 @@ for (const [chapter, sections] of Object.entries(CHAPTER_LESSONS)) {
       if (key === '12.4.2' || key === '16.5.2') {
         const audit = points.find(point => point.title === '审计');
         assert.match(audit?.text ?? '', key === '12.4.2' ? /质量审计|项目活动/ : /采购过程/, key);
+      }
+      if (key === '13.8.2') {
+        const steps = points.find(p => p.title === '问题解决')?.rows;
+        assert.deepEqual(steps?.map(row => row[0]),
+          ['识别问题', '定义问题', '调查', '分析', '解决', '检查解决方案'], key);
+      }
+      if (key === '18.2.1') {
+        const emotionalIntelligence = points.find(p => p.title === '情商与决策');
+        for (const label of ['自我意识', '自我管理', '社交意识', '社交技能']) {
+          assert.ok(emotionalIntelligence?.text.includes(label), key + ' ' + label);
+        }
       }
       refs.add(key);
       total += points.length;
