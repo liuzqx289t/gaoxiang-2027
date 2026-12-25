@@ -3,7 +3,6 @@ import { ChapterFocus, PointPriority } from './ChapterFocus';
 import { BookFigures } from './BookFigures';
 import { ConceptTable } from './ConceptTable';
 import { MANAGEMENT_PROCESSES, PERFORMANCE_DOMAINS } from '../data/processesAndDomains';
-import { Applications } from './Applications';
 import { LessonPractice, exercisesFor } from './LessonPractice';
 import { pages, exercises } from '../data/pages';
 import React, { useState, useEffect } from 'react';
@@ -438,13 +437,8 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
             <section className="space-y-2">
               <h2 className="font-bold text-lg text-indigo-700 dark:text-indigo-300">本节核心</h2>
               <ChapterFocus chapter={activeChapter.id} />
-              <p className="leading-7">{renderRichText(activeLesson.learningGoal, 'goal')}</p>
-              {process && (
-                <p className="text-sm leading-7">
-                  <strong>{process.group}过程组 · </strong>
-                  {process.plainMeaning}
-                </p>
-              )}
+              {process && <p className="text-sm font-semibold">{process.group}过程组</p>}
+              <p className="leading-7 whitespace-pre-line">{renderRichText(activeLesson.learningGoal, 'goal')}</p>
               {domain && (
                 <p className="text-sm leading-7">
                   <strong>预期结果 · </strong>
@@ -469,7 +463,9 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
                         {pages[para.heading.split(' ')[0]] && 'P' + pages[para.heading.split(' ')[0]]}
                       </small>
                     </h3>
-                    <p className="text-[15px] leading-8 whitespace-pre-line">{renderRichText(para.body, 'body')}</p>
+                    {para.body && (
+                      <p className="text-[15px] leading-8 whitespace-pre-line">{renderRichText(para.body, 'body')}</p>
+                    )}
                     <BookFigures location={location} afterBullet={0} />
                     {para.bullets?.length ? (
                       <ul className="space-y-2 text-sm leading-7">
@@ -507,21 +503,9 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
                       );
                     })}
                     <ConceptTable location={location} lesson={activeLesson} />
-                    <ChapterDiagram chapterId={activeChapter.id} sectionRef={ref} paragraph={i + 1} darkMode={dk} />
                   </section>
                 );
               })}
-              {activeLesson.storyCase && (
-                <aside className="space-y-2 text-sm leading-7 border-l-2 border-indigo-400 pl-4">
-                  <b>{activeLesson.storyCase.title}</b>
-                  <p>{activeLesson.storyCase.scenario}</p>
-                  <p>
-                    <strong>辨析 · </strong>
-                    {renderRichText(activeLesson.storyCase.takeaway, 'story')}
-                  </p>
-                </aside>
-              )}
-              <Applications section={ref} title={activeLesson.title} />
               <details>
                 <summary className="text-sm cursor-pointer mb-2">
                   我的速记{lessonNotes[activeLesson.id] ? ' · 已保存' : ''}

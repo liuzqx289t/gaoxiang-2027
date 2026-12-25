@@ -60,10 +60,11 @@ export function ConceptTable({ lesson, location }: { lesson: ChapterLessonSectio
   return (
     <>
       {tables.map(({ title, headers, rows, hint }) => (
-        <div key={title} className="min-w-0 space-y-2 text-sm leading-6">
+        <details key={title} className="min-w-0 space-y-2 text-sm leading-6">
+          <summary className="cursor-pointer font-medium text-indigo-700 dark:text-indigo-300">{title}</summary>
           <div className="overflow-x-auto rounded-lg border border-slate-200 dark:border-slate-700">
             <table className="w-full text-left text-xs sm:text-sm leading-5">
-              <caption className="text-left p-2 font-bold">{title}</caption>
+              <caption className="sr-only">{title}</caption>
               <thead className="bg-slate-100 dark:bg-slate-800">
                 <tr>
                   {headers.map((h) => (
@@ -90,7 +91,7 @@ export function ConceptTable({ lesson, location }: { lesson: ChapterLessonSectio
             </table>
           </div>
           {hint && <p className="text-slate-600 dark:text-slate-300">{hint}</p>}
-        </div>
+        </details>
       ))}
     </>
   );

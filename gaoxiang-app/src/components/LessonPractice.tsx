@@ -37,7 +37,7 @@ export function exercisesFor(lesson: ChapterLessonSection): Exercise[] {
     items.push({
       question: '围绕「' + lesson.title + '」，用自己的话概括「' + p.heading + '」的主要内容。',
       knowledgePoint: p.heading,
-      explanation: p.body,
+      explanation: p.body || (p.bullets ?? []).join('\n'),
       source,
     });
   }
