@@ -333,7 +333,7 @@ export const EXTRA_LESSON_QUIZZES_PART_4: Record<string, LessonMiniQuiz[]> = {
       id: 'ch19-s2-q2',
       knowledgePoint: '变更管理原则与职责',
       source: '《教程（第4版）》第19.2节',
-      question: '关于项目变更管理的原则与角色职责，下列做法中【完全合规】的是（ ）。',
+      question: '某项目的变更管理计划指定项目经理负责初审，变更控制委员会（CCB）负责批准涉及基准的重大变更。下列做法中符合该计划的是（ ）。',
       options: [
         '因时间紧迫，口头答应客户重大需求变更，待上线验收后再补填变更申请',
         '由配置管理员（CMO）独自评估业务变更合理性并审批修改受控基线',
@@ -341,7 +341,7 @@ export const EXTRA_LESSON_QUIZZES_PART_4: Record<string, LessonMiniQuiz[]> = {
         '项目经理自行批准预算增加25%的合同范围变更，事后邮件告知发起人'
       ],
       answer: 2,
-      explanation: '选C。项目基准化和变更管理过程规范化要求先评估、按权限审查，再调整基准并实施。口头提出后要在评估前形成书面记录。配置管理员或项目经理不能因负责初审就自行批准重大变更。'
+      explanation: '选C。初审和正式批准是不同职责。项目经理或配置管理员可按分工初审，涉及基准的变更应由获授权的主体审查。口头请求也要在评估前形成书面记录。'
     },
     {
       id: 'ch19-s2-q3',
