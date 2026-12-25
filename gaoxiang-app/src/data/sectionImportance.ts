@@ -42,7 +42,7 @@ export const SECTION_IMPORTANCE: Record<string, SectionImportance> = {
   // 第6章 项目管理概论（4节）
   'ch6-s1': { stars: 2, label: '了解即可', freqNote: '了解即可：PMBOK第1至第7版演进（从过程驱动到价值驱动）' },
   'ch6-s2': { stars: 5, label: '历年必考', freqNote: '年年必考：项目特征、组织结构权力矩阵、PMO三型、EEF/OPA' },
-  'ch6-s3': { stars: 3, label: '常考基础', freqNote: '选择常考：项目经理影响力范围与人才三角能力模型' },
+  'ch6-s3': { stars: 3, label: '常考基础', freqNote: '选择常考：项目经理影响力范围与三方面关键技能' },
   'ch6-s4': { stars: 5, label: '历年必考', freqNote: '第4版灵魂：12原则、5种生命周期、49过程、8绩效域与价值交付系统' },
 
   // 第7章 项目立项管理（3节）

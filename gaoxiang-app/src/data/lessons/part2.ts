@@ -2281,9 +2281,9 @@ export const LESSONS_PART_2: Record<number, ChapterLessonSection[]> = {
         ]
       },
       storyCase: {
-        title: '考点辨析：为什么所有 EVM 指标都要“EV 打头”？',
+        title: '哪些挣值指标可以用“EV打头”来记？',
         scenario: '考场紧张时最容易把公式记反，比如把 CV 写成 AC - EV 或把 CPI 写成 AC / EV，全盘皆错。',
-        takeaway: '记住万能口诀：【“EV 永远放前面/分子上，减法/除法都是正数/大于1代表好！”】CV=EV-AC、SV=EV-PV、CPI=EV/AC、SPI=EV/PV。只要 >0（差值）或 >1（比值）就一定是好消息（节约/提前）！'
+        takeaway: '口诀【偏差做减法，指数做除法，EV放前面】适用于CV、SV、CPI、SPI。与AC比看成本，与PV比看进度。SPI大于1表示完成的工作量超过计划，能否提前完工还要检查关键路径。'
       },
       miniQuiz: {
         id: 'ch11-s6-q1',
