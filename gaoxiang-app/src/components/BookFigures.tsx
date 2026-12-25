@@ -1,4 +1,3 @@
-import { useRef, useState } from 'react';
 import { bookFigures, type BookFigure } from '../data/bookFigures';
 
 export function BookFigures({ location, afterBullet }: { location: string; afterBullet?: number }) {
@@ -11,55 +10,20 @@ export function BookFigures({ location, afterBullet }: { location: string; after
 
 function Illustration({ item }: { item: BookFigure }) {
   const [, id, title, parts] = item;
-  const [zoom, setZoom] = useState(false);
-  const [opened, setOpened] = useState(false);
-  const dialog = useRef<HTMLDialogElement>(null);
   const label = id + '　' + title;
-  const images = (full: boolean) =>
-    parts.map(([, file, width, height], i) => (
-      <span className="block" key={file}>
+  return (
+    <figure data-book={id} className="min-w-0 my-4 rounded-lg border border-slate-200 dark:border-slate-700 p-1">
+      {parts.map(([, file, width, height], i) => (
         <img
+          key={file}
           src={'./textbook/' + file}
           alt={i === 0 ? label : label + '（续 ' + i + '）'}
           width={width}
           height={height}
-          loading={full ? 'eager' : 'lazy'}
-          className={full && zoom ? 'max-w-none mx-auto' : 'mx-auto max-w-full h-auto'}
+          loading="lazy"
+          className="mx-auto max-w-full h-auto"
         />
-      </span>
-    ));
-  return (
-    <figure data-book={id} className="min-w-0 my-4 text-sm font-normal text-slate-800 dark:text-slate-200">
-      <button
-        className="block w-full cursor-zoom-in rounded-lg border border-slate-200 dark:border-slate-700 p-1"
-        aria-label={'放大查看 ' + label}
-        onClick={() => {
-          setOpened(true);
-          setZoom(false);
-          dialog.current?.showModal();
-        }}
-      >
-        {images(false)}
-        <span className="inline-block mt-2 text-xs text-indigo-600 dark:text-indigo-300">点击放大查看</span>
-      </button>
-      <dialog
-        ref={dialog}
-        onClose={() => setOpened(false)}
-        aria-label={label}
-        className="m-auto w-[96vw] max-w-6xl rounded-xl bg-white dark:bg-slate-900 text-inherit backdrop:bg-black/60"
-      >
-        <div className="flex items-center justify-end gap-3 p-3">
-          <button className="p-1 text-indigo-600 dark:text-indigo-300" onClick={() => setZoom(!zoom)}>
-            {zoom ? '适应宽度' : '原始尺寸'}
-          </button>
-          <button className="p-1" onClick={() => dialog.current?.close()}>
-            关闭
-          </button>
-        </div>
-        <div className="max-h-[75dvh] overflow-auto" key={id + title}>
-          {opened && images(true)}
-        </div>
-      </dialog>
+      ))}
     </figure>
   );
 }

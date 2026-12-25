@@ -64,7 +64,7 @@ function buildLessonScript(chapter, lesson) {
   for (const point of lesson.introduction ?? []) pieces.push(point.title, point.text, point.memory ?? '');
   for (const p of lesson.paragraphs) {
     pieces.push(`${p.heading}。${p.body}`);
-    if (p.bullets && p.bullets.length > 0) {
+    if (!p.points && p.bullets && p.bullets.length > 0) {
       pieces.push(`重点记忆：${p.bullets.slice(0, 3).join('；')}。`);
     }
   }

@@ -1,0 +1,64 @@
+// 校验课程数据、图片位置和练习入口。清单中的页码用于定位小节，不代表逐句核验。
+import assert from 'node:assert/strict';
+import { writeFileSync, readdirSync } from 'node:fs';
+import { build } from 'esbuild';
+
+const result = await build({
+  stdin: {
+    contents: `export { CHAPTER_LESSONS } from './src/data/lessons';
+      export { bookFigures } from './src/data/bookFigures';`,
+    resolveDir: process.cwd(),
+  },
+  platform: 'node', format: 'esm', bundle: true, write: false,
+});
+const { CHAPTER_LESSONS, bookFigures } = await import('data:text/javascript;base64,' +
+  Buffer.from(result.outputFiles[0].contents).toString('base64'));
+const rows = [['小节', '标题', '一本通定位页（印刷页，按小节或所属节）', '第四版定位页', '条目数', '条目顺序', '图表', '编排说明']];
+const refs = new Set();
+let total = 0, lessons = 0, processes = 0;
+assert.equal(Object.keys(CHAPTER_LESSONS).length, 24);
+for (const [chapter, sections] of Object.entries(CHAPTER_LESSONS)) {
+  for (const lesson of sections) {
+    lessons++;
+    const ref = chapter + '.' + lesson.sectionNo;
+    assert.ok(lesson.miniQuizzes.length, ref);
+    if (lesson.learningGoal.includes('【定义】')) {
+      processes++;
+      assert.deepEqual(lesson.paragraphs.map(p => p.heading.split(' ').at(-1)), ['输入', '工具与技术', '输出'], ref);
+    }
+    lesson.paragraphs.forEach(({ heading, points, body }, index) => {
+      const key = ref + '.' + (index + 1);
+      assert.ok(!refs.has(key) && points.length && body, key);
+      refs.add(key);
+      total += points.length;
+      const titles = points.map(p => p.title);
+      assert.equal(new Set(titles).size, titles.length, key);
+      assert.doesNotMatch(heading + body, /一本通|教材第\s*\d+|点击放大查看|我的速记|XXX|undefined/);
+      for (const p of points) {
+        assert.ok(p.title.trim() && p.text.trim() && p.book && (p.guide > 0 || p.supplement), key);
+        if (p.formula) assert.ok(p.note, key);
+        if (p.rows) assert.equal(new Set(p.rows.map(row => row[0])).size, p.rows.length, key);
+      }
+      const figures = bookFigures.filter(([loc]) => loc === key);
+      for (const [, code, , , pos] of figures) {
+        assert.ok(pos === undefined || (Number.isInteger(pos) && pos >= 0 && pos <= points.length), code);
+      }
+      const note = points.every(p => p.supplement) ? '简略或未展开部分，按教材补充'
+        : lesson.learningGoal.includes('【定义】') ? '按过程分项，结合教材整理输入、工具与技术、输出'
+        : points.some(p => p.supplement) ? '考点及教材补充' : '按考点归纳，同类内容合并';
+      rows.push([key, heading.replace(/^\d+\.\d+\.\d+ /, ''), points[0].guide || '未展开', points[0].book,
+        points.length, titles.join(' / '), figures.map(f => f[1]).join('、'), note]);
+    });
+  }
+}
+assert.equal(refs.size, 408);
+assert.equal(lessons, 120);
+assert.equal(processes, 49);
+const files = bookFigures.flatMap(f => f[3].map(part => part[1]));
+assert.equal(files.length, 382);
+assert.deepEqual(files.sort(), readdirSync('public/textbook').sort());
+if (process.argv[2]) {
+  const csv = rows.map(row => row.map(v => '"' + String(v).replaceAll('"', '""') + '"').join(',')).join('\r\n');
+  writeFileSync(process.argv[2], '\uFEFF' + csv);
+}
+console.log({ lessons, sections: refs.size, points: total, processes, figures: bookFigures.length, files: files.length });
