@@ -22,6 +22,11 @@ for (const [chapter, sections] of Object.entries(CHAPTER_LESSONS)) {
     lessons++;
     const ref = chapter + '.' + lesson.sectionNo;
     assert.ok(lesson.miniQuizzes.length, ref);
+    for (const quiz of lesson.miniQuizzes) {
+      assert.equal(quiz.options.length, 4, quiz.id);
+      assert.equal(new Set(quiz.options.map(option => option.trim())).size, 4, quiz.id);
+      assert.ok(Number.isInteger(quiz.answer) && quiz.options[quiz.answer], quiz.id);
+    }
     if (lesson.learningGoal.includes('【定义】')) {
       processes++;
       assert.deepEqual(lesson.paragraphs.map(p => p.heading.split(' ').at(-1)), ['输入', '工具与技术', '输出'], ref);
@@ -29,6 +34,11 @@ for (const [chapter, sections] of Object.entries(CHAPTER_LESSONS)) {
     lesson.paragraphs.forEach(({ heading, points, body }, index) => {
       const key = ref + '.' + (index + 1);
       assert.ok(!refs.has(key) && points.length && body, key);
+      // 质量审计和采购审计具有同名条目，必须分别检查其对象。
+      if (key === '12.4.2' || key === '16.5.2') {
+        const audit = points.find(point => point.title === '审计');
+        assert.match(audit?.text ?? '', key === '12.4.2' ? /质量审计|项目活动/ : /采购过程/, key);
+      }
       refs.add(key);
       total += points.length;
       const titles = points.map(p => p.title);
