@@ -297,14 +297,14 @@ export const PERFORMANCE_DOMAINS: PerformanceDomain[] = [
 ];
 
 export const PROCESS_MNEMONICS: Record<string, { area: string; count: number; mnemonic: string }> = {
-  整合: { area: '项目整合管理', count: 7, mnemonic: '章程计划指管监，变更收尾记心间' },
+  整合: { area: '项目整合管理', count: 7, mnemonic: '章程计划，指工管知，监工控变，收尾' },
   范围: { area: '项目范围管理', count: 6, mnemonic: '规收定创，认控范围' },
   进度: { area: '项目进度管理', count: 6, mnemonic: '规定义排估，制计控进度' },
   成本: { area: '项目成本管理', count: 4, mnemonic: '规估预控，成本有数' },
   质量: { area: '项目质量管理', count: 3, mnemonic: '规管控，质量通' },
   资源: { area: '项目资源管理', count: 6, mnemonic: '规估获，建管控资源' },
   沟通: { area: '项目沟通管理', count: 3, mnemonic: '规管监，通沟通' },
-  风险: { area: '项目风险管理', count: 7, mnemonic: '规识定定，规实监风险' },
+  风险: { area: '项目风险管理', count: 7, mnemonic: '规识定性定量，规应实施监督' },
   采购: { area: '项目采购管理', count: 3, mnemonic: '规实控，采购清' },
   干系人: { area: '项目干系人管理', count: 4, mnemonic: '识规管监，系人安' }
 };
@@ -318,7 +318,7 @@ export const MANAGEMENT_PROCESSES: ManagementProcess[] = [
     group: '启动',
     name: '制定项目章程',
     plainMeaning: '给项目发“出生证”和“尚方宝剑”，正式批准项目存在并授权项目经理动用组织资源。',
-    keyInputs: ['立项管理文件（商业论证/效益管理计划）', '协议/合同', '事业环境因素', '组织过程资产'],
+    keyInputs: ['立项管理文件（如可行性研究报告）', '协议/合同', '事业环境因素', '组织过程资产'],
     keyTools: ['专家判断', '数据收集（头脑风暴/焦点小组/访谈）', '人际关系与团队技能', '会议'],
     keyOutputs: ['项目章程', '假设日志'],
     examTrap: '项目章程由“项目发起人或高级管理层”签发，不是项目经理签发！（项目经理可参与起草）'

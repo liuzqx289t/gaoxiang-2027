@@ -1,3 +1,5 @@
+import { ReviewHub } from './ReviewHub';
+import { ChapterFocus, PointPriority } from './ChapterFocus';
 import { BookFigures } from './BookFigures';
 import { ConceptTable } from './ConceptTable';
 import { MANAGEMENT_PROCESSES, PERFORMANCE_DOMAINS } from '../data/processesAndDomains';
@@ -58,6 +60,7 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
   const [sectionIdx, setSectionIdx] = useState<number>(0);
   const [expandedChapters, setExpandedChapters] = useState<number[]>([1]);
   // Clean on-demand toggles
+  const [showReview, setShowReview] = useState(false);
   const [showCatalog, setShowCatalog] = useState(() => window.innerWidth >= 1024);
   const [cramMode, setCramMode] = useState<boolean>(false);
   const [priorityFilter, setPriorityFilter] = useState<'ALL' | 'P0'>('ALL');
@@ -171,6 +174,7 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
   }
   return (
     <div className="flex flex-col lg:flex-row gap-5 items-start">
+      {showReview && <ReviewHub close={() => setShowReview(false)} openLesson={selectChapterAndSection} />}
       {showCatalog && (
         <aside
           className={`w-full lg:w-80 shrink-0 lg:sticky lg:top-16 rounded-2xl border p-3 space-y-2.5 ${
@@ -336,7 +340,7 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
           >
             <div className="font-bold flex items-center gap-1">
               <Star className="w-3 h-3 text-amber-500 fill-amber-500" />
-              小节星级说明（按历年真题出题频率）
+              课程星级 · App 复习建议
             </div>
             <div className="grid grid-cols-2 gap-x-2 gap-y-0.5">
               {SECTION_STAR_LEGEND.map((item) => (
@@ -383,7 +387,10 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
               )}
             </div>
 
-            <div className="flex gap-2 items-center">
+            <div className="flex flex-wrap gap-2 items-center">
+              <button className="text-xs font-semibold px-2.5 py-1.5 rounded-lg cursor-pointer bg-indigo-600 text-white hover:bg-indigo-700" onClick={() => setShowReview(true)}>
+                专项复习
+              </button>
               {!cramMode && (
                 <button className="text-xs px-2 py-1.5 rounded-lg border border-slate-300" onClick={bookmark}>
                   {saved.includes(activeLesson.id) ? '★ 已收藏' : '☆ 收藏'}
@@ -414,7 +421,7 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
               </h1>
               {activeImportance && (
                 <div className="text-xs font-semibold text-amber-800 dark:text-amber-300 flex flex-wrap items-center gap-2 pt-0.5">
-                  <span>考频：{activeImportance.freqNote}</span>
+                  <span>考频参考 · {activeImportance.freqNote}</span>
 
                   <span>
                     约 {activeLesson.readMinutes} 分钟 · 本节 {sectionItems.length} 题
@@ -432,6 +439,7 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
           >
             <section className="space-y-2">
               <h2 className="font-bold text-lg text-indigo-700 dark:text-indigo-300">本节核心</h2>
+              <ChapterFocus chapter={activeChapter.id} />
               <p className="leading-7">{renderRichText(activeLesson.learningGoal, 'goal')}</p>
               {process && (
                 <p className="text-sm leading-7">
@@ -458,6 +466,7 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
                   <section key={para.heading} className="space-y-3">
                     <h3 className="font-bold text-base">
                       {para.heading}
+                      <PointPriority location={location} fallback={activeImportance?.stars ?? 3} />
                       <small className="ml-2 font-normal text-slate-500">
                         {pages[para.heading.split(' ')[0]] && 'P' + pages[para.heading.split(' ')[0]]}
                       </small>
