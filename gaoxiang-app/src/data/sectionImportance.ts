@@ -17,9 +17,9 @@ export const SECTION_STAR_LEGEND: { stars: string; label: string; desc: string }
 export const SECTION_IMPORTANCE: Record<string, SectionImportance> = {
   // 第1章 信息化发展（5节）
   'ch1-s1': { stars: 3, label: '常考基础', freqNote: '选择常考：信息特征、质量7属性、国家信息化六要素' },
-  'ch1-s2': { stars: 4, label: '高频常考', freqNote: '第4版高频：新基建三类、工业互联网三大体系、车联网' },
+  'ch1-s2': { stars: 4, label: '高频常考', freqNote: '第4版高频：新基建三类、工业互联网平台体系四大层级、车联网' },
   'ch1-s3': { stars: 2, label: '了解即可', freqNote: '政策常识：农业农村现代化、两化融合与智能制造、消费互联网' },
-  'ch1-s4': { stars: 4, label: '高频常考', freqNote: '第4版高频：数字中国“2522”、数字经济四化、数字政府三化' },
+  'ch1-s4': { stars: 4, label: '高频常考', freqNote: '第4版高频：数字经济四部分、数字政府五个新特征、智慧城市五级成熟度' },
   'ch1-s5': { stars: 3, label: '常考基础', freqNote: '选择常考：数字化转型驱动力与元宇宙特征' },
 
   // 第2章 信息技术发展（2节）

@@ -56,7 +56,25 @@ export interface LessonMiniQuiz {
   knowledgePoint?: string; // 对应本节重点知识点标签
 }
 
+export interface GuidePoint {
+  title: string;
+  guide: number;
+  end?: number;
+  book: string;
+  text: string;
+  rows?: [label: string, detail: string, exam?: string][];
+  group?: string;
+  exam?: string;
+  stars?: number;
+  memory?: string;
+  formula?: string;
+  note?: string;
+  supplement?: boolean;
+  audit?: string;
+}
+
 export interface ChapterLessonSection {
+  introduction?: GuidePoint[];
   id: string;
   sectionNo: number;
   title: string;
@@ -65,6 +83,7 @@ export interface ChapterLessonSection {
   paragraphs: {
     heading: string;
     body: string;
+    points?: GuidePoint[];
     explanations?: string[];
     bullets?: string[];
   }[];

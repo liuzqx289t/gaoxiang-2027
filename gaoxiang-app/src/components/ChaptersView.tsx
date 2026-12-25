@@ -1,3 +1,4 @@
+import { GuidePoints } from './GuidePoints';
 import { ReviewHub } from './ReviewHub';
 import { ChapterFocus, PointPriority } from './ChapterFocus';
 import { BookFigures } from './BookFigures';
@@ -452,6 +453,7 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
             </section>
             <section id="lesson-body" className="scroll-mt-24 space-y-6 border-t border-slate-200 pt-5">
               <h2 className="font-bold text-lg text-indigo-700 dark:text-indigo-300">正文精讲</h2>
+              {activeLesson.introduction && <GuidePoints points={activeLesson.introduction} />}
               {activeLesson.paragraphs.map((para, i) => {
                 const location = ref + '.' + (i + 1);
                 return (
@@ -463,46 +465,52 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
                         {pages[para.heading.split(' ')[0]] && 'P' + pages[para.heading.split(' ')[0]]}
                       </small>
                     </h3>
-                    {para.body && (
-                      <p className="text-[15px] leading-8 whitespace-pre-line">{renderRichText(para.body, 'body')}</p>
+                    {para.points ? (
+                      <GuidePoints points={para.points} location={location} />
+                    ) : (
+                      <>
+                        {para.body && (
+                          <p className="text-[15px] leading-8 whitespace-pre-line">{renderRichText(para.body, 'body')}</p>
+                        )}
+                        <BookFigures location={location} afterBullet={0} />
+                        {para.bullets?.length ? (
+                          <ul className="space-y-2 text-sm leading-7">
+                            {para.bullets.map((b, j) => (
+                              <li key={j}>
+                                <div
+                                  className={
+                                    /^\s/.test(b)
+                                      ? 'ml-5 pl-3 border-l border-slate-300 dark:border-slate-600'
+                                      : 'list-item list-disc ml-5 marker:text-indigo-400'
+                                  }
+                                >
+                                  {renderRichText(b.trim(), 'bullet')}
+                                </div>
+                                <BookFigures location={location} afterBullet={j + 1} />
+                              </li>
+                            ))}
+                          </ul>
+                        ) : null}
+                        <BookFigures location={location} />
+                        {para.explanations?.map((text, index) => {
+                          // 只有单独占行的标题才分段，保留句内加粗的术语。
+                          const heading = /^【([^】]+)】\n/.exec(text);
+                          return (
+                            <React.Fragment key={index}>
+                              {heading && (
+                                <h4 className="pt-2 font-semibold text-[15px] text-slate-900 dark:text-slate-100">
+                                  {heading[1]}
+                                </h4>
+                              )}
+                              <p className="text-[15px] leading-8">
+                                {renderRichText(heading ? text.slice(heading[0].length) : text, 'explanation')}
+                              </p>
+                            </React.Fragment>
+                          );
+                        })}
+                        <ConceptTable location={location} lesson={activeLesson} />
+                      </>
                     )}
-                    <BookFigures location={location} afterBullet={0} />
-                    {para.bullets?.length ? (
-                      <ul className="space-y-2 text-sm leading-7">
-                        {para.bullets.map((b, j) => (
-                          <li key={j}>
-                            <div
-                              className={
-                                /^\s/.test(b)
-                                  ? 'ml-5 pl-3 border-l border-slate-300 dark:border-slate-600'
-                                  : 'list-item list-disc ml-5 marker:text-indigo-400'
-                              }
-                            >
-                              {renderRichText(b.trim(), 'bullet')}
-                            </div>
-                            <BookFigures location={location} afterBullet={j + 1} />
-                          </li>
-                        ))}
-                      </ul>
-                    ) : null}
-                    <BookFigures location={location} />
-                    {para.explanations?.map((text, index) => {
-                      // 只有单独占行的标题才分段，保留句内加粗的术语。
-                      const heading = /^【([^】]+)】\n/.exec(text);
-                      return (
-                        <React.Fragment key={index}>
-                          {heading && (
-                            <h4 className="pt-2 font-semibold text-[15px] text-slate-900 dark:text-slate-100">
-                              {heading[1]}
-                            </h4>
-                          )}
-                          <p className="text-[15px] leading-8">
-                            {renderRichText(heading ? text.slice(heading[0].length) : text, 'explanation')}
-                          </p>
-                        </React.Fragment>
-                      );
-                    })}
-                    <ConceptTable location={location} lesson={activeLesson} />
                   </section>
                 );
               })}

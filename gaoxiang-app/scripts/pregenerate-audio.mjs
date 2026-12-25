@@ -61,13 +61,14 @@ function buildLessonScript(chapter, lesson) {
     `${chapter.title}，第${lesson.sectionNo}节，${lesson.title}。`,
     `本节学习目标：${lesson.learningGoal}。`
   ];
+  for (const point of lesson.introduction ?? []) pieces.push(point.title, point.text, point.memory ?? '');
   for (const p of lesson.paragraphs) {
     pieces.push(`${p.heading}。${p.body}`);
     if (p.bullets && p.bullets.length > 0) {
       pieces.push(`重点记忆：${p.bullets.slice(0, 3).join('；')}。`);
     }
   }
-  if (lesson.storyCase) {
+  if (lesson.storyCase && !lesson.paragraphs.some((p) => p.points)) {
     pieces.push(`实战故事：${lesson.storyCase.title}。${lesson.storyCase.scenario} 考点提炼：${lesson.storyCase.takeaway}`);
   }
   return sanitizeText(pieces.join(' '));
