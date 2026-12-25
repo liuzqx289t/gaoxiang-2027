@@ -371,10 +371,10 @@ export const EXTRA_LESSON_QUIZZES_PART_3: Record<string, LessonMiniQuiz[]> = {
       id: 'ch13-s6-q2',
       knowledgePoint: '塔克曼阶梯理论五阶段',
       source: '历年高频真题同源（第4版第13.6节）',
-      question: '某研发团队原本已达到高度互赖、高效产出的“成熟阶段”，但因公司紧急替换了技术负责人并调入 4 名新成员，该团队最可能发生的变化是（ ）。',
+      question: '某研发团队原处于相互依赖、高效协作的发挥阶段。更换技术负责人并调入四名新成员后，哪项判断最合理？',
       options: [
 
-        '始终保持在成熟阶段，不受人员变动影响',
+        '始终保持在发挥阶段，不受人员变动影响',
 
         '可能倒退回“形成阶段”或“震荡阶段”，需要重新磨合引导',
 
@@ -383,13 +383,13 @@ export const EXTRA_LESSON_QUIZZES_PART_3: Record<string, LessonMiniQuiz[]> = {
         '无需任何团队建设活动即可自动提升效率'
        ],
       answer: 1,
-      explanation: '塔克曼五阶段并非单向不可逆。核心人员离职、领导变更或大批新人加入会打破原有默契，使团队倒退至形成或震荡阶段。'
+      explanation: '选B。发挥阶段的成员相互依赖，能高效解决问题。人员变动后，团队可能需要重新明确角色、处理分歧，阶段可能倒退，但并非必然。'
     },
     {
       id: 'ch13-s6-q3',
       knowledgePoint: '马斯洛需求层次与期望理论',
       source: '历年高频真题同源（第4版第13.6节）',
-      question: '公司宣布“若一个月内上线原本需半年的核心平台，奖励项目组 100 万元”。员工评估后认为绝无可能达成，结果士气毫无起色。用弗鲁姆期望理论（M = V × E）解释，核心原因是（ ）。',
+      question: '公司承诺一个月内上线原需半年开发的平台就奖励团队 100 万元。员工很看重奖金，却认为目标根本无法实现。按期望理论 M＝V×E，激励效果很弱的主要原因是什么？',
       options: [
 
         '期望值（E）趋近于 0，导致总激励力（M）几乎为 0',
@@ -401,7 +401,7 @@ export const EXTRA_LESSON_QUIZZES_PART_3: Record<string, LessonMiniQuiz[]> = {
         '违背了 X 理论的人性假设'
        ],
       answer: 0,
-      explanation: '期望理论公式 M = V（效价）× E（期望值）。100 万奖金诱惑力（V）很高，但目标不可能完成使达成把握（E）趋近于 0，总激励力归零。'
+      explanation: '选A。激励水平等于目标效价与期望值的乘积。员工重视奖金，说明效价高。员工认为无法按期达标，说明期望值接近零，因而激励水平也接近零。'
     },
     {
       id: 'ch13-s6-q4',
@@ -457,7 +457,7 @@ export const EXTRA_LESSON_QUIZZES_PART_3: Record<string, LessonMiniQuiz[]> = {
         '法定权力与奖励权力'
        ],
       answer: 1,
-      explanation: '专业技术能力赢得服从属“专家权力”，个人魅力、公道口碑与信任赢得追随属“参照权力”，二者在矩阵型组织中最为有效。'
+      explanation: '选B。架构技术赢得信服体现专家权力。成员因敬佩、认同而愿意追随，体现参照权力。这两种影响不依赖调薪或处分权限。'
     }
   ],
   'ch13-s8': [
@@ -531,7 +531,7 @@ export const EXTRA_LESSON_QUIZZES_PART_3: Record<string, LessonMiniQuiz[]> = {
       id: 'ch14-s1-q4',
       knowledgePoint: '基本沟通模型与双方责任',
       source: '历年高频真题同源（第4版第14.1节）',
-      question: '在项目基本沟通模型中，发送方与接收方各自应承担的责任分别是（ ）。',
+      question: '为使双方对信息形成一致理解，发送方和接收方应如何配合？',
       options: [
 
         '发送方只需发出邮件，无须关心对方是否读懂',
@@ -543,7 +543,7 @@ export const EXTRA_LESSON_QUIZZES_PART_3: Record<string, LessonMiniQuiz[]> = {
         '只要信息未通过无线网络传输，就不可能存在“噪声”干扰'
        ],
       answer: 2,
-      explanation: '有效沟通要求发送方确认接收方已理解，接收方也应主动反馈确认理解正确；“噪声”泛指文化、语义、情绪、技术等一切阻碍理解的干扰因素。'
+      explanation: '选C。发出、收到、理解、认可、转化为积极行动是不同状态。回复“收到”不能证明理解一致，复述要点有助于核实。距离、陌生技术和缺少背景信息都可能造成干扰。'
     }
   ],
   'ch14-s2': [
@@ -676,10 +676,10 @@ export const EXTRA_LESSON_QUIZZES_PART_3: Record<string, LessonMiniQuiz[]> = {
 
         '直接将责任推给该负责人不认真阅读邮件',
 
-        '提出变更请求并修订《沟通管理计划》，为高层调整为简洁直观的重点摘要看板'
+        '提出变更请求，获批后更新沟通管理计划，向该负责人提供突出风险的简报'
        ],
       answer: 3,
-      explanation: '监督沟通发现沟通策略失效时，应输出变更请求并更新《沟通管理计划》，以适配不同干系人的信息消费偏好。'
+      explanation: '选D。先分析沟通效果与信息需求。涉及沟通管理计划的变更要按程序审查，获批后更新计划并落实，再跟踪接收者是否理解重点。'
     }
   ],
 
@@ -805,7 +805,7 @@ export const EXTRA_LESSON_QUIZZES_PART_3: Record<string, LessonMiniQuiz[]> = {
         'PDCA'
        ],
       answer: 0,
-      explanation: '选A。教材第446页从外部影响、内部影响和性质三个角度举例。PESTLE用于记忆外部影响，包括政策与政治、经济、社会、技术、法律、环境。'
+      explanation: '选A。PESTLE 用政治、经济、社会、技术、法律、环境六个维度提示外部风险来源。SWOT 兼顾内部与外部因素，RACI 用于分配责任，PDCA 用于持续改进。'
     },
     {
       id: 'ch15-s4-q3',
@@ -965,7 +965,7 @@ export const EXTRA_LESSON_QUIZZES_PART_3: Record<string, LessonMiniQuiz[]> = {
         '上报策略'
        ],
       answer: 0,
-      explanation: '应急计划和弹回计划都是事前针对已识别风险制定的计划；“权变措施”则是针对未曾识别的已发生风险临时采取的未经规划应对措施。'
+      explanation: '选A。题中风险事前未识别，也没有现成预案，事发后才确定应对办法，属于权变措施。对已识别但原应对措施无效且未制定备用方案的风险，也可能需要权变。'
     }
   ],
   'ch15-s8': [
@@ -1075,7 +1075,7 @@ export const EXTRA_LESSON_QUIZZES_PART_3: Record<string, LessonMiniQuiz[]> = {
         '核心开发人员小李昨日已提交离职申请并停止代码交付，导致当前迭代延期'
        ],
       answer: 3,
-      explanation: '风险具有“不确定性”（概率在 0%～100% 之间）；一旦某件事已经 100% 发生（小李已离职停工），就从风险转化为“问题”，应记入《问题日志》并处置。'
+      explanation: '选D。小李已提交离职申请并停止交付，当前迭代已受影响，应将这一事实记入问题日志。其余选项描述的事件仍有不确定性。若停工可能引起后续版本延期，还应另行登记这一风险。'
     }
   ],
 
@@ -1385,7 +1385,7 @@ export const EXTRA_LESSON_QUIZZES_PART_3: Record<string, LessonMiniQuiz[]> = {
       id: 'ch17-s3-q2',
       knowledgePoint: '权力/利益方格四象限策略',
       source: '历年高频真题同源（第4版第17.3节）',
-      question: '在权力/利益方格中，某公司财务总监拥有项目预算否决权（高权力），但对系统具体界面与技术实现兴趣较低（低利益）。项目经理对该干系人应采取的标准管理策略是（ ）。',
+      question: '某财务总监有权否决项目预算，但项目结果对其负责的业务影响很小，他对项目整体关注度也低。按权力/利益方格，宜采用哪种策略？',
       options: [
         '重点管理',
         '令其满意',

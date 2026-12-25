@@ -11,11 +11,11 @@ export const EXTRA_LESSON_QUIZZES_PART_1: Record<string, LessonMiniQuiz[]> = {
       options: [
         '信息可以脱离任何物质载体独立存在并自由传播',
         '获取的有效信息越多，系统的随机不确定性越大，熵越高',
-        '信息是用来消除随机不确定性的东西，有效信息越多则熵越低',
+        '信息可以消除随机不确定性，信息量可用比特度量',
         '信息量的基本度量单位是“熵”，而“比特”用来衡量不确定性'
       ],
       answer: 2,
-      explanation: '香农指出“信息是用来消除随机不确定性的东西”：信息量的基本单位是比特（bit），而“熵”衡量随机不确定性的大小；有效信息越多，不确定性越小，熵越低。A违背信息的依附性。选C。',
+      explanation: '选C。熵度量平均不确定性。对同一未知量，获得相关信息后，平均剩余不确定性不会增加。比特是信息量的单位，不能把熵当作单位。',
       source: '《教程（第4版）》第1.1节',
       knowledgePoint: '香农信息定义与熵'
     },
@@ -314,15 +314,15 @@ export const EXTRA_LESSON_QUIZZES_PART_1: Record<string, LessonMiniQuiz[]> = {
     },
     {
       id: 'ch3-s1-q3',
-      question: '在ISO/IEC 38500国际IT治理标准中，明确提出的六大IT治理原则是（ ）。',
+      question: '按 ISO/IEC 38500 的六项原则，以下哪组表述完整正确？',
       options: [
-        '责任、战略、采购、绩效、符合、人的行为',
+        '责任、战略、收购、性能、一致性、人的行为',
         '范围、进度、成本、质量、资源、风险',
         '人员、过程、技术、资源、合规、持续改进',
         '顶层设计、业务导向、风险可控、持续改进、开放共享、安全可信'
       ],
       answer: 0,
-      explanation: 'ISO/IEC 38500提出了EDM模型及六大治理原则：责任（Responsibility）、战略（Strategy）、采购（Acquisition）、绩效（Performance）、符合（Conformance）、人的行为（Human Behavior）。选A。',
+      explanation: '选A。责任明确权责，战略要求 IT 与业务相协调，收购权衡成本、收益和风险，性能关注服务能否满足需求，一致性要求遵守法规和政策，人的行为强调尊重相关人员的需求。',
       source: '《教程（第4版）》第3.1节',
       knowledgePoint: 'ISO/IEC 38500六原则'
     },
@@ -508,7 +508,7 @@ export const EXTRA_LESSON_QUIZZES_PART_1: Record<string, LessonMiniQuiz[]> = {
         'CSMM和DCMM的第三级都叫定义级'
       ],
       answer: 3,
-      explanation: '选D。区分评价对象，CSMM关注软件过程能力，DCMM关注数据管理能力，CMMI的第三级名称见教材第600页。',
+      explanation: '选D。第三级的名称分别为 CSMM 的组织改进级、DCMM 的稳健级、CMMI 的定义级。三个模型的级别编号相同，含义和名称各有区别。',
       source: '历年高频真题同源（第4版第5.1节）',
       knowledgePoint: '三种成熟度模型的第三级'
     }
@@ -576,15 +576,15 @@ export const EXTRA_LESSON_QUIZZES_PART_1: Record<string, LessonMiniQuiz[]> = {
     },
     {
       id: 'ch5-s3-q3',
-      question: '在应用集成中，实现用户“一次身份认证即可畅通访问多套关联业务系统”的技术，以及支撑跨系统端到端业务审批协同的集成层次分别是（ ）。',
+      question: '一次身份认证后访问多套已授权业务系统所用的技术，以及支撑跨系统端到端审批的集成层次分别是（ ）。',
       options: [
         'ETL数据抽取、硬件集成',
-        '单点登录（SSO）、业务流程集成（BPM）',
+        '单点登录（SSO）、业务流程集成',
         '数据联邦、数据层集成',
         '防火墙规则、网络层集成'
       ],
       answer: 1,
-      explanation: '统一门户常结合单点登录（SSO）实现“一次登录、全网通行”；业务流程集成（借助BPM/工作流引擎）实现跨系统端到端流程编排协同。选B。',
+      explanation: '选B。单点登录让用户一次认证后访问已获授权的关联系统。业务流程集成可借助工作流引擎协调跨系统的审批步骤，不会因此取消各系统的权限控制。',
       source: '《教程（第4版）》第5.3节',
       knowledgePoint: 'SSO门户集成与BPM'
     }
@@ -615,7 +615,7 @@ export const EXTRA_LESSON_QUIZZES_PART_1: Record<string, LessonMiniQuiz[]> = {
         '哈希摘要算法（SHA-256/SM3）专门用来高速加密大型视频文件'
       ],
       answer: 2,
-      explanation: '国密算法：SM2非对称、SM3哈希摘要（单向不可逆）、SM4对称分组加密；DDoS主要破坏“可用性”；IDS只检测告警不主动拦（IPS才主动阻断）；零信任核心为“永不信任，始终验证”。选C。',
+      explanation: '选C。SM2 用于公钥密码应用，SM3 用于计算摘要，SM4 是对称分组密码。拒绝服务主要影响可用性。入侵检测侧重发现和告警，不能保证自动阻断全部攻击。',
       source: '历年高频真题同源（第4版第5.4节）',
       knowledgePoint: '国密算法与零信任/CIA'
     },
@@ -780,11 +780,11 @@ export const EXTRA_LESSON_QUIZZES_PART_1: Record<string, LessonMiniQuiz[]> = {
       options: [
         '价值交付系统仅包含单个项目，不包含项目组合、项目集、产品和运营',
         '价值必须全部以当期现金利润计量，品牌声誉、合规避险等无形收益不算价值',
-        '价值交付系统由项目组合、项目集、项目、产品和运营组成，自上而下传递战略与资源，自下而上反馈交付绩效与价值实现情况',
+        '项目组合、项目集、项目、产品和运营可共同创造价值，各组件间传递战略、预期成果、交付物和绩效反馈',
         '只要按期按预算把全部文档和代码交付完毕，即便上线无人使用也算成功交付价值'
       ],
       answer: 2,
-      explanation: '价值交付系统包含项目组合、项目集、项目、产品、运营五大要素，嵌入内外部环境中形成双向闭环信息流（自上而下战略与资源指令，自下而上绩效与价值实现反馈）。选C。',
+      explanation: '选C。高层向项目组合传递战略，项目组合向项目集和项目说明预期成果、收益和价值。项目集和项目向运营部门移交可交付物及支持维护信息。运营部门反馈修复与更新需求，项目集和项目向项目组合报告绩效和进展。',
       source: '《教程（第4版）》第6.4节',
       knowledgePoint: '价值交付系统与信息流'
     }

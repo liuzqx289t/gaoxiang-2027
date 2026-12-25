@@ -456,7 +456,7 @@ export const LESSONS_PART_1: Record<number, ChapterLessonSection[]> = {
         id: 'ch4-s1-q1',
         knowledgePoint: 'BSP法与U/C矩阵',
         source: '历年高频真题同源（第4版第4.1节）',
-        question: '在采用企业系统规划法（BSP）进行信息系统规划时，使用U/C矩阵划分子系统边界。下列关于“C”与“U”含义及规则正确的是（ ）。',
+        question: '企业用 BSP 法规划信息系统，U/C 矩阵以业务过程为行、数据类为列。下列关于标记含义和数据创建责任的说法正确的是（ ）。',
         options: [
           'C表示使用（Use），U表示创建（Create），每行只能有一个U',
           'C表示创建（Create），U表示使用（Use），每列（每类数据）有且仅有一个C',
