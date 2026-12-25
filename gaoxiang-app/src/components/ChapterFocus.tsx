@@ -46,10 +46,6 @@ export function ChapterFocus({ chapter }: { chapter: number }) {
             </ul>
           </details>
         )}
-        <p className="text-xs leading-5">
-          小节优先级参考蜗牛老师《综合考点一本通》2026年5月版目录。未单独评级时依次采用该节标注或 App
-          建议。选读仍保留正文。星级只用于安排复习。
-        </p>
       </div>
     </details>
   );
@@ -60,7 +56,6 @@ export function PointPriority({ location, fallback }: { location: string; fallba
   const own = guidePriority[location];
   const parent = guidePriority[ref];
   const stars = own ?? parent ?? fallback;
-  const label = own !== undefined ? '一本通' : parent !== undefined ? '一本通·节级' : 'App 建议';
   const task =
     stars === 0 ? '选读' : stars <= 2 ? '了解' : stars === 3 ? '理解' : stars === 4 ? '掌握' : '重点掌握';
   return (
@@ -68,7 +63,6 @@ export function PointPriority({ location, fallback }: { location: string; fallba
       data-point={location}
       className="ml-2 inline-flex gap-1 items-center text-[11px] font-normal whitespace-nowrap"
     >
-      <span className="text-slate-500 dark:text-slate-400">{label}</span>
       {stars > 0 && <span className="text-amber-700 dark:text-amber-300">{renderStars(stars)}</span>}
       <span className="text-slate-600 dark:text-slate-300">{task}</span>
     </span>

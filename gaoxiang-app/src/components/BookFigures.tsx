@@ -15,17 +15,12 @@ function Illustration({ item }: { item: BookFigure }) {
   const [opened, setOpened] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
   const label = id + '　' + title;
-  const first = parts[0][0];
-  const range = parts.length === 1 ? first : first + '–' + parts[parts.length - 1][0];
   const images = (full: boolean) =>
-    parts.map(([page, file, width, height], i) => (
+    parts.map(([, file, width, height], i) => (
       <span className="block" key={file}>
-        {i > 0 && (
-          <span className="block py-1 text-center text-xs text-slate-500 dark:text-slate-400">续表 · 第 {page} 页</span>
-        )}
         <img
           src={'./textbook/' + file}
-          alt={label + ' 第' + page + '页'}
+          alt={i === 0 ? label : label + '（续 ' + i + '）'}
           width={width}
           height={height}
           loading={full ? 'eager' : 'lazy'}
@@ -35,10 +30,6 @@ function Illustration({ item }: { item: BookFigure }) {
     ));
   return (
     <figure data-book={id} className="min-w-0 my-4 text-sm font-normal text-slate-800 dark:text-slate-200">
-      <figcaption className="mb-2 flex flex-wrap items-baseline justify-between gap-x-2">
-        <strong>{label}</strong>
-        <span className="text-xs text-slate-500 dark:text-slate-400">教材第 {range} 页</span>
-      </figcaption>
       <button
         className="block w-full cursor-zoom-in rounded-lg border border-slate-200 dark:border-slate-700 p-1"
         aria-label={'放大查看 ' + label}
@@ -57,8 +48,7 @@ function Illustration({ item }: { item: BookFigure }) {
         aria-label={label}
         className="m-auto w-[96vw] max-w-6xl rounded-xl bg-white dark:bg-slate-900 text-inherit backdrop:bg-black/60"
       >
-        <div className="flex items-center gap-3 p-3">
-          <strong className="flex-1">{label}</strong>
+        <div className="flex items-center justify-end gap-3 p-3">
           <button className="p-1 text-indigo-600 dark:text-indigo-300" onClick={() => setZoom(!zoom)}>
             {zoom ? '适应宽度' : '原始尺寸'}
           </button>

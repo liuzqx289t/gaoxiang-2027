@@ -1408,7 +1408,7 @@ export const LESSONS_PART_3: Record<number, ChapterLessonSection[]> = {
           body: '风险管理从制定规则、识别和分析风险延伸到安排与执行应对措施。监督发现的新风险要重新进入分析和应对过程。',
           bullets: [
             '规划过程组（5个）：①规划风险管理 → ②识别风险 → ③实施定性风险分析 → ④实施定量风险分析（可选，大型复杂项目使用）→ ⑤规划风险应对。',
-            '执行过程组（1个）：⑥实施风险应对（第4版/PMBOK 6新增核心过程，确保已商定的风险应对措施真正落地执行）。',
+            '执行过程组（1个）：⑥实施风险应对（确保已商定的风险应对措施真正落地执行）。',
             '监控过程组（1个）：⑦监督风险（跟踪已识别风险、识别新风险、执行风险应对计划并评估风险过程有效性）。',
           ],
         },
@@ -1965,7 +1965,7 @@ export const LESSONS_PART_3: Record<number, ChapterLessonSection[]> = {
       sectionNo: 10,
       title: '风险管理示例',
       readMinutes: 2,
-      learningGoal: '结合教材表15-4和表15-5，掌握主要风险清单的维护方法，能为需求持续增加制定应对计划和升级条件。',
+      learningGoal: '掌握主要风险清单的维护方法，能为需求持续增加制定应对计划和升级条件。',
       paragraphs: [
         {
           heading: '主要风险清单与需求变更',
@@ -2450,7 +2450,7 @@ export const LESSONS_PART_3: Record<number, ChapterLessonSection[]> = {
       sectionNo: 1,
       title: '管理基础',
       readMinutes: 2,
-      learningGoal: '掌握项目干系人的定义、管理的重要性以及第4版干系人管理五大新实践。',
+      learningGoal: '掌握项目干系人的定义、管理的重要性以及干系人管理五大新实践。',
       paragraphs: [
         {
           heading: '17.1.1 管理的重要性',

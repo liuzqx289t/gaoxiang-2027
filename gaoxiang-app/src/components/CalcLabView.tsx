@@ -225,9 +225,6 @@ export const CalcLabView: React.FC<CalcLabViewProps> = ({
           <div className={`lg:col-span-5 rounded-2xl border p-5 space-y-4 ${dk ? 'bg-slate-800 border-slate-700' : 'bg-white border-slate-200'}`}>
             <div className="space-y-1.5">
               <h2 className="font-bold text-base">拖拽滑块，零基础 3 分钟彻底秒懂挣值管理</h2>
-              <span className="inline-block px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 text-[11px] font-bold">
-                出处：第4版官方教材·第11章挣值管理（EVM）经典模型
-              </span>
               <p className="text-xs text-slate-500 dark:text-slate-400">
                 口诀：所有偏差都是 EV 减别人，所有指数都是 EV 除以别人；大于 0 / 大于 1 就是好！
               </p>
@@ -344,9 +341,6 @@ export const CalcLabView: React.FC<CalcLabViewProps> = ({
             <div>
               <div className="flex flex-wrap items-center gap-2">
                 <h2 className="font-bold text-base">关键路径法（CPM）单代号六标时可视化图解</h2>
-                <span className="px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 text-[11px] font-bold">
-                  出处：第4版官方教材·第10章六标时经典网络图模型
-                </span>
               </div>
               <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                 记住口诀：<strong>顺推算最早（多紧前取最大），逆推算最迟（多紧后取最小），TF=0 连起来就是关键路径！</strong>点击任意节点查看推算细节。
@@ -450,9 +444,6 @@ export const CalcLabView: React.FC<CalcLabViewProps> = ({
           <div className={`lg:col-span-5 rounded-2xl border p-5 space-y-4 ${dk ? 'bg-slate-800 border-slate-700' : 'bg-white border-slate-200'}`}>
             <div className="space-y-1.5">
               <h2 className="font-bold text-base">三点估算（PERT 贝塔分布）交互计算器</h2>
-              <span className="inline-block px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 text-[11px] font-bold">
-                出处：第4版官方教材·第10章三点估算贝塔分布公式
-              </span>
             </div>
             <p className="text-xs text-slate-500">输入乐观 O、最可能 M、悲观 P，自动推算期望值、标准差与考场高频概率区间。</p>
             {[

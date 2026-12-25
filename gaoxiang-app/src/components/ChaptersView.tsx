@@ -5,7 +5,7 @@ import { BookFigures } from './BookFigures';
 import { ConceptTable } from './ConceptTable';
 import { MANAGEMENT_PROCESSES, PERFORMANCE_DOMAINS } from '../data/processesAndDomains';
 import { LessonPractice, exercisesFor } from './LessonPractice';
-import { pages, exercises } from '../data/pages';
+import { exercises } from '../data/pages';
 import React, { useState, useEffect } from 'react';
 import {
   CheckCircle2,
@@ -32,7 +32,6 @@ interface ChaptersViewProps {
   initialFilter?: string;
   onToggleChapter: (chapterId: number) => void;
   onToggleLesson: (lessonId: string) => void;
-  onSaveLessonNote: (lessonId: string, note: string) => void;
   onNavigate: (tab: AppTab, filter?: string) => void;
 }
 
@@ -51,7 +50,6 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
   initialFilter,
   onToggleChapter,
   onToggleLesson,
-  onSaveLessonNote,
   onNavigate,
 }) => {
   const [selectedId, setSelectedId] = useState<number>(1);
@@ -81,7 +79,6 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
   }, [initialFilter]);
 
   const completedLessons = progress.completedLessonIds || [];
-  const lessonNotes = progress.lessonNotes || {};
 
   const filtered = CHAPTER_GUIDES.filter((c) => {
     if (priorityFilter !== 'ALL' && c.priority !== priorityFilter) return false;
@@ -181,7 +178,7 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
         >
           <div className="flex items-center justify-between px-1">
             <span className="text-xs font-bold text-slate-500">
-              第4版目录 · 已学 {completedLessons.length}/{TOTAL_LESSON_COUNT} 节
+              已学 {completedLessons.length}/{TOTAL_LESSON_COUNT} 节
             </span>
             <div className="flex gap-1">
               {(['ALL', 'P0'] as const).map((p) => (
@@ -323,7 +320,7 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
                         className="w-full text-left text-xs px-2 py-2 text-indigo-600 dark:text-indigo-300"
                         onClick={() => openSummary(ch.id)}
                       >
-                        {exercises[ch.id]} 本章练习 · 第 {pages[exercises[ch.id]]} 页
+                        {exercises[ch.id]} 本章练习
                         <span className="block text-[11px]">本章总结与综合测试 →</span>
                       </button>
                     </div>
@@ -413,9 +410,6 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
             <div className="space-y-1.5">
               <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight leading-snug">
                 {activeChapter.id}.{activeLesson.sectionNo} {activeLesson.title}
-                <small className="ml-2 text-xs font-medium text-indigo-500">
-                  教材第 {pages[activeChapter.id + '.' + activeLesson.sectionNo]} 页起
-                </small>
               </h1>
               {activeImportance && (
                 <div className="text-xs font-semibold text-amber-800 dark:text-amber-300 flex flex-wrap items-center gap-2 pt-0.5">
@@ -461,9 +455,6 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
                     <h3 className="font-bold text-base">
                       {para.heading}
                       <PointPriority location={location} fallback={activeImportance?.stars ?? 3} />
-                      <small className="ml-2 font-normal text-slate-500">
-                        {pages[para.heading.split(' ')[0]] && 'P' + pages[para.heading.split(' ')[0]]}
-                      </small>
                     </h3>
                     {para.points ? (
                       <GuidePoints points={para.points} location={location} />
@@ -514,19 +505,6 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
                   </section>
                 );
               })}
-              <details>
-                <summary className="text-sm cursor-pointer mb-2">
-                  我的速记{lessonNotes[activeLesson.id] ? ' · 已保存' : ''}
-                </summary>
-                <input
-                  value={lessonNotes[activeLesson.id] || ''}
-                  onChange={(e) => onSaveLessonNote(activeLesson.id, e.target.value)}
-                  placeholder="用自己的话记下本节最容易忘的 1 个点..."
-                  className={`w-full rounded-xl border px-3.5 py-2.5 text-sm focus:outline-none focus:ring-1 focus:ring-indigo-500 ${
-                    dk ? 'bg-slate-800 border-slate-700 text-white' : 'bg-slate-50 border-slate-200 text-slate-800'
-                  }`}
-                />
-              </details>
             </section>
             <LessonPractice key={ref} items={sectionItems} review={review} />
 

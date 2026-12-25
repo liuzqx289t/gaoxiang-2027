@@ -1036,7 +1036,7 @@ export const LESSONS_PART_4: Record<number, ChapterLessonSection[]> = {
         },
         {
           heading: '20.5.2 PRINCE2模型',
-          body: '受控环境下的项目管理方法（PRINCE2）强调持续的业务论证、明确的职责和分阶段控制。第4版教材按原则、主题和流程组织其内容。',
+          body: '受控环境下的项目管理方法（PRINCE2）强调持续的业务论证、明确的职责和分阶段控制。其内容包括原则、主题和流程。',
           bullets: [
             '7大原则（必须全部遵循的指导信条）：①持续业务验证；②吸取经验教训；③明确定义的角色和职责；④按阶段管理；⑤【例外管理】（容许偏差内团队自主，超限上报高层）；⑥关注产品；⑦根据项目环境裁剪。',
             '7大主题（贯穿全周期需持续解决的管理领域）：①商业论证；②组织；③质量；④计划；⑤风险；⑥变更；⑦进展。',
@@ -1781,7 +1781,7 @@ export const LESSONS_PART_4: Record<number, ChapterLessonSection[]> = {
       sectionNo: 1,
       title: '法律法规',
       readMinutes: 11,
-      learningGoal: '区分教材列出的八部法律各自规范的对象。期限、比例和案例属于配套法规练习，答题时先判断适用范围与起算点。',
+      learningGoal: '区分本节八部法律各自规范的对象。期限、比例和案例属于配套法规练习，答题时先判断适用范围与起算点。',
       paragraphs: [
         {
           heading: '24.1.1 民法典（合同编）',

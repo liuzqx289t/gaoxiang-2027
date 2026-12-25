@@ -34,7 +34,6 @@ export default function App() {
     toggleTask,
     toggleChapter,
     toggleLesson,
-    saveLessonNote,
     recordAnswer,
     removeWrongQuestion,
     toggleFavoriteQuestion,
@@ -188,7 +187,7 @@ export default function App() {
             <div className="flex items-center justify-center">
               <div className={`inline-flex p-1 rounded-xl border ${dk ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'}`}>
                 {[
-                  { id: 'chapters', label: '官方第4版精炼（24章）' },
+                  { id: 'chapters', label: '章节学习（24章）' },
                   { id: 'memory-core', label: '49过程矩阵 · 八大绩效域 · 12原则' }
                 ].map((t) => (
                   <button
@@ -212,7 +211,6 @@ export default function App() {
                 initialFilter={deepFilter}
                 onToggleChapter={toggleChapter}
                 onToggleLesson={toggleLesson}
-                onSaveLessonNote={saveLessonNote}
                 onNavigate={navigate}
               />
             ) : (

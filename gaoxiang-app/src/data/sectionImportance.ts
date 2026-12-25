@@ -17,9 +17,9 @@ export const SECTION_STAR_LEGEND: { stars: string; label: string; desc: string }
 export const SECTION_IMPORTANCE: Record<string, SectionImportance> = {
   // 第1章 信息化发展（5节）
   'ch1-s1': { stars: 3, label: '常考基础', freqNote: '选择常考：信息特征、质量7属性、国家信息化六要素' },
-  'ch1-s2': { stars: 4, label: '高频常考', freqNote: '第4版高频：新基建三类、工业互联网平台体系四大层级、车联网' },
+  'ch1-s2': { stars: 4, label: '高频常考', freqNote: '高频：新基建三类、工业互联网平台体系四大层级、车联网' },
   'ch1-s3': { stars: 2, label: '了解即可', freqNote: '政策常识：农业农村现代化、两化融合与智能制造、消费互联网' },
-  'ch1-s4': { stars: 4, label: '高频常考', freqNote: '第4版高频：数字经济四部分、数字政府五个新特征、智慧城市五级成熟度' },
+  'ch1-s4': { stars: 4, label: '高频常考', freqNote: '高频：数字经济四部分、数字政府五个新特征、智慧城市五级成熟度' },
   'ch1-s5': { stars: 3, label: '常考基础', freqNote: '选择常考：数字化转型驱动力与元宇宙特征' },
 
   // 第2章 信息技术发展（2节）
@@ -32,7 +32,7 @@ export const SECTION_IMPORTANCE: Record<string, SectionImportance> = {
 
   // 第4章 信息系统管理（2节）
   'ch4-s1': { stars: 3, label: '常考基础', freqNote: '选择常考：规划组织、设计实施、运维服务、持续改进' },
-  'ch4-s2': { stars: 5, label: '重点掌握', freqNote: '第4版超高频：数据管理(DCMM 5级8域)、运维与等保2.0' },
+  'ch4-s2': { stars: 5, label: '重点掌握', freqNote: '超高频：数据管理(DCMM 5级8域)、运维与等保2.0' },
 
   // 第5章 信息系统工程（4节）
   'ch5-s1': { stars: 4, label: '高频常考', freqNote: '高频选择：架构设计、需求工程、软件设计/测试与过程管理' },
@@ -44,7 +44,7 @@ export const SECTION_IMPORTANCE: Record<string, SectionImportance> = {
   'ch6-s1': { stars: 2, label: '了解即可', freqNote: '了解即可：PMBOK第1至第7版演进（从过程驱动到价值驱动）' },
   'ch6-s2': { stars: 5, label: '重点掌握', freqNote: '重点练习：项目特征、组织结构权力矩阵、PMO三型、EEF/OPA' },
   'ch6-s3': { stars: 3, label: '常考基础', freqNote: '选择常考：项目经理影响力范围与三方面关键技能' },
-  'ch6-s4': { stars: 5, label: '重点掌握', freqNote: '第4版灵魂：12原则、5种生命周期、49过程、8绩效域与价值交付系统' },
+  'ch6-s4': { stars: 5, label: '重点掌握', freqNote: '重点：12原则、5种生命周期、49过程、8绩效域与价值交付系统' },
 
   // 第7章 项目立项管理（3节）
   'ch7-s1': { stars: 3, label: '常考基础', freqNote: '选择常考：项目建议书定位与立项申请核心内容' },
@@ -143,14 +143,14 @@ export const SECTION_IMPORTANCE: Record<string, SectionImportance> = {
   'ch17-s6': { stars: 3, label: '常考基础', freqNote: '选择辨析：管理 vs 监督干系人参与及策略动态调整' },
 
   // 第18章 项目绩效域（8节，第4版论文头号核心区！）
-  'ch18-s1': { stars: 4, label: '高频常考', freqNote: '第4版核心：干系人绩效域要点、相互作用与执行效果检查' },
-  'ch18-s2': { stars: 4, label: '高频常考', freqNote: '第4版核心：团队绩效域、仆人式领导与高绩效团队文化' },
-  'ch18-s3': { stars: 5, label: '重点掌握', freqNote: '第4版核心：交付节奏、预测/迭代/增量/敏捷/混合生命周期选型' },
-  'ch18-s4': { stars: 4, label: '高频常考', freqNote: '第4版核心：规划绩效域（一致性/整体性/适应性/递进明细）' },
-  'ch18-s5': { stars: 4, label: '高频常考', freqNote: '第4版核心：项目工作绩效域（过程/物理资源/采购/知识管理）' },
-  'ch18-s6': { stars: 5, label: '重点掌握', freqNote: '第4版核心：交付绩效域（价值交付、质量、范围与预期目标）' },
-  'ch18-s7': { stars: 5, label: '重点掌握', freqNote: '第4版核心：度量绩效域（KPI/SMART、信息发射源、6大度量陷阱）' },
-  'ch18-s8': { stars: 5, label: '重点掌握', freqNote: '第4版核心：不确定性绩效域（模糊性/复杂性/易变性/风险应对）' },
+  'ch18-s1': { stars: 4, label: '高频常考', freqNote: '核心：干系人绩效域要点、相互作用与执行效果检查' },
+  'ch18-s2': { stars: 4, label: '高频常考', freqNote: '核心：团队绩效域、仆人式领导与高绩效团队文化' },
+  'ch18-s3': { stars: 5, label: '重点掌握', freqNote: '核心：交付节奏、预测/迭代/增量/敏捷/混合生命周期选型' },
+  'ch18-s4': { stars: 4, label: '高频常考', freqNote: '核心：规划绩效域（一致性/整体性/适应性/递进明细）' },
+  'ch18-s5': { stars: 4, label: '高频常考', freqNote: '核心：项目工作绩效域（过程/物理资源/采购/知识管理）' },
+  'ch18-s6': { stars: 5, label: '重点掌握', freqNote: '核心：交付绩效域（价值交付、质量、范围与预期目标）' },
+  'ch18-s7': { stars: 5, label: '重点掌握', freqNote: '核心：度量绩效域（KPI/SMART、信息发射源、6大度量陷阱）' },
+  'ch18-s8': { stars: 5, label: '重点掌握', freqNote: '核心：不确定性绩效域（模糊性/复杂性/易变性/风险应对）' },
 
   // 第19章 配置与变更管理（3节）
   'ch19-s1': { stars: 5, label: '重点掌握', freqNote: '选择+案例重点：三大配置库权限、版本号规则、配置6活动与FCA/PCA' },

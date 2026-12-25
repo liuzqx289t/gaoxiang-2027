@@ -811,7 +811,7 @@ export const MANAGEMENT_PROCESSES: ManagementProcess[] = [
     areaShort: '风险',
     group: '执行',
     name: '实施风险应对',
-    plainMeaning: '第4版重点过程！别把风险预案锁抽屉里，真正督促风险责任人去落地执行应对措施。',
+    plainMeaning: '别把风险预案锁抽屉里，真正督促风险责任人去落地执行应对措施。',
     keyInputs: ['风险管理计划', '风险登记册', '风险报告'],
     keyTools: ['专家判断', '影响力（鼓励责任人落到实处）', 'PMIS'],
     keyOutputs: ['变更请求', '项目文件更新'],
@@ -865,7 +865,7 @@ export const MANAGEMENT_PROCESSES: ManagementProcess[] = [
     keyInputs: ['采购管理计划', '协议/合同', '批准的变更请求', '工作绩效数据'],
     keyTools: ['索赔管理（谈判首选→ADR替代争议解决→诉讼）', '绩效审查/挣值分析', '检查', '审计（采购审计）'],
     keyOutputs: ['采购关闭', '工作绩效信息', '变更请求'],
-    examTrap: '第4版取消了单独的“结束采购”过程，采购关闭合并到了“控制采购”输出中！争议首选“谈判”解决。'
+    examTrap: '采购关闭合并到了“控制采购”输出中！争议首选“谈判”解决。'
   },
 
   // 10. 干系人管理 (4)

@@ -1084,11 +1084,11 @@ export const LESSONS_PART_1: Record<number, ChapterLessonSection[]> = {
           ],
         },
         {
-          heading: '第7版核心变革与《教程（第4版）》融合',
+          heading: '第7版核心变革与管理过程的关系',
           body: '第7版以价值交付系统为背景，用12项原则指导行为，用8个绩效域说明取得预期结果所需关注的活动。',
           bullets: [
             '裁剪用于选择适合项目环境的管理方式，模型、方法和工件为具体工作提供支持。',
-            '第4版教材第8～17章按知识领域说明49个管理过程，第18章集中讨论八个绩效域。',
+            '第8～17章按知识领域说明49个管理过程，第18章集中讨论八个绩效域。',
           ],
         },
       ],
@@ -1292,7 +1292,7 @@ export const LESSONS_PART_1: Record<number, ChapterLessonSection[]> = {
       sectionNo: 4,
       title: '价值驱动的项目管理知识体系',
       readMinutes: 5,
-      learningGoal: '吃透第4版灵魂核心全部6个子节：12项原则、生命周期与5种开发方法、5大过程组、10大知识领域、8大绩效域与价值交付系统。',
+      learningGoal: '掌握12项原则、生命周期与5种开发方法、5大过程组、10大知识领域、8大绩效域与价值交付系统。',
       paragraphs: [
         {
           heading: '6.4.1 项目管理原则',

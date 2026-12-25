@@ -164,7 +164,7 @@ export const MemoryView: React.FC<MemoryViewProps> = ({
 
   const visibleTabs = [
     { id: 'matrix', label: '49过程全景矩阵', icon: Grid3X3 },
-    { id: 'domains', label: '八大项目绩效域（第4版王牌）', icon: Layers },
+    { id: 'domains', label: '八大项目绩效域', icon: Layers },
     { id: 'principles', label: '12项项目管理原则', icon: Compass },
     ...(hideFlashcardsTab ? [] : [{ id: 'flashcards', label: `高频记忆闪卡 (${FLASHCARDS.length}张)`, icon: CreditCard }])
   ];
@@ -314,7 +314,7 @@ export const MemoryView: React.FC<MemoryViewProps> = ({
       {effectiveTab === 'domains' && (
         <div className="space-y-4">
           <div className={`rounded-2xl border p-4 ${dk ? 'bg-slate-800 border-slate-700' : 'bg-white border-slate-200'}`}>
-            <h2 className="font-bold text-base">第4版王牌：八大项目绩效域（口诀：干团开规，工交度不）</h2>
+            <h2 className="font-bold text-base">八大项目绩效域（口诀：干团开规，工交度不）</h2>
             <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
               2025年真题已连考《交付绩效域》《不确定性绩效域》！每个域的“预期目标+检查方法”都是选择题和论文必背干货。
             </p>
@@ -371,7 +371,7 @@ export const MemoryView: React.FC<MemoryViewProps> = ({
       {effectiveTab === 'principles' && (
         <div className="space-y-4">
           <div className={`rounded-2xl border p-4 ${dk ? 'bg-slate-800 border-slate-700' : 'bg-white border-slate-200'}`}>
-            <h2 className="font-bold text-base">第4版核心思想：12 项项目管理原则</h2>
+            <h2 className="font-bold text-base">12 项项目管理原则</h2>
             <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
               原则不分先后权重，选择题常给出一段管理情境让你判断体现了哪一条原则，论文中也适合作为理论高度升华句！
             </p>
@@ -491,9 +491,6 @@ export const MemoryView: React.FC<MemoryViewProps> = ({
                   <span>
                     分类：<strong>{currentCard.category}</strong>
                   </span>
-                  <span className="px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 text-[11px] font-bold">
-                    出处：{currentCard.source}
-                  </span>
                 </div>
                 <span>
                   第 {safeIdx + 1} / {filteredCards.length} 张
@@ -519,9 +516,6 @@ export const MemoryView: React.FC<MemoryViewProps> = ({
                     </span>
                     <div className="text-2xl sm:text-3xl font-extrabold tracking-tight leading-snug">
                       {currentCard.front}
-                    </div>
-                    <div className="mt-4 text-[11px] font-medium text-emerald-600 dark:text-emerald-400">
-                      出处：{currentCard.source}
                     </div>
                     <div className="mt-4 inline-flex items-center gap-1.5 text-xs text-slate-400">
                       <RotateCw className="w-3.5 h-3.5" />

@@ -4,7 +4,6 @@ import { CHAPTER_LESSONS } from '../data/lessons';
 import { MANAGEMENT_PROCESSES, PROCESS_MNEMONICS } from '../data/processesAndDomains';
 import { distinctions, levels, fiveSteps, terms, timing, topics, processEnglish } from '../data/reviewTopics';
 import { reviewTools } from '../data/reviewTools';
-import { pages } from '../data/pages';
 import { BookFigures } from './BookFigures';
 
 const groups = ['启动', '规划', '执行', '监控', '收尾'];
@@ -101,7 +100,7 @@ export function ReviewHub({
           <div className="overflow-auto">
             <table className="min-w-[620px] w-full text-sm text-left">
               <caption className={hint + ' pb-3 text-left'}>
-                教材表6-7 · 横向滑动查看五组，点击过程名称进入课程。
+                横向滑动查看五组，点击过程名称进入课程。
               </caption>
               <thead>
                 <tr>
@@ -174,7 +173,7 @@ export function ReviewHub({
                 <h3 className="font-bold">{a.memory.area}</h3>
                 <details className={line}>
                   <summary className={link}>
-                    教材过程总表 · {a.area}
+                    查看过程总表
                     {a.chapter === 12 ? '（含关系图）' : ''}
                   </summary>
                   <BookFigures location={a.chapter + '.2.1'} />
@@ -194,7 +193,7 @@ export function ReviewHub({
                         </ul>
                       </div>
                     ))}
-                    {jump(r.ref, '回到课程 · P' + pages[r.ref])}
+                    {jump(r.ref, '回到课程')}
                   </details>
                 ))}
               </section>
@@ -218,7 +217,7 @@ export function ReviewHub({
               {jump(r.ref, r.name)} <span className="ml-1 font-medium">{r.when}</span>
               {r.note && <p>{r.note}</p>}
               <small className={hint}>
-                教材 P{pages[r.ref]} 起 · {r.group}过程组
+                {r.group}过程组
               </small>
             </article>
           ));
@@ -396,7 +395,7 @@ export function ReviewHub({
                 <p className={hint}>按复习用途分组。右侧编号可跳至相关课程，同一工具可能用于多个过程。</p>
               )}
               {topic === 4 && (
-                <p className={hint}>频次按教材过程说明归纳。规划节点与后续更新分开看，留意定量分析的采用条件。</p>
+                <p className={hint}>规划节点与后续更新分开看，留意定量分析的采用条件。</p>
               )}
               <div className="empty:hidden peer">{content()}</div>
               <p className="hidden peer-empty:block">没有匹配内容，请更换关键词或分类。</p>

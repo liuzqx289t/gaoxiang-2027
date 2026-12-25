@@ -129,13 +129,6 @@ export function useStudyProgress() {
     });
   }, []);
 
-  const saveLessonNote = useCallback((lessonId: string, note: string) => {
-    setProgress((prev) => ({
-      ...prev,
-      lessonNotes: { ...(prev.lessonNotes || {}), [lessonId]: note }
-    }));
-  }, []);
-
   const setFlashcardStatus = useCallback((cardId: string, status: 'mastered' | 'fuzzy' | 'hard') => {
     const now = Date.now();
     const DAY_MS = 24 * 60 * 60 * 1000;
@@ -287,7 +280,6 @@ export function useStudyProgress() {
     toggleTask,
     toggleChapter,
     toggleLesson,
-    saveLessonNote,
     recordAnswer,
     removeWrongQuestion,
     toggleFavoriteQuestion,
