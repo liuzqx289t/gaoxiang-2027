@@ -311,7 +311,7 @@ export const EXTRA_LESSON_QUIZZES_PART_3: Record<string, LessonMiniQuiz[]> = {
         '帕累托图'
       ],
       answer: 1,
-      explanation: '自下而上估算将工作分解至更细层次后逐项测算资源再汇总，虽然耗时较多但准确度最高；类比估算快捷但精度偏低。'
+      explanation: '选B。活动与工作包已经明确，可以逐项估算并汇总。结果的准确程度仍取决于分解是否完整以及底层估算是否可靠。'
     },
     {
       id: 'ch13-s4-q3',
@@ -599,7 +599,7 @@ export const EXTRA_LESSON_QUIZZES_PART_3: Record<string, LessonMiniQuiz[]> = {
       id: 'ch14-s3-q3',
       knowledgePoint: '交互式/推式/拉式沟通选型',
       source: '历年高频真题同源（第4版第14.3节）',
-      question: '关于“交互式沟通”“推式沟通”和“拉式沟通”三种沟通方法，下列说法正确的是（ ）。',
+      question: '关于“互动沟通”“推式沟通”和“拉式沟通”三种沟通方法，下列说法正确的是（ ）。',
       options: [
 
         '“推式沟通”最能确保接收方实时理解并达成共同意见',
@@ -608,10 +608,10 @@ export const EXTRA_LESSON_QUIZZES_PART_3: Record<string, LessonMiniQuiz[]> = {
 
         '企业内网知识库与电子学习平台属于典型的“推式沟通”',
 
-        '“交互式沟通”是多方实时交换信息，是确保各方对特定话题达成共同理解的最有效方法'
+        '“互动沟通”是多方实时交换信息，是确保各方对特定话题达成共同理解的最有效方法'
        ],
       answer: 3,
-      explanation: '交互式沟通（会议/电话/视频）最能确保共同理解；推式沟通（邮件/报告）确保发出但不保证理解；拉式沟通（内网/知识库）适合海量信息或大量受众自主读取。'
+      explanation: '互动沟通（会议/电话/视频）最能确保共同理解；推式沟通（邮件/报告）确保发出但不保证理解；拉式沟通（内网/知识库）适合海量信息或大量受众自主读取。'
     }
   ],
   'ch14-s4': [
@@ -805,7 +805,7 @@ export const EXTRA_LESSON_QUIZZES_PART_3: Record<string, LessonMiniQuiz[]> = {
         'PDCA'
        ],
       answer: 0,
-      explanation: '教材第4版中典型提示清单包括 PESTLE（政治、经济、社会、技术、法律、环境）、TECOP（技术、环境、商业、运营、政治）和 VUCA（易变性、不确定性、复杂性、模糊性）。'
+      explanation: '选A。教材第446页从外部影响、内部影响和性质三个角度举例。PESTLE用于记忆外部影响，包括政策与政治、经济、社会、技术、法律、环境。'
     },
     {
       id: 'ch15-s4-q3',
@@ -852,7 +852,7 @@ export const EXTRA_LESSON_QUIZZES_PART_3: Record<string, LessonMiniQuiz[]> = {
       question: '在“实施定性风险分析”中，除“概率”和“影响”外，还可结合其他风险参数对风险排序。以下不属于教材所列其他风险参数的是（ ）。',
       options: [
 
-        '紧迫性与临近性',
+        '紧迫性与邻近性',
 
         '总体假设点（PTA）',
 
@@ -861,7 +861,7 @@ export const EXTRA_LESSON_QUIZZES_PART_3: Record<string, LessonMiniQuiz[]> = {
         '潜伏期与可监测性'
        ],
       answer: 1,
-      explanation: '定性分析的其他风险参数包括紧迫性、临近性、潜伏期、可管理性、可控性、可监测性、连通性、战略影响力与密切度等；PTA 是 FPIF 合同的定量计算指标。'
+      explanation: '定性分析的其他风险参数包括紧迫性、邻近性、潜伏期、可管理性、可控性、可监测性、连通性、战略影响力与密切度等；PTA 是 FPIF 合同的定量计算指标。'
     }
   ],
   'ch15-s6': [
@@ -1085,21 +1085,21 @@ export const EXTRA_LESSON_QUIZZES_PART_3: Record<string, LessonMiniQuiz[]> = {
   'ch16-s1': [
     {
       id: 'ch16-s1-q2',
-      knowledgePoint: '采购管理新实践（试用期参与）',
+      knowledgePoint: '采购管理新实践（试用采购）',
       source: '《教程（第4版）》第16.1节',
-      question: '某银行拟斥资千万采购智能风控系统，但在签订正式大额合同前，先与候选厂商签署小额短期协议开展真实数据概念验证（POC）。这一做法最契合第4版采购管理新实践中的（ ）。',
+      question: '一家银行考虑批量采购软件模块，先向几家候选卖方分别采购少量模块，用同一组模拟业务测试其适用性。这属于哪种采购实践？',
       options: [
 
         '无合同先施工',
 
         '唯一来源采购',
 
-        '试用期参与',
+        '试用采购',
 
         '事后索赔审计'
        ],
       answer: 2,
-      explanation: '“试用期参与”是指先通过小规模试点验证供应商真实交付能力，再决定是否签署正式大额采购协议，有效降低重大选型风险。'
+      explanation: '选C。批量采购前向候选卖方进行小规模采购，可以比较其交付成果及对买方环境的适应能力。'
     },
     {
       id: 'ch16-s1-q3',
@@ -1317,15 +1317,15 @@ export const EXTRA_LESSON_QUIZZES_PART_3: Record<string, LessonMiniQuiz[]> = {
       id: 'ch17-s1-q2',
       knowledgePoint: '干系人管理新实践',
       source: '《教程（第4版）》第17.1节',
-      question: '根据《教程（第4版）》提出的干系人管理新实践，开展干系人社区定期审查工作通常最建议与下列哪项活动同步进行？（ ）',
+      question: '根据干系人管理的新实践，定期审查干系人群体时，可以与哪一项工作并行开展？',
       options: [
-        '识别风险',
+        '审查单个项目风险',
         '计算 FPIF 合同 PTA',
         '编制网络拓扑图',
         '执行代码单元测试'
       ],
       answer: 0,
-      explanation: '教材明确指出应定期审查干系人社区，且该活动常与“识别风险”过程同步进行，以便及时捕捉干系人变动及其引发的新风险。'
+      explanation: '选A。审查单个项目风险时，可以一并核实受影响的人、风险责任人及其态度是否变化，据此更新参与策略。'
     },
     {
       id: 'ch17-s1-q3',

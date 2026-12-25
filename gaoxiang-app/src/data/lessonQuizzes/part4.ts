@@ -241,12 +241,12 @@ export const EXTRA_LESSON_QUIZZES_PART_4: Record<string, LessonMiniQuiz[]> = {
     },
     {
       id: 'ch18-s7-q3',
-      knowledgePoint: '六大度量指标分类',
+      knowledgePoint: '七类度量指标',
       source: '《教程（第4版）》第18.7节',
-      question: '在度量绩效域的六类指标中，净推荐值（NPS）、客户满意度调查与团队士气评分属于（ ）。',
-      options: ['交付度量指标', '基线绩效度量指标', '商业价值度量指标', '干系人度量指标'],
+      question: '在度量绩效域的七类指标中，净推荐值（NPS）、客户满意度调查与团队士气评分属于（ ）。',
+      options: ['交付度量指标', '基准绩效度量指标', '价值度量指标', '干系人度量指标'],
       answer: 3,
-      explanation: '《教程（第4版）》第18.7.1节明确：NPS、情绪图、团队士气及满意度属于【干系人度量指标】（选D）。在制品/提前期/周期时间属交付度量指标；SV/CV/SPI/CPI属基线绩效指标；ROI/NPV/BCR属商业价值指标。'
+      explanation: '选D。净推荐值、满意度和士气反映干系人的感受。缺陷数衡量可交付物，周期时间衡量交付过程，不能把二者合并为一类。'
     },
     {
       id: 'ch18-s7-q4',
@@ -639,9 +639,9 @@ export const EXTRA_LESSON_QUIZZES_PART_4: Record<string, LessonMiniQuiz[]> = {
   'ch22-s3': [
     {
       id: 'ch22-s3-q2',
-      knowledgePoint: '数字化转型五支柱',
+      knowledgePoint: '数字化转型的组织保障',
       source: '《教程（第4版）》第22.3节',
-      question: '在数字化转型实施过程中，除战略规划、业务重构、技术平台与数据治理外，直接决定员工抵触阻力能否化解、新机制能否扎根落地的支柱是（ ）。',
+      question: '某单位上线了新平台，但员工仍沿用旧流程，考核也仍按旧流程计分。最应优先解决哪方面的问题？',
       options: ['硬件机房扩容', '组织与文化变革', '采购招标代理', '纸质文档加印'],
       answer: 1,
       explanation: '数字化转型不只是技术工程，必须同步推进组织架构适配、复合人才培养、考核激励调整与文化变革（选B），才能化解阻力实现持久转型。'
@@ -815,7 +815,7 @@ export const EXTRA_LESSON_QUIZZES_PART_4: Record<string, LessonMiniQuiz[]> = {
   'ch24-s2': [
     {
       id: 'ch24-s2-q2',
-      knowledgePoint: '我国五级标准体系强制底线',
+      knowledgePoint: '我国标准分类与强制底线',
       source: '《教程（第4版）》第24.2节',
       question: '依据《中华人民共和国标准化法》及系统与软件工程标准体系，下列说法正确的是（ ）。',
       options: [
@@ -843,17 +843,17 @@ export const EXTRA_LESSON_QUIZZES_PART_4: Record<string, LessonMiniQuiz[]> = {
     },
     {
       id: 'ch24-s2-q4',
-      knowledgePoint: 'ITSS运维标准与ISO 20000',
+      knowledgePoint: '信息技术服务通用标准',
       source: '《教程（第4版）》第24.2节',
-      question: '关于我国信息技术服务标准（ITSS）及国际 IT 服务管理标准，下列对应关系【正确】的是（ ）。',
+      question: '根据教材表24-4，以下标准与适用场景对应正确的是（ ）。',
       options: [
-        'ISO/IEC 20000（GB/T 24405）——信息技术服务管理体系',
+        'SJ/T 11691——建立和评价服务级别协议',
         'ISO/IEC 27001——计算机软件文档编制规范',
         'GB/T 28827（ITSS）——建筑工程施工安全强制标准',
         'GB/T 19001——信息系统安全等级保护2.0基本要求'
       ],
       answer: 0,
-      explanation: '`ISO/IEC 20000`（国标 `GB/T 24405`）对应信息技术服务管理体系（选A）。`ISO/IEC 27001` 为信息安全管理体系；`GB/T 28827` 为ITSS运行维护系列；`GB/T 19001` 为质量管理体系（等保2.0为 `GB/T 22239`）。'
+      explanation: '选A。SJ/T 11691提供服务级别协议指南。GB/T 29264用于信息技术服务分类和代码，GB/T 19001涉及质量管理体系。'
     }
   ]
 };

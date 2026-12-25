@@ -35,7 +35,7 @@ export const EXTRA_LESSON_QUIZZES_PART_1: Record<string, LessonMiniQuiz[]> = {
     },
     {
       id: 'ch1-s1-q4',
-      question: '在信息系统开发阶段中，主要回答“系统要做什么（What）”并产出《需求规格说明书》的阶段，以及通常占整个生命周期时间和总费用70%以上的阶段分别是（ ）。',
+      question: '系统建设中，分析用户需要系统做什么，以及上线后持续监测、修复故障并适应业务变化，分别属于哪两个阶段？',
       options: [
         '系统规划、系统实施',
         '系统设计、系统实施',
@@ -43,7 +43,7 @@ export const EXTRA_LESSON_QUIZZES_PART_1: Record<string, LessonMiniQuiz[]> = {
         '系统分析、系统运行和维护'
       ],
       answer: 3,
-      explanation: '系统分析聚焦业务需求调研，回答“系统做什么（What）”，产出《需求规格说明书》；系统设计回答“怎么做（How）”；系统运行和维护占整个生命周期时间和总费用的70%以上。选D。',
+      explanation: '选D。系统分析确定业务需求，系统设计说明如何实现。上线后的监测、修复和适应性调整属于系统运行和维护。',
       source: '历年高频真题同源（第4版第1.1节）',
       knowledgePoint: '信息系统生命周期'
     }
@@ -274,7 +274,7 @@ export const EXTRA_LESSON_QUIZZES_PART_1: Record<string, LessonMiniQuiz[]> = {
         'HBase、Flink、HDFS'
       ],
       answer: 2,
-      explanation: 'HDFS负责分布式文件存储，Hive支持类SQL查询大数据，Flink擅长实时流计算；另需牢记大数据5V中的Value为“价值密度低”。选C。',
+      explanation: 'HDFS负责分布式文件存储，Hive支持类SQL查询大数据，Flink擅长实时流计算；补充记忆中Value指价值。选C。',
       source: '《教程（第4版）》第2.2节',
       knowledgePoint: '大数据生态与5V特征'
     },
@@ -288,7 +288,7 @@ export const EXTRA_LESSON_QUIZZES_PART_1: Record<string, LessonMiniQuiz[]> = {
         'VR的3I特征是智能化、互联性与交互性'
       ],
       answer: 1,
-      explanation: '无标签自动聚类属无监督学习，选B。A错在政务/金融首选授权准入的“联盟链”；C错在数字孪生必须具备实时数据驱动的虚实映射、仿真推演与闭环优化；D错在VR的3I特征为沉浸性、交互性、构想性。',
+      explanation: '选B。无标签聚类属于无监督学习。政务数据共享需考虑准入和权限，静态模型缺少与实体运行数据的关联，VR的3I指沉浸性、交互性与构想性。',
       source: '历年高频真题同源（第4版第2.2节）',
       knowledgePoint: '区块链/机器学习/数字孪生'
     }
@@ -452,15 +452,15 @@ export const EXTRA_LESSON_QUIZZES_PART_1: Record<string, LessonMiniQuiz[]> = {
     },
     {
       id: 'ch4-s2-q4',
-      question: '依据网络安全等级保护2.0国标（GB/T 22239），关于技术架构、测评周期与SLA可用率“四个9”，下列说法正确的是（ ）。',
+      question: '按教材的等级保护定级标准，结合全年365天、每天24小时服务的可用率计算，以下哪项正确？',
       options: [
-        '核心技术架构为“一个中心，三重防护”；等保三级每年至少测评一次、四级每半年至少一次；99.99%年可用率允许停机约52.6分钟',
-        '等保一级系统必须到公安机关备案，四级系统每两年测评一次即可',
+        '严重危害国家安全对应第四级。可用率99.99%时，全年累计允许停机约52.6分钟',
+        '仅损害公民合法权益且没有其他危害，无论损害程度如何均定为第一级',
         '等保2.0不涵盖云计算、大数据和工业控制系统',
         '99.99%（四个9）年可用率意味着全年允许累计停机约8.76小时'
       ],
       answer: 0,
-      explanation: '等保2.0架构为“一个中心，三重防护”，三级每年/四级每半年至少测评一次，二级及以上需公安备案；99.9%≈8.76小时/年，99.99%≈52.6分钟/年。选A。',
+      explanation: '选A。严重危害国家安全对应第四级，特别严重危害国家安全对应第五级。全年可用率99.99%对应停机上限为365×24×60×0.0001＝52.56分钟。',
       source: '历年高频真题同源（第4版第4.2节）',
       knowledgePoint: '等保2.0红线与SLA可用率'
     }
@@ -472,7 +472,7 @@ export const EXTRA_LESSON_QUIZZES_PART_1: Record<string, LessonMiniQuiz[]> = {
   'ch5-s1': [
     {
       id: 'ch5-s1-q2',
-      question: '软件设计遵循“高内聚、低耦合”原则。下列内聚类型中内聚度最强，以及耦合类型中耦合度最松（最优）的分别是（ ）。',
+      question: '在下列选项中，哪一组最符合模块职责单一、模块间只传递必要数据的设计原则？',
       options: [
         '偶然内聚、内容耦合',
         '功能内聚、数据耦合',
@@ -480,7 +480,7 @@ export const EXTRA_LESSON_QUIZZES_PART_1: Record<string, LessonMiniQuiz[]> = {
         '逻辑内聚、公共耦合'
       ],
       answer: 1,
-      explanation: '内聚由弱到强：偶然<逻辑<时间<过程<通信<顺序<功能内聚（最强）；耦合由低到高：非直接<数据耦合（最松）<标记<控制<外部<公共<内容耦合（最紧）。选B。',
+      explanation: '选B。功能内聚强调一个模块完成一项明确功能，数据耦合只传递必要的数据项。内容耦合会使一个模块依赖另一个模块的内部实现。',
       source: '历年高频真题同源（第4版第5.1节）',
       knowledgePoint: '高内聚低耦合等级'
     },
@@ -500,17 +500,17 @@ export const EXTRA_LESSON_QUIZZES_PART_1: Record<string, LessonMiniQuiz[]> = {
     },
     {
       id: 'ch5-s1-q4',
-      question: '关于CMMI阶段式与连续式表示法及三大标准对比，下列说法错误的是（ ）。',
+      question: '关于软件过程和数据管理成熟度，以下哪项错误？',
       options: [
-        '阶段式表示法包含1~5共5个等级，用于衡量整个组织的综合过程成熟度',
-        '连续式表示法包含0~5共6个能力等级，用于衡量单个特定过程域的能力水平',
-        'CMMI第3级为“已定义级”，标志组织建立了统一标准过程体系供各项目裁剪执行',
-        'CMMI与DCMM的第2级都叫“已管理级”，第3级都叫“稳健级”'
+        'CSMM的第三级为组织改进级',
+        'DCMM的第三级为稳健级',
+        'CMMI第三级为定义级，项目可以裁剪组织标准过程',
+        'CSMM和DCMM的第三级都叫定义级'
       ],
       answer: 3,
-      explanation: 'CMMI第2/3级为“已管理级/已定义级”，DCMM第2/3级为“受管理级/稳健级”，切勿混淆。D项表述错误。选D。',
+      explanation: '选D。区分评价对象，CSMM关注软件过程能力，DCMM关注数据管理能力，CMMI的第三级名称见教材第600页。',
       source: '历年高频真题同源（第4版第5.1节）',
-      knowledgePoint: 'CMMI表示法与标准区分'
+      knowledgePoint: '三种成熟度模型的第三级'
     }
   ],
 
@@ -584,7 +584,7 @@ export const EXTRA_LESSON_QUIZZES_PART_1: Record<string, LessonMiniQuiz[]> = {
         '防火墙规则、网络层集成'
       ],
       answer: 1,
-      explanation: '统一门户常结合单点登录（SSO）实现“一次登录、全网通行”；业务流程集成（借助BPM/工作流引擎）实现跨系统端到端流程编排协同，是应用集成的最高层次。选B。',
+      explanation: '统一门户常结合单点登录（SSO）实现“一次登录、全网通行”；业务流程集成（借助BPM/工作流引擎）实现跨系统端到端流程编排协同。选B。',
       source: '《教程（第4版）》第5.3节',
       knowledgePoint: 'SSO门户集成与BPM'
     }
@@ -649,7 +649,7 @@ export const EXTRA_LESSON_QUIZZES_PART_1: Record<string, LessonMiniQuiz[]> = {
         '第6版、第7版'
       ],
       answer: 1,
-      explanation: 'PMBOK第5版（2013年）新增“项目干系人管理”扩展为10大知识领域、47个过程；第6版（2017年）完善为49个过程并配套《敏捷实践指南》；第7版（2021年）转向12原则与8绩效域。选B。',
+      explanation: 'PMBOK第5版新增“项目干系人管理”扩展为10大知识领域、47个过程；第6版（2017年）完善为49个过程并配套《敏捷实践指南》；第7版（2021年）转向12原则与8绩效域。选B。',
       source: '《教程（第4版）》第6.1节',
       knowledgePoint: 'PMBOK第5/6版里程碑'
     },

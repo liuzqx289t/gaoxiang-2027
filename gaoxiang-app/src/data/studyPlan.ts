@@ -191,7 +191,7 @@ const WEEK_BLUEPRINTS: WeekBlueprint[] = [
       },
       {
         focus: '第9章：创建WBS、确认与控制范围',
-        b1: ['吃透WBS分解原则与范围基准组成', '牢记100%原则、8/80小时原则、控制账户、规划包、工作包与WBS词典', 'chapters', '9'],
+        b1: ['吃透WBS分解原则与范围基准组成', '牢记100%原则、独立责任原则、控制账户、规划包、工作包与WBS词典', 'chapters', '9'],
         b2: ['练1道范围蔓延与WBS案例找错题', '重点区分“确认范围（客户正式验收）”与“控制质量（内部核实正确性）”', 'cases', 'case-scope'],
         b3: ['闪卡巩固范围核心辨析与英语词', '重点记 Scope Creep / WBS / Validate vs Verify', 'memory', 'flashcards']
       },

@@ -50,8 +50,8 @@ export const CHAPTER_FORMULAS: Record<number, TextbookFormulaItem[]> = {
       sectionRef: '5.1',
       name: '程序控制流图圈复杂度（McCabe）',
       formula: 'V(G) = E − N + 2 = P + 1',
-      variables: 'E：边数；N：节点数；P：判定节点数（if/while/for 等分支节点）。',
-      examTip: '白盒路径覆盖测试中，V(G) 给出线性独立路径的【最少测试用例数】。',
+      variables: '单个连通控制流图，E为边数，N为节点数。P为判定节点数，P+1的简式以每个判定只有两个分支为前提。',
+      examTip: '圈复杂度给出独立路径基的规模。基本路径测试还要判断路径是否可达。',
       example: '控制流图有 10 条边、8 个节点 → V(G) = 10 − 8 + 2 = 4。',
       priority: '常考'
     },
@@ -60,7 +60,7 @@ export const CHAPTER_FORMULAS: Record<number, TextbookFormulaItem[]> = {
       sectionRef: '5.4',
       name: '系统可靠性（串联 vs 并联）',
       formula: '串联：R总 = R₁ × R₂ × … × Rₙ ｜ 并联：R总 = 1 − (1−R₁)(1−R₂)…(1−Rₙ)',
-      variables: 'Rᵢ：第 i 个部件或子系统的可靠度（0 ≤ Rᵢ ≤ 1）。',
+      variables: '各部件在同一任务时间内独立工作，可靠度为Rᵢ。串联系统要求全部工作，并联系统有一个正常即可，不计切换失效。',
       example: '两个可靠度 0.9 的部件：串联 = 0.81（低于单个）；并联 = 1 − 0.1×0.1 = 0.99（显著提高）。',
       priority: '高频'
     }
@@ -90,10 +90,10 @@ export const CHAPTER_FORMULAS: Record<number, TextbookFormulaItem[]> = {
       id: 'f-10-pert',
       sectionRef: '10.6',
       name: '三点估算（PERT 贝塔分布 & 三角分布）',
-      formula: '贝塔：tₑ = (O + 4M + P) / 6 ｜ 三角：tₑ = (O + M + P) / 3 ｜ σ = (P − O) / 6 ｜ Var = σ²',
+      formula: '传统PERT：tₑ = (O + 4M + P) / 6，σ ≈ (P − O) / 6，Var = σ² ｜ 三角分布：tₑ = (O + M + P) / 3',
       variables: 'O：乐观时间；M：最可能时间；P：悲观时间；σ：标准差；Var：方差。',
-      example: 'O=4，M=7，P=16 → 贝塔 tₑ = (4+28+16)/6 = 8天，σ = (16−4)/6 = 2天；±1σ 概率 68.26%，±2σ 为 95.46%，±3σ 为 99.73%。',
-      examTip: '关键路径上多活动串联时，【方差直接相加再开方】：σ总 = √(σ₁² + σ₂² + … + σₙ²)，绝不能直接把 σ 相加！',
+      example: 'O=4，M=7，P=16，传统PERT均值为8天，标准差约2天。三角分布的均值为9天。',
+      examTip: '固定路径上的活动持续时间相互独立时，路径方差等于各活动方差之和，标准差为该和的平方根。',
       priority: '必考'
     },
     {
@@ -102,8 +102,8 @@ export const CHAPTER_FORMULAS: Record<number, TextbookFormulaItem[]> = {
       name: '关键路径法（CPM）六标时与浮动时间',
       formula: 'EF = ES + DU ｜ LS = LF − DU ｜ TF = LS − ES = LF − EF ｜ FF = min(紧后活动ES) − EF',
       example: '按第 0 天起算，ES = 2，工期 3 天，EF = 5。若 LS = 4，紧后活动最早第 6 天开始，则总浮动 4−2 = 2 天，自由浮动 6−5 = 1 天。',
-      variables: 'ES/EF：最早开始/完成；LS/LF：最晚开始/完成；DU：持续时间；TF：总浮动时间；FF：自由浮动时间。',
-      examTip: '关键路径上 TF = 0（正常不赶工前提下）；总浮动影响【总工期】，自由浮动仅影响【紧后活动最早开始】。',
+      variables: 'ES、EF为最早开始、完成时点，LS、LF为最晚开始、完成时点，DU为持续时间。以上公式采用0时点，假设完成到开始关系且无提前量、滞后量。',
+      examTip: '以最早完工时点逆推且无额外日期约束时，关键活动总浮动为零。若规定的完工日期早于计算结果，可能出现负总浮动。',
       priority: '必考'
     },
     {
@@ -111,7 +111,7 @@ export const CHAPTER_FORMULAS: Record<number, TextbookFormulaItem[]> = {
       sectionRef: '10.7',
       name: '赶工成本斜率（单位工期压缩成本）',
       formula: '成本斜率 = (赶工成本 − 正常成本) / (正常工期 − 赶工工期)',
-      variables: '只压缩【关键路径】上的活动，且优先压缩斜率最小（每省 1 天花钱最少）的活动。',
+      variables: '先识别全部关键路径。多条关键路径同时存在时，比较能让总工期缩短的活动组合及其增量成本，每压缩一次都要重新计算关键路径。',
       example: '正常 10 天/10万，赶工 7 天/14.5万 → 斜率 = (14.5−10)/(10−7) = 1.5 万元/天。',
       priority: '高频'
     }
