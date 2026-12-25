@@ -237,7 +237,7 @@ export const LESSONS_PART_1: Record<number, ChapterLessonSection[]> = {
       sectionNo: 1,
       title: '信息技术及其发展',
       readMinutes: 7,
-      learningGoal: '掌握计算机软硬件体系、OSI/TCP-IP网络模型与协议端口、存储与数据库（SQL/NoSQL）、信息安全基础及信息技术演进趋势。',
+      learningGoal: '区分计算机组成与协议分层、存储模式与数据库模型，掌握信息安全的基本属性。',
       paragraphs: [
         guideSection("2.1.1 计算机软硬件", guide02["2.1.1"]),
         guideSection("2.1.2 计算机网络", guide02["2.1.2"]),
@@ -282,7 +282,7 @@ export const LESSONS_PART_1: Record<number, ChapterLessonSection[]> = {
       sectionNo: 2,
       title: '新一代信息技术及应用',
       readMinutes: 7,
-      learningGoal: '掌握物联网三层架构、云计算服务与部署模式、大数据5V与生态、区块链特征与分类、AI及VR/AR/MR/数字孪生。',
+      learningGoal: '掌握物联网三层架构、云服务与部署模式、大数据四项特征、区块链分类及人工智能和虚拟现实的关键技术。',
       paragraphs: [
         guideSection("2.2.1 物联网", guide02["2.2.1"]),
         guideSection("2.2.2 云计算", guide02["2.2.2"]),
@@ -297,7 +297,7 @@ export const LESSONS_PART_1: Record<number, ChapterLessonSection[]> = {
         rows: [
           ['物联网', '感（传感器/RFID）、网（NB-IoT/5G）、应', 'RFID属感知层；NB-IoT属网络层低功耗广域网'],
           ['云计算', 'IaaS / PaaS / SaaS；公/私/混/社四模式', 'PaaS包办OS/数据库/中间件，用户只写业务代码'],
-          ['大数据', '体量大、结构多样、时效性强', '5V中的Value指价值。原始数据较分散，需要提取有用信息。'],
+          ['大数据', '体量大、结构多样、时效性强', '4V中的Value指价值。原始数据较分散，需要提取有用信息。'],
           ['区块链', '分布式账本 + 共识机制 + 非对称加密 + 智能合约', '政务存证、跨境结算优选“联盟链”而非公有链'],
           ['人工智能', '有监督 / 无监督 / 强化学习；NLP / CV / KG', '无标签聚类是无监督；奖惩试错是强化学习'],
           ['VR/AR/MR', 'VR 3I特征：沉浸性、交互性、构想性', '静态3D模型无实时同步闭环，不算数字孪生']
@@ -334,7 +334,7 @@ export const LESSONS_PART_1: Record<number, ChapterLessonSection[]> = {
       sectionNo: 1,
       title: 'IT治理',
       readMinutes: 5,
-      learningGoal: '掌握IT治理与IT管理的区别（EDM与PBRM）、治理体系与六大领域、IT治理任务及国际国内标准（ISO 38500/COBIT/ITIL/GB/T 34960）。',
+      learningGoal: '理解IT治理的责任、目标、框架和实施任务，区分评估、指导与监督。',
       paragraphs: [
         guideSection("3.1.1 IT治理基础", guide03["3.1.1"]),
         guideSection("3.1.2 IT治理体系", guide03["3.1.2"]),
@@ -378,7 +378,7 @@ export const LESSONS_PART_1: Record<number, ChapterLessonSection[]> = {
       sectionNo: 2,
       title: 'IT审计',
       readMinutes: 5,
-      learningGoal: '掌握IT审计独立性与风险模型、常用审计技术（穿行测试/CAAT）、四阶段流程及四大审计内容。',
+      learningGoal: '掌握审计风险、常用审计方法与四阶段流程，区分IT内部控制审计和IT专项审计。',
       paragraphs: [
         guideSection("3.2.1 IT审计基础", guide03["3.2.1"]),
         guideSection("3.2.2 审计方法与技术", guide03["3.2.2"]),

@@ -65,15 +65,15 @@ export const CHAPTER_GUIDES: ChapterGuide[] = [
         examTip: '记忆法：买地基盖房=IaaS，租精装毛坯/厨房=PaaS，直接去餐厅点菜=SaaS！'
       },
       {
-        title: '大数据5V特征与关键技术',
-        content: '5V：Volume(体量大)、Velocity(速度快)、Variety(类型多)、Value(价值密度低)、Veracity(真实性)。核心生态：HDFS分布式存储、MapReduce/Spark计算、HBase/Hive。'
+        title: '大数据4V特征与关键技术',
+        content: '4V：Volume(体量大)、Velocity(速度快)、Variety(类型多)、Value(价值密度低)。核心生态：HDFS分布式存储、MapReduce/Spark计算、HBase/Hive。'
       },
       {
         title: '区块链与人工智能/大模型',
         content: '区块链特点：多中心化（去中心化）、多方维护、时序数据、智能合约、不可篡改、开放共识。分公有链、联盟链（企业/政务最常用）、私有链。AI涵盖机器学习、深度学习、NLP、计算机视觉与生成式大模型。'
       }
     ],
-    mnemonic: '物联“感网应”，云服务“基平软(I/P/S)”，大数据“大快多低真(5V)”，区块链“去时智不共”。',
+    mnemonic: '物联“感网应”，云服务“基平软(I/P/S)”，大数据“大快多低(4V)”，区块链“去时智不共”。',
     pitfalls: [
       '大数据不是“价值高”，而是“价值密度低”（海量数据里淘真金）！',
       '企业级政务和金融场景最常用的是“联盟链”，不是完全匿名的公有链。'

@@ -79,9 +79,9 @@ export const FLASHCARDS: FlashcardItem[] = [
     id: 'fc-base-8',
     chapterIds: [2],
     category: '基础与标准',
-    front: '大数据 5V 特征 & 区块链核心特征',
+    front: '大数据 4V 特征 & 区块链核心特征',
     subFront: '第2章 · 高频陷阱',
-    back: '大数据 5V：Volume(体量大)、Velocity(速度快)、Variety(类型多)、Value(【价值密度低】！)、Veracity(真实性)。\n\n区块链：多中心化、时序数据、智能合约、不可篡改、开放共识。政务/企业最常用【联盟链】。',
+    back: '大数据 4V：Volume(体量大)、Velocity(速度快)、Variety(类型多)、Value(【价值密度低】！)。\n\n区块链：多中心化、多方维护、时序数据、智能合约、不可篡改、开放共识、安全可信。多个组织共同治理的场景可采用联盟链。',
     tip: '陷阱：大数据不是“价值高”，而是“价值密度低”。',
     source: '历年高频真题同源（第4版教材第2章）'
   },

@@ -87,9 +87,9 @@ const WEEK_BLUEPRINTS: WeekBlueprint[] = [
       },
       {
         focus: '第2章：信息技术发展（网络/IoT/云/大数据/AI）',
-        b1: ['精读第2章：OSI七层、物联网、云计算与大数据5V', '用生活类比秒懂 IaaS/PaaS/SaaS、价值密度低、联盟链与VR 3I', 'chapters', '2'],
+        b1: ['精读第2章：OSI七层、物联网、云计算与大数据4V', '用生活类比秒懂 IaaS/PaaS/SaaS、价值密度低、联盟链与VR 3I', 'chapters', '2'],
         b2: ['刷第2章配套真题与高频题', '重点巩固二层交换机、三层路由器、TCP/UDP与云计算选型', 'quiz', 'chapter:2'],
-        b3: ['背诵第1-2章高频记忆闪卡', '巩固 OSI/5V/区块链/云计算高频辨析卡片', 'memory', 'flashcards']
+        b3: ['背诵第1-2章高频记忆闪卡', '巩固 OSI/4V/区块链/云计算高频辨析卡片', 'memory', 'flashcards']
       },
       {
         focus: '第3章：信息系统治理与IT审计',

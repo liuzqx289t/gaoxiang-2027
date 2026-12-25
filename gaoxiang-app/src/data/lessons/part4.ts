@@ -729,7 +729,7 @@ export const LESSONS_PART_4: Record<number, ChapterLessonSection[]> = {
       sectionNo: 1,
       title: '组织战略',
       readMinutes: 2,
-      learningGoal: '掌握组织战略要点与三阶段、组织定位、环境分析工具（PESTEL/波特五力/SWOT）、组织能力确认及创新改进。',
+      learningGoal: '区分使命、愿景和战略，掌握PEST与SWOT分析，理解组织能力如何支撑战略。',
       paragraphs: [
         guideSection("22.1.1 组织战略要点", guide22["22.1.1"]),
         guideSection("22.1.2 组织定位", guide22["22.1.2"]),
@@ -811,7 +811,7 @@ export const LESSONS_PART_4: Record<number, ChapterLessonSection[]> = {
       sectionNo: 3,
       title: '转型升级',
       readMinutes: 2,
-      learningGoal: '掌握战略转型升级的动因与路径，以及数字化转型实施的五大核心要素、发展阶段与变革推进策略。',
+      learningGoal: '理解战略转型的动因，掌握数字化转型的规划层、实施层、能力层和资源层。',
       paragraphs: [
         guideSection("22.3.1 战略转型升级", guide22["22.3.1"]),
         guideSection("22.3.2 数字化转型实施", guide22["22.3.2"]),
@@ -978,7 +978,7 @@ export const LESSONS_PART_4: Record<number, ChapterLessonSection[]> = {
       sectionNo: 4,
       title: '市场营销',
       readMinutes: 2,
-      learningGoal: '掌握营销基础概念（STP与4P/4C）、营销宏微观环境、营销分析方法及营销管控四大核心要点。',
+      learningGoal: '理解市场营销过程和4P组合，区分宏观与微观环境，掌握营销管控的三个重点。',
       paragraphs: [
         guideSection("23.4.1 营销基础", guide23["23.4.1"]),
         guideSection("23.4.2 营销环境", guide23["23.4.2"]),

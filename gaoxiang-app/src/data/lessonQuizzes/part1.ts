@@ -274,9 +274,9 @@ export const EXTRA_LESSON_QUIZZES_PART_1: Record<string, LessonMiniQuiz[]> = {
         'HBase、Flink、HDFS'
       ],
       answer: 2,
-      explanation: 'HDFS负责分布式文件存储，Hive支持类SQL查询大数据，Flink擅长实时流计算；补充记忆中Value指价值。选C。',
+      explanation: 'HDFS负责分布式文件存储，Hive支持类SQL查询大数据，Flink擅长实时流计算。选C。',
       source: '《教程（第4版）》第2.2节',
-      knowledgePoint: '大数据生态与5V特征'
+      knowledgePoint: '大数据存储、查询与流处理'
     },
     {
       id: 'ch2-s2-q4',
@@ -489,12 +489,12 @@ export const EXTRA_LESSON_QUIZZES_PART_1: Record<string, LessonMiniQuiz[]> = {
       question: '关于白盒测试覆盖强度与验收测试分类，下列说法中完全正确的是（ ）。',
       options: [
         '语句覆盖的覆盖强度高于路径覆盖',
-        '白盒测试覆盖强度由弱到强为：语句覆盖 < 判定覆盖 < 条件覆盖 < 判定-条件覆盖 < 条件组合覆盖 < 路径覆盖',
+        '判定－条件覆盖既要求各判定的真假结果都出现，也要求各基本条件的真假值都出现',
         'Alpha测试是外部用户在真实生产环境进行公测，Beta测试是在厂商开发环境内测',
         '代码走查与同行评审必须运行程序才能开展，属于动态测试'
       ],
       answer: 1,
-      explanation: '白盒逻辑覆盖由弱到强排列准确，选B。C把Alpha（厂商开发环境中内测）与Beta（用户真实环境中公测）说反；D错在走查和评审不运行程序，属静态测试。',
+      explanation: '选B。判定覆盖和条件覆盖关注不同对象，通常不能互相推出。判定－条件覆盖要求同时满足二者。Alpha测试通常在开发方环境进行，Beta测试由用户在实际使用环境进行。走查和评审属于静态测试。',
       source: '历年高频真题同源（第4版第5.1节）',
       knowledgePoint: '白盒覆盖强度与Alpha/Beta'
     },

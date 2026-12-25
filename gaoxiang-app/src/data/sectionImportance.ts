@@ -24,7 +24,7 @@ export const SECTION_IMPORTANCE: Record<string, SectionImportance> = {
 
   // 第2章 信息技术发展（2节）
   'ch2-s1': { stars: 4, label: '高频常考', freqNote: '高频选择：OSI七层、TCP/UDP、存储RAID、数据库与信息安全' },
-  'ch2-s2': { stars: 4, label: '高频常考', freqNote: '高频选择：物联网三层、云计算三模式、大数据5V、区块链、AI、VR' },
+  'ch2-s2': { stars: 4, label: '高频常考', freqNote: '高频选择：物联网三层、云计算三模式、大数据4V、区块链、AI、VR' },
 
   // 第3章 信息系统治理（2节）
   'ch3-s1': { stars: 4, label: '高频常考', freqNote: '高频辨析：IT治理(EDM) vs IT管理、治理体系与COBIT/ITIL' },

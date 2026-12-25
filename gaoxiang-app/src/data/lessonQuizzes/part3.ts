@@ -763,11 +763,11 @@ export const EXTRA_LESSON_QUIZZES_PART_3: Record<string, LessonMiniQuiz[]> = {
       options: [
         '仅范围基准',
         '仅进度基准和成本基准',
-        '所有项目管理计划组件',
+        '所有已批准的项目管理子计划',
         '无需任何项目管理计划组件'
       ],
       answer: 2,
-      explanation: '在“规划风险管理”中，项目管理计划的【所有组件】均为输入，以确保风险管理策略与整个项目管理体系协调一致。'
+      explanation: '在“规划风险管理”中，应考虑【所有已批准的项目管理子计划】，以确保风险管理策略与整个项目管理体系协调一致。'
     },
     {
       id: 'ch15-s3-q3',

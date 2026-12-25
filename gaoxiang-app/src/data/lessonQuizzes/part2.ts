@@ -258,7 +258,7 @@ export const EXTRA_LESSON_QUIZZES_PART_2: Record<string, LessonMiniQuiz[]> = {
         '信息管理（如PMIS、图书馆服务、编纂经验教训登记册）',
         '师带徒与工作跟随',
         '讲故事与非正式人际交往',
-        '政治意识与引导技巧'
+        '大局观与引导技巧'
       ],
       answer: 0,
       explanation: '“信息管理”用于收集、编纂、存储显性知识；“知识管理”及人际互动方式（师带徒、工作跟随、讲故事、实践社区等）用于促进隐性知识共享。故选A。'

@@ -67,7 +67,7 @@ export const QUESTIONS_CORE_HIGH_FREQ: QuizQuestion[] = [
     difficulty: '基础',
     source: '历年高频真题同源',
     examSession: '高频同源',
-    stem: '关于大数据 5V 特征的描述中，下列表述不正确的是（ ）。',
+    stem: '关于大数据 4V 特征的描述中，下列表述不正确的是（ ）。',
     options: [
       'Volume 表示数据体量巨大',
       'Velocity 表示数据生成和处理速度快',
