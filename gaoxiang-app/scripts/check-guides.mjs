@@ -68,6 +68,11 @@ for (const [chapter, sections] of Object.entries(CHAPTER_LESSONS)) {
         assert.match(risk.rows.find(([label]) => label === '总体审计风险')[1], /单个控制目标.*总和/);
         assert.doesNotMatch(risk.text, /固有风险×/);
       }
+      if (key === '21.2.2') {
+        const method = points.find(p => p.title === '计算步骤').text;
+        assert.match(method, /位势之和减去该格运价.*正检验数.*最大的一个/);
+        assert.match(method, /重新计算检验数.*均不大于零/);
+      }
       if (key === '20.5.2') {
         assert.match(body, /立项评估.*组织.*质量/);
         assert.match(body, /阶段边界管控/);
