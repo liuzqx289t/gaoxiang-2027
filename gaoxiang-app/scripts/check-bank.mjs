@@ -1,13 +1,18 @@
 import assert from 'node:assert/strict';
-import {statSync} from 'node:fs';
+import {statSync,readdirSync} from 'node:fs';
 import {build} from 'esbuild';
 const bundle=await build({entryPoints:['src/data/questions.ts'],platform:'node',format:'esm',bundle:true,write:false});
 const {QUIZ_QUESTIONS:qs}=await import('data:text/javascript;base64,'+Buffer.from(bundle.outputFiles[0].contents).toString('base64'));
-assert.equal(new Set(qs.map(q=>q.id)).size,2806);
-assert.equal(new Set(qs.map(q=>q.image)).size,2805);
+assert.equal(new Set(qs.map(q=>q.id)).size,2795);
+assert.equal(new Set(qs.map(q=>q.image)).size,2794);
+assert.equal(qs.length,2795);
+const images=new Set(qs.map(q=>q.image));
+for(const id of ['w8', 'w1173', 'w1330', 'w1190', 'w1427', 'w1968', 'w2690','w540','w988','w1169','w2435']) assert(!images.has(id),id);
+assert.deepEqual(new Set(readdirSync('public/practice').filter(x=>x.endsWith('.webp'))),
+ new Set([...images].flatMap(x=>[x+'.webp',x+'a.webp'])));
 for(const q of qs){
  assert(q.options[q.answer] && q.chapterId!==21 && q.chapterId<=25);
  assert(!q.source||q.source.endsWith('真题'));
  for(const suffix of ['','a'])assert(statSync('public/practice/'+q.image+suffix+'.webp').size>100);
 }
-console.log('Checked',qs.length,'responses and 2805 question/solution pairs');
+console.log('Checked',qs.length,'responses and 2794 question/solution pairs');

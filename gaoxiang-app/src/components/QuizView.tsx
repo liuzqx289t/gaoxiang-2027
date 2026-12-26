@@ -1,4 +1,3 @@
-import {scored} from '../data/reviewedAnswers';
 import {QuestionImage} from "./LessonPractice";
 import React, { useState, useEffect, useMemo } from 'react';
 import {
@@ -123,7 +122,7 @@ export const QuizView: React.FC<QuizViewProps> = ({
     const ordered = [...wrong, ...unattemptedRecentReal, ...unattemptedHigh, ...unattemptedOther, ...rest];
     const seen = new Set<string>();
     return ordered.filter((q) => {
-      if (!scored(q)||seen.has(q.id)) return false;
+      if (seen.has(q.id)) return false;
       seen.add(q.id);
       return true;
     }).slice(0, 25);
@@ -205,7 +204,7 @@ export const QuizView: React.FC<QuizViewProps> = ({
 
   const startRandom20 = () => {
     setMode('random');
-    setActiveList(shuffle(QUIZ_QUESTIONS.filter(scored)).slice(0, 20));
+    setActiveList(shuffle(QUIZ_QUESTIONS).slice(0, 20));
     setIndex(0);
     setPracticeChoice(null);
   };
@@ -222,7 +221,7 @@ export const QuizView: React.FC<QuizViewProps> = ({
       5
     );
     const others = pickPrioritized(
-      QUIZ_QUESTIONS.filter((q) => scored(q)&&q.category !== '专业英语'),
+      QUIZ_QUESTIONS.filter((q) => q.category !== '专业英语'),
       70
     );
     const examPaper = [...others, ...english];
@@ -271,7 +270,6 @@ export const QuizView: React.FC<QuizViewProps> = ({
     if (practiceChoice !== null) return;
     const isCorrect = optIdx === currentQ.answer;
     setPracticeChoice(optIdx);
-    if(!scored(currentQ))return;
     onRecordAnswer(currentQ.id, optIdx, isCorrect);
     // Speed efficiency: auto-advance smoothly on correct answer so 100% attention stays on mistakes!
     if (isCorrect && autoAdvance && index < activeList.length - 1) {
@@ -707,14 +705,13 @@ export const QuizView: React.FC<QuizViewProps> = ({
               </div>
             </div>
 
-            {!scored(currentQ)&&<p className="text-amber-600">辨析题 · 不计分</p>}
             <div className="text-base sm:text-lg font-semibold leading-relaxed"><QuestionImage key={currentQ.id} q={currentQ}/></div>
 
             {/* Options */}
             <div className="grid grid-cols-4 gap-2">
               {currentQ.options.map((_, idx) => {
                 const chosen = mode === 'mock' ? mockAnswers[currentQ.id] : practiceChoice;
-                const showResult = mode === 'mock' ? mockSubmitted : scored(currentQ)&&practiceChoice !== null;
+                const showResult = mode === 'mock' ? mockSubmitted : practiceChoice !== null;
                 const isSelected = chosen === idx;
                 const isRight = idx === currentQ.answer;
 
@@ -766,7 +763,7 @@ export const QuizView: React.FC<QuizViewProps> = ({
               <div className={`rounded-xl p-4 border space-y-2 ${dk ? 'bg-slate-900 border-slate-700' : 'bg-indigo-50/60 border-indigo-200'}`}>
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="font-bold text-sm text-indigo-700 dark:text-indigo-300">
-                    {scored(currentQ)?'正确答案':'原题参考答案'} {OPTION_LETTERS[currentQ.answer]} · 解析
+                    正确答案 {OPTION_LETTERS[currentQ.answer]} · 解析
                   </div>
                   {onNavigate && currentQ.chapterId!==25 && (
                     <button
