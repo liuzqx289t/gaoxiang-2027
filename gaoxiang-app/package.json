@@ -9,8 +9,9 @@
     "preview": "vite preview --host",
     "start": "node server.mjs",
     "gen-audio": "node scripts/pregenerate-audio.mjs",
-    "check": "node scripts/check-guide01.mjs && node scripts/check-guides.mjs && node scripts/check-bank.mjs",
-    "prebuild": "npm run check"
+    "check": "node scripts/check-guide01.mjs && node scripts/check-guides.mjs && node scripts/check-bank.mjs && node scripts/check-training.mjs",
+    "predev": "node scripts/course.mjs",
+    "prebuild": "npm run check && node scripts/course.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.469.0",

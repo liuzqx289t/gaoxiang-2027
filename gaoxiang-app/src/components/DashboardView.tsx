@@ -20,7 +20,7 @@ import {
 } from 'lucide-react';
 import { STUDY_PLAN_WEEKS, STUDY_PHASES } from '../data/studyPlan';
 import { CHAPTER_GUIDES } from '../data/chapters';
-import { CHAPTER_LESSONS, TOTAL_LESSON_COUNT } from '../data/lessons';
+import { CHAPTER_LESSONS, TOTAL_LESSON_COUNT } from '../catalog';
 import { QUIZ_QUESTIONS } from '../data/questions';
 import { FLASHCARDS } from '../data/flashcards';
 import type { AppTab, StudyProgressState } from '../types';

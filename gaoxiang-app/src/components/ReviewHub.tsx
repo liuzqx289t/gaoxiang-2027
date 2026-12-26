@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ChevronRight, Search, X } from 'lucide-react';
-import { CHAPTER_LESSONS } from '../data/lessons';
+import { CHAPTER_LESSONS } from '../catalog';
 import { MANAGEMENT_PROCESSES, PROCESS_MNEMONICS } from '../data/processesAndDomains';
 import { distinctions, levels, fiveSteps, terms, timing, topics, processEnglish } from '../data/reviewTopics';
 import { reviewTools } from '../data/reviewTools';

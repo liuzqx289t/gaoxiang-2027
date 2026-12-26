@@ -1,3 +1,4 @@
+import {loadCourse} from '../course';
 import { GuidePoints } from './GuidePoints';
 import { ReviewHub } from './ReviewHub';
 import { ChapterFocus, PointPriority } from './ChapterFocus';
@@ -21,7 +22,7 @@ import {
   Star,
 } from 'lucide-react';
 import { CHAPTER_GUIDES } from '../data/chapters';
-import { CHAPTER_LESSONS, TOTAL_LESSON_COUNT } from '../data/lessons';
+import { CHAPTER_LESSONS, TOTAL_LESSON_COUNT } from '../catalog';
 import { SECTION_IMPORTANCE, SECTION_STAR_LEGEND, renderStars } from '../data/sectionImportance';
 import { QUIZ_QUESTIONS } from '../data/questions';
 import { ChapterDiagram } from './ChapterDiagram';
@@ -52,7 +53,7 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
   onToggleLesson,
   onNavigate,
 }) => {
-  const [selectedId, setSelectedId] = useState<number>(1);
+  const [selectedId, setSelectedId] = useState<number>(()=>Number(initialFilter?.split(":")[0])||1);
   const [sectionIdx, setSectionIdx] = useState<number>(0);
   const [expandedChapters, setExpandedChapters] = useState<number[]>([1]);
   // Clean on-demand toggles
@@ -95,18 +96,29 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
   });
 
   const activeChapter = CHAPTER_GUIDES.find((c) => c.id === selectedId) || CHAPTER_GUIDES[0];
-  const chapterLessons = CHAPTER_LESSONS[activeChapter.id] || [];
+  const [loaded,setLoaded]=useState<{id:number,items:typeof CHAPTER_LESSONS[number]}>();
+  const [failed,setFailed]=useState(false);
+  const [retry,setRetry]=useState(0);
+  useEffect(()=>{
+    let live=true;
+    setFailed(false);
+    const id=activeChapter.id;
+    loadCourse(id).then(items=>{if(live)setLoaded({id,items})},()=>{if(live)setFailed(true)});
+    return ()=>{live=false};
+  },[activeChapter.id,retry]);
+  const ready=loaded?.id===activeChapter.id;
+  const chapterLessons=ready?loaded.items:CHAPTER_LESSONS[activeChapter.id];
   const safeSectionIdx = Math.min(sectionIdx, Math.max(0, chapterLessons.length - 1));
   const activeLesson = chapterLessons[safeSectionIdx];
   useEffect(()=>{
-    if(activeLesson) localStorage.setItem('gx-path',JSON.stringify(activeChapter.id+':'+safeSectionIdx));
+    if(ready && activeLesson) localStorage.setItem('gx-path',JSON.stringify(activeChapter.id+':'+safeSectionIdx));
   },[activeLesson,activeChapter.id,safeSectionIdx]);
   useEffect(()=>{
     const id=initialFilter?.split('#')[1];
-    if(!id || initialFilter?.split('#')[0]!==activeChapter.id+':'+safeSectionIdx)return;
+    if(!ready || !id || initialFilter?.split('#')[0]!==activeChapter.id+':'+safeSectionIdx)return;
     const frame=requestAnimationFrame(()=>document.getElementById(id)?.scrollIntoView());
     return ()=>cancelAnimationFrame(frame);
-  },[initialFilter,activeChapter.id,safeSectionIdx]);
+  },[ready,initialFilter,activeChapter.id,safeSectionIdx]);
   const activeImportance = activeLesson ? SECTION_IMPORTANCE[activeLesson.id] : undefined;
 
   const isChapterDone = progress.completedChapterIds.includes(activeChapter.id);
@@ -155,6 +167,7 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
 
   const ref = activeChapter.id + '.' + activeLesson.sectionNo;
   const [saved, setSaved] = useState<string[]>(() => JSON.parse(localStorage.getItem('gx-bookmarks') || '[]'));
+  if(!ready)return <div className="p-6">{failed?<><button onClick={()=>setRetry(n=>n+1)}>本章未加载，联网后重试</button> · <button onClick={()=>setSelectedId(1)}>返回第一章</button></>:'正在加载第 '+activeChapter.id+' 章…'}</div>;
   function bookmark() {
     const next = saved.includes(activeLesson.id)
       ? saved.filter((id) => id !== activeLesson.id)

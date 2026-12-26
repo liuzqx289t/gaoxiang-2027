@@ -1,3 +1,4 @@
+import {read} from "../study";
 import { formulaTerms } from '../data/formulaTerms';
 import { Fragment } from 'react';
 import type { GuidePoint } from '../types';
@@ -5,6 +6,7 @@ import { BookFigures } from './BookFigures';
 import { renderStars } from '../data/sectionImportance';
 
 export function GuidePoints({ points, location }: { points: GuidePoint[]; location?: string }) {
+
   let groupStart = 0;
   return (
     <div className="space-y-5 text-[15px] leading-7">
@@ -22,6 +24,7 @@ export function GuidePoints({ points, location }: { points: GuidePoint[]; locati
                   {i - groupStart + 1}.
                 </span>
                 {p.title}
+                {id && <select aria-label={p.title+" 自评"} className="ml-2 text-xs font-normal bg-transparent text-slate-500" key={id} defaultValue={read<Record<string,string>>("gx-mastery",{})[id]||""} onChange={e=>{const next=read<Record<string,string>>("gx-mastery",{});if(e.target.value)next[id]=e.target.value;else delete next[id];try{localStorage.setItem("gx-mastery",JSON.stringify(next))}catch{alert("未能保存考点评价")}}}><option value="">自评</option><option value="review">待复习</option><option value="known">已掌握</option></select>}
                 {p.stars && <span className="ml-2 text-xs text-amber-700 dark:text-amber-300">{renderStars(p.stars)}</span>}
               </p>
               {p.text.split(/\n+/).map((line, n) => (

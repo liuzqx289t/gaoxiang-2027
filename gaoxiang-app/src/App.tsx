@@ -1,3 +1,4 @@
+import {useSync} from "./components/Sync";
 import React, { useState, useEffect } from 'react';
 import {
   CalendarCheck,
@@ -50,6 +51,7 @@ export default function App() {
     exportBackup,
     importBackup
   } = useStudyProgress();
+  useSync(importBackup);
 
   // Primary top navigation + focused sub-tab inside each bucket
   const [section, setSection] = useState<PrimarySection>('today');

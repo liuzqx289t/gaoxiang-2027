@@ -273,7 +273,7 @@ export function useStudyProgress() {
       if(!window.confirm('将覆盖本机学习记录。恢复前会保留一份本机快照，是否继续？'))return false;
       const before=snapshot(progress);
       localStorage.setItem(STORAGE_KEY+'_previous',JSON.stringify(before));
-      const apply=(data:typeof before.extras)=>keys.forEach(k=>data[k]===null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(data[k])));
+      const apply=(data:typeof before.extras)=>keys.forEach(k=>data[k]==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(data[k])));
       try{
         if(version===2)apply(extras);
         localStorage.setItem(STORAGE_KEY,JSON.stringify(rest));

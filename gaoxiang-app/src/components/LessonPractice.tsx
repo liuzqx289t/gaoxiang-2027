@@ -1,3 +1,4 @@
+import {OptionNotes} from "./OptionNotes";
 import { comparisonsFor } from '../data/comparisons';
 import { useState } from 'react';
 import type { ChapterLessonSection, LessonMiniQuiz } from '../types';
@@ -165,6 +166,7 @@ export function LessonPractice({
             {q.answer !== undefined && ' · 正确答案 ' + 'ABCD'[q.answer]}
           </strong>
           <p className="whitespace-pre-line">{q.explanation}</p>
+          <OptionNotes stem={q.question} options={q.options} answer={q.answer}/>
           <p className="text-xs opacity-75">
             {q.source?.includes('自评')?'课程自测':'随堂练习'} {q.knowledgePoint && ' · ' + q.knowledgePoint}
           </p>

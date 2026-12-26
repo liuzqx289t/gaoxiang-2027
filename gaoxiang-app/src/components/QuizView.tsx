@@ -1,3 +1,4 @@
+import {OptionNotes} from "./OptionNotes";
 import React, { useState, useEffect, useMemo } from 'react';
 import {
   CheckCircle2,
@@ -797,6 +798,7 @@ export const QuizView: React.FC<QuizViewProps> = ({
                   )}
                 </div>
                 <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-200">{currentQ.explanation}</p>
+                <OptionNotes stem={currentQ.stem} options={currentQ.options} answer={currentQ.answer}/>
                 {related&&<button className="text-sm font-semibold text-indigo-600 dark:text-indigo-300" onClick={()=>onNavigate?.('chapters',related.path+'#'+related.id)}>相关考点 · {related.title} →</button>}
                 {progress.answeredQuestions[currentQ.id]?.due && <p className="text-xs mt-2">下次复习 {new Date(progress.answeredQuestions[currentQ.id].due!).toLocaleDateString('zh-CN')}</p>}
                 {currentQ.memoryHook && (

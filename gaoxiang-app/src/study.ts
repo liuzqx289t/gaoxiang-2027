@@ -1,7 +1,7 @@
 import {useEffect,useState} from 'react';
 import type {StudyProgressState} from './types';
 import {QUIZ_QUESTIONS} from './data/questions';
-import {CHAPTER_LESSONS} from './data/lessons';
+import {CHAPTER_LESSONS} from './catalog';
 import {CALCULATION_DRILLS,CASE_DRILLS} from './data/calculationsAndCases';
 
 export const lessons=Object.entries(CHAPTER_LESSONS).flatMap(([chapter,items])=>items.map((lesson,index)=>({
@@ -13,9 +13,9 @@ export const points=lessons.flatMap(({lesson:l,chapter,path})=>l.paragraphs.flat
     body:[l.title,p.heading,v.text,v.formula,v.memory,v.note,...(v.rows??[]).flat()].join(' ')
   }))
 ));
-export const searchIndex=[
-  ...points.map(v=>({title:v.id.split('-')[0]+' · '+v.title,body:v.body,tab:'chapters' as const,path:v.path+'#'+v.id})),
-  ...lessons.map(x=>({title:x.chapter+'.'+x.lesson.sectionNo+' · '+x.lesson.title,body:x.lesson.introduction?.map(v=>v.text).join(' ')||'',tab:'chapters' as const,path:x.path})),
+export const searchIndex=(bodies:Record<string,string>)=>[
+  ...points.map(v=>({title:v.id.split('-')[0]+' · '+v.title,body:bodies[v.id]||"",tab:'chapters' as const,path:v.path+'#'+v.id})),
+  ...lessons.map(x=>({title:x.chapter+'.'+x.lesson.sectionNo+' · '+x.lesson.title,body:bodies[x.lesson.id]||"",tab:'chapters' as const,path:x.path})),
   ...QUIZ_QUESTIONS.map(q=>({title:'练习 · '+q.stem,body:q.explanation,tab:'quiz' as const,path:'item:'+q.id})),
   ...CASE_DRILLS.map(c=>({title:'案例 · '+c.title,body:'',tab:'cases' as const,path:c.id})),
   ...CALCULATION_DRILLS.map(c=>({title:'计算 · '+c.title,body:c.type,tab:'calc' as const,path:c.id}))
@@ -26,7 +26,7 @@ export function due(p:StudyProgressState){
     return a?.due ? a.due<=Date.now() : p.wrongQuestionIds.includes(q.id);
   }).sort((a,b)=>(p.answeredQuestions[a.id]?.due||0)-(p.answeredQuestions[b.id]?.due||0));
 }
-export const keys=['gx-bookmarks','gx-path','gx-project','gx-cases','gx-checks'] as const;
+export const keys=['gx-bookmarks','gx-path','gx-project','gx-cases','gx-checks','gx-mastery'] as const;
 export function read<T>(key:string,fallback:T):T{
   try{return JSON.parse(localStorage.getItem(key)??'null')??fallback}catch{return fallback}
 }
@@ -52,6 +52,7 @@ export function validate(p:StudyProgressState){
   Array.isArray(p.mockRecords)&&p.mockRecords.every(v=>obj(v)&&str(v.date)&&[v.score,v.total,v.durationSec].every(num));
 }
 export function validExtra(k:string,v:any){
+  if(k==='gx-mastery')return v==null||all(v,x=>['review','known'].includes(x));
   if(v===null)return true;
   if(k==='gx-bookmarks')return Array.isArray(v)&&v.every(str);
   if(k==='gx-path')return lessons.some(l=>l.path===v);

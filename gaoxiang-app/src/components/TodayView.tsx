@@ -16,7 +16,7 @@ import {
 } from 'lucide-react';
 import { STUDY_PLAN_WEEKS } from '../data/studyPlan';
 import { CHAPTER_GUIDES } from '../data/chapters';
-import { TOTAL_LESSON_COUNT } from '../data/lessons';
+import { TOTAL_LESSON_COUNT } from '../catalog';
 import { QUIZ_QUESTIONS } from '../data/questions';
 import { FLASHCARDS } from '../data/flashcards';
 import { CASE_DRILLS } from '../data/calculationsAndCases';
