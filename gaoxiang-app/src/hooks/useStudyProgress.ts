@@ -1,12 +1,14 @@
+import {scored} from '../data/reviewedAnswers';
 import { useState, useEffect, useCallback } from 'react';
 import type { StudyProgressState, MockExamRecord } from '../types';
 
 import {snapshot,validate,keys,validExtra} from '../study';
 import {QUIZ_QUESTIONS} from '../data/questions';
 const live=new Set(QUIZ_QUESTIONS.map(q=>q.id));
+const gradable=new Set(QUIZ_QUESTIONS.filter(scored).map(q=>q.id));
 function currentBank(p:StudyProgressState):StudyProgressState{
-  return {...p,answeredQuestions:Object.fromEntries(Object.entries(p.answeredQuestions).filter(([id])=>live.has(id))),
-    wrongQuestionIds:p.wrongQuestionIds.filter(id=>live.has(id)),favoriteQuestionIds:p.favoriteQuestionIds.filter(id=>live.has(id)),
+  return {...p,answeredQuestions:Object.fromEntries(Object.entries(p.answeredQuestions).filter(([id])=>gradable.has(id))),
+    wrongQuestionIds:p.wrongQuestionIds.filter(id=>gradable.has(id)),favoriteQuestionIds:p.favoriteQuestionIds.filter(id=>live.has(id)),
     completedCaseIds:[],completedCalcIds:[]};
 }
 const STORAGE_KEY = 'gaoxiang_2027_progress_v1';
