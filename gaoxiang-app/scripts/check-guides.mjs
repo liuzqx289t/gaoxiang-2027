@@ -55,6 +55,13 @@ for (const [chapter, sections] of Object.entries(CHAPTER_LESSONS)) {
         assert.deepEqual(steps?.map(row => row[0]),
           ['识别问题', '定义问题', '调查', '分析', '解决', '检查解决方案'], key);
       }
+      if (key === '19.2.3') {
+        assert.match(body, /变更顾问委员会/, key);
+        assert.match(body, /紧急变更.*授权/, key);
+      }
+      if (key === '15.2.2') {
+        assert.match(body, /预测型项目可按阶段.*每次迭代/, key);
+      }
       if (key === '19.3.1') {
         const levels = points.find(p => p.title === '文档质量的四个等级')?.rows;
         assert.equal(levels?.length, 4, key);
