@@ -2,7 +2,7 @@ import {useEffect,useState} from 'react';
 import type {StudyProgressState} from './types';
 import {QUIZ_QUESTIONS} from './data/questions';
 import {CHAPTER_LESSONS} from './catalog';
-import {CALCULATION_DRILLS,CASE_DRILLS} from './data/calculationsAndCases';
+
 
 export const lessons=Object.entries(CHAPTER_LESSONS).flatMap(([chapter,items])=>items.map((lesson,index)=>({
   chapter,lesson,path:chapter+':'+index
@@ -17,8 +17,6 @@ export const searchIndex=(bodies:Record<string,string>)=>[
   ...points.map(v=>({title:v.id.split('-')[0]+' · '+v.title,body:bodies[v.id]||"",tab:'chapters' as const,path:v.path+'#'+v.id})),
   ...lessons.map(x=>({title:x.chapter+'.'+x.lesson.sectionNo+' · '+x.lesson.title,body:bodies[x.lesson.id]||"",tab:'chapters' as const,path:x.path})),
   ...QUIZ_QUESTIONS.map(q=>({title:'练习 · '+q.stem,body:q.explanation,tab:'quiz' as const,path:'item:'+q.id})),
-  ...CASE_DRILLS.map(c=>({title:'案例 · '+c.title,body:'',tab:'cases' as const,path:c.id})),
-  ...CALCULATION_DRILLS.map(c=>({title:'计算 · '+c.title,body:c.type,tab:'calc' as const,path:c.id}))
 ];
 export function due(p:StudyProgressState){
   return QUIZ_QUESTIONS.filter(q=>{

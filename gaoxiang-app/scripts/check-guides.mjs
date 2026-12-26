@@ -21,27 +21,7 @@ for (const [chapter, sections] of Object.entries(CHAPTER_LESSONS)) {
   for (const lesson of sections) {
     lessons++;
     const ref = chapter + '.' + lesson.sectionNo;
-    assert.ok(lesson.miniQuizzes.length, ref);
-    for (const quiz of lesson.miniQuizzes) {
-      if (quiz.id === 'ch3-s2-q3') {
-        assert.match(quiz.options[quiz.answer], /实施阶段.*符合性测试和实质性测试/);
-        assert.doesNotMatch(quiz.explanation, /三项相乘/);
-      }
-      if (quiz.id === 'ch20-s5-q1') {
-        assert.equal(quiz.options[quiz.answer], '例外管理');
-        assert.match(quiz.explanation, /立项评估.*阶段边界管控/);
-      }
-      if (quiz.id === 'ch23-s1-q1') {
-        assert.equal(quiz.options[quiz.answer], '工作描述；工作规范');
-        assert.match(quiz.explanation, /工作说明书包括工作描述和工作规范/);
-      }
-      assert.equal(quiz.options.length, 4, quiz.id);
-      assert.equal(new Set(quiz.options.map(option => option.trim())).size, 4, quiz.id);
-      assert.ok(Number.isInteger(quiz.answer) && quiz.options[quiz.answer], quiz.id);
-      for (const [, choice] of quiz.explanation.matchAll(/(?:^|[。！；，(（])(?:故|应)?选([ABCD])(?=[。！；，)）]|$)/gu)) {
-        assert.equal(choice, 'ABCD'[quiz.answer], quiz.id);
-      }
-    }
+    assert.equal(lesson.miniQuizzes.length,0);
     if (lesson.learningGoal.includes('【定义】')) {
       processes++;
       assert.deepEqual(lesson.paragraphs.map(p => p.heading.split(' ').at(-1)), ['输入', '工具与技术', '输出'], ref);

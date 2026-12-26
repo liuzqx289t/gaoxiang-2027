@@ -181,7 +181,10 @@ export interface QuizQuestion {
     | '专业英语';
   difficulty: '基础' | '进阶' | '高频真题';
   source: string; // e.g. '2026年5月真题回忆' | '2025年5月真题回忆' | '2024年5月真题回忆' | '2023年11月真题回忆' | '2023年5月真题' | '2022年11月真题' | '2021年11月真题' | '2021年5月真题' | '历年高频真题同源'
-  examSession?: '2026上' | '2025上' | '2024上' | '2023下' | '2023上' | '2021-2022' | '高频同源';
+  examSession?: string;
+  image: string;
+  section: number;
+  blank?: number;
   stem: string;
   options: [string, string, string, string];
   answer: 0 | 1 | 2 | 3;

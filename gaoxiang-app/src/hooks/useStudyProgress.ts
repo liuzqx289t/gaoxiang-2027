@@ -2,6 +2,13 @@ import { useState, useEffect, useCallback } from 'react';
 import type { StudyProgressState, MockExamRecord } from '../types';
 
 import {snapshot,validate,keys,validExtra} from '../study';
+import {QUIZ_QUESTIONS} from '../data/questions';
+const live=new Set(QUIZ_QUESTIONS.map(q=>q.id));
+function currentBank(p:StudyProgressState):StudyProgressState{
+  return {...p,answeredQuestions:Object.fromEntries(Object.entries(p.answeredQuestions).filter(([id])=>live.has(id))),
+    wrongQuestionIds:p.wrongQuestionIds.filter(id=>live.has(id)),favoriteQuestionIds:p.favoriteQuestionIds.filter(id=>live.has(id)),
+    completedCaseIds:[],completedCalcIds:[]};
+}
 const STORAGE_KEY = 'gaoxiang_2027_progress_v1';
 
 const getTodayStr = () => {
@@ -38,7 +45,7 @@ export function useStudyProgress() {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return DEFAULT_PROGRESS;
       const parsed = JSON.parse(raw);
-      return { ...DEFAULT_PROGRESS, ...parsed };
+      return currentBank({ ...DEFAULT_PROGRESS, ...parsed });
     } catch {
       return DEFAULT_PROGRESS;
     }
@@ -278,7 +285,7 @@ export function useStudyProgress() {
         if(version===2)apply(extras);
         localStorage.setItem(STORAGE_KEY,JSON.stringify(rest));
       }catch{apply(before.extras);return false}
-      setProgress(rest);
+      setProgress(currentBank(rest));
       return true;
     } catch {
       return false;

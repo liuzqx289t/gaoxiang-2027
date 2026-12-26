@@ -19,7 +19,7 @@ import { CHAPTER_GUIDES } from '../data/chapters';
 import { TOTAL_LESSON_COUNT } from '../catalog';
 import { QUIZ_QUESTIONS } from '../data/questions';
 import { FLASHCARDS } from '../data/flashcards';
-import { CASE_DRILLS } from '../data/calculationsAndCases';
+
 import type { AppTab, StudyProgressState } from '../types';
 
 interface TodayViewProps {
@@ -157,7 +157,6 @@ export const TodayView: React.FC<TodayViewProps> = ({
             <span className="text-slate-400 text-xs">学习记录 · 本机</span>
             <div className="text-xs font-semibold mt-1 flex flex-wrap gap-3">
               <span>答题正确率 {totalAnswered?Math.round(accuracy*100)+'%':'—'}</span>
-              <span>案例 {progress.completedCaseIds.length}/{CASE_DRILLS.length}</span>
               <span>草稿 {Object.keys(progress.essayDrafts).length} 篇</span>
             </div>
           </div>

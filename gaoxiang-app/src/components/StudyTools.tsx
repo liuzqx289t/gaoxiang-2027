@@ -21,7 +21,7 @@ export function Start({progress:p,navigate}:Props){
  const last=lessons.find(x=>x.path===read('gx-path',''));
  const next=last??lessons.find(x=>!p.completedLessonIds.includes(x.lesson.id))??lessons[0];
  return <section className={box+" max-w-3xl mx-auto"}>
- <input type="search" className={field} aria-label="全局搜索" placeholder="搜索课程正文、练习题、案例与计算专题" value={text} onChange={e=>set(e.target.value)}/>
+ <input type="search" className={field} aria-label="全局搜索" placeholder="搜索课程正文和配套练习" value={text} onChange={e=>set(e.target.value)}/>
  {term?<div className="max-h-80 overflow-auto">
  <p className="text-xs my-2">{index?hits.length+" 条结果":failed?"联网后重新输入":"加载中"} · 点击进入所在节或题目</p>
  {hits.map(x=><button className="block text-left w-full truncate py-2 hover:text-indigo-500" key={x.tab+x.path+x.title} onClick={()=>navigate(x.tab,x.path)}>{x.title}</button>)}

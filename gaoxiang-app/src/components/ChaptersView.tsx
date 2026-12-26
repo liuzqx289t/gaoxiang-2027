@@ -5,7 +5,7 @@ import { ChapterFocus, PointPriority } from './ChapterFocus';
 import { BookFigures } from './BookFigures';
 import { ConceptTable } from './ConceptTable';
 import { MANAGEMENT_PROCESSES, PERFORMANCE_DOMAINS } from '../data/processesAndDomains';
-import { LessonPractice, exercisesFor } from './LessonPractice';
+import { LessonPractice } from './LessonPractice';
 import { exercises } from '../data/pages';
 import React, { useState, useEffect } from 'react';
 import {
@@ -29,6 +29,7 @@ import { ChapterDiagram } from './ChapterDiagram';
 import type { AppTab, StudyProgressState } from '../types';
 
 interface ChaptersViewProps {
+  onRecordAnswer:(id:string,selected:number,correct:boolean)=>void;
   progress: StudyProgressState;
   initialFilter?: string;
   onToggleChapter: (chapterId: number) => void;
@@ -50,7 +51,7 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
   progress,
   initialFilter,
   onToggleChapter,
-  onToggleLesson,
+  onRecordAnswer, onToggleLesson,
   onNavigate,
 }) => {
   const [selectedId, setSelectedId] = useState<number>(()=>Number(initialFilter?.split(":")[0])||1);
@@ -178,12 +179,10 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
   const renderRichText = (line: string, id: string) =>
     line.split(/【([^】]+)】/g).map((v, i) => (i % 2 ? <strong key={id + i}>{v}</strong> : v));
   const review = () => document.getElementById('lesson-body')?.scrollIntoView({ behavior: 'smooth' });
-  const test = QUIZ_QUESTIONS.filter((q) => q.chapterId === activeChapter.id)
-    .slice(0, 12)
-    .map((q) => ({ ...q, question: q.stem }));
+  const test = QUIZ_QUESTIONS.filter(q=>q.chapterId===activeChapter.id);
   const process = MANAGEMENT_PROCESSES.find((p) => p.name === activeLesson.title.replace(/ /g, ''));
   const domain = PERFORMANCE_DOMAINS.find((p) => p.name === activeLesson.title);
-  const sectionItems = exercisesFor(activeLesson);
+  const sectionItems = test.filter(q=>q.section===activeLesson.sectionNo);
   function openSummary(id: number) {
     const lessons = CHAPTER_LESSONS[id];
     selectChapterAndSection(id, lessons.length - 1);
@@ -528,7 +527,7 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
                 );
               })}
             </section>
-            <LessonPractice key={ref} items={sectionItems} review={review} />
+            <LessonPractice key={ref} items={sectionItems} record={onRecordAnswer} chapter={activeChapter.id} open={()=>onNavigate("quiz","chapter:"+activeChapter.id)}/>
 
             <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-100 dark:border-slate-800">
               <button
@@ -594,14 +593,9 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
               <p>{activeChapter.analogy}</p>
             </details>
             <ChapterDiagram chapterId={activeChapter.id} darkMode={dk} />
-            <BookFigures location={exercises[activeChapter.id]} />
-            <LessonPractice
-              title="本章综合测试"
-              items={test.length ? test : chapterLessons.flatMap((l) => l.miniQuizzes || [])}
-              review={review}
-            />
+            <LessonPractice key={activeChapter.id} items={test} record={onRecordAnswer} chapter={activeChapter.id} />
             <div className="flex justify-between gap-3 text-sm text-indigo-600 dark:text-indigo-300">
-              <button onClick={() => onNavigate('quiz', 'chapter:' + activeChapter.id)}>更多章节练习</button>
+              {!!test.length && <button onClick={() => onNavigate('quiz', 'chapter:' + activeChapter.id)}>进入章节刷题</button>}
               {activeChapter.id < 24 && (
                 <button onClick={() => selectChapterAndSection(activeChapter.id + 1, 0)}>进入下一章 →</button>
               )}

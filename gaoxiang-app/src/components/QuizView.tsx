@@ -1,4 +1,4 @@
-import {OptionNotes} from "./OptionNotes";
+import {QuestionImage} from "./LessonPractice";
 import React, { useState, useEffect, useMemo } from 'react';
 import {
   CheckCircle2,
@@ -37,21 +37,14 @@ const CATEGORIES = [
   '质量资源沟通干系人',
   '风险采购配置高级',
   '八大绩效域与12原则',
-  '计算与运筹学',
   '法律法规与标准',
   '专业英语'
 ] as const;
 
-import {due,points} from '../study';
+import {due} from '../study';
 const EXAM_SESSIONS = [
-  { id: 'all-real', label: '全部考期练习' },
-  { id: '2026上', label: '2026年5月回忆' },
-  { id: '2025上', label: '2025年5月回忆' },
-  { id: '2024上', label: '2024年5月回忆' },
-  { id: '2023下', label: '2023年11月回忆' },
-  { id: '2023上', label: '2023年5月练习' },
-  { id: '2021-2022', label: '2021-2022考期练习' },
-  { id: '高频同源', label: '专题模拟' }
+ {id:'all-real',label:'全部真题'},
+ ...Array.from(new Set(QUIZ_QUESTIONS.map(q=>q.examSession).filter((s):s is string=>!!s))).sort().reverse().map(id=>({id,label:id}))
 ] as const;
 
 const OPTION_LETTERS = ['A', 'B', 'C', 'D'];
@@ -112,12 +105,7 @@ export const QuizView: React.FC<QuizViewProps> = ({
 
   const buildSmartList = () => {
     // Priority: 1) Wrong questions  2) Unattempted 2023-2026 real exam questions  3) Other unattempted  4) Rest
-    const isRecentReal = (q: QuizQuestion) =>
-      q.examSession === '2026上' ||
-      q.examSession === '2025上' ||
-      q.examSession === '2024上' ||
-      q.examSession === '2023下' ||
-      q.examSession === '2023上';
+    const isRecentReal = (q: QuizQuestion) => /^202[3-6]/.test(q.source);
     const wrong = QUIZ_QUESTIONS.filter((q) => progress.wrongQuestionIds.includes(q.id));
     const unattemptedRecentReal = QUIZ_QUESTIONS.filter(
       (q) => !progress.answeredQuestions[q.id] && isRecentReal(q)
@@ -270,7 +258,6 @@ export const QuizView: React.FC<QuizViewProps> = ({
   };
 
   const currentQ = activeList[index];
-  const related=currentQ?points.filter(p=>Number(p.chapter)===currentQ.chapterId && p.title.length>=4 && (currentQ.stem+currentQ.explanation).includes(p.title)).sort((a,b)=>b.title.length-a.title.length)[0]:undefined;
   const dk = progress.darkMode;
 
   const handleSelectOption = (optIdx: number) => {
@@ -387,7 +374,7 @@ export const QuizView: React.FC<QuizViewProps> = ({
                 : 'bg-slate-100 text-slate-700'
             }`}
           >
-            按章节刷题 (24章)
+            按章节刷题
           </button>
           <button
             onClick={() => setMode('practice')}
@@ -515,7 +502,7 @@ export const QuizView: React.FC<QuizViewProps> = ({
             const cnt = QUIZ_QUESTIONS.filter((q) => q.chapterId === ch.id).length;
             return (
               <button
-                key={ch.id}
+                key={ch.id} disabled={!cnt}
                 onClick={() => setSelectedChapterId(ch.id)}
                 className={`px-2.5 py-1.5 rounded-xl text-xs font-medium border transition cursor-pointer ${
                   selectedChapterId === ch.id
@@ -525,7 +512,7 @@ export const QuizView: React.FC<QuizViewProps> = ({
                     : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'
                 }`}
               >
-                第{ch.id}章 ({cnt})
+                第{ch.id}章 ({cnt||"暂无"})
               </button>
             );
           })}
@@ -561,7 +548,7 @@ export const QuizView: React.FC<QuizViewProps> = ({
           </div>
           <h2 className="text-xl font-bold">2027 软考高项《综合知识》75题全真机考模拟</h2>
           <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-            模拟训练随机抽取 <strong>70道全板块高频中文题 + 5道专业英语题 = 75题（满分75分，45分及格）</strong>。
+            模拟训练随机抽取 <strong>70道中文题 + 5道专业英语题 = 75题（满分75分，45分及格）</strong>。
             本次训练设定 <strong>120分钟</strong> 倒计时，支持题目标记、答题卡跳转与交卷后分板块弱项诊断！
           </p>
           <button
@@ -664,17 +651,9 @@ export const QuizView: React.FC<QuizViewProps> = ({
                 <span className="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-700 text-xs font-medium">
                   {currentQ.category}
                 </span>
-                <span
-                  className={`px-2 py-0.5 rounded text-xs font-bold ${
-                    currentQ.examSession && currentQ.examSession !== '高频同源'
-                      ? 'bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300'
-                      : 'bg-sky-100 dark:bg-sky-950/60 text-sky-700 dark:text-sky-300'
-                  }`}
-                >
-                  {currentQ.examSession && currentQ.examSession !== '高频同源' ? currentQ.examSession+(/回忆/.test(currentQ.source||'')?' · 回忆题（待核）':' · 考期题（待核）'):'模拟练习'}
-                </span>
+                {currentQ.source && <span className="text-xs font-bold text-emerald-600">{currentQ.source}</span>}
                 <span className="px-2 py-0.5 rounded bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 text-xs font-medium">
-                  第{currentQ.chapterId}章
+                  {currentQ.chapterId===25?'英语':'第'+currentQ.chapterId+'章'}
                 </span>
               </div>
 
@@ -727,11 +706,11 @@ export const QuizView: React.FC<QuizViewProps> = ({
             </div>
 
             {/* Stem */}
-            <div className="text-base sm:text-lg font-semibold leading-relaxed">{currentQ.stem}</div>
+            <div className="text-base sm:text-lg font-semibold leading-relaxed"><QuestionImage key={currentQ.id} q={currentQ}/></div>
 
             {/* Options */}
-            <div className="space-y-2.5">
-              {currentQ.options.map((opt, idx) => {
+            <div className="grid grid-cols-4 gap-2">
+              {currentQ.options.map((_, idx) => {
                 const chosen = mode === 'mock' ? mockAnswers[currentQ.id] : practiceChoice;
                 const showResult = mode === 'mock' ? mockSubmitted : practiceChoice !== null;
                 const isSelected = chosen === idx;
@@ -755,7 +734,7 @@ export const QuizView: React.FC<QuizViewProps> = ({
                   <button
                     key={idx}
                     onClick={() => handleSelectOption(idx)}
-                    className={`w-full text-left p-3.5 rounded-xl border-2 transition flex items-start gap-3 cursor-pointer ${cls}`}
+                    className={`w-full justify-center p-2 rounded-xl border-2 transition flex items-center gap-1 cursor-pointer ${cls}`}
                   >
                     <span
                       className={`shrink-0 w-6 h-6 rounded-full text-xs font-bold flex items-center justify-center ${
@@ -772,7 +751,7 @@ export const QuizView: React.FC<QuizViewProps> = ({
                     >
                       {OPTION_LETTERS[idx]}
                     </span>
-                    <span className="text-sm leading-relaxed flex-1">{opt}</span>
+
                     {showResult && isRight && <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />}
                     {showResult && isSelected && !isRight && <XCircle className="w-5 h-5 text-rose-600 shrink-0" />}
                   </button>
@@ -785,11 +764,11 @@ export const QuizView: React.FC<QuizViewProps> = ({
               <div className={`rounded-xl p-4 border space-y-2 ${dk ? 'bg-slate-900 border-slate-700' : 'bg-indigo-50/60 border-indigo-200'}`}>
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="font-bold text-sm text-indigo-700 dark:text-indigo-300">
-                    正确答案：{OPTION_LETTERS[currentQ.answer]} · 零基础保姆级解析
+                    正确答案：{OPTION_LETTERS[currentQ.answer]} · 解析
                   </div>
-                  {onNavigate && (
+                  {onNavigate && currentQ.chapterId!==25 && (
                     <button
-                      onClick={() => onNavigate('chapters', related?related.path+'#'+related.id:String(currentQ.chapterId))}
+                      onClick={() => onNavigate('chapters', currentQ.chapterId+':'+Math.max(0,currentQ.section-1))}
                       className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold cursor-pointer"
                     >
                       <BookOpen className="w-3.5 h-3.5" />
@@ -797,9 +776,7 @@ export const QuizView: React.FC<QuizViewProps> = ({
                     </button>
                   )}
                 </div>
-                <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-200">{currentQ.explanation}</p>
-                <OptionNotes stem={currentQ.stem} options={currentQ.options} answer={currentQ.answer}/>
-                {related&&<button className="text-sm font-semibold text-indigo-600 dark:text-indigo-300" onClick={()=>onNavigate?.('chapters',related.path+'#'+related.id)}>相关考点 · {related.title} →</button>}
+                <QuestionImage q={currentQ} solution/>
                 {progress.answeredQuestions[currentQ.id]?.due && <p className="text-xs mt-2">下次复习 {new Date(progress.answeredQuestions[currentQ.id].due!).toLocaleDateString('zh-CN')}</p>}
                 {currentQ.memoryHook && (
                   <div className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-800 dark:text-amber-300 bg-amber-100/80 dark:bg-amber-950/60 px-3 py-1.5 rounded-lg">
@@ -882,7 +859,7 @@ export const QuizView: React.FC<QuizViewProps> = ({
         <div className={`rounded-2xl border p-12 text-center ${dk ? 'bg-slate-800 border-slate-700' : 'bg-white border-slate-200'}`}>
           <div className="text-3xl mb-2">✨</div>
           <div className="font-bold">
-            {mode === 'wrong' ? '错题本空空如也，继续保持！' : '收藏夹还是空的，遇到好题可以点右上角书签收藏。'}
+            {mode === 'chapter' ? '本章暂无配套习题' : mode==='fav'?'暂未收藏习题':mode==='wrong'?'暂无错题':'暂无可练习题目'}
           </div>
           <button
             onClick={() => setMode('practice')}

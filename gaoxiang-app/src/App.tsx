@@ -14,9 +14,7 @@ import { TodayView } from './components/TodayView';
 import { ChaptersView } from './components/ChaptersView';
 import { MemoryView } from './components/MemoryView';
 import { QuizView } from './components/QuizView';
-import { CalcLabView } from './components/CalcLabView';
-import { CasesView } from './components/CasesView';
-import { EssayView } from './components/EssayView';
+
 import { FLASHCARDS } from './data/flashcards';
 import type { AppTab } from './types';
 
@@ -27,7 +25,7 @@ const MAIN_NAV: { id: PrimarySection; label: string; icon: React.ComponentType<{
   { id: 'today', label: '首页', icon: CalendarCheck },
   { id: 'learn', label: '学习', icon: BookOpen },
   { id: 'practice', label: '刷题', icon: ListChecks },
-  { id: 'subjective', label: '实战', icon: FileEdit },
+  { id: 'subjective', label: '素材', icon: FileEdit },
   { id:'mine',label:'我的',icon:UserRound }
 ];
 
@@ -57,7 +55,6 @@ export default function App() {
   const [section, setSection] = useState<PrimarySection>('today');
   const [learnSub, setLearnSub] = useState<'chapters' | 'memory-core'>('chapters');
   const [practiceSub, setPracticeSub] = useState<'quiz' | 'flashcards'>('quiz');
-  const [subjectiveSub, setSubjectiveSub] = useState<'project' | 'calc' | 'cases' | 'essay'>('calc');
   const [deepFilter, setDeepFilter] = useState<string | undefined>(undefined);
 
   // Unified router that keeps all 161-day study plan deep links working seamlessly!
@@ -81,13 +78,13 @@ export default function App() {
       setPracticeSub('quiz');
     } else if (tab === 'calc') {
       setSection('subjective');
-      setSubjectiveSub('calc');
+
     } else if (tab === 'cases') {
       setSection('subjective');
-      setSubjectiveSub('cases');
+
     } else if (tab === 'essay') {
       setSection('subjective');
-      setSubjectiveSub('essay');
+
     }
     window.scrollTo(0,0);
   };
@@ -212,7 +209,7 @@ export default function App() {
             </div>
 
             {learnSub === 'chapters' ? (
-              <ChaptersView
+              <ChaptersView onRecordAnswer={recordAnswer}
                 progress={progress}
                 initialFilter={deepFilter}
                 onToggleChapter={toggleChapter}
@@ -277,54 +274,10 @@ export default function App() {
           </div>
         )}
 
-        {section === 'subjective' && (
-          <div className="space-y-5">
-            <div className="flex items-center justify-center">
-              <div className={`inline-flex flex-wrap justify-center p-1 rounded-xl border ${dk ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'}`}>
-                {[
-                  { id: 'calc', label: '计算训练' },
-                  { id: 'cases', label: '案例训练' },
-                  { id: 'essay', label: '论文写作' },{id:'project',label:'项目素材'}
-                ].map((t) => (
-                  <button
-                    key={t.id}
-                    onClick={() => setSubjectiveSub(t.id as typeof subjectiveSub)}
-                    className={`px-4 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
-                      subjectiveSub === t.id
-                        ? 'bg-indigo-600 text-white'
-                        : 'text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
-                    }`}
-                  >
-                    {t.label}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            {subjectiveSub === 'project' && <Project/>}
-            {subjectiveSub === 'calc' && (
-              <CalcLabView
-                progress={progress}
-                initialSubTab={deepFilter}
-                onToggleCalcDone={toggleCalcDone}
-              />
-            )}
-            {subjectiveSub === 'cases' && (
-              <CasesView
-                progress={progress}
-                initialFilter={deepFilter}
-                onToggleCaseDone={toggleCaseDone}
-              />
-            )}
-            {subjectiveSub === 'essay' && (
-              <EssayView
-                progress={progress}
-                initialSubTab={deepFilter}
-                onSaveDraft={saveEssayDraft}
-              />
-            )}
-          </div>
-        )}
+        {section === 'subjective' && <div className="max-w-3xl mx-auto"><Project/>
+          {Object.values(progress.essayDrafts).map(d=><details className="my-4" key={d.topicId}>
+            <summary>{d.title || '我的草稿'}</summary><p className="whitespace-pre-wrap">{d.content}</p></details>)}
+        </div>}
       </main>
 
       {/* Clean Mobile Bottom Bar (Exact same 4 tabs!) */}

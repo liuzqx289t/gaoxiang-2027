@@ -3,52 +3,14 @@ import { guidePriority } from '../data/reviewStars';
 import { studyFocus } from '../data/reviewTopics';
 import { renderStars } from '../data/sectionImportance';
 
-const sessions = ['2023上', '2023下', '2024上', '2025上'];
-
 export function ChapterFocus({ chapter }: { chapter: number }) {
-  const [modes, plan] = studyFocus[chapter];
-  const samples = QUIZ_QUESTIONS.filter(
-    (q) => q.chapterId === chapter && !!q.source && sessions.includes(q.examSession ?? ''),
-  );
-  return (
-    <details className="text-sm leading-6">
-      <summary className="cursor-pointer text-indigo-700 dark:text-indigo-300">本章考情与学法 · {modes}</summary>
-      <div className="mt-2 space-y-2 border-l-2 border-indigo-300 pl-3">
-        <p>{plan}</p>
-        <p className="font-medium">综合题库收录样本 · {samples.length} 题</p>
-        <div className="grid grid-cols-4 gap-1 text-center">
-          {sessions.map((s) => {
-            const count = samples.filter((q) => q.examSession === s).length;
-            return (
-              <div className="rounded-lg bg-slate-50 dark:bg-slate-800 py-1" key={s}>
-                <span className="block text-xs">{s}</span>
-                <b>{count ? count + ' 题' : '—'}</b>
-              </div>
-            );
-          })}
-        </div>
-        <p className="text-xs leading-5 text-slate-500 dark:text-slate-400">
-          仅列题库标注的 2023 至 2025
-          年四个考期，含回忆题，未逐题核验真题出处，排除同源改编题。横线表示暂无样本。题数仅反映收录量，题型为练习建议，不能推算考试分值。
-        </p>
-        {samples.length > 0 && (
-          <details>
-            <summary className="cursor-pointer">查看样本与来源标注</summary>
-            <ul className="max-h-52 overflow-y-auto divide-y divide-slate-200 dark:divide-slate-700">
-              {samples.map((q) => (
-                <li className="py-2" key={q.id}>
-                  <small>
-                    {q.source} · {q.id}
-                  </small>
-                  <p>{q.stem}</p>
-                </li>
-              ))}
-            </ul>
-          </details>
-        )}
-      </div>
-    </details>
-  );
+  const [modes,plan]=studyFocus[chapter];
+  const group=QUIZ_QUESTIONS.filter(q=>q.chapterId===chapter);
+  return <details className="text-sm leading-6">
+   <summary className="cursor-pointer text-indigo-700 dark:text-indigo-300">本章考情与学法 · {modes}</summary>
+   <p>{plan}</p>
+   <p>{group.length?'配套练习 '+group.length+' 题，其中标注真题 '+group.filter(q=>q.source).length+' 题。':'本章暂无配套题。'}</p>
+  </details>;
 }
 
 export function PointPriority({ location, fallback }: { location: string; fallback: number }) {
