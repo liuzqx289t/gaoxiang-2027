@@ -1249,7 +1249,7 @@ export const LESSONS_PART_3: Record<number, ChapterLessonSection[]> = {
         id: 'ch15-s10-q1',
         knowledgePoint: '规范风险描述与EMV综合核算',
         source: '《教程（第4版）》第15.10节',
-        question: '在编制《风险登记册》时，为了避免将“原因”“风险事件”和“影响”混为一谈，下列哪一项表述最符合官方规范？（ ）',
+        question: '编制风险登记册时，以下哪项描述清楚地区分了风险原因、不确定事件及其对项目目标的影响？',
         options: [
           '“项目进度可能会拖延”',
           '“由于外部第三方接口文档尚未冻结，可能导致联调返工，从而造成上线延期 10 天并增加成本 8 万元”',
@@ -1257,7 +1257,7 @@ export const LESSONS_PART_3: Record<number, ChapterLessonSection[]> = {
           '“研发人员态度不好”'
         ],
         answer: 1,
-        explanation: '规范的风险描述采用“原因—不确定事件—影响”三段式结构，清晰区分风险与已经发生的事实（C属于已发生的问题，应记入问题日志）。'
+        explanation: '选B。接口文档尚未冻结是原因，联调可能返工是不确定事件，延期和增加费用是潜在影响。A只写结果，C是已发生的问题，D没有说清不确定事件及其影响。'
       }
     }
   ],

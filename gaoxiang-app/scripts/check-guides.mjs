@@ -23,6 +23,10 @@ for (const [chapter, sections] of Object.entries(CHAPTER_LESSONS)) {
     const ref = chapter + '.' + lesson.sectionNo;
     assert.ok(lesson.miniQuizzes.length, ref);
     for (const quiz of lesson.miniQuizzes) {
+      if (quiz.id === 'ch23-s1-q1') {
+        assert.equal(quiz.options[quiz.answer], '工作描述；工作规范');
+        assert.match(quiz.explanation, /工作说明书包括工作描述和工作规范/);
+      }
       assert.equal(quiz.options.length, 4, quiz.id);
       assert.equal(new Set(quiz.options.map(option => option.trim())).size, 4, quiz.id);
       assert.ok(Number.isInteger(quiz.answer) && quiz.options[quiz.answer], quiz.id);
@@ -42,10 +46,19 @@ for (const [chapter, sections] of Object.entries(CHAPTER_LESSONS)) {
         const audit = points.find(point => point.title === '审计');
         assert.match(audit?.text ?? '', key === '12.4.2' ? /质量审计|项目活动/ : /采购过程/, key);
       }
+      if (key === '9.7.3' || key === '9.8.3') {
+        const updates = points.find(p => p.title === '项目文件更新');
+        assert.match(updates?.text ?? '', key === '9.7.3' ? /验收方法和结果/ : /范围偏差的原因/, key);
+      }
       if (key === '13.8.2') {
         const steps = points.find(p => p.title === '问题解决')?.rows;
         assert.deepEqual(steps?.map(row => row[0]),
           ['识别问题', '定义问题', '调查', '分析', '解决', '检查解决方案'], key);
+      }
+      if (key === '19.3.1') {
+        const levels = points.find(p => p.title === '文档质量的四个等级')?.rows;
+        assert.equal(levels?.length, 4, key);
+        assert.match(levels[3][1], /关键性程序.*工资计算/, key);
       }
       if (key === '18.2.1') {
         const emotionalIntelligence = points.find(p => p.title === '情商与决策');

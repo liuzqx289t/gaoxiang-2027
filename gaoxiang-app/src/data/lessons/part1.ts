@@ -181,7 +181,7 @@ export const LESSONS_PART_1: Record<number, ChapterLessonSection[]> = {
           '数据资本化'
         ],
         answer: 0,
-        explanation: '传统制造业应用新一代数字技术实现效率提升和模式变革，属于“产业数字化”（数字经济主阵地）。提供AI算法或工业互联网平台的IT厂商业务才属于“数字产业化”。选A。'
+        explanation: '选A。制造企业利用数字技术改造生产流程，属于产业数字化。提供数字技术、产品和服务，如开发工业软件，属于数字产业化。判断时要看题目描述的是哪项活动。'
       }
     },
     {

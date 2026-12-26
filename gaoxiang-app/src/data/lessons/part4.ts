@@ -82,10 +82,10 @@ export const LESSONS_PART_4: Record<number, ChapterLessonSection[]> = {
         id: 'ch18-s2-q1',
         knowledgePoint: '团队绩效域领导力与情商',
         source: '《教程（第4版）》第18.2节',
-        question: '在团队绩效域的人际关系技能中，情商（情绪智力）包含四个核心组成部分，下列不属于该四项组成的是（ ）。',
+        question: '按团队绩效域中情商的四项组成，以下哪一项不属于情商的组成部分？',
         options: ['自我意识', '自我管理', '社交意识', '绩效考核'],
         answer: 3,
-        explanation: '《教程（第4版）》第18.2.1节明确：情商包括自我意识、自我管理、社交意识和社交技能四个方面。“绩效考核”不属于情商组成。'
+        explanation: '选D。图示的四项是自我意识、自我管理、社交意识和社交技能。部分模型另列动机，绩效考核不属于这四项。'
       }
     },
     {
@@ -883,17 +883,17 @@ export const LESSONS_PART_4: Record<number, ChapterLessonSection[]> = {
       },
       miniQuiz: {
         id: 'ch23-s1-q1',
-        knowledgePoint: '工作说明书与岗位规范区分',
+        knowledgePoint: '工作描述与工作规范',
         source: '《教程（第4版）》第23.1节',
-        question: '在组织人力资源管理的工作分析产出中，专门用于明确岗位工作职责、任务内容、权限与工作环境的文档是（ ）；专门用于界定胜任该岗位所需学历、专业技能与工作经验的文档是（ ）。',
+        question: '工作说明书中，说明岗位任务、职责和工作条件的部分称为（ ）。列出任职所需学历、技能和经验的部分称为（ ）。',
         options: [
-          '岗位规范；工作说明书',
-          '工作说明书；岗位规范',
+          '工作规范；工作描述',
+          '工作描述；工作规范',
           '绩效考核表；培训计划书',
           '职业规划书；薪酬结构表'
         ],
         answer: 1,
-        explanation: '工作分析两大核心产出：【工作说明书】（岗位描述）说明“做什么、怎么做、权责环境是什么”；【岗位规范】（任职资格）说明“任职者应具备哪些学历、技能、经验等条件”。故选B。'
+        explanation: '选B。工作说明书包括工作描述和工作规范。工作描述回答岗位做什么、承担什么责任，工作规范回答任职者需要具备哪些条件。A将两者颠倒。'
       }
     },
     {
@@ -1012,7 +1012,7 @@ export const LESSONS_PART_4: Record<number, ChapterLessonSection[]> = {
           '沟通（Communication）和客户需求（Customer）'
         ],
         answer: 1,
-        explanation: '4P与4C的严格对应关系：产品(Product)↔客户需求(Customer)；价格(Price)↔成本(Cost)；渠道(Place)↔便利性(Convenience)；促销(Promotion)↔沟通(Communication)。故选B。'
+        explanation: '选B。渠道解决客户如何买到产品，对应便利性。促销向客户传递价值，对应沟通。另两组常见对照是产品与客户需求、定价与客户成本。'
       }
     }
   ],

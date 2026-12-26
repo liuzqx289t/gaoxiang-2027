@@ -119,7 +119,7 @@ export const EXTRA_LESSON_QUIZZES_PART_1: Record<string, LessonMiniQuiz[]> = {
         '二者在服务对象、网络要求和商业模式上完全相同'
       ],
       answer: 2,
-      explanation: '消费互联网面向C端个人消费与社交，体验为王、允许一定容错；工业互联网面向B端制造业全链条，强调人机物全面连接、低时延高可靠与严苛的工控安全。选C。',
+      explanation: '选C。消费互联网侧重个人消费和社交体验，工业互联网把人、机、物连接起来，服务于研发、生产和运维等环节。两者的主要服务对象和应用场景不同。',
       source: '《教程（第4版）》第1.3节',
       knowledgePoint: '消费互联网与工业互联网对比'
     }
@@ -407,7 +407,7 @@ export const EXTRA_LESSON_QUIZZES_PART_1: Record<string, LessonMiniQuiz[]> = {
     },
     {
       id: 'ch4-s1-q3',
-      question: '在新旧信息系统上线切换的四种常见方式中，成本最低但风险最大的方式，以及最稳妥安全但短期运行成本最高的方式分别是（ ）。',
+      question: '新系统上线时，第一种方案立即停用旧系统，第二种方案让新旧系统同时运行一段时间并核对结果。两种方案依次属于（ ）。',
       options: [
         '试点切换、分段切换',
         '并行切换、直接切换',
@@ -415,7 +415,7 @@ export const EXTRA_LESSON_QUIZZES_PART_1: Record<string, LessonMiniQuiz[]> = {
         '分段切换、并行切换'
       ],
       answer: 2,
-      explanation: '直接切换旧系统立即停用启用新系统，切换成本最低但风险最高；并行切换让新旧系统同时运行一段时间验证一致后停旧，最安全稳妥但双倍人力物力成本高。选C。',
+      explanation: '选C。直接切换在启用新系统时停止旧系统，切换失败时较难回退。并行切换保留一段新旧系统共同运行的时间，便于比对结果，通常也需要额外的运行和维护投入。',
       source: '《教程（第4版）》第4.1节',
       knowledgePoint: '系统切换四种方式'
     }

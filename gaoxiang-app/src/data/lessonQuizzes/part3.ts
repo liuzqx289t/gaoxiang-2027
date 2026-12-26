@@ -1523,7 +1523,7 @@ export const EXTRA_LESSON_QUIZZES_PART_3: Record<string, LessonMiniQuiz[]> = {
         '工作绩效信息'
        ],
       answer: 3,
-      explanation: '所有监控过程（控制/监督）对比基准与实际数据后均输出《工作绩效信息》，随后汇总至“监控项目工作”整合为《工作绩效报告》。'
+      explanation: '选D。把当前支持程度与期望参与水平比较后，得到的是工作绩效信息。原始观测值属于工作绩效数据，监控项目工作再把分析后的信息汇编成工作绩效报告。'
     }
   ]
 };
