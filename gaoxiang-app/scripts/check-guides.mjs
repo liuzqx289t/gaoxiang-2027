@@ -23,6 +23,14 @@ for (const [chapter, sections] of Object.entries(CHAPTER_LESSONS)) {
     const ref = chapter + '.' + lesson.sectionNo;
     assert.ok(lesson.miniQuizzes.length, ref);
     for (const quiz of lesson.miniQuizzes) {
+      if (quiz.id === 'ch3-s2-q3') {
+        assert.match(quiz.options[quiz.answer], /实施阶段.*符合性测试和实质性测试/);
+        assert.doesNotMatch(quiz.explanation, /三项相乘/);
+      }
+      if (quiz.id === 'ch20-s5-q1') {
+        assert.equal(quiz.options[quiz.answer], '例外管理');
+        assert.match(quiz.explanation, /立项评估.*阶段边界管控/);
+      }
       if (quiz.id === 'ch23-s1-q1') {
         assert.equal(quiz.options[quiz.answer], '工作描述；工作规范');
         assert.match(quiz.explanation, /工作说明书包括工作描述和工作规范/);
@@ -54,6 +62,15 @@ for (const [chapter, sections] of Object.entries(CHAPTER_LESSONS)) {
         const steps = points.find(p => p.title === '问题解决')?.rows;
         assert.deepEqual(steps?.map(row => row[0]),
           ['识别问题', '定义问题', '调查', '分析', '解决', '检查解决方案'], key);
+      }
+      if (key === '3.2.1') {
+        const risk = points.find(p => p.title === '审计风险');
+        assert.match(risk.rows.find(([label]) => label === '总体审计风险')[1], /单个控制目标.*总和/);
+        assert.doesNotMatch(risk.text, /固有风险×/);
+      }
+      if (key === '20.5.2') {
+        assert.match(body, /立项评估.*组织.*质量/);
+        assert.match(body, /阶段边界管控/);
       }
       if (key === '19.2.3') {
         assert.match(body, /变更顾问委员会/, key);
