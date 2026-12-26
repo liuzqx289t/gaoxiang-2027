@@ -4,7 +4,7 @@ import type {QuizQuestion} from '../types';
 export function QuestionImage({q,solution=false}:{q:QuizQuestion;solution?:boolean}){
   const [large,zoom]=useState(false);
   const [error,setError]=useState('');
-  const url='./practice/'+q.image+(solution?'a':'')+'.webp';
+  const url='./practice/'+q.image+(solution?'a':'')+'.webp?v=53';
   return <div className="my-3">
     {q.blank&&!solution&&<p>请作答第 {q.blank} 空</p>}
     {error===url?<button onClick={()=>setError('')}>图片未加载，联网后重试</button>:
