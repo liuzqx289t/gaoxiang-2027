@@ -13,7 +13,7 @@ export function GuidePoints({ points, location }: { points: GuidePoint[]; locati
         return (
           <Fragment key={p.title}>
             {p.group && <h4 className="font-bold text-indigo-700 dark:text-indigo-300">{p.group}</h4>}
-            <div className="space-y-2" data-guide={p.guide}>
+            <div id={location?location+"-"+(i+1):undefined} className="space-y-2 scroll-mt-20" data-guide={p.guide}>
               <p className="font-semibold">
                 <span className="mr-2 text-indigo-700 dark:text-indigo-300">
                   {i - groupStart + 1}.

@@ -41,15 +41,16 @@ const CATEGORIES = [
   '专业英语'
 ] as const;
 
+import {due,points} from '../study';
 const EXAM_SESSIONS = [
-  { id: 'all-real', label: '全部历年真题' },
+  { id: 'all-real', label: '全部考期练习' },
   { id: '2026上', label: '2026年5月回忆' },
   { id: '2025上', label: '2025年5月回忆' },
   { id: '2024上', label: '2024年5月回忆' },
   { id: '2023下', label: '2023年11月回忆' },
-  { id: '2023上', label: '2023年5月真题' },
-  { id: '2021-2022', label: '2021-2022经典真题' },
-  { id: '高频同源', label: '高频真题同源' }
+  { id: '2023上', label: '2023年5月练习' },
+  { id: '2021-2022', label: '2021-2022考期练习' },
+  { id: '高频同源', label: '专题模拟' }
 ] as const;
 
 const OPTION_LETTERS = ['A', 'B', 'C', 'D'];
@@ -63,8 +64,8 @@ export const QuizView: React.FC<QuizViewProps> = ({
   onAddMockRecord,
   onNavigate
 }) => {
-  const [mode, setMode] = useState<'smart' | 'session' | 'chapter' | 'practice' | 'random' | 'mock' | 'wrong' | 'fav'>('smart');
-  const [autoAdvance, setAutoAdvance] = useState<boolean>(true);
+  const [mode, setMode] = useState<'review' | 'smart' | 'session' | 'chapter' | 'practice' | 'random' | 'mock' | 'wrong' | 'fav'>('smart');
+  const [autoAdvance, setAutoAdvance] = useState<boolean>(false);
   const [category, setCategory] = useState<string>('全部题目');
   const [selectedChapterId, setSelectedChapterId] = useState<number>(6);
   const [examSession, setExamSession] = useState<string>('all-real');
@@ -83,7 +84,12 @@ export const QuizView: React.FC<QuizViewProps> = ({
 
   useEffect(() => {
     if (!initialFilter) return;
-    if (initialFilter.startsWith('chapter:')) {
+    if(initialFilter==='due'||initialFilter.startsWith('item:')){
+      setMode('review');
+      setActiveList(initialFilter==='due'?due(progress):QUIZ_QUESTIONS.filter(q=>q.id===initialFilter.slice(5)));
+      setIndex(0);setPracticeChoice(null);
+    }else if(initialFilter==='fav')setMode('fav');
+    else if (initialFilter.startsWith('chapter:')) {
       const parsed = Number(initialFilter.slice('chapter:'.length));
       if (!Number.isNaN(parsed) && parsed >= 1 && parsed <= 24) {
         setSelectedChapterId(parsed);
@@ -141,7 +147,7 @@ export const QuizView: React.FC<QuizViewProps> = ({
   };
 
   useEffect(() => {
-    if (mode === 'smart') {
+    if (mode === 'smart' && !initialFilter) {
       setActiveList(buildSmartList());
       setIndex(0);
       setPracticeChoice(null);
@@ -182,22 +188,21 @@ export const QuizView: React.FC<QuizViewProps> = ({
       setIndex(0);
       setPracticeChoice(null);
     }
-  }, [mode, category, selectedChapterId, examSession, progress.wrongQuestionIds.length, progress.favoriteQuestionIds.length]);
+  }, [mode, category, selectedChapterId, examSession, mode==='wrong'?progress.wrongQuestionIds.length:0, mode==='fav'?progress.favoriteQuestionIds.length:0]);
 
-  // Mock timer
+  // Use a deadline so background tabs cannot stretch the exam.
   useEffect(() => {
-    if (!mockStarted || mockSubmitted) return;
+    if (mode!=='mock'||!mockStarted || mockSubmitted) return;
+    const deadline = Date.now() + 120 * 60 * 1000;
     const id = window.setInterval(() => {
-      setMockSecLeft((prev) => {
-        if (prev <= 1) {
-          finishMock();
-          return 0;
-        }
-        return prev - 1;
-      });
+      setMockSecLeft(Math.max(0, Math.ceil((deadline-Date.now()) / 1000)));
     }, 1000);
     return () => window.clearInterval(id);
-  }, [mockStarted, mockSubmitted]);
+  }, [mode,mockStarted, mockSubmitted]);
+
+  useEffect(()=>{
+    if (mockStarted && !mockSubmitted && mockSecLeft===0) finishMock();
+  },[mockStarted,mockSubmitted,mockSecLeft]);
 
   const shuffle = <T,>(arr: T[]): T[] => {
     const copy = [...arr];
@@ -264,6 +269,7 @@ export const QuizView: React.FC<QuizViewProps> = ({
   };
 
   const currentQ = activeList[index];
+  const related=currentQ?points.filter(p=>Number(p.chapter)===currentQ.chapterId && p.title.length>=4 && (currentQ.stem+currentQ.explanation).includes(p.title)).sort((a,b)=>b.title.length-a.title.length)[0]:undefined;
   const dk = progress.darkMode;
 
   const handleSelectOption = (optIdx: number) => {
@@ -342,9 +348,10 @@ export const QuizView: React.FC<QuizViewProps> = ({
 
   return (
     <div className="space-y-4">
+      {mode==='review' && <p className="text-sm font-semibold">{initialFilter==='due'?'到期复习':'搜索结果'} · {activeList.length} 题</p>}
       {/* Top Mode Bar */}
       <div className={`rounded-2xl border p-3 flex flex-wrap items-center justify-between gap-2 ${dk ? 'bg-slate-800 border-slate-700' : 'bg-white border-slate-200'}`}>
-        <div className="flex flex-wrap gap-1.5">
+        <fieldset disabled={mode==="mock" && mockStarted && !mockSubmitted} className="flex flex-wrap gap-1.5">
           <button
             onClick={startSmartDrill}
             className={`inline-flex items-center gap-1 px-3.5 py-2 rounded-xl text-xs font-bold cursor-pointer ${
@@ -367,7 +374,7 @@ export const QuizView: React.FC<QuizViewProps> = ({
                 : 'bg-emerald-50 text-emerald-700'
             }`}
           >
-            历年真题 ({QUIZ_QUESTIONS.filter((q) => q.examSession && q.examSession !== '高频同源').length})
+            考期练习 ({QUIZ_QUESTIONS.filter((q) => q.examSession && q.examSession !== '高频同源').length})
           </button>
           <button
             onClick={() => setMode('chapter')}
@@ -408,7 +415,7 @@ export const QuizView: React.FC<QuizViewProps> = ({
           <button
             onClick={() => {
               setMode('mock');
-              if (!mockStarted) setMockSubmitted(false);
+              setMockStarted(false); setMockSubmitted(false);
             }}
             className={`px-3.5 py-2 rounded-xl text-xs font-bold cursor-pointer ${
               mode === 'mock'
@@ -444,7 +451,7 @@ export const QuizView: React.FC<QuizViewProps> = ({
           >
             收藏夹 ({progress.favoriteQuestionIds.length})
           </button>
-        </div>
+        </fieldset>
 
         {mode !== 'mock' && (
           <label className="inline-flex items-center gap-2 text-xs font-semibold cursor-pointer select-none">
@@ -553,8 +560,8 @@ export const QuizView: React.FC<QuizViewProps> = ({
           </div>
           <h2 className="text-xl font-bold">2027 软考高项《综合知识》75题全真机考模拟</h2>
           <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-            严格还原真题结构：随机抽取 <strong>70道全板块高频中文题 + 5道专业英语题 = 75题（满分75分，45分及格）</strong>。
-            系统按上午连考推荐节奏设定 <strong>120分钟</strong> 倒计时，支持题目标记、答题卡跳转与交卷后分板块弱项诊断！
+            模拟训练随机抽取 <strong>70道全板块高频中文题 + 5道专业英语题 = 75题（满分75分，45分及格）</strong>。
+            本次训练设定 <strong>120分钟</strong> 倒计时，支持题目标记、答题卡跳转与交卷后分板块弱项诊断！
           </p>
           <button
             onClick={startMock75}
@@ -663,7 +670,7 @@ export const QuizView: React.FC<QuizViewProps> = ({
                       : 'bg-sky-100 dark:bg-sky-950/60 text-sky-700 dark:text-sky-300'
                   }`}
                 >
-                  出处：{currentQ.source}
+                  {currentQ.examSession && currentQ.examSession !== '高频同源' ? currentQ.examSession+(/回忆/.test(currentQ.source||'')?' · 回忆题（待核）':' · 考期题（待核）'):'模拟练习'}
                 </span>
                 <span className="px-2 py-0.5 rounded bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 text-xs font-medium">
                   第{currentQ.chapterId}章
@@ -781,7 +788,7 @@ export const QuizView: React.FC<QuizViewProps> = ({
                   </div>
                   {onNavigate && (
                     <button
-                      onClick={() => onNavigate('chapters', String(currentQ.chapterId))}
+                      onClick={() => onNavigate('chapters', related?related.path+'#'+related.id:String(currentQ.chapterId))}
                       className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold cursor-pointer"
                     >
                       <BookOpen className="w-3.5 h-3.5" />
@@ -790,6 +797,8 @@ export const QuizView: React.FC<QuizViewProps> = ({
                   )}
                 </div>
                 <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-200">{currentQ.explanation}</p>
+                {related&&<button className="text-sm font-semibold text-indigo-600 dark:text-indigo-300" onClick={()=>onNavigate?.('chapters',related.path+'#'+related.id)}>相关考点 · {related.title} →</button>}
+                {progress.answeredQuestions[currentQ.id]?.due && <p className="text-xs mt-2">下次复习 {new Date(progress.answeredQuestions[currentQ.id].due!).toLocaleDateString('zh-CN')}</p>}
                 {currentQ.memoryHook && (
                   <div className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-800 dark:text-amber-300 bg-amber-100/80 dark:bg-amber-950/60 px-3 py-1.5 rounded-lg">
                     <Sparkles className="w-3.5 h-3.5" /> 秒杀口诀：{currentQ.memoryHook}

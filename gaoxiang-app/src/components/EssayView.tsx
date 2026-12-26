@@ -29,6 +29,7 @@ interface EssayViewProps {
   onSaveDraft: (topicId: string, title: string, content: string) => void;
 }
 
+const displayTopic=(s:string)=>s.replace('2024-2026真题还原','历年主题练习（待核）').replace('2027高频预测','拓展训练');
 export const EssayView: React.FC<EssayViewProps> = ({
   progress,
   initialSubTab,
@@ -189,7 +190,7 @@ export const EssayView: React.FC<EssayViewProps> = ({
               >
                 {ESSAY_TOPIC_GUIDES.map((t) => (
                   <option key={t.id} value={t.id}>
-                    {t.title}（{t.tag}）
+                    {t.title}（{displayTopic(t.tag)}）
                   </option>
                 ))}
               </select>
@@ -281,7 +282,7 @@ export const EssayView: React.FC<EssayViewProps> = ({
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="font-bold text-indigo-600 dark:text-indigo-400">【机考审题要求——必须逐条回应】</div>
                   <span className="px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 text-[11px] font-bold">
-                    出处：{activeTopic.source}
+                    {displayTopic(activeTopic.tag)}
                   </span>
                 </div>
                 {activeTopic.subQuestions.map((sq, i) => (
@@ -474,7 +475,7 @@ export const EssayView: React.FC<EssayViewProps> = ({
                     : 'bg-white border-slate-200 text-slate-700'
                 }`}
               >
-                {tag}
+                {displayTopic(tag)}
               </button>
             ))}
           </div>
@@ -488,7 +489,7 @@ export const EssayView: React.FC<EssayViewProps> = ({
                 <div className="space-y-3">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="text-[11px] font-bold px-2.5 py-0.5 rounded bg-rose-100 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300">
-                      {topic.tag}
+                      {displayTopic(topic.tag)}
                     </span>
                     <span className="text-[11px] text-slate-400">
                       推荐素材：{topic.recommendedProjectId === 'proj-b' ? '项目B (AI政务)' : '项目A (制造数字化)'}
@@ -496,7 +497,7 @@ export const EssayView: React.FC<EssayViewProps> = ({
                   </div>
                   <h3 className="text-lg font-bold">{topic.title}</h3>
                   <div className="inline-flex items-center px-2.5 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 text-[11px] font-bold">
-                    出处：{topic.source}
+                    论文训练
                   </div>
                   <div className="text-xs space-y-1 text-slate-600 dark:text-slate-300">
                     <div className="font-bold text-indigo-600 dark:text-indigo-400">核心必答子问题：</div>

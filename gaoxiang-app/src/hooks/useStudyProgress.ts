@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import type { StudyProgressState, MockExamRecord } from '../types';
 
+import {snapshot,validate,keys,validExtra} from '../study';
 const STORAGE_KEY = 'gaoxiang_2027_progress_v1';
 
 const getTodayStr = () => {
@@ -47,7 +48,7 @@ export function useStudyProgress() {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
     } catch {
-      // ignore storage quota errors
+      console.error('学习进度未能保存');
     }
   }, [progress]);
 
@@ -95,6 +96,9 @@ export function useStudyProgress() {
 
   const recordAnswer = useCallback((questionId: string, selected: number, correct: boolean) => {
     setProgress((prev) => {
+      const old=prev.answeredQuestions[questionId];
+      const streak=correct?Math.min(5,(old?.streak||0)+1):0;
+      const due=Date.now()+86400000*[1,1,3,7,14,30][streak];
       const wrongSet = new Set(prev.wrongQuestionIds);
       if (!correct) {
         wrongSet.add(questionId);
@@ -103,7 +107,7 @@ export function useStudyProgress() {
         ...prev,
         answeredQuestions: {
           ...prev.answeredQuestions,
-          [questionId]: { selected, correct }
+          [questionId]: { selected, correct, due, streak, attempts:(old?.attempts||0)+1 }
         },
         wrongQuestionIds: Array.from(wrongSet)
       };
@@ -251,7 +255,7 @@ export function useStudyProgress() {
   }, []);
 
   const exportBackup = useCallback(() => {
-    const blob = new Blob([JSON.stringify(progress, null, 2)], { type: 'application/json' });
+    const blob = new Blob([JSON.stringify(snapshot(progress), null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
@@ -263,13 +267,23 @@ export function useStudyProgress() {
   const importBackup = useCallback((jsonText: string): boolean => {
     try {
       const parsed = JSON.parse(jsonText);
-      if (typeof parsed !== 'object' || !parsed) return false;
-      setProgress({ ...DEFAULT_PROGRESS, ...parsed });
+      if (!validate(parsed) || (parsed.version!==undefined && parsed.version!==2)) return false;
+      const {extras,version,...rest}=parsed;
+      if(version===2 && (!extras || !keys.every(k=>validExtra(k,extras[k])))) return false;
+      if(!window.confirm('将覆盖本机学习记录。恢复前会保留一份本机快照，是否继续？'))return false;
+      const before=snapshot(progress);
+      localStorage.setItem(STORAGE_KEY+'_previous',JSON.stringify(before));
+      const apply=(data:typeof before.extras)=>keys.forEach(k=>data[k]===null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(data[k])));
+      try{
+        if(version===2)apply(extras);
+        localStorage.setItem(STORAGE_KEY,JSON.stringify(rest));
+      }catch{apply(before.extras);return false}
+      setProgress(rest);
       return true;
     } catch {
       return false;
     }
-  }, []);
+  }, [progress]);
 
   const resetProgress = useCallback(() => {
     setProgress(DEFAULT_PROGRESS);

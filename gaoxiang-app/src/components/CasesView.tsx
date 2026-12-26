@@ -16,6 +16,7 @@ interface CasesViewProps {
   onToggleCaseDone: (caseId: string) => void;
 }
 
+import {useSaved} from '../study';
 export const CasesView: React.FC<CasesViewProps> = ({
   progress,
   initialFilter,
@@ -23,9 +24,9 @@ export const CasesView: React.FC<CasesViewProps> = ({
 }) => {
   const [subTab, setSubTab] = useState<'drills' | 'templates'>('drills');
   const [activeId, setActiveId] = useState<string>(CASE_DRILLS[0].id);
-  const [answers, setAnswers] = useState<Record<string, string>>({});
+  const [answers, setAnswers] = useSaved<Record<string,string>>('gx-cases',{});
   const [revealed, setRevealed] = useState<boolean>(false);
-  const [checkedKeywords, setCheckedKeywords] = useState<Record<string, boolean>>({});
+  const [checkedKeywords, setCheckedKeywords] = useSaved<Record<string,boolean>>('gx-checks',{});
   const [tplSearch, setTplSearch] = useState('');
 
   useEffect(() => {
@@ -66,7 +67,7 @@ export const CasesView: React.FC<CasesViewProps> = ({
           }`}
         >
           <ClipboardList className="w-4 h-4" />
-          历年真题与专题案例实战 ({progress.completedCaseIds.length}/{CASE_DRILLS.length})
+          案例训练 ({progress.completedCaseIds.length}/{CASE_DRILLS.length})
         </button>
         <button
           onClick={() => setSubTab('templates')}
@@ -109,7 +110,7 @@ export const CasesView: React.FC<CasesViewProps> = ({
                   </div>
                   <div className="text-xs sm:text-sm font-bold mt-1.5">{c.title}</div>
                   <div className={`text-[11px] mt-1 font-medium ${active ? 'text-indigo-100' : 'text-emerald-600 dark:text-emerald-400'}`}>
-                    出处：{c.source}
+                    案例练习 · 题源待核
                   </div>
                 </button>
               );
@@ -125,7 +126,7 @@ export const CasesView: React.FC<CasesViewProps> = ({
                     {activeCase.topic}
                   </span>
                   <span className="text-xs font-bold px-2.5 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300">
-                    出处：{activeCase.source}
+                    案例练习 · 题源待核
                   </span>
                 </div>
                 <h2 className="text-lg sm:text-xl font-bold mt-1.5">{activeCase.title}</h2>

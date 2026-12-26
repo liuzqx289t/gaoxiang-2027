@@ -6,7 +6,7 @@ import {
   FileEdit,
   Moon,
   Sun,
-  GraduationCap
+  UserRound, GraduationCap
 } from 'lucide-react';
 import { useStudyProgress } from './hooks/useStudyProgress';
 import { TodayView } from './components/TodayView';
@@ -19,13 +19,15 @@ import { EssayView } from './components/EssayView';
 import { FLASHCARDS } from './data/flashcards';
 import type { AppTab } from './types';
 
-type PrimarySection = 'today' | 'learn' | 'practice' | 'subjective';
+import {Start,Profile,Project} from './components/StudyTools';
+type PrimarySection = 'mine' | 'today' | 'learn' | 'practice' | 'subjective';
 
 const MAIN_NAV: { id: PrimarySection; label: string; icon: React.ComponentType<{ className?: string }> }[] = [
-  { id: 'today', label: '今日学习', icon: CalendarCheck },
-  { id: 'learn', label: '课程精讲', icon: BookOpen },
-  { id: 'practice', label: '刷题与闪卡', icon: ListChecks },
-  { id: 'subjective', label: '案例与论文', icon: FileEdit }
+  { id: 'today', label: '首页', icon: CalendarCheck },
+  { id: 'learn', label: '学习', icon: BookOpen },
+  { id: 'practice', label: '刷题', icon: ListChecks },
+  { id: 'subjective', label: '实战', icon: FileEdit },
+  { id:'mine',label:'我的',icon:UserRound }
 ];
 
 export default function App() {
@@ -49,11 +51,11 @@ export default function App() {
     importBackup
   } = useStudyProgress();
 
-  // Clean 4-bucket top navigation + focused sub-tab inside each bucket
+  // Primary top navigation + focused sub-tab inside each bucket
   const [section, setSection] = useState<PrimarySection>('today');
   const [learnSub, setLearnSub] = useState<'chapters' | 'memory-core'>('chapters');
   const [practiceSub, setPracticeSub] = useState<'quiz' | 'flashcards'>('quiz');
-  const [subjectiveSub, setSubjectiveSub] = useState<'calc' | 'cases' | 'essay'>('calc');
+  const [subjectiveSub, setSubjectiveSub] = useState<'project' | 'calc' | 'cases' | 'essay'>('calc');
   const [deepFilter, setDeepFilter] = useState<string | undefined>(undefined);
 
   // Unified router that keeps all 161-day study plan deep links working seamlessly!
@@ -85,7 +87,7 @@ export default function App() {
       setSection('subjective');
       setSubjectiveSub('essay');
     }
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo(0,0);
   };
 
   const dk = progress.darkMode;
@@ -125,7 +127,7 @@ export default function App() {
             </div>
           </button>
 
-          {/* Desktop 4 Clean Tabs */}
+          {/* Desktop navigation */}
           <nav className="hidden md:flex items-center gap-1 bg-slate-100/80 dark:bg-slate-800/80 p-1 rounded-xl">
             {MAIN_NAV.map((item) => {
               const Icon = item.icon;
@@ -134,7 +136,7 @@ export default function App() {
                 <button
                   key={item.id}
                   onClick={() => {
-                    setSection(item.id);
+                    setSection(item.id); window.scrollTo(0,0);
                     setDeepFilter(undefined);
                   }}
                   className={`inline-flex items-center gap-1.5 px-4 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
@@ -170,6 +172,8 @@ export default function App() {
 
       {/* Main Content Area with generous breathing room */}
       <main className="max-w-6xl mx-auto px-4 sm:px-6 py-5 sm:py-7 pb-24 md:pb-12">
+        {section==='mine' && <Profile progress={progress} navigate={navigate} backup={exportBackup} restore={importBackup}/>}
+        {section==='today' && <Start progress={progress} navigate={navigate}/>}
         {section === 'today' && (
           <TodayView
             progress={progress}
@@ -230,7 +234,7 @@ export default function App() {
             <div className="flex items-center justify-center">
               <div className={`inline-flex flex-wrap justify-center p-1 rounded-xl border ${dk ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'}`}>
                 {[
-                  { id: 'quiz', label: `历年真题刷题 / 模考${progress.wrongQuestionIds.length > 0 ? ` (错${progress.wrongQuestionIds.length})` : ''}` },
+                  { id: 'quiz', label: `刷题 / 模考${progress.wrongQuestionIds.length > 0 ? ` (错${progress.wrongQuestionIds.length})` : ''}` },
                   { id: 'flashcards', label: '高频记忆闪卡' }
                 ].map((t) => (
                   <button
@@ -276,9 +280,9 @@ export default function App() {
             <div className="flex items-center justify-center">
               <div className={`inline-flex flex-wrap justify-center p-1 rounded-xl border ${dk ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'}`}>
                 {[
-                  { id: 'calc', label: '历年计算真题（25分压舱石）' },
-                  { id: 'cases', label: '历年案例真题' },
-                  { id: 'essay', label: '机考论文工作台' }
+                  { id: 'calc', label: '计算训练' },
+                  { id: 'cases', label: '案例训练' },
+                  { id: 'essay', label: '论文写作' },{id:'project',label:'项目素材'}
                 ].map((t) => (
                   <button
                     key={t.id}
@@ -295,6 +299,7 @@ export default function App() {
               </div>
             </div>
 
+            {subjectiveSub === 'project' && <Project/>}
             {subjectiveSub === 'calc' && (
               <CalcLabView
                 progress={progress}
@@ -322,7 +327,7 @@ export default function App() {
 
       {/* Clean Mobile Bottom Bar (Exact same 4 tabs!) */}
       <nav
-        className={`md:hidden fixed bottom-0 inset-x-0 z-30 border-t px-2 py-1.5 grid grid-cols-4 backdrop-blur ${
+        className={`md:hidden fixed bottom-0 inset-x-0 z-30 border-t px-2 py-1.5 grid grid-cols-5 backdrop-blur ${
           dk ? 'bg-slate-900/95 border-slate-800' : 'bg-white/95 border-slate-200'
         }`}
       >
@@ -333,7 +338,7 @@ export default function App() {
             <button
               key={item.id}
               onClick={() => {
-                setSection(item.id);
+                setSection(item.id); window.scrollTo(0,0);
                 setDeepFilter(undefined);
               }}
               className={`relative flex flex-col items-center justify-center py-1 rounded-xl text-[11px] font-bold cursor-pointer ${

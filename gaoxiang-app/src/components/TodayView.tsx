@@ -16,10 +16,10 @@ import {
 } from 'lucide-react';
 import { STUDY_PLAN_WEEKS } from '../data/studyPlan';
 import { CHAPTER_GUIDES } from '../data/chapters';
-import { CHAPTER_LESSONS, TOTAL_LESSON_COUNT } from '../data/lessons';
+import { TOTAL_LESSON_COUNT } from '../data/lessons';
 import { QUIZ_QUESTIONS } from '../data/questions';
 import { FLASHCARDS } from '../data/flashcards';
-import { CALCULATION_DRILLS, CASE_DRILLS } from '../data/calculationsAndCases';
+import { CASE_DRILLS } from '../data/calculationsAndCases';
 import type { AppTab, StudyProgressState } from '../types';
 
 interface TodayViewProps {
@@ -96,28 +96,6 @@ export const TodayView: React.FC<TodayViewProps> = ({
   const totalCorrect = Object.values(progress.answeredQuestions).filter((a) => a.correct).length;
   const accuracy = totalAnswered > 0 ? totalCorrect / totalAnswered : 0;
 
-  const estComp =
-    progress.mockRecords.length > 0
-      ? Math.min(75, Math.round(progress.mockRecords[0].score * 0.7 + (completedLessons.length / TOTAL_LESSON_COUNT) * 20))
-      : Math.min(75, Math.round((completedLessons.length / TOTAL_LESSON_COUNT) * 32 + Math.min(1, totalAnswered / 75) * accuracy * 43));
-
-  const estCase = Math.min(
-    75,
-    Math.round(
-      (progress.completedCalcIds.length / Math.max(1, CALCULATION_DRILLS.length)) * 32 +
-        (progress.completedCaseIds.length / Math.max(1, CASE_DRILLS.length)) * 43
-    )
-  );
-
-  const fullEssays = Object.values(progress.essayDrafts).filter((d) => d.wordCount >= 2000).length;
-  const estEssay = Math.min(
-    75,
-    Math.round(
-      fullEssays * 15 +
-        ((CHAPTER_LESSONS[18] || []).filter((l) => completedLessons.includes(l.id)).length / 5) * 20
-    )
-  );
-
   // Check urgent review badge
   const wrongCount = progress.wrongQuestionIds.length;
   const dueCards = FLASHCARDS.filter((c) => {
@@ -162,7 +140,7 @@ export const TodayView: React.FC<TodayViewProps> = ({
       <div className={`rounded-2xl border px-5 py-4 flex flex-wrap items-center justify-between gap-4 ${cardCls}`}>
         <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-sm">
           <div>
-            <span className="text-slate-400 text-xs">距离 2027 高项</span>
+            <span className="text-slate-400 text-xs">距计划考试日（可调整）</span>
             <div className="font-extrabold text-lg leading-tight">
               {daysRemaining} <span className="text-xs font-normal text-slate-400">天</span>
             </div>
@@ -176,11 +154,11 @@ export const TodayView: React.FC<TodayViewProps> = ({
           </div>
           <div className="h-7 w-px bg-slate-200 dark:bg-slate-800 hidden sm:block" />
           <div>
-            <span className="text-slate-400 text-xs">三科通关进度（目标 ≥45）</span>
-            <div className="text-xs font-semibold text-slate-600 dark:text-slate-300 mt-0.5 flex items-center gap-3">
-              <span>综合 <strong className={estComp >= 45 ? 'text-emerald-600' : 'text-indigo-600 dark:text-indigo-400'}>{estComp}</strong></span>
-              <span>案例 <strong className={estCase >= 45 ? 'text-emerald-600' : 'text-indigo-600 dark:text-indigo-400'}>{estCase}</strong></span>
-              <span>论文 <strong className={estEssay >= 45 ? 'text-emerald-600' : 'text-indigo-600 dark:text-indigo-400'}>{estEssay}</strong></span>
+            <span className="text-slate-400 text-xs">学习记录 · 本机</span>
+            <div className="text-xs font-semibold mt-1 flex flex-wrap gap-3">
+              <span>答题正确率 {totalAnswered?Math.round(accuracy*100)+'%':'—'}</span>
+              <span>案例 {progress.completedCaseIds.length}/{CASE_DRILLS.length}</span>
+              <span>草稿 {Object.keys(progress.essayDrafts).length} 篇</span>
             </div>
           </div>
         </div>
@@ -455,7 +433,10 @@ export const TodayView: React.FC<TodayViewProps> = ({
             </div>
 
             <div className="text-[11px] text-slate-400">
-              考务备忘：官网 www.ruankao.org.cn（预计2027年3月中–4月中报名）· 零门槛但需属地证明 · 上午连考240分（综合120分交卷）、下午论文120分（2500字），三科均≥45分一次拿证。
+              2027 年报名条件、考试日期、时长及合格标准以
+              <a href="https://www.ruankao.org.cn/" target="_blank" rel="noreferrer" className="underline">中国计算机技术职业资格网</a>
+              和当地考试机构的正式通知为准。
+
             </div>
           </div>
         )}

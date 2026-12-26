@@ -64,14 +64,14 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
 
   useEffect(() => {
     if (initialFilter) {
-      const parsed = Number(initialFilter);
+      const [parsed,idx]=initialFilter.split('#')[0].split(':').map(Number);
       if (!Number.isNaN(parsed) && CHAPTER_GUIDES.some((c) => c.id === parsed)) {
         setSelectedId(parsed);
         setExpandedChapters((prev) => (prev.includes(parsed) ? prev : [...prev, parsed]));
         const lessons = CHAPTER_LESSONS[parsed] || [];
         const doneList = progress.completedLessonIds || [];
         const firstUnlearnedIdx = lessons.findIndex((l) => !doneList.includes(l.id));
-        setSectionIdx(firstUnlearnedIdx >= 0 ? firstUnlearnedIdx : 0);
+        setSectionIdx(lessons[idx] ? idx : firstUnlearnedIdx >= 0 ? firstUnlearnedIdx : 0);
 
         setCramMode(false);
       }
@@ -98,6 +98,15 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
   const chapterLessons = CHAPTER_LESSONS[activeChapter.id] || [];
   const safeSectionIdx = Math.min(sectionIdx, Math.max(0, chapterLessons.length - 1));
   const activeLesson = chapterLessons[safeSectionIdx];
+  useEffect(()=>{
+    if(activeLesson) localStorage.setItem('gx-path',JSON.stringify(activeChapter.id+':'+safeSectionIdx));
+  },[activeLesson,activeChapter.id,safeSectionIdx]);
+  useEffect(()=>{
+    const id=initialFilter?.split('#')[1];
+    if(!id || initialFilter?.split('#')[0]!==activeChapter.id+':'+safeSectionIdx)return;
+    const frame=requestAnimationFrame(()=>document.getElementById(id)?.scrollIntoView());
+    return ()=>cancelAnimationFrame(frame);
+  },[initialFilter,activeChapter.id,safeSectionIdx]);
   const activeImportance = activeLesson ? SECTION_IMPORTANCE[activeLesson.id] : undefined;
 
   const isChapterDone = progress.completedChapterIds.includes(activeChapter.id);

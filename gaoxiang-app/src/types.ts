@@ -279,7 +279,7 @@ export interface StudyProgressState {
   completedChapterIds: number[];
   completedLessonIds: string[];
   lessonNotes: Record<string, string>;
-  answeredQuestions: Record<string, { selected: number; correct: boolean }>;
+  answeredQuestions: Record<string, { selected: number; correct: boolean; due?: number; attempts?: number; streak?: number }>;
   wrongQuestionIds: string[];
   favoriteQuestionIds: string[];
   flashcardMastery: Record<string, 'mastered' | 'fuzzy' | 'hard'>;

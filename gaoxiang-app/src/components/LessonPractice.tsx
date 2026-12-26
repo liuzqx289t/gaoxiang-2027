@@ -166,7 +166,7 @@ export function LessonPractice({
           </strong>
           <p className="whitespace-pre-line">{q.explanation}</p>
           <p className="text-xs opacity-75">
-            {q.source} {q.knowledgePoint && ' · ' + q.knowledgePoint}
+            {q.source?.includes('自评')?'课程自测':'随堂练习'} {q.knowledgePoint && ' · ' + q.knowledgePoint}
           </p>
           {!done &&
             [0, 1].map((i) => (

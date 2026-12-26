@@ -155,6 +155,9 @@ export const CalcLabView: React.FC<CalcLabViewProps> = ({
   const [scratch, setScratch] = useState<string>('');
 
   useEffect(() => {
+    if(initialSubTab && CALCULATION_DRILLS.some(d=>d.id===initialSubTab)){
+      setSubTab('drills');setActiveDrillId(initialSubTab);return;
+    }
     if (
       initialSubTab === 'evm' ||
       initialSubTab === 'cpm' ||
@@ -197,7 +200,7 @@ export const CalcLabView: React.FC<CalcLabViewProps> = ({
           { id: 'evm', label: '挣值管理(EVM)交互实验室', icon: Calculator },
           { id: 'cpm', label: '关键路径(CPM)可视化图解', icon: GitBranch },
           { id: 'pert', label: '三点估算(PERT)概率器', icon: Activity },
-          { id: 'drills', label: `真题分步计算实战 (${progress.completedCalcIds.length}/${CALCULATION_DRILLS.length})`, icon: Sparkles }
+          { id: 'drills', label: `分步计算实战 (${progress.completedCalcIds.length}/${CALCULATION_DRILLS.length})`, icon: Sparkles }
         ].map((t) => {
           const Icon = t.icon;
           return (
@@ -233,7 +236,7 @@ export const CalcLabView: React.FC<CalcLabViewProps> = ({
             {/* Quick Presets */}
             <div className="flex flex-wrap gap-1.5">
               {[
-                { label: '真题经典(落后超支)', b: 200, p: 80, e: 70, a: 80 },
+                { label: '示例(落后超支)', b: 200, p: 80, e: 70, a: 80 },
                 { label: '理想状态(超前节约)', b: 200, p: 80, e: 95, a: 85 },
                 { label: '花少干更少陷阱', b: 100, p: 50, e: 30, a: 40 }
               ].map((pre) => (
@@ -508,7 +511,7 @@ export const CalcLabView: React.FC<CalcLabViewProps> = ({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
           <div className={`lg:col-span-4 rounded-2xl border p-3 space-y-2 max-h-[420px] lg:max-h-[calc(100vh-200px)] overflow-y-auto ${dk ? 'bg-slate-800 border-slate-700' : 'bg-white border-slate-200'}`}>
             <div className="text-xs font-bold px-2 py-1 text-slate-500">
-              {CALCULATION_DRILLS.length} 道历年计算真题吃透，案例计算稳拿 20–25 分！
+              {CALCULATION_DRILLS.length} 道计算练习，按步骤核对公式和结果。
             </div>
             {CALCULATION_DRILLS.map((d) => {
               const done = progress.completedCalcIds.includes(d.id);
@@ -539,7 +542,7 @@ export const CalcLabView: React.FC<CalcLabViewProps> = ({
                   <div className="text-xs sm:text-sm font-bold mt-1.5">{d.title}</div>
                   {d.source && (
                     <div className={`text-[11px] mt-1 font-medium ${active ? 'text-indigo-100' : 'text-emerald-600 dark:text-emerald-400'}`}>
-                      出处：{d.source}
+                      计算练习 · 题源待核
                     </div>
                   )}
                 </button>
@@ -556,7 +559,7 @@ export const CalcLabView: React.FC<CalcLabViewProps> = ({
                   </span>
                   {activeDrill.source && (
                     <span className="text-xs font-bold px-2.5 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300">
-                      出处：{activeDrill.source}
+                      计算练习 · 题源待核
                     </span>
                   )}
                 </div>
