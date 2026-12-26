@@ -470,7 +470,7 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
                     ) : (
                       <>
                         {para.body && (
-                          <p className="text-[15px] leading-8 whitespace-pre-line">{renderRichText(para.body, 'body')}</p>
+                          <p className="indent-[2em] text-[15px] leading-8 whitespace-pre-line">{renderRichText(para.body, 'body')}</p>
                         )}
                         <BookFigures location={location} afterBullet={0} />
                         {para.bullets?.length ? (

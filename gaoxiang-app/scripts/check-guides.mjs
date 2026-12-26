@@ -5,13 +5,13 @@ import { build } from 'esbuild';
 
 const result = await build({
   stdin: {
-    contents: `export { CHAPTER_LESSONS } from './src/data/lessons';
+    contents: `export { formulaTerms } from "./src/data/formulaTerms"; export { CHAPTER_LESSONS } from './src/data/lessons';
       export { bookFigures } from './src/data/bookFigures';`,
     resolveDir: process.cwd(),
   },
   platform: 'node', format: 'esm', bundle: true, write: false,
 });
-const { CHAPTER_LESSONS, bookFigures } = await import('data:text/javascript;base64,' +
+const { CHAPTER_LESSONS, bookFigures, formulaTerms } = await import('data:text/javascript;base64,' +
   Buffer.from(result.outputFiles[0].contents).toString('base64'));
 const rows = [['小节', '标题', '一本通定位页（印刷页，按小节或所属节）', '第四版定位页', '条目数', '条目顺序', '图表', '编排说明']];
 const refs = new Set();
@@ -117,6 +117,19 @@ for (const [chapter, sections] of Object.entries(CHAPTER_LESSONS)) {
     });
   }
 }
+const explained = new Set();
+for (const [chapter, lessons] of Object.entries(CHAPTER_LESSONS)) {
+  for (const lesson of lessons) lesson.paragraphs.forEach(({points}, i) => {
+    points.forEach((p, j) => {
+      const id = chapter + '.' + lesson.sectionNo + '.' + (i+1) + '-' + (j+1);
+      if (p.formula || /[=＝÷×]/.test([p.text, ...(p.rows || []).flat()].join(' '))) {
+        assert.ok(formulaTerms[id], '缺少公式说明 ' + id);
+      }
+      if (formulaTerms[id]) explained.add(id);
+    });
+  });
+}
+assert.deepEqual(explained, new Set(Object.keys(formulaTerms)));
 assert.equal(refs.size, 408);
 assert.equal(lessons, 120);
 assert.equal(processes, 49);

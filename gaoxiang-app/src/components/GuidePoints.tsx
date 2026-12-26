@@ -1,3 +1,4 @@
+import { formulaTerms } from '../data/formulaTerms';
 import { Fragment } from 'react';
 import type { GuidePoint } from '../types';
 import { BookFigures } from './BookFigures';
@@ -10,10 +11,12 @@ export function GuidePoints({ points, location }: { points: GuidePoint[]; locati
       {location && <BookFigures location={location} afterBullet={0} />}
       {points.map((p, i) => {
         if (p.group) groupStart = i;
+        const id = location ? location + '-' + (i + 1) : undefined;
+        const terms = id && formulaTerms[id];
         return (
           <Fragment key={p.title}>
             {p.group && <h4 className="font-bold text-indigo-700 dark:text-indigo-300">{p.group}</h4>}
-            <div id={location?location+"-"+(i+1):undefined} className="space-y-2 scroll-mt-20" data-guide={p.guide}>
+            <div id={id} className="space-y-2 scroll-mt-20" data-guide={p.guide}>
               <p className="font-semibold">
                 <span className="mr-2 text-indigo-700 dark:text-indigo-300">
                   {i - groupStart + 1}.
@@ -21,12 +24,28 @@ export function GuidePoints({ points, location }: { points: GuidePoint[]; locati
                 {p.title}
                 {p.stars && <span className="ml-2 text-xs text-amber-700 dark:text-amber-300">{renderStars(p.stars)}</span>}
               </p>
-              <p>{p.text.split(/【([^】]+)】/g).map((s, j) => j % 2 ? <strong key={j}>{s}</strong> : s)}</p>
-              {p.formula && (
-                <div className="rounded-md bg-indigo-50 px-3 py-2 dark:bg-indigo-950">
-                  <p className="text-center text-lg font-serif">{p.formula}</p>
-                  <p className="text-sm">{p.note}</p>
-                </div>
+              {p.text.split(/\n+/).map((line, n) => (
+                <p key={n} className="indent-[2em] leading-8 [overflow-wrap:anywhere]">
+                  {line.trim().split(/【([^】]+)】/g).map((s, j) => j % 2 ? <strong key={j}>{s}</strong> : s)}
+                </p>
+              ))}
+              {(p.formula || terms) && (
+                <aside aria-label="公式说明" className="space-y-2 rounded-xl bg-indigo-50/80 p-3 text-sm leading-6 [overflow-wrap:anywhere] dark:bg-indigo-950/70">
+                  {p.formula && p.formula.split(/(?<=，)/).map(line => (
+                    <p key={line} className="text-center text-base font-semibold text-indigo-900 dark:text-indigo-100">{line}</p>
+                  ))}
+                  {terms && (
+                    <dl className="space-y-1">
+                      {Object.entries(terms).map(([symbol, meaning]) => (
+                        <div key={symbol}>
+                          <dt className="mr-2 inline font-bold text-indigo-700 dark:text-indigo-300">{symbol}</dt>
+                          <dd className="inline">{meaning}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                  )}
+                  {p.note && <p className="border-t border-indigo-200 pt-2 dark:border-indigo-800"><strong>例</strong>　{p.note.replace(/^例如/, '')}</p>}
+                </aside>
               )}
               {p.rows && (
                 <table className="w-full table-fixed text-left text-sm leading-6">
