@@ -3,11 +3,11 @@ import {statSync,readdirSync} from 'node:fs';
 import {build} from 'esbuild';
 const bundle=await build({entryPoints:['src/data/questions.ts'],platform:'node',format:'esm',bundle:true,write:false});
 const {QUIZ_QUESTIONS:qs}=await import('data:text/javascript;base64,'+Buffer.from(bundle.outputFiles[0].contents).toString('base64'));
-assert.equal(new Set(qs.map(q=>q.id)).size,2777);
-assert.equal(new Set(qs.map(q=>q.image)).size,2776);
-assert.equal(qs.length,2777);
+assert.equal(new Set(qs.map(q=>q.id)).size,2759);
+assert.equal(new Set(qs.map(q=>q.image)).size,2758);
+assert.equal(qs.length,2759);
 const images=new Set(qs.map(q=>q.image));
-for(const id of ['w8', 'w1173', 'w1330', 'w1190', 'w1427', 'w1968', 'w2690','w540','w988','w1169','w2435','w2728','w2736','w2741','w2762','w2792','w2794','w2803','w2654','w2680','w2698','w2702','w2712','w781','w798','w805','w828','w831','w833']) assert(!images.has(id),id);
+for(const id of ['w8', 'w1173', 'w1330', 'w1190', 'w1427', 'w1968', 'w2690','w540','w988','w1169','w2435','w304','w320','w341','w386','w407','w447','w485','w489','w517','w531','w711','w729','w741','w80','w168','w222','w229','w240','w2728','w2736','w2741','w2762','w2792','w2794','w2803','w2654','w2680','w2698','w2702','w2712','w781','w798','w805','w828','w831','w833']) assert(!images.has(id),id);
 assert.deepEqual(new Set(readdirSync('public/practice').filter(x=>x.endsWith('.webp'))),
  new Set([...images].flatMap(x=>[x+'.webp',x+'a.webp'])));
 assert.equal(qs.find(q=>q.id==='w2768')?.answer,1);
@@ -17,4 +17,4 @@ for(const q of qs){
  assert(!q.source||q.source.endsWith('真题'));
  for(const suffix of ['','a'])assert(statSync('public/practice/'+q.image+suffix+'.webp').size>100);
 }
-console.log('Checked',qs.length,'responses and 2776 question/solution pairs');
+console.log('Checked',qs.length,'responses and 2758 question/solution pairs');
