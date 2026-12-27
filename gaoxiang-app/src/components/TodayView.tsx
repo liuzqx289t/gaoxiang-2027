@@ -100,7 +100,7 @@ export const TodayView: React.FC<TodayViewProps> = ({
     reader.onload = () => {
       const ok = onImportBackup(String(reader.result || ''));
       if(ok) {setPreview(null);timer(true);}
-      setImportMsg(ok ? '进度已恢复' : '备份文件无效');
+      setImportMsg(ok ? '进度已恢复' : '未恢复，请检查文件或确认操作');
       setTimeout(() => setImportMsg(''), 3000);
     };
     reader.readAsText(file);
@@ -255,7 +255,7 @@ export const TodayView: React.FC<TodayViewProps> = ({
                 />
               </div>
 
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <button
                   onClick={onExportBackup}
                   className={`inline-flex items-center gap-1.5 px-3 py-1.5 min-h-10 rounded-lg border font-semibold cursor-pointer ${
@@ -273,7 +273,7 @@ export const TodayView: React.FC<TodayViewProps> = ({
                   <Upload className="w-3.5 h-3.5" /> 导入进度
                 </button>
                 <input ref={fileInputRef} type="file" accept=".json" onChange={handleFileChange} className="hidden" />
-                {importMsg && <span className="text-emerald-800 dark:text-emerald-300 font-semibold">{importMsg}</span>}
+                {importMsg && <span role="status" className="text-slate-700 dark:text-slate-200 font-semibold">{importMsg}</span>}
               </div>
             </div>
 
