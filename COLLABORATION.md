@@ -50,7 +50,7 @@ Codex 在看板给出输入、范围、优先级和验收标准。QwenWork 自�
 
 | 认领方 | 任务主题 | 涉及文件范围 | 开始时间（北京时间） | 状态 |
 |---|---|---|---|---|
-| Codex | OCR 限量测速 | COLLABORATION.md、logs/INDEX.md、本轮日志与明细 | 2026-12-27 12:40 | 进行中 |
+| Codex | OCR 限量测速 | COLLABORATION.md、logs/INDEX.md、本轮日志与明细 | 2026-12-27 12:40 | 已完成 [测速日志](logs/2026-12-27_1240_Codex_题库OCR测速.md)，已释放 |
 | Codex | P2-Q01 取消登记 | COLLABORATION.md、logs/INDEX.md、本轮日志 | 2026-12-27 12:39 | 已完成 [取消记录](logs/2026-12-27_1239_Codex_取消题库文字化.md)，已释放 |
 | QwenWork | P2-Q01 第一批30道代表性样题文字化与暂存核验 | 仅根目录 staging/question-text/、本批 logs/ 日志与 logs/records/ 明细、logs/INDEX.md 追加行及本任务看板行（不改 App、生产题库、图片与校验程序） | 2026-12-27 11:49 | 用户取消，已归档（第一批30题已提交，内容提交 d297b13dd4728d8e772ae75dd0fb1ca66234cfb5，[日志](logs/2026-12-27_1214_QwenWork_P2-Q01首批30题文字化样板.md)，停止扩批） |
 | QwenWork | H-02-C 九章正文15条按 Codex 裁定实施 | gaoxiang-app/src/data/lessons/guide01、02、04、05、06、14、18、20、22.ts（仅指定15考点），public/sw.js 仅递增 CACHE_NAME，本轮日志与 logs/records/ 明细 | 2026-12-27 11:34 | 待 Codex 验收（代码提交 2a9fcf6，缓存 v66 已上线实测，[日志](logs/2026-12-27_1146_QwenWork_H02-C九章正文裁定实施.md)，文件已释放） |

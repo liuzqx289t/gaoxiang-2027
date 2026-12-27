@@ -1,0 +1,220 @@
+[
+  {
+    "id": "w1",
+    "question_sec": 0.473,
+    "question_chars": 46,
+    "question_edits": 1,
+    "solution_sec": 0.612,
+    "solution_chars": 111,
+    "solution_edits": 0
+  },
+  {
+    "id": "w3",
+    "question_sec": 2.0811,
+    "question_chars": 127,
+    "question_edits": 0,
+    "solution_sec": 0.1415,
+    "solution_chars": 20,
+    "solution_edits": 0
+  },
+  {
+    "id": "w18",
+    "question_sec": 0.7856,
+    "question_chars": 60,
+    "question_edits": 3,
+    "solution_sec": 0.5362,
+    "solution_chars": 82,
+    "solution_edits": 0
+  },
+  {
+    "id": "w32",
+    "question_sec": 0.6123,
+    "question_chars": 101,
+    "question_edits": 2,
+    "solution_sec": 0.2079
+  },
+  {
+    "id": "w101",
+    "question_sec": 2.7765,
+    "question_chars": 339,
+    "question_edits": 0,
+    "solution_sec": 1.6914,
+    "solution_chars": 171,
+    "solution_edits": 5
+  },
+  {
+    "id": "w143",
+    "question_sec": 1.9766,
+    "question_chars": 71,
+    "question_edits": 0,
+    "solution_sec": 1.946,
+    "solution_chars": 190,
+    "solution_edits": 0
+  },
+  {
+    "id": "w233",
+    "question_sec": 1.9267,
+    "question_chars": 166,
+    "question_edits": 0,
+    "solution_sec": 0.1103,
+    "solution_chars": 14,
+    "solution_edits": 0
+  },
+  {
+    "id": "w795",
+    "question_sec": 3.2686,
+    "question_chars": 247,
+    "question_edits": 5,
+    "solution_sec": 3.4282
+  },
+  {
+    "id": "w1064",
+    "question_sec": 1.2934,
+    "solution_sec": 0.4406
+  },
+  {
+    "id": "w1065",
+    "question_sec": 1.1812,
+    "solution_sec": 1.5061
+  },
+  {
+    "id": "w1186",
+    "question_sec": 3.1258,
+    "question_chars": 78,
+    "question_edits": 0,
+    "solution_sec": 0.3067,
+    "solution_chars": 97,
+    "solution_edits": 46
+  },
+  {
+    "id": "w1192",
+    "question_sec": 3.5274,
+    "question_chars": 134,
+    "question_edits": 1,
+    "solution_sec": 0.8778,
+    "solution_chars": 103,
+    "solution_edits": 15
+  },
+  {
+    "id": "w1226",
+    "question_sec": 3.5591,
+    "question_chars": 129,
+    "question_edits": 0,
+    "solution_sec": 2.9967
+  },
+  {
+    "id": "w1241",
+    "question_sec": 0.4338,
+    "question_chars": 70,
+    "question_edits": 8,
+    "solution_sec": 0.5158
+  },
+  {
+    "id": "w1268",
+    "question_sec": 0.4358,
+    "question_chars": 39,
+    "question_edits": 0,
+    "solution_sec": 0.4438,
+    "solution_chars": 54,
+    "solution_edits": 0
+  },
+  {
+    "id": "w1279",
+    "question_sec": 2.8091,
+    "question_chars": 133,
+    "question_edits": 0,
+    "solution_sec": 0.4297
+  },
+  {
+    "id": "w1293",
+    "question_sec": 2.3506,
+    "solution_sec": 1.9275
+  },
+  {
+    "id": "w1299",
+    "question_sec": 3.1018,
+    "solution_sec": 0.4172
+  },
+  {
+    "id": "w1306",
+    "question_sec": 2.1021,
+    "question_chars": 57,
+    "question_edits": 0,
+    "solution_sec": 0.3631,
+    "solution_chars": 72,
+    "solution_edits": 20
+  },
+  {
+    "id": "w1371",
+    "question_sec": 0.8905,
+    "solution_sec": 0.936
+  },
+  {
+    "id": "w1481",
+    "question_sec": 2.0504,
+    "solution_sec": 1.5318
+  },
+  {
+    "id": "w1518",
+    "question_sec": 1.5237,
+    "solution_sec": 0.1193
+  },
+  {
+    "id": "w1679",
+    "question_sec": 0.8414,
+    "question_chars": 36,
+    "question_edits": 0,
+    "solution_sec": 0.335
+  },
+  {
+    "id": "w1811",
+    "question_sec": 2.2002,
+    "question_chars": 79,
+    "question_edits": 0,
+    "solution_sec": 0.4729
+  },
+  {
+    "id": "w1828",
+    "question_sec": 1.3793,
+    "question_chars": 71,
+    "question_edits": 1,
+    "solution_sec": 2.3904,
+    "solution_chars": 255,
+    "solution_edits": 4
+  },
+  {
+    "id": "w2038",
+    "question_sec": 0.8441,
+    "solution_sec": 1.2075
+  },
+  {
+    "id": "w2703",
+    "question_sec": 2.2631,
+    "question_chars": 175,
+    "question_edits": 0,
+    "solution_sec": 0.8212
+  },
+  {
+    "id": "w2718",
+    "question_sec": 1.8552,
+    "question_chars": 229,
+    "question_edits": 0,
+    "solution_sec": 1.3711,
+    "solution_chars": 70,
+    "solution_edits": 1
+  },
+  {
+    "id": "w2719",
+    "question_sec": 1.4087,
+    "question_chars": 169,
+    "question_edits": 0,
+    "solution_sec": 0.6957,
+    "solution_chars": 50,
+    "solution_edits": 1
+  },
+  {
+    "id": "w2799",
+    "question_sec": 1.3283,
+    "solution_sec": 0.9739
+  }
+]
