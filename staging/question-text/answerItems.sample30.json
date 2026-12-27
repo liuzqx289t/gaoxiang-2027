@@ -1,0 +1,862 @@
+[
+  {
+    "id": "w1",
+    "sourceQuestionId": "w1",
+    "blank": null,
+    "chapterId": 1,
+    "sectionId": "1.1",
+    "type": "单选题",
+    "source": "",
+    "stem": "下列说法正确的是（）。",
+    "options": {
+      "A": "信息只存在家庭中",
+      "B": "信息只存在图书馆中",
+      "C": "信息只存在于校园里",
+      "D": "信息无处不在"
+    },
+    "answers": [
+      "D"
+    ],
+    "explanation": "信息(Information)是物质、能量及其属性的标示的集合，是确定性的增加。它以物质介质为载体，传递和反映世界各种事物存在方式、运动状态等的表征。信息不是物质，也不是能力，它以一种普遍形式，表达物质运动规律，在客观世界中大量存在、产生和传递。",
+    "figures": [],
+    "tables": []
+  },
+  {
+    "id": "w3",
+    "sourceQuestionId": "w3",
+    "blank": null,
+    "chapterId": 1,
+    "sectionId": "1.1",
+    "type": "单选题",
+    "source": "",
+    "stem": "下列说法中不正确的是（）。",
+    "options": {
+      "A": "信息的目的是用来“消除不确定的因素”",
+      "B": "信息具有价值，而价值的大小决定于信息的数量",
+      "C": "信息系统是由相互联系、相互依赖、相互作用的事物或过程组成的具有整体功能和综合行为的统一体",
+      "D": "简单地说，信息系统就是通过输入数据，然后进行加工处理，最后产生信息的系统"
+    },
+    "answers": [
+      "B"
+    ],
+    "explanation": "信息具有价值，而价值的大小决定于信息的质量。",
+    "figures": [],
+    "tables": []
+  },
+  {
+    "id": "w18",
+    "sourceQuestionId": "w18",
+    "blank": null,
+    "chapterId": 1,
+    "sectionId": "1.2",
+    "type": "单选题",
+    "source": "",
+    "stem": "以下属于“新基建”通信网络基础设施的是（）。\n①5G；②云计算；③物联网；④工业互联网；⑤城际网；⑥以太网；",
+    "options": {
+      "A": "③④⑤",
+      "B": "①②③",
+      "C": "④⑤⑥",
+      "D": "①③④"
+    },
+    "answers": [
+      "D"
+    ],
+    "explanation": "信息基础设施：①以 5G、物联网、工业互联网、卫星互联网为代表的通信网络基础设施；②以人工智能、云计算、区块链等为代表的新技术基础设施；③以数据中心、智能计算中心为代表的算力基础设施等。",
+    "figures": [],
+    "tables": []
+  },
+  {
+    "id": "w32",
+    "sourceQuestionId": "w32",
+    "blank": null,
+    "chapterId": 1,
+    "sectionId": "1.2",
+    "type": "单选题",
+    "source": "",
+    "stem": "工业互联网平台体系的四大层级是（ ）。",
+    "options": {
+      "A": "网络为基础，平台为保障，数据为中框，安全为要素",
+      "B": "网络为基础，平台为中枢，数据为要素，安全为保障",
+      "C": "数据为基础，平台为保障，信息为中框，安全为要素",
+      "D": "数据为基础，平台为中枢，信息为要素，安全为保障"
+    },
+    "answers": [
+      "B"
+    ],
+    "explanation": "网络为基础、平台为中枢、数据为要素、安全为保障。这里描述体系作用，平台技术分层另看边缘层、IaaS、PaaS和SaaS。",
+    "figures": [],
+    "tables": []
+  },
+  {
+    "id": "w101",
+    "sourceQuestionId": "w101",
+    "blank": null,
+    "chapterId": 1,
+    "sectionId": "1.4",
+    "type": "单选题",
+    "source": "2023年下半年高项第2批真题",
+    "stem": "以下说法中，错误的是（ ）。",
+    "options": {
+      "A": "“一网通办”是依托于一体化在线政务服务平台，通过规范网上办事标准，优化网上办事流程，搭建统一的互联网政务服务总门户，整合政府服务数据资源和完善配套制度等措施，推行政务服务事项网上办理，推动企业群众办事线上只登录一次即可全网通办。",
+      "B": "“跨省通办”是申请人在办理地之外的省市提出事项申请或在本地提出办理其他省市事项申请，办理模式通常可分为全程网办、代收代办和多地联办等。",
+      "C": "“一网统管”通常从城市治理突出问题出发，以城市事件为牵引，统筹管理网格，统一城市运行事项清单，构建多级城市运行“一网统管”应用体系，推动城市管理、应急指挥、综合执法等领域的“一网统管”，实现城市运行态势感知、体征指标监测统一事件受理、智能调度指挥、联动协同处置、监督评价考核等全流程监管。",
+      "D": "一网通办指通过对多个部门的数据进行整合，将城市运行情况充分反映出来。"
+    },
+    "answers": [
+      "D"
+    ],
+    "explanation": "“一网统管”建设通常强调：\n1.一网：主要包括政务云、政务网和政务大数据中心等。\n2.一屏：通过对多个部门的数据进行整合，将城市运行情况充分反映出来。\n3.联动：畅通各级指挥体系，为跨部门、跨区域、跨层级联勤联动、高效处置提供快速响应能力。\n4.预警：基于多维、海量、全息数据汇集，实现城市运行体征的全量、实时掌握和智能预警。\n5.创新：以管理需求带动智能化建设，以信息流、数据流推动业务流程全面优化和管理创新。",
+    "figures": [],
+    "tables": []
+  },
+  {
+    "id": "w143",
+    "sourceQuestionId": "w143",
+    "blank": null,
+    "chapterId": 2,
+    "sectionId": "2.1",
+    "type": "单选题",
+    "source": "2017年上半年高项真题",
+    "stem": "局域网中，常采用广播消息的方法来获取访问目标 IP 地址对应的 MAC 地址，实现此功能的协议为（）。",
+    "options": {
+      "A": "RARP 协议",
+      "B": "SMTP 协议",
+      "C": "SLIP 协议",
+      "D": "ARP 协议"
+    },
+    "answers": [
+      "D"
+    ],
+    "explanation": "ARP(Address Resolution Protocol，地址解析协议)和 RARP(Reverse Address Resolution Protocol，反向地址解析协议)等，这些协议处理信息的路由和主机地址解析。\nARP 协议就能把 IP 地址解析成 MAC 地址（物理地址）。ARP 将含目标 IP 地址域的数据报封装在广播帧中，接收到 ARP 的实体，如果同本机 IP 相同则发回应答数据报，告之本机 MAC 地址，否则丢弃。",
+    "figures": [],
+    "tables": []
+  },
+  {
+    "id": "w233",
+    "sourceQuestionId": "w233",
+    "blank": null,
+    "chapterId": 2,
+    "sectionId": "2.2",
+    "type": "单选题",
+    "source": "2023年下半年高项第2批真题",
+    "stem": "以下说法中，错误的是（）。",
+    "options": {
+      "A": "自然语言处理(Natural Language Processing，NLP)是计算机科学领域与人工智能领域中的一个重要方向",
+      "B": "从“人工+智能”向自主智能系统发展",
+      "C": "专家系统其内部含有大量的某个领域专家水平的知识与经验，它能够应用人工智能技术和计算机技术，根据系统中的知识与经验，进行推理和判断",
+      "D": "神经网络是自然语言处理的一种形式"
+    },
+    "answers": [
+      "D"
+    ],
+    "explanation": "神经网络是机器学习的一种形式。",
+    "figures": [],
+    "tables": []
+  },
+  {
+    "id": "w795",
+    "sourceQuestionId": "w795",
+    "blank": null,
+    "chapterId": 7,
+    "sectionId": "7.2",
+    "type": "单选题",
+    "source": "",
+    "stem": "某项目的可行性报告中有如下描述：“…为了规避风险，采用模块化开发的方法，即每个模块可以单独开发与销售，放到整个系统中又可以与其他模块协同工作，能够有效降低开发成本与风险… 项目采用面向对象的、模块化的建模与开发方法，主体采用 B/S 结构，使用 Java 语言开发，技术手段成熟…开发出的系统可以提供较好的平台扩展性，能够有效推动项目成果的产业化，具有较好的市场前景…项目运行严格执行采购招投标制，深入贯彻《国有企业物资采购管理暂行规定》，进一步堵塞管理漏洞…”这段描述中没有涉及的是（ ）。",
+    "options": {
+      "A": "技术可行性",
+      "B": "运行环境可行性",
+      "C": "风险因素及对策",
+      "D": "经济可行性"
+    },
+    "answers": [
+      "B"
+    ],
+    "explanation": "材料谈到开发技术、成本与风险，未说明用户管理体制、人员素质和数据基础能否支持运行。",
+    "figures": [],
+    "tables": []
+  },
+  {
+    "id": "w1064",
+    "sourceQuestionId": "w1064",
+    "blank": null,
+    "chapterId": 9,
+    "sectionId": "9.6",
+    "type": "图形题",
+    "source": "",
+    "stem": "某待开发的信息系统工作分解结构图如下图，其中标有的方框应该填写的内容是（ ）。",
+    "options": {
+      "A": "同行评审",
+      "B": "计划评审",
+      "C": "项目管理计划制定",
+      "D": "集成方案制定"
+    },
+    "answers": [
+      "C"
+    ],
+    "explanation": "无课本原话。这题是WBS分解，属于项目管理里的工作任务是项目管理计划制定。",
+    "figures": [
+      {
+        "role": "stem",
+        "originalRef": "public/practice/w1064.webp",
+        "stagingRef": "staging/question-text/figures/w1064-stem.webp",
+        "position": "afterStem",
+        "reason": "图形空间位置、拓扑结构或坐标曲线区间需直观呈现，纯文字难以无损替代原图判断依据",
+        "diagramSummary": "一个树状的工作分解结构图。顶层节点为“某待开发的信息系统”。第二层分为六列：“项目管理”、“需求阶段”、“设计阶段”、“集成准备”、“集成实施”、“测试与验收”。在“项目管理”列下方，有一个标记为“(38)”的空方框，其下连接着“绩效监控”。"
+      }
+    ],
+    "tables": []
+  },
+  {
+    "id": "w1065",
+    "sourceQuestionId": "w1065",
+    "blank": null,
+    "chapterId": 9,
+    "sectionId": "9.6",
+    "type": "图形题",
+    "source": "",
+    "stem": "按照下图所示的项目分解结构，其中空白处的内容应为（ ）",
+    "options": {
+      "A": "需求开发、系统测试",
+      "B": "需求开发、系统交付",
+      "C": "需求确认、系统测试",
+      "D": "需求确认、系统交付"
+    },
+    "answers": [
+      "C"
+    ],
+    "explanation": "左空承接需求分析，右空位于测试与验收分支",
+    "figures": [
+      {
+        "role": "stem",
+        "originalRef": "public/practice/w1065.webp",
+        "stagingRef": "staging/question-text/figures/w1065-stem.webp",
+        "position": "afterStem",
+        "reason": "题面两个空白框分别位于 WBS 不同分支的特定位置，选项须结合方框位置判断，拓扑关系不能由纯文字无损替代",
+        "diagramSummary": "WBS 树状图，根节点“某信息管理系统”，第二层六分支（项目管理、需求阶段、设计阶段、集成准备、集成实施、测试与验收），需求阶段第三个子项和测试与验收第一个子项为空白框。"
+      }
+    ],
+    "tables": []
+  },
+  {
+    "id": "w1186",
+    "sourceQuestionId": "w1186",
+    "blank": null,
+    "chapterId": 10,
+    "sectionId": "10.6",
+    "type": "计算题",
+    "source": "2024年中项第一批真题",
+    "stem": "某研发负责人对软件研发时间的乐观估算，最可能估算和悲观估算分为20天，30天和50天。假设三个估算值服从三角分布，则期望持续时间为（ ）天。",
+    "options": {
+      "A": "31.7",
+      "B": "30",
+      "C": "33.3",
+      "D": "40"
+    },
+    "answers": [
+      "C"
+    ],
+    "explanation": "三角分布：$T_e = (T_o + T_M + T_P) / 3$\n持续时间 $= (\\text{最乐观} + \\text{最可能} + \\text{最悲观}) \\div 3 = (20+30+50) \\div 3 \\approx 33.3$",
+    "figures": [],
+    "tables": []
+  },
+  {
+    "id": "w1192",
+    "sourceQuestionId": "w1192",
+    "blank": null,
+    "chapterId": 10,
+    "sectionId": "10.6",
+    "type": "计算题",
+    "source": "2025年高项第2批真题",
+    "stem": "某项目活动 A 的最乐观时间为 9 天，最悲观时间为 21 天，最可能时间为 12 天，客户希望提前 2 天完成该活动。项目经理使用三点估算法计算了该活动的期望持续时间，如果完成的概率符合正态分布，则该活动的期望持续时间和提前 2 天完成概率是（ ）。",
+    "options": {
+      "A": "11 天、16%",
+      "B": "13 天、16%",
+      "C": "11 天、32%",
+      "D": "13 天、32%"
+    },
+    "answers": [
+      "B"
+    ],
+    "explanation": "三点估算。\n期望时间 $= (9+21+4\\times 12)/6 = 13$，标准差 $= (21-9)/6 = 2$\n客户希望提前 2 天完成该活动，就是 11 天完成，也就是说求 11 天内完成的概率。于是应该是 $50\\% - 34\\% = 16\\%$",
+    "figures": [],
+    "tables": []
+  },
+  {
+    "id": "w1226",
+    "sourceQuestionId": "w1226",
+    "blank": null,
+    "chapterId": 10,
+    "sectionId": "10.8",
+    "type": "单选题",
+    "source": "2025年高项第2批真题",
+    "stem": "某项目在执行阶段，项目经理通过进度绩效测量发现关键路径上的活动延迟了两周。项目经理使用关键路径法重新评估剩余工作，并决定采用快速跟进压缩后续活动工期，同时提交了变更请求以调整进度基准。上述控制进度过程的直接输出不包括（ ）。",
+    "options": {
+      "A": "变更请求",
+      "B": "进度预测",
+      "C": "工作绩效信息",
+      "D": "进度基准更新"
+    },
+    "answers": [
+      "D"
+    ],
+    "explanation": "A 是已提交的变更请求。B 是根据剩余工作和关键路径重新评估得到的进度预测。C 是分析实际进度与计划后得出的工作绩效信息，例如关键路径上的活动延迟两周。D 需要先通过正式变更控制程序。题中只说提交了申请，不能据此认定进度基准已经更新。",
+    "figures": [],
+    "tables": []
+  },
+  {
+    "id": "w1241",
+    "sourceQuestionId": "w1241",
+    "blank": null,
+    "chapterId": 11,
+    "sectionId": "11.1",
+    "type": "公式题",
+    "source": "",
+    "stem": "挣得进度偏差的计算公式是（ ）。",
+    "options": {
+      "A": "$SV(t) = AS - AT$",
+      "B": "$SV(t) = AS - VT$",
+      "C": "$SV(t) = ES - VT$",
+      "D": "$SV(t) = ES - AT$"
+    },
+    "answers": [
+      "D"
+    ],
+    "explanation": "挣得进度偏差 $SV(t) = ES - AT$。ES 是已完成工作按计划应花的时间，AT 是实际耗时，正值表示超前。",
+    "figures": [],
+    "tables": []
+  },
+  {
+    "id": "w1268",
+    "sourceQuestionId": "w1268",
+    "blank": null,
+    "chapterId": 11,
+    "sectionId": "11.4",
+    "type": "单选题",
+    "source": "",
+    "stem": "以下（ ）不属于成本估算的工具和技术。",
+    "options": {
+      "A": "备选方案分析",
+      "B": "类比估算",
+      "C": "参数估算",
+      "D": "挣值分析"
+    },
+    "answers": [
+      "D"
+    ],
+    "explanation": "成本估算的工具和技术：1.专家判断；2.类比估算；3.参数估算；4.自下而上估算；5.三点估算；6.数据分析；7.项目管理信息系统；8.决策。",
+    "figures": [],
+    "tables": []
+  },
+  {
+    "id": "w1279",
+    "sourceQuestionId": "w1279",
+    "blank": null,
+    "chapterId": 11,
+    "sectionId": "11.4",
+    "type": "计算题",
+    "source": "2024年中项第二批真题",
+    "stem": "四个活动估算成本，活动 A 的乐观成本、最可能成本、悲观成本分别为 12 万元、15 万元和 18 万元，活动 B 的分别为 6 万元、16 万元和 17 万元，活动 C 的分别为 10 万元、16 万元和 19 万元，活动 D 的分别为 10 万元、15 万元和 20 万元，利用三点估算法，按贝塔分布，估算出成本最大的是活动（ ）。",
+    "options": {
+      "A": "A",
+      "B": "B",
+      "C": "C",
+      "D": "D"
+    },
+    "answers": [
+      "C"
+    ],
+    "explanation": "贝塔估算用 $(\\text{乐观值} + 4 \\times \\text{最可能值} + \\text{悲观值}) \\div 6$。A、B、C、D分别为15、14.5、15.5、15万元，C最高。",
+    "figures": [],
+    "tables": []
+  },
+  {
+    "id": "w1293",
+    "sourceQuestionId": "w1293",
+    "blank": null,
+    "chapterId": 11,
+    "sectionId": "11.5",
+    "type": "图形题",
+    "source": "",
+    "stem": "成本基准是用来度量与检测项目成本绩效的按时间分段预算。下图中给出了某项目期望现金流、成本基准、资金需求情况。图中区间 A 应为（ ）。",
+    "options": {
+      "A": "管理储备",
+      "B": "成本偏差",
+      "C": "进度偏差",
+      "D": "超出的成本"
+    },
+    "answers": [
+      "A"
+    ],
+    "explanation": "虚线是资金需求，实线是成本基准，虚线汇总就是项目预算，实线汇总就是 BAC，所以 A 是项目预算和 BAC 之差也就是管理储备。",
+    "figures": [
+      {
+        "role": "stem",
+        "originalRef": "public/practice/w1293.webp",
+        "stagingRef": "staging/question-text/figures/w1293-stem.webp",
+        "position": "afterStem",
+        "reason": "图形空间位置、拓扑结构或坐标曲线区间需直观呈现，纯文字难以无损替代原图判断依据",
+        "diagramSummary": "二维坐标图，纵轴“累计值”，横轴“时间”，含 S 形成本基准实线、阶梯虚线资金需求、下方期望现金流实线，右上区间 A 在资金需求与成本基准终点之间。"
+      },
+      {
+        "role": "explanation",
+        "originalRef": "public/practice/w1293a.webp",
+        "stagingRef": "staging/question-text/figures/w1293-solution.webp",
+        "position": "afterExplanation",
+        "reason": "原解析配图辅助展示结构/曲线关系，保留以免丢失解析中的图形信息",
+        "diagramSummary": "成本基准、支出与资金需求曲线图（图11-5）辅助说明区间 A"
+      }
+    ],
+    "tables": []
+  },
+  {
+    "id": "w1299",
+    "sourceQuestionId": "w1299",
+    "blank": null,
+    "chapterId": 11,
+    "sectionId": "11.5",
+    "type": "计算题",
+    "source": "2017年上半年高项真题",
+    "stem": "项目经理在运行预算方案编制时，收集到的基础数据如下：工作包的成本估算为 40 万元；工作包的应急储备金为 4 万元；管理储备金为 2 万元。该项目的成本基准是（ ）万元。",
+    "options": {
+      "A": "40",
+      "B": "44",
+      "C": "42",
+      "D": "46"
+    },
+    "answers": [
+      "B"
+    ],
+    "explanation": "成本基准为 $40 + 4 = 44$ 万元。另加2万元管理储备才是项目预算46万元。",
+    "figures": [
+      {
+        "role": "explanation",
+        "originalRef": "public/practice/w1299a.webp",
+        "stagingRef": "staging/question-text/figures/w1299-solution.webp",
+        "position": "afterExplanation",
+        "reason": "原解析配图辅助展示结构/曲线关系，保留以免丢失解析中的图形信息",
+        "diagramSummary": "项目预算的组成层级图（图11-4）：项目预算含成本基准与管理储备关系示意"
+      }
+    ],
+    "tables": []
+  },
+  {
+    "id": "w1306",
+    "sourceQuestionId": "w1306",
+    "blank": null,
+    "chapterId": 11,
+    "sectionId": "11.5",
+    "type": "计算题",
+    "source": "2023年下半年高项第2批真题",
+    "stem": "某项目投资 20 万，考虑到风险，预留了 10%管理储备和 5%应急储备，则该项目的总预算为（ ）。",
+    "options": {
+      "A": "20 万",
+      "B": "21 万",
+      "C": "23 万",
+      "D": "22 万"
+    },
+    "answers": [
+      "C"
+    ],
+    "explanation": "应急储备为 $20 \\times 5\\% = 1$ 万，管理储备为 $20 \\times 10\\% = 2$ 万。所以总预算为 $20 + 1 + 2 = 23$ 万。总预算是包含管理储备的。",
+    "figures": [],
+    "tables": []
+  },
+  {
+    "id": "w1371",
+    "sourceQuestionId": "w1371",
+    "blank": null,
+    "chapterId": 12,
+    "sectionId": "12.3",
+    "type": "图形题",
+    "source": "",
+    "stem": "下图质量管理常用到的 SIPOC 模型，数字 1、2 部分代表的模型内容为（ ）。",
+    "options": {
+      "A": "建议方、承建方",
+      "B": "供应商、客户",
+      "C": "买方、卖方",
+      "D": "生产者、消费者"
+    },
+    "answers": [
+      "B"
+    ],
+    "explanation": "",
+    "figures": [
+      {
+        "role": "stem",
+        "originalRef": "public/practice/w1371.webp",
+        "stagingRef": "staging/question-text/figures/w1371-stem.webp",
+        "position": "afterStem",
+        "reason": "图形空间位置、拓扑结构或坐标曲线区间需直观呈现，纯文字难以无损替代原图判断依据",
+        "diagramSummary": "SIPOC 流程示意图，左三角形标数字1向右输入箭头指向过程三角形，再输出箭头指向右侧标数字2三角形，下方需求和反馈循环箭头。"
+      },
+      {
+        "role": "explanation",
+        "originalRef": "public/practice/w1371a.webp",
+        "stagingRef": "staging/question-text/figures/w1371-solution.webp",
+        "position": "afterExplanation",
+        "reason": "原解析整体为一张带答案标注的 SIPOC 图，无独立文字段落",
+        "diagramSummary": "解析图（图12-4）为完整 SIPOC 模型结构图，在对应数字 1 的左三角形内标注“供应商”，在对应数字 2 的右三角形内标注“客户”。"
+      }
+    ],
+    "tables": []
+  },
+  {
+    "id": "w1481",
+    "sourceQuestionId": "w1481",
+    "blank": null,
+    "chapterId": 13,
+    "sectionId": "13.1",
+    "type": "单选题",
+    "source": "2017年下半年高项真题",
+    "stem": "项目经理的权力有多种来源，其中（ ）是由于他人对你的认可和敬佩从而愿意模仿和服从你，以及希望自己成为你那样的人而产生的，这是一种人格魅力。",
+    "options": {
+      "A": "职位权力",
+      "B": "奖励权力",
+      "C": "专家权力",
+      "D": "参照权力"
+    },
+    "answers": [
+      "D"
+    ],
+    "explanation": "原解析以表格形式给出五种权力的解释（见解析表格）。",
+    "figures": [],
+    "tables": [
+      {
+        "scope": "explanation",
+        "caption": "项目经理的5种权力来源",
+        "headers": [
+          "权力类型",
+          "解释说明"
+        ],
+        "rows": [
+          [
+            "职位权力",
+            "来源于管理者在组织中的职位和职权。"
+          ],
+          [
+            "惩罚权力",
+            "使用降职、扣薪、惩罚、批评、威胁等负面手段的能力，应谨慎使用。"
+          ],
+          [
+            "奖励权力",
+            "给予下属奖励的能力；奖励包括加薪、升职、福利、休假、礼物、口头表扬、认可度、特殊的任务以及其他的奖励员工满意行为的手段。"
+          ],
+          [
+            "专家权力",
+            "来源于个人的专业技能，一线的中层管理者经常具有很大的专家权力。"
+          ],
+          [
+            "参照权力",
+            "由于成为别人学习参照榜样所拥有的力量，这是一种个人魅力。"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w1518",
+    "sourceQuestionId": "w1518",
+    "blank": null,
+    "chapterId": 13,
+    "sectionId": "13.3",
+    "type": "表格题",
+    "source": "2024年中项第二批真题",
+    "stem": "某项目 RACI 矩阵如下图，以下选项正确的是（ ）。",
+    "options": {
+      "A": "创建章程由甲负责",
+      "B": "所有活动都不需要戊提供建议",
+      "C": "整理资料由乙咨询",
+      "D": "收集需求由丁执行"
+    },
+    "answers": [
+      "B"
+    ],
+    "explanation": "R 执行；A 负责；C 咨询；I 知情。",
+    "figures": [],
+    "tables": [
+      {
+        "scope": "stem",
+        "caption": "RACI 矩阵",
+        "headers": [
+          "活动",
+          "甲",
+          "乙",
+          "丙",
+          "丁",
+          "戊"
+        ],
+        "rows": [
+          [
+            "创建章程",
+            "R",
+            "A",
+            "R",
+            "C",
+            "I"
+          ],
+          [
+            "收集需求",
+            "C",
+            "R",
+            "C",
+            "A",
+            "I"
+          ],
+          [
+            "制定测试计划",
+            "R",
+            "C",
+            "A",
+            "R",
+            "I"
+          ],
+          [
+            "整理资料",
+            "C",
+            "R",
+            "C",
+            "A",
+            "I"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w1679",
+    "sourceQuestionId": "w1679",
+    "blank": null,
+    "chapterId": 14,
+    "sectionId": "14.3",
+    "type": "计算题",
+    "source": "2022年下半年高项真题",
+    "stem": "某项目潜在沟通渠道数为 153，则项目干系人数量（ ）。",
+    "options": {
+      "A": "16",
+      "B": "17",
+      "C": "18",
+      "D": "19"
+    },
+    "answers": [
+      "C"
+    ],
+    "explanation": "设参与人数为 $n$，每两人形成一条渠道。由 $n(n-1) \\div 2 = 153$ 得 $n = 18$。",
+    "figures": [],
+    "tables": []
+  },
+  {
+    "id": "w1811",
+    "sourceQuestionId": "w1811",
+    "blank": null,
+    "chapterId": 15,
+    "sectionId": "15.6",
+    "type": "计算题",
+    "source": "2017年下半年高项真题",
+    "stem": "某项目有 40%的概率获利 10 万元，30%的概率会亏损 8 万元，30%的概率既不获利也不亏损。该项目的预期货币价值分析（EMV）是（ ）。",
+    "options": {
+      "A": "0 元",
+      "B": "1.6 万元",
+      "C": "2 万元",
+      "D": "6.4 万元"
+    },
+    "answers": [
+      "B"
+    ],
+    "explanation": "盈利记正、亏损记负。预期货币价值为 $0.4 \\times 10 - 0.3 \\times 8 + 0.3 \\times 0 = 1.6$ 万元。",
+    "figures": [],
+    "tables": []
+  },
+  {
+    "id": "w1828",
+    "sourceQuestionId": "w1828",
+    "blank": null,
+    "chapterId": 15,
+    "sectionId": "15.7",
+    "type": "单选题",
+    "source": "2019年上半年高项真题",
+    "stem": "某信息系统建设项目中，为防范系统宕机风险，蜗牛老师建设采购服务器时均配置冗余电源和冗余风扇。项目经理采用的风险应对策略为（ ）。",
+    "options": {
+      "A": "减轻",
+      "B": "转移",
+      "C": "规避",
+      "D": "消除"
+    },
+    "answers": [
+      "A"
+    ],
+    "explanation": "解题思路，首先，判断题目的风险类别，其次再来判断所采取的风险措施。本题“为防范系统宕机风险”，属于威胁风险。\n其次，“采购服务器时均配置冗余电源和冗余风扇”，属于威胁应对策略中的“减轻”。\n减轻。风险减轻是指采取措施来降低威胁发生的概率和影响。提前采取减轻措施通常比威胁出现后尝试进行弥补更加有效。减轻措施包括采用较简单的流程、进行更多次测试和选用更可靠的卖方。还可能涉及原型开发，以降低从实验台模型放大到实际工艺或产品中的风险。如果无法降低概率，也许可以从决定风险严重性的因素入手，来减轻风险发生的影响。例如，在一个系统中加入冗余部件，可减轻原始部件故障所造成的影响。",
+    "figures": [],
+    "tables": []
+  },
+  {
+    "id": "w2038",
+    "sourceQuestionId": "w2038",
+    "blank": null,
+    "chapterId": 17,
+    "sectionId": "17.4",
+    "type": "表格题",
+    "source": "2023年下半年高项第3批真题",
+    "stem": "某项目经理在编制干系人管理计划，绘制的如下表格是（ ）。",
+    "options": {
+      "A": "干系人职责分配矩阵",
+      "B": "干系人优先矩阵",
+      "C": "干系人参与度评估矩阵",
+      "D": "干系人亲和图"
+    },
+    "answers": [
+      "C"
+    ],
+    "explanation": "干系人参与度评估矩阵：用于将干系人当前参与水平与期望参与水平进行比较。对于干系人参与水平进行分类的方式之一。其中，C表示干系人当前参与程度，D表示所需干系人参与程度。C代表每个干系人的当前参与水平，而D是项目团队评估出来的、为确保项目成功所必不可少的参与水平（期望的）。",
+    "figures": [],
+    "tables": [
+      {
+        "scope": "stem",
+        "caption": "",
+        "headers": [
+          "干系人",
+          "不知晓",
+          "抵制",
+          "中立",
+          "支持",
+          "领导"
+        ],
+        "rows": [
+          [
+            "干系人 1",
+            "C",
+            "",
+            "",
+            "D",
+            ""
+          ],
+          [
+            "干系人 2",
+            "",
+            "",
+            "C",
+            "D",
+            ""
+          ],
+          [
+            "干系人 3",
+            "",
+            "",
+            "",
+            "DC",
+            ""
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w2703",
+    "sourceQuestionId": "w2703",
+    "blank": null,
+    "chapterId": 24,
+    "sectionId": "24.1",
+    "type": "单选题",
+    "source": "历年老真题",
+    "stem": "某地政府采取询价方式采购网络设备，（ ）是符合招投标法要求的。",
+    "options": {
+      "A": "询价小组由采购人的代表和有关专家共8人组成",
+      "B": "被询价的A供应商提供第一次报价后，发现报价有误，调整后提交了二次报价",
+      "C": "询价小组根据采购需求，从符合资格条件的供应商名单中确定三家供应商，并向其发出询价通知书让其报价",
+      "D": "采购人根据符合采购需求、质量和服务相等且报价最低的原则确定成交供应商，最后将结果通知成交供应商"
+    },
+    "answers": [
+      "C"
+    ],
+    "explanation": "政府采购询价适用《政府采购法》第四十条等规定。询价小组一般由采购人代表和专家共 3 人以上单数组成，专家至少占三分之二。达到公开招标数额标准的货物、服务项目等情形，适用 5 人以上单数的特别要求。A 的 8 人为偶数。B 不符合一次报出不得更改的价格的要求。C 选取 3 家符合条件的供应商，满足不少于 3 家的要求。D 漏掉了通知未成交供应商。",
+    "figures": [],
+    "tables": []
+  },
+  {
+    "id": "w2718",
+    "sourceQuestionId": "w2718",
+    "blank": null,
+    "chapterId": 25,
+    "sectionId": "25.0",
+    "type": "英文题",
+    "source": "2025年高项第1批真题",
+    "stem": "( ) are the framework, functions, and processes that guide project management activities in order to create a unique product, service, or result to meet organizational, strategic, and operational goals.",
+    "options": {
+      "A": "Project Governance",
+      "B": "Project Operation",
+      "C": "Project Management",
+      "D": "Portfolio"
+    },
+    "answers": [
+      "A"
+    ],
+    "explanation": "( )是指导项目管理活动的框架、职能和流程，旨在创造独特的产品、服务或成果，以满足组织的战略和运营目标。\nA-项目治理 B-项目运营 C-项目管理 D-项目组合",
+    "figures": [],
+    "tables": []
+  },
+  {
+    "id": "w2719",
+    "sourceQuestionId": "w2719",
+    "blank": null,
+    "chapterId": 25,
+    "sectionId": "25.0",
+    "type": "英文题",
+    "source": "2025年高项第1批真题",
+    "stem": "The key technologies of ( ) mainly involve machine learning, natural language processing, expert systems and other technologies.",
+    "options": {
+      "A": "artificial intelligence",
+      "B": "big data",
+      "C": "cloud computing",
+      "D": "virtual reality"
+    },
+    "answers": [
+      "A"
+    ],
+    "explanation": "( )的关键技术主要涉及机器学习、自然语言处理、专家系统等技术。\nA-人工智能 B-大数据 C-云计算 D-虚拟现实",
+    "figures": [],
+    "tables": []
+  },
+  {
+    "id": "w2799-73",
+    "sourceQuestionId": "w2799",
+    "blank": 73,
+    "chapterId": 25,
+    "sectionId": "25.0",
+    "type": "双空题",
+    "source": "2016年下半年高项真题",
+    "stem": "Quality management ensures that an organization, product or service is (73) .It has four main components: quality planning, quality assurance, Quality control and quality (74)",
+    "options": {
+      "A": "guaranteed",
+      "B": "sustain",
+      "C": "good",
+      "D": "consistent"
+    },
+    "answers": [
+      "D"
+    ],
+    "explanation": "质量管理确保一个组织、产品或服务是（73）。它有四个主要组成部分：质量计划、质量保证、质量控制与质量（74）\n第(73)空选项译文：A-保证 B-维持 C-很好 D-一致\n第(74)空选项译文：A-改进 B-改变 C-螺旋 D-进化",
+    "figures": [],
+    "tables": []
+  },
+  {
+    "id": "w2799-74",
+    "sourceQuestionId": "w2799",
+    "blank": 74,
+    "chapterId": 25,
+    "sectionId": "25.0",
+    "type": "双空题",
+    "source": "2016年下半年高项真题",
+    "stem": "Quality management ensures that an organization, product or service is (73) .It has four main components: quality planning, quality assurance, Quality control and quality (74)",
+    "options": {
+      "A": "improvement",
+      "B": "change",
+      "C": "spiral",
+      "D": "evolution"
+    },
+    "answers": [
+      "A"
+    ],
+    "explanation": "质量管理确保一个组织、产品或服务是（73）。它有四个主要组成部分：质量计划、质量保证、质量控制与质量（74）\n第(73)空选项译文：A-保证 B-维持 C-很好 D-一致\n第(74)空选项译文：A-改进 B-改变 C-螺旋 D-进化",
+    "figures": [],
+    "tables": []
+  }
+]
