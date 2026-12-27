@@ -50,9 +50,9 @@ Codex 在看板给出输入、范围、优先级和验收标准。QwenWork 自�
 
 | 认领方 | 任务主题 | 涉及文件范围 | 开始时间（北京时间） | 状态 |
 |---|---|---|---|---|
-| Codex | K09验收与K10终验、OBS-01 | 根看板、日志与明细、gaoxiang-app/src/components/TodayView.tsx、public/sw.js | 2026-12-27 17:47 | 进行中 |
-| QwenWork | P2-K10 全面回归 | 仅本轮 logs/ 日志、同名 logs/records/ 明细（含可复跑只读测试脚本与种子/期望数据 JSON）与 logs/INDEX.md 末尾追加行、看板本任务认领行；只读回归线上生产站点（当前 v73，gaoxiang-app 代码提交 fbb7968）与本地已同步源码纯函数检查；不修改 gaoxiang-app 下任何文件（不改 src、package.json、public/sw.js、判分/题库/进度逻辑，sw.js 保持 gaoxiang-2027-v73 不递增），不转录截图；发现缺陷登记交原开发方另轮修复，Codex 独立复核关键路径后结项，状态标待Codex终验 | 2026-12-27 17:20 | 待Codex终验（K10 只读全面回归完成未改 App 与 sw.js（保持 v73），Codex 独立复核关键路径后结项：线上手机触屏390+桌面1366 双端 E2E 52/52 PASS（0 pageerror）、线上跨模块 K05/K04/K08 44/44 PASS、最新 v73 代码 K03 核心 41/41 PASS、只读 npm run check 10 项全过；每日目标本机设置与勾选任务不累加均验证通过；0 功能阻断缺陷，登记 1 条非阻断体验观察项 OBS-01（取消导入时抽屉提示“备份文件无效”文案）交原开发方裁定与 5 项未测项，[日志](logs/2026-12-27_1735_QwenWork_P2-K10全面回归.md)） |
-| QwenWork | P2-K09 剩余壳层与触屏体验复核 | 基于最新 main 实测去重定位小触控目标并只修影响操作项，修改已释放/已交接文件：gaoxiang-app/src/App.tsx（顶/底栏及二级子标签触控样式）、src/components/TodayView.tsx（抽屉日期框 aria 与导出导入/重置热区样式，不改 K06/K07 逻辑）、src/components/StudyTools.tsx（我的自评跳转按钮与折叠标题热区）、src/components/ReviewHub.tsx（link 跳转按钮热区）、src/components/ChaptersView.tsx（筛选与工具栏热区）、src/components/MemoryView.tsx（矩阵过程按钮/翻页/分类与跳转热区，不动筛选逻辑）、src/components/QuizView.tsx（错题回看移出/模考标记交卷收藏/章节按钮热区，不动判分模考逻辑）、src/components/LessonPractice.tsx（放大阅读辅助按钮热区）、src/components/WrongReviewPanel.tsx（刷新分组按钮热区）、src/index.css（touch-action 通用规则，不写 text-indent）；src/components/GuidePoints.tsx 评估保留不改（避免撑大 1479 考点正文行距）；新增 scripts/check-shell-touch.mjs 及 package.json 仅追加该脚本到 check（保留全部既有检查脚本），public/sw.js 仅递增 CACHE_NAME；不动题库/错题规则/自评映射，不转录截图，保留正文排版规则；本轮日志、logs/records/ 明细、索引与本认领行 | 2026-12-27 16:19 | 待Codex验收（K09 全部范围补齐并上线 v73，代码提交 fbb79688448d6f98b09a5412bfc3bef7f7d2149a，CI 52085771335 success；原7项交接清单 7/7 PASS、语义去重后真实热区 <32px 控件 233→29、96 状态低对比/溢出/重叠/遮挡/排版违规全 0、真触屏 tap 本地+线上各 24/24 与 K05/K04/K08 回归各 44/44 全 PASS，[日志](logs/2026-12-27_1716_QwenWork_P2-K09壳层与触屏体验收尾.md)） |
+| Codex | K09验收与K10终验、OBS-01 | 根看板、日志与明细、gaoxiang-app/src/components/TodayView.tsx、public/sw.js | 2026-12-27 17:47 | 已完成，文件已释放。[终验日志](logs/2026-12-27_1747_Codex_第二阶段终验.md) |
+| QwenWork | P2-K10 全面回归 | 仅本轮 logs/ 日志、同名 logs/records/ 明细（含可复跑只读测试脚本与种子/期望数据 JSON）与 logs/INDEX.md 末尾追加行、看板本任务认领行；只读回归线上生产站点（当前 v73，gaoxiang-app 代码提交 fbb7968）与本地已同步源码纯函数检查；不修改 gaoxiang-app 下任何文件（不改 src、package.json、public/sw.js、判分/题库/进度逻辑，sw.js 保持 gaoxiang-2027-v73 不递增），不转录截图；发现缺陷登记交原开发方另轮修复，Codex 独立复核关键路径后结项，状态标待Codex终验 | 2026-12-27 17:20 | Codex 终验通过，v73 线上 52/52，OBS-01 已修，NT-02 已补测，详见本轮终验日志 |
+| QwenWork | P2-K09 剩余壳层与触屏体验复核 | 基于最新 main 实测去重定位小触控目标并只修影响操作项，修改已释放/已交接文件：gaoxiang-app/src/App.tsx（顶/底栏及二级子标签触控样式）、src/components/TodayView.tsx（抽屉日期框 aria 与导出导入/重置热区样式，不改 K06/K07 逻辑）、src/components/StudyTools.tsx（我的自评跳转按钮与折叠标题热区）、src/components/ReviewHub.tsx（link 跳转按钮热区）、src/components/ChaptersView.tsx（筛选与工具栏热区）、src/components/MemoryView.tsx（矩阵过程按钮/翻页/分类与跳转热区，不动筛选逻辑）、src/components/QuizView.tsx（错题回看移出/模考标记交卷收藏/章节按钮热区，不动判分模考逻辑）、src/components/LessonPractice.tsx（放大阅读辅助按钮热区）、src/components/WrongReviewPanel.tsx（刷新分组按钮热区）、src/index.css（touch-action 通用规则，不写 text-indent）；src/components/GuidePoints.tsx 评估保留不改（避免撑大 1479 考点正文行距）；新增 scripts/check-shell-touch.mjs 及 package.json 仅追加该脚本到 check（保留全部既有检查脚本），public/sw.js 仅递增 CACHE_NAME；不动题库/错题规则/自评映射，不转录截图，保留正文排版规则；本轮日志、logs/records/ 明细、索引与本认领行 | 2026-12-27 16:19 | Codex 验收通过，7/7、104 状态、24/24 tap，保留 29 项例外，文件已释放 |
 | Codex | 五单验收及 K06、K07、K09壳层 | gaoxiang-app/src/{dailyPlan.ts,App.tsx,components/TodayView.tsx,components/StudyTools.tsx,components/MemoryView.tsx}、scripts/check-daily-plan.mjs、package.json、public/sw.js、看板和日志明细 | 2026-12-27 16:06 | 已完成 60a2259 v72，[验收日志](logs/2026-12-27_1606_Codex_五单验收与动态首页.md)，全部释放 |
 | QwenWork | P2-K09 多端界面适配（已释放部分） | 仅已释放文件：gaoxiang-app/src/index.css 与 src/components 下 ChaptersView.tsx、GuidePoints.tsx、LessonPractice.tsx、MemoryView.tsx、QuizView.tsx（仅颜色对比/样式类，不动逻辑与测试锁定类名）、ReviewHub.tsx（弹层与触控样式），新增 scripts/check-responsive-layout.mjs 及 package.json 仅追加该脚本到 check、public/sw.js 仅递增 CACHE_NAME；不动未交接/未释放的 src/App.tsx、TodayView.tsx、StudyTools.tsx（Codex K07 范围，仅只读体检并登记问题），保留正文排版规则（教材图无放大控件/提示、段落 indent-[2em]）；本轮日志、logs/records/ 明细、索引与本认领行 | 2026-12-27 15:15 | Codex 已验收已释放范围（部分范围完成并上线 v71，代码提交 8d6f5dbf1a11ec9ebd9fd7964549ad7d9ee5ca8c，CI 52075463983 success；已释放文件低对比 190→0、五标签四宽度明暗 96 状态零溢出/遮挡/缩进违规；App.tsx/TodayView/StudyTools 因未交接/属 Codex K07 未改已列交接清单，[日志](logs/2026-12-27_1539_QwenWork_P2-K09多端界面适配已释放部分.md)） |
 | QwenWork | P2-K05 错题与间隔复习 | gaoxiang-app/src/components/QuizView.tsx（仅错题模式分组面板接入、错题精讲回看与返回位置恢复，不动智能推题/模考/判分）、新增 src/wrongReview.ts、新增 src/components/WrongReviewPanel.tsx、新增 scripts/check-wrong-review.mjs 及 package.json 仅将该脚本追加到 check、public/sw.js 仅递增 CACHE_NAME；不改 useStudyProgress.ts/study.ts 复习间隔、保留手动移出（H-04）、不碰 Codex K06/K07 文件；本轮日志、logs/records/ 明细、索引与本认领行 | 2026-12-27 14:46 | Codex 验收通过（错题与间隔复习已上线 v70，代码提交 6523abdb604b5487a83507c03b302e73ebb6a66d，CI 52072051953 success，本地与线上 K05+K08回归+K04回归各 44/44 PASS，[日志](logs/2026-12-27_1504_QwenWork_P2-K05错题与间隔复习.md)） |
@@ -141,12 +141,9 @@ QwenWork 主责 K04、K05、K08、K09 的方案细化、编码、自测、部署
 - **Codex** 并行推进 K06 → K07。K06 使用独立计划模块，K07 负责首页整合。共用现有 progress、due()、导航参数，避免另存一套进度。涉及接口变化先在看板对齐。K09 等相应界面文件释放，K10 等功能齐备。
 - 文件均相对 gaoxiang-app。每次改 App 同时登记本单测试脚本和 public/sw.js，后者仅在发布时短时独占，按最新版本递增。共享文件错峰提交，按第3节同步。每单跑 check、build，验证 Actions 与线上文件。保持 H-04 待决策项，保留截图及纠错记录，不转录、不改判分。
 
-### 当前交接 · QwenWork 下一单 K09 收尾，随后 K10
+### 当前交接 · 第二阶段已结项
 
-Codex 已验收 K03、K08、K04、K05 和 K09 已交付部分。K06、K07 与首页及壳层配色已上线 v72（60a2259），[记录](logs/2026-12-27_1606_Codex_五单验收与动态首页.md)。App.tsx、TodayView.tsx、StudyTools.tsx、MemoryView.tsx、sw.js 均已释放。
-
-1. QwenWork 先认领 K09 剩余范围。基于最新 main，复核原7项交接清单、顶栏和底栏、日期与周次抽屉、亮暗色及触屏。v72 本地96状态主内容低对比为0，306次小按钮提示含重复视图，去重并优先处理影响操作的目标。只修复实测问题，按原规则提交部署。无问题可只交回归明细。
-2. 随后独立认领 K10 全面回归，除表中场景外，补测到期卡、题目、手动补时、计时跨页、跨日和备份恢复。每日目标为本机设置，勾选任务不累加预估时间。不得转录截图。交付后待 Codex 终验。
+2026-12-27 Codex [独立终验](logs/2026-12-27_1747_Codex_第二阶段终验.md)通过。K09 剩余壳层与触屏复核通过，K10 四条主路径双端通过。v74 修复首页导入取消误报，已实测从 v73 更新与已缓存章节离线刷新。文件均已释放，无需重复认领。实际设备、并发、云端与长时间测试边界见日志。P2-Q01 保持取消。
 
 ### P2-K03 独立回归 · 验收通过
 
@@ -156,7 +153,7 @@ Codex 已验收 K03、K08、K04、K05 和 K09 已交付部分。K06、K07 与首
 - 交可复跑脚本、逐项预期与实测、失败重现步骤、未测项原因；能独立验证的先完成。标待 Codex 验收。旧 P2-K01 脚本预期已因补绑改变，保留历史基准。
 
 - QwenWork 认领状态：Codex 验收通过（2026-12-27 13:59 交付独立回归：1479 pointId 在源码/catalog/构建章节JSON/搜索/主JS与线上一一对应；旧1477自评键与现 pointId 1477/1477 同键同标题、新增恰为 1.5-1/1.5-2 导言；36 条公式说明全可渲染；源码与浏览器双重逆序重排后自评随 ID 不漂移；120 节含 4 个无题节显示无配套题、双空、重复答题只计一次、跨章闪卡去重与已开始筛选翻页实测全过；9 题 6 卡白名单未扩展且 pointId→标题 15/15 精确匹配；手机与电脑“我的”展开/待复习跳转/证据回跳/导言自评刷新持久化/全局搜索回跳全过。核心 41/41 PASS、本地与线上浏览器共 56 次运行全 PASS。明细提交 `75eb9bba4f335b7f0c21c900514f560512f8b9b6`（CI success），[日志](logs/2026-12-27_1355_QwenWork_P2-K03独立回归.md)，未改 App、未覆盖旧 P2-K01 基准）。
-### P2-K04 至 K10 · K04–K08 完成，K09 续做后进入 K10
+### P2-K04 至 K10 · 全部验收通过（原派单范围归档）
 
 | 编号 | 主责 | 范围与交付验收 |
 |---|---|---|

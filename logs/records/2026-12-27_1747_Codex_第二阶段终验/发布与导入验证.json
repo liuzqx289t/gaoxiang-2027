@@ -1,0 +1,101 @@
+{
+  "v73": {
+    "线上与构建逐字节一致_SHA256": {
+      "generated-course/1-6dca94970254baa9.json": "6dca94970254baa9d5adaaa84bc718d83eee7cb835f45bed5dbcee22d8f3823f",
+      "generated-course/10-aea4e60d88417f5e.json": "aea4e60d88417f5e025c666acb7d6a9d14930dd0c65634d7f63d0d3f0c58d779",
+      "generated-course/11-15ec71ab0d789420.json": "15ec71ab0d7894208d230760092533073196a2179a974a272bf561bcadd49807",
+      "generated-course/12-e1f325bc6717189a.json": "e1f325bc6717189acffd5133eab3fc10ff8083a25ebd970d5e319485fdaadbed",
+      "generated-course/13-a2adf9fc0ac05247.json": "a2adf9fc0ac05247089bef5e0931fa6da072b9285698b27d8ccac789e2f75ea2",
+      "textbook/138-0.webp": "516b1ff6809d45f3fe4ea2cb342841fd91a6fc4515f1071d32f8dfc3542fd73b",
+      "generated-course/14-075ad88cea4eec59.json": "075ad88cea4eec59ade1158bfe17facacc972335c69d38e2e9030ba969842506",
+      "generated-course/15-13155bedc8faefbe.json": "13155bedc8faefbea6da4b89a9d97b6ecca23347a049035df10b892966904722",
+      "generated-course/16-794dec96f649cf5b.json": "794dec96f649cf5b0bc01355610ba94196cea38847a2d49273ae542016b31a30",
+      "generated-course/17-78e7f5f909d17301.json": "78e7f5f909d1730176435210a4d7a7dae1d89b8cbe1969e565f11727a0a40881",
+      "generated-course/18-15588a27e1ace4f3.json": "15588a27e1ace4f340d5ae0c6417456a070d7c487576f09d7091c87853a24f60",
+      "generated-course/19-efbbbe8789219bfb.json": "efbbbe8789219bfbc6d65163e635c7b7d0e0a43a205d370c6507b3058d0c3a7b",
+      "generated-course/2-63625587bc089ea5.json": "63625587bc089ea51ec1f9a9ab4ed3401b7e3773fe0ceb472f6a050bd08e1d6f",
+      "generated-course/20-ba7e88e2c8662f87.json": "ba7e88e2c8662f87c01912cf6470d086a04cc24cf4f913880d31f3a1cfabc557",
+      "generated-course/21-387a5570fb47b4ac.json": "387a5570fb47b4ac9e1cfe3544cab0ca82f21914716b3bfc973d8cdd0fc45553",
+      "generated-course/22-174965d66fbfce93.json": "174965d66fbfce93d7584ffdc8daa2c32fd37c15677420999897d37e7e57ca1b",
+      "generated-course/23-9bbe7f339173b408.json": "9bbe7f339173b4089313b9b1f590462ed40ccda58e64f35a98b238f0e035cbac",
+      "generated-course/24-5b2d7e2bffa0e73f.json": "5b2d7e2bffa0e73f3f31b9bce003435ef741613c2eae1c62023b26218af7fae4",
+      "generated-course/3-a17e0e26e4d50315.json": "a17e0e26e4d503151d952c021d5df6b299fbda4b38e16e5af1026eb191ed9265",
+      "generated-course/4-69849b5212b152f3.json": "69849b5212b152f390e515d20055c94d2ea82cbcfca07aa06bc5a34fab8b2dc7",
+      "generated-course/5-6f016f8081fd0ca9.json": "6f016f8081fd0ca97e3a4781763f57a2296b6490bcfde2b8585e56bafedf1b41",
+      "generated-course/6-62407b2b45a039bf.json": "62407b2b45a039bfcc13edb8fcb889c5772643ad7bbafca7f4445b2a83682677",
+      "generated-course/7-b13595a7e3fac392.json": "b13595a7e3fac39276230b47b92ffe01bad47f9951206be6b6e3fbd06ab4d927",
+      "generated-course/8-e9e890aef94c4dca.json": "e9e890aef94c4dcaa2def7aeef5f23bc54fe594a8f7e09ee511a7c81cf4f3457",
+      "generated-course/9-623752e30553cf13.json": "623752e30553cf136fa5f445945bf509ebfdaae63ae970b909f2b0c871c96bbc",
+      "assets/index-BVf6MAh7.css": "f26ccdd17b5d246ce64d5acbc5f8a2170da694c3513317e3e8e81b57eb908150",
+      "assets/index-CJ18u4gh.js": "82cb9bb88e147c9fb56db8b3c1cd478c0591b3614f19c256241225d31a9a92f3",
+      "generated-course/search-89e40e15491d1548.json": "89e40e15491d15487d03754a01793db4ddfcd9897082d7b339b2d006620799ac",
+      "sw.js": "2f76f743de2330309a0982f34c7e8c91ace528271ef9eb8bf7671ea99209991d",
+      "practice/w2799.webp": "be29b23a6a00f697e1f55529b46124182a8fc465849aaa7ef0cb7f6bd49dfcb9"
+    },
+    "同一隔离配置激活和断网刷新": [
+      "active ['activated', ['gaoxiang-2027-v73'], 'https://liuzqx289t.github.io/gaoxiang-2027/assets/index-CJ18u4gh.js']",
+      "PASS offline reload, search, chapter 1"
+    ]
+  },
+  "v74": {
+    "线上与构建逐字节一致_SHA256": {
+      "generated-course/1-6dca94970254baa9.json": "6dca94970254baa9d5adaaa84bc718d83eee7cb835f45bed5dbcee22d8f3823f",
+      "generated-course/10-aea4e60d88417f5e.json": "aea4e60d88417f5e025c666acb7d6a9d14930dd0c65634d7f63d0d3f0c58d779",
+      "generated-course/11-15ec71ab0d789420.json": "15ec71ab0d7894208d230760092533073196a2179a974a272bf561bcadd49807",
+      "generated-course/12-e1f325bc6717189a.json": "e1f325bc6717189acffd5133eab3fc10ff8083a25ebd970d5e319485fdaadbed",
+      "generated-course/13-a2adf9fc0ac05247.json": "a2adf9fc0ac05247089bef5e0931fa6da072b9285698b27d8ccac789e2f75ea2",
+      "textbook/138-0.webp": "516b1ff6809d45f3fe4ea2cb342841fd91a6fc4515f1071d32f8dfc3542fd73b",
+      "generated-course/14-075ad88cea4eec59.json": "075ad88cea4eec59ade1158bfe17facacc972335c69d38e2e9030ba969842506",
+      "generated-course/15-13155bedc8faefbe.json": "13155bedc8faefbea6da4b89a9d97b6ecca23347a049035df10b892966904722",
+      "generated-course/16-794dec96f649cf5b.json": "794dec96f649cf5b0bc01355610ba94196cea38847a2d49273ae542016b31a30",
+      "generated-course/17-78e7f5f909d17301.json": "78e7f5f909d1730176435210a4d7a7dae1d89b8cbe1969e565f11727a0a40881",
+      "generated-course/18-15588a27e1ace4f3.json": "15588a27e1ace4f340d5ae0c6417456a070d7c487576f09d7091c87853a24f60",
+      "generated-course/19-efbbbe8789219bfb.json": "efbbbe8789219bfbc6d65163e635c7b7d0e0a43a205d370c6507b3058d0c3a7b",
+      "generated-course/2-63625587bc089ea5.json": "63625587bc089ea51ec1f9a9ab4ed3401b7e3773fe0ceb472f6a050bd08e1d6f",
+      "generated-course/20-ba7e88e2c8662f87.json": "ba7e88e2c8662f87c01912cf6470d086a04cc24cf4f913880d31f3a1cfabc557",
+      "generated-course/21-387a5570fb47b4ac.json": "387a5570fb47b4ac9e1cfe3544cab0ca82f21914716b3bfc973d8cdd0fc45553",
+      "generated-course/22-174965d66fbfce93.json": "174965d66fbfce93d7584ffdc8daa2c32fd37c15677420999897d37e7e57ca1b",
+      "generated-course/23-9bbe7f339173b408.json": "9bbe7f339173b4089313b9b1f590462ed40ccda58e64f35a98b238f0e035cbac",
+      "generated-course/24-5b2d7e2bffa0e73f.json": "5b2d7e2bffa0e73f3f31b9bce003435ef741613c2eae1c62023b26218af7fae4",
+      "generated-course/3-a17e0e26e4d50315.json": "a17e0e26e4d503151d952c021d5df6b299fbda4b38e16e5af1026eb191ed9265",
+      "generated-course/4-69849b5212b152f3.json": "69849b5212b152f390e515d20055c94d2ea82cbcfca07aa06bc5a34fab8b2dc7",
+      "generated-course/5-6f016f8081fd0ca9.json": "6f016f8081fd0ca97e3a4781763f57a2296b6490bcfde2b8585e56bafedf1b41",
+      "generated-course/6-62407b2b45a039bf.json": "62407b2b45a039bfcc13edb8fcb889c5772643ad7bbafca7f4445b2a83682677",
+      "generated-course/7-b13595a7e3fac392.json": "b13595a7e3fac39276230b47b92ffe01bad47f9951206be6b6e3fbd06ab4d927",
+      "generated-course/8-e9e890aef94c4dca.json": "e9e890aef94c4dcaa2def7aeef5f23bc54fe594a8f7e09ee511a7c81cf4f3457",
+      "generated-course/9-623752e30553cf13.json": "623752e30553cf136fa5f445945bf509ebfdaae63ae970b909f2b0c871c96bbc",
+      "assets/index-BVf6MAh7.css": "f26ccdd17b5d246ce64d5acbc5f8a2170da694c3513317e3e8e81b57eb908150",
+      "assets/index-oSO46gLu.js": "b61e8f177793f89726d188437a4205491e6333c4afcf21b807f1ff0bc6cb4fc6",
+      "generated-course/search-89e40e15491d1548.json": "89e40e15491d15487d03754a01793db4ddfcd9897082d7b339b2d006620799ac",
+      "sw.js": "c4e82501dfd8e0fc47cbf56506b8e09cf808d85a8a84304434aa1c69f255a23c",
+      "practice/w2799.webp": "be29b23a6a00f697e1f55529b46124182a8fc465849aaa7ef0cb7f6bd49dfcb9"
+    },
+    "同一隔离配置激活和断网刷新": [
+      "active ['activated', ['gaoxiang-2027-v74'], 'https://liuzqx289t.github.io/gaoxiang-2027/assets/index-oSO46gLu.js']",
+      "PASS offline reload, search, chapter 1"
+    ]
+  },
+  "obsbefore": [
+    "73 390 PASS: cancel/invalid unchanged, confirmed recovered",
+    "73 1366 PASS: cancel/invalid unchanged, confirmed recovered"
+  ],
+  "obslocal74": [
+    "74 390 PASS: cancel/invalid unchanged, confirmed recovered",
+    "74 1366 PASS: cancel/invalid unchanged, confirmed recovered"
+  ],
+  "obsafter": [
+    "74 390 PASS: cancel/invalid unchanged, confirmed recovered",
+    "74 1366 PASS: cancel/invalid unchanged, confirmed recovered"
+  ],
+  "升级中": [
+    "active ['activating', ['gaoxiang-2027-v73', 'gaoxiang-2027-v74'], 'https://liuzqx289t.github.io/gaoxiang-2027/assets/index-oSO46gLu.js']",
+    "PASS offline reload, search, chapter 1"
+  ],
+  "CI": {
+    "conclusion": "success",
+    "databaseId": 52090643080,
+    "headSha": "f93dd82d0be7fcf392906807b34a561423ca2fe5",
+    "updatedAt": "2026-12-27T09:51:58Z",
+    "url": "https://github.com/liuzqx289t/gaoxiang-2027/actions/runs/52090643080"
+  }
+}
