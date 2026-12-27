@@ -5,6 +5,10 @@
   html {
     font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
     scroll-behavior: smooth;
+    /* K09：锚点/scrollIntoView 定位时预留吸顶栏高度（56px + 余量），不修改正文缩进与字号 */
+    scroll-padding-top: 4.5rem;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
   }
 
   /* Custom subtle scrollbar */

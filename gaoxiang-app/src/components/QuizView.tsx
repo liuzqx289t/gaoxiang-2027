@@ -412,7 +412,7 @@ export const QuizView: React.FC<QuizViewProps> = ({
             onClick={() => setMode('session')}
             className={`px-3.5 py-2 rounded-xl text-xs font-bold cursor-pointer ${
               mode === 'session'
-                ? 'bg-emerald-600 text-white shadow-xs'
+                ? 'bg-emerald-700 text-white shadow-xs'
                 : dk
                 ? 'bg-slate-900 text-emerald-300'
                 : 'bg-emerald-50 text-emerald-700'
@@ -487,7 +487,7 @@ export const QuizView: React.FC<QuizViewProps> = ({
             onClick={() => setMode('fav')}
             className={`px-3.5 py-2 rounded-xl text-xs font-bold cursor-pointer ${
               mode === 'fav'
-                ? 'bg-emerald-600 text-white'
+                ? 'bg-emerald-700 text-white'
                 : dk
                 ? 'bg-slate-900 text-slate-300'
                 : 'bg-slate-100 text-slate-700'
@@ -516,7 +516,7 @@ export const QuizView: React.FC<QuizViewProps> = ({
             </span>
             <button
               onClick={finishMock}
-              className="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold cursor-pointer"
+              className="px-3.5 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold cursor-pointer"
             >
               交卷评分 ({Object.keys(mockAnswers).length}/{activeList.length})
             </button>
@@ -562,7 +562,7 @@ export const QuizView: React.FC<QuizViewProps> = ({
                 onClick={() => setExamSession(s.id)}
                 className={`px-3 py-1.5 rounded-xl text-xs font-medium border transition cursor-pointer ${
                   examSession === s.id
-                    ? 'bg-emerald-600 text-white border-emerald-600'
+                    ? 'bg-emerald-700 text-white border-emerald-600'
                     : dk
                     ? 'bg-slate-800 border-slate-700 text-slate-300 hover:bg-slate-700'
                     : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'
@@ -670,7 +670,7 @@ export const QuizView: React.FC<QuizViewProps> = ({
               <div className="text-xs font-semibold text-slate-500">全真模拟成绩诊断报告</div>
               <div className="flex items-baseline gap-3 mt-1">
                 <span className={`text-4xl font-extrabold ${mockScore >= 45 ? 'text-emerald-600' : 'text-rose-600'}`}>
-                  {mockScore} <span className="text-base font-normal text-slate-400">/ {activeList.length} 分</span>
+                  {mockScore} <span className="text-base font-normal text-slate-600 dark:text-slate-300">/ {activeList.length} 分</span>
                 </span>
                 <span
                   className={`px-3 py-1 rounded-full text-xs font-bold ${
@@ -731,7 +731,7 @@ export const QuizView: React.FC<QuizViewProps> = ({
                 <span className="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-700 text-xs font-medium">
                   {currentQ.category}
                 </span>
-                {currentQ.source && <span className="text-xs font-bold text-emerald-600">{currentQ.source}</span>}
+                {currentQ.source && <span className="text-xs font-bold text-emerald-700 dark:text-emerald-400">{currentQ.source}</span>}
                 <span className="px-2 py-0.5 rounded bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 text-xs font-medium">
                   {currentQ.chapterId===25?'英语':'第'+currentQ.chapterId+'章'}
                 </span>
@@ -783,7 +783,7 @@ export const QuizView: React.FC<QuizViewProps> = ({
                 {mode === 'wrong' && (
                   <button
                     onClick={handleRemoveWrongCurrent}
-                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-xs font-semibold cursor-pointer"
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-700 text-white text-xs font-semibold cursor-pointer"
                   >
                     <Trash2 className="w-3.5 h-3.5" /> 移出错题本
                   </button>
@@ -796,7 +796,7 @@ export const QuizView: React.FC<QuizViewProps> = ({
                       ? 'bg-amber-100 border-amber-300 text-amber-600 dark:bg-amber-950/60 dark:border-amber-700'
                       : dk
                       ? 'border-slate-700 text-slate-400'
-                      : 'border-slate-200 text-slate-400'
+                      : 'border-slate-300 text-slate-600'
                   }`}
                   title="收藏本题"
                 >
@@ -840,9 +840,9 @@ export const QuizView: React.FC<QuizViewProps> = ({
                     <span
                       className={`shrink-0 w-8 h-8 rounded-full text-sm font-bold flex items-center justify-center ${
                         showResult && isRight
-                          ? 'bg-emerald-600 text-white'
+                          ? 'bg-emerald-700 text-white'
                           : showResult && isSelected && !isRight
-                          ? 'bg-rose-600 text-white'
+                          ? 'bg-rose-700 text-white'
                           : isSelected
                           ? 'bg-white text-indigo-700'
                           : dk
@@ -859,7 +859,7 @@ export const QuizView: React.FC<QuizViewProps> = ({
                 );
               })}
             </div>
-            <p className="text-xs text-slate-500 leading-5 -mt-2">
+            <p className="text-xs text-slate-600 dark:text-slate-300 leading-5 -mt-2">
               {mode === 'mock' && !mockSubmitted
                 ? '模考进行中：答案与解析已隐藏，交卷后统一显示。键盘 1–4 或 A–D 选答，←/→ 或 Enter 切题。'
                 : mode !== 'mock' && roundChoices[currentQ.id] !== undefined
@@ -917,9 +917,9 @@ export const QuizView: React.FC<QuizViewProps> = ({
           <div className={`lg:col-span-4 rounded-2xl border p-4 space-y-3 ${dk ? 'bg-slate-800 border-slate-700' : 'bg-white border-slate-200'}`}>
             <div className="flex items-center justify-between text-xs font-bold">
               <span>机考答题卡（点击题号速跳）</span>
-              <span className="text-slate-400">共 {activeList.length} 题</span>
+              <span className="text-slate-600 dark:text-slate-300">共 {activeList.length} 题</span>
             </div>
-            <p className="text-[11px] text-slate-500 leading-4">
+            <p className="text-[11px] text-slate-600 dark:text-slate-300 leading-4">
               {mode === 'mock' && !mockSubmitted
                 ? '模考未交卷：蓝色为已选答、琥珀色为标记复查，不显示对错颜色'
                 : mode === 'mock'

@@ -198,7 +198,7 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
           }`}
         >
           <div className="flex items-center justify-between px-1">
-            <span className="text-xs font-bold text-slate-500">
+            <span className={`text-xs font-bold ${dk ? 'text-slate-300' : 'text-slate-600'}`}>
               已学 {completedLessons.length}/{TOTAL_LESSON_COUNT} 节
             </span>
             <div className="flex gap-1">
@@ -207,7 +207,7 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
                   key={p}
                   onClick={() => setPriorityFilter(p)}
                   className={`px-2 py-0.5 rounded text-[11px] font-bold cursor-pointer ${
-                    priorityFilter === p ? 'bg-indigo-600 text-white' : 'text-slate-400 hover:text-slate-600'
+                    priorityFilter === p ? 'bg-indigo-600 text-white' : dk ? 'text-slate-300 hover:text-white' : 'text-slate-600 hover:text-indigo-700'
                   }`}
                 >
                   {p === 'ALL' ? '全24章' : '仅核心P0'}
@@ -268,12 +268,12 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
                     </span>
                     <span className="flex items-center gap-1.5 shrink-0">
                       <span
-                        className="text-[10px] text-amber-500 tracking-tighter leading-none"
+                        className={`text-[10px] tracking-tighter leading-none ${dk ? 'text-amber-300' : 'text-amber-700'}`}
                         title={`本章重要度 ${ch.stars} 星 · ${ch.estimatedScore}`}
                       >
                         {renderStars(ch.stars)}
                       </span>
-                      <span className="text-[10px] text-slate-400 font-mono">
+                      <span className={`text-[10px] font-mono ${dk ? 'text-slate-300' : 'text-slate-600'}`}>
                         {lDone}/{lessons.length}
                       </span>
                     </span>
@@ -300,11 +300,11 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
                           >
                             <div className="flex items-start gap-1.5">
                               <span
-                                className={`shrink-0 font-mono font-bold ${isActiveSec ? 'text-indigo-200' : 'text-slate-400'}`}
+                                className={`shrink-0 font-mono font-bold ${isActiveSec ? 'text-white' : dk ? 'text-slate-300' : 'text-slate-600'}`}
                               >
                                 {done ? '✓' : `${ch.id}.${les.sectionNo}`}
                               </span>
-                              <span className="leading-snug line-clamp-2 flex-1">
+                              <span className="leading-snug line-clamp-2 flex-1 min-w-0">
                                 {saved.includes(les.id) ? '★ ' : ''}
                                 {les.title}
                               </span>
@@ -313,20 +313,20 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
                               <div className="flex items-center justify-between gap-1 pl-6 text-[10px]">
                                 <span
                                   className={`tracking-tighter leading-none ${
-                                    isActiveSec ? 'text-amber-300' : 'text-amber-500'
+                                    isActiveSec ? 'text-amber-100' : dk ? 'text-amber-300' : 'text-amber-700'
                                   }`}
                                 >
                                   {renderStars(imp.stars)}
                                 </span>
                                 <span
-                                  className={`px-1.5 py-0.2 rounded font-semibold ${
+                                  className={`px-1.5 py-0.5 rounded font-semibold ${
                                     isActiveSec
-                                      ? 'bg-white/20 text-white'
+                                      ? 'bg-black/20 text-white'
                                       : imp.stars >= 5
                                         ? 'bg-rose-100 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300'
                                         : imp.stars === 4
                                           ? 'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300'
-                                          : 'text-slate-400'
+                                          : 'text-slate-600 dark:text-slate-300'
                                   }`}
                                 >
                                   {imp.label}
@@ -352,16 +352,16 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
           </div>
 
           <div
-            className={`pt-2 border-t text-[10px] space-y-1 ${dk ? 'border-slate-800 text-slate-400' : 'border-slate-100 text-slate-500'}`}
+            className={`pt-2 border-t text-[10px] space-y-1 ${dk ? 'border-slate-800 text-slate-300' : 'border-slate-100 text-slate-600'}`}
           >
             <div className="font-bold flex items-center gap-1">
-              <Star className="w-3 h-3 text-amber-500 fill-amber-500" />
+              <Star className="w-3 h-3 text-amber-700 dark:text-amber-300" />
               课程星级 · App 复习建议
             </div>
             <div className="grid grid-cols-2 gap-x-2 gap-y-0.5">
               {SECTION_STAR_LEGEND.map((item) => (
                 <div key={item.stars} className="flex items-center gap-1 truncate" title={item.desc}>
-                  <span className="text-amber-500 tracking-tighter">{item.stars}</span>
+                  <span className="text-amber-700 dark:text-amber-300 font-semibold tracking-tighter">{item.stars}</span>
                   <span>{item.label}</span>
                 </div>
               ))}
@@ -378,7 +378,7 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
             <div className="flex flex-wrap items-center gap-2">
               <button
                 onClick={() => setShowCatalog((v) => !v)}
-                className={`inline-flex items-center gap-1 p-1.5 rounded-lg border text-slate-500 cursor-pointer ${dk ? 'border-slate-700 hover:bg-slate-800' : 'border-slate-200 hover:bg-slate-100'}`}
+                className={`inline-flex min-h-9 items-center gap-1 p-1.5 rounded-lg border cursor-pointer ${dk ? 'border-slate-700 text-slate-200 hover:bg-slate-800' : 'border-slate-200 text-slate-700 hover:bg-slate-100'}`}
                 title={showCatalog ? '隐藏目录专注阅读' : '展开章节目录'}
               >
                 {showCatalog ? <PanelLeftClose className="w-4 h-4" /> : <PanelLeftOpen className="w-4 h-4" />}
@@ -387,7 +387,7 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
               <span className="text-xs font-bold text-indigo-600 dark:text-indigo-400">{activeChapter.title}</span>
               {!cramMode && activeLesson && (
                 <>
-                  <span className="text-xs text-slate-400">
+                  <span className={`text-xs ${dk ? 'text-slate-300' : 'text-slate-600'}`}>
                     › 第 {activeChapter.id}.{activeLesson.sectionNo} 节
                   </span>
                   {activeImportance && (
@@ -395,7 +395,7 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
                       className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full border text-[11px] font-bold ${getStarBadgeStyle(activeImportance.stars)}`}
                       title={activeImportance.freqNote}
                     >
-                      <span className="text-amber-500 tracking-tighter">{renderStars(activeImportance.stars)}</span>
+                      <span className="text-current tracking-tighter">{renderStars(activeImportance.stars)}</span>
                       <span>{activeImportance.label}</span>
                     </span>
                   )}

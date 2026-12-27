@@ -314,18 +314,18 @@ export function ReviewHub({
       ref={modal}
       aria-label="专项复习"
       onCancel={close}
-      className="m-auto rounded-2xl w-[94vw] max-w-3xl h-[min(90dvh,780px)] bg-white text-slate-800 dark:bg-slate-900 dark:text-slate-100 backdrop:bg-slate-950/50 shadow-2xl"
+      className="m-auto rounded-2xl w-[94vw] max-w-[94vw] sm:max-w-3xl h-[min(90dvh,780px)] p-0 overflow-hidden bg-white text-slate-800 dark:bg-slate-900 dark:text-slate-100 backdrop:bg-slate-950/50 shadow-2xl"
     >
       <div className="flex flex-col h-[min(90dvh,780px)]">
-        <header className="border-b border-slate-200 dark:border-slate-700 p-4 space-y-3">
+        <header className="border-b border-slate-200 dark:border-slate-700 p-3 sm:p-4 space-y-3">
           <div className="flex items-center justify-between gap-2">
             {topic >= 0 && (
-              <button onClick={() => navigate(-1)} aria-label="返回专项列表" className={link}>
+              <button onClick={() => navigate(-1)} aria-label="返回专项列表" className={`${link} p-1.5 rounded-lg`}>
                 <ArrowLeft size={20} />
               </button>
             )}
-            <h2 className="text-lg font-bold flex-1">{topics[topic]?.[0] ?? '专项复习'}</h2>
-            <button aria-label="关闭专项复习" className="p-1 cursor-pointer" onClick={close}>
+            <h2 className="text-base sm:text-lg font-bold flex-1 min-w-0 truncate">{topics[topic]?.[0] ?? '专项复习'}</h2>
+            <button aria-label="关闭专项复习" className="p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer shrink-0" onClick={close}>
               <X size={20} />
             </button>
           </div>
@@ -367,7 +367,7 @@ export function ReviewHub({
         <div
           ref={scroll}
           key={topic}
-          className="p-4 overflow-y-auto overscroll-contain text-sm leading-6 [overflow-wrap:anywhere] [&_summary]:cursor-pointer"
+          className="flex-1 min-h-0 p-3 sm:p-4 overflow-y-auto overscroll-contain text-sm leading-6 [overflow-wrap:anywhere] [&_summary]:cursor-pointer"
         >
           {topic < 0 ? (
             <div className="grid gap-2 sm:grid-cols-2">

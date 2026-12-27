@@ -294,7 +294,7 @@ export const MemoryView: React.FC<MemoryViewProps> = ({
                       <span className="text-slate-700 dark:text-slate-300">{selectedProcess.keyTools.join('、')}</span>
                     </div>
                     <div>
-                      <span className="font-bold text-emerald-600 dark:text-emerald-400">核心输出：</span>
+                      <span className="font-bold text-emerald-700 dark:text-emerald-300">核心输出：</span>
                       <span className="text-slate-700 dark:text-slate-300">{selectedProcess.keyOutputs.join('、')}</span>
                     </div>
                   </div>
@@ -483,7 +483,7 @@ export const MemoryView: React.FC<MemoryViewProps> = ({
 
           {currentCard ? (
             <div className="max-w-2xl mx-auto space-y-4">
-              <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600 dark:text-slate-300">
                 <div className="flex flex-wrap items-center gap-1.5">
                   <span className="px-2 py-0.5 rounded bg-indigo-100 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 text-[11px] font-bold">
                     第{currentCard.chapterIds.join('/')}章
@@ -517,7 +517,7 @@ export const MemoryView: React.FC<MemoryViewProps> = ({
                     <div className="text-2xl sm:text-3xl font-extrabold tracking-tight leading-snug">
                       {currentCard.front}
                     </div>
-                    <div className="mt-4 inline-flex items-center gap-1.5 text-xs text-slate-400">
+                    <div className="mt-4 inline-flex items-center gap-1.5 text-xs text-slate-600 dark:text-slate-300">
                       <RotateCw className="w-3.5 h-3.5" />
                       点击卡片翻转查看答案与记忆点拨
                     </div>
@@ -561,10 +561,10 @@ export const MemoryView: React.FC<MemoryViewProps> = ({
                 </button>
                 <button
                   onClick={() => handleMarkCard('mastered')}
-                  className="py-3 px-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex flex-col items-center justify-center gap-0.5 cursor-pointer shadow-sm"
+                  className="py-3 px-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold flex flex-col items-center justify-center gap-0.5 cursor-pointer shadow-sm"
                 >
                   <span className="inline-flex items-center gap-1"><Check className="w-3.5 h-3.5" /> 秒会 [3]</span>
-                  <span className="text-[10px] text-emerald-100">{nextGoodDays}天后复习</span>
+                  <span className="text-[10px] text-white">{nextGoodDays}天后复习</span>
                 </button>
               </div>
 
