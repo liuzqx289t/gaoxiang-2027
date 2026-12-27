@@ -1,0 +1,217 @@
+{
+  "codeVerify": {
+    "codeCommitSha": "fbb79688448d6f98b09a5412bfc3bef7f7d2149a",
+    "parentSha": "bff2ab90584af4dbf0dacc858c0ec2a29a3d52df",
+    "claimFirstSha": "f8bc6b558948cc8acdcad0445da17e6180d0e10c",
+    "claimUpdateSha": "bff2ab90584af4dbf0dacc858c0ec2a29a3d52df",
+    "actionsRunId": 52085771335,
+    "actionsConclusion": "success",
+    "actionsHtmlUrl": "https://github.com/liuzqx289t/gaoxiang-2027/actions/runs/52085771335",
+    "swCacheBefore": "gaoxiang-2027-v72",
+    "swCacheAfter": "gaoxiang-2027-v73",
+    "liveSwCacheSeen": "const CACHE_NAME = 'gaoxiang-2027-v73';",
+    "liveHtmlStatus": "200",
+    "liveJsAsset": "assets/index-CJ18u4gh.js",
+    "localJsAsset": "assets/index-CJ18u4gh.js",
+    "liveJsSha256": "82cb9bb88e147c9fb56db8b3c1cd478c0591b3614f19c256241225d31a9a92f3",
+    "localJsSha256": "82cb9bb88e147c9fb56db8b3c1cd478c0591b3614f19c256241225d31a9a92f3",
+    "localJsSize": 1534102,
+    "cssAsset": "assets/index-BVf6MAh7.css",
+    "liveMatchesLocalBuild": true,
+    "liveSwByteIdentical": true,
+    "changedSourceCount": 10,
+    "pushedFileCount": 13,
+    "logicFilesUntouched": [
+      {
+        "文件": "src/components/GuidePoints.tsx",
+        "未改动": true
+      },
+      {
+        "文件": "src/dailyPlan.ts",
+        "未改动": true
+      },
+      {
+        "文件": "src/study.ts",
+        "未改动": true
+      },
+      {
+        "文件": "src/hooks/useStudyProgress.ts",
+        "未改动": true
+      },
+      {
+        "文件": "src/smartPractice.ts",
+        "未改动": true
+      },
+      {
+        "文件": "src/wrongReview.ts",
+        "未改动": true
+      }
+    ],
+    "verifiedAtBeijing": "2026-12-27T17:08:48.241+08:00"
+  },
+  "ciProof": {
+    "runId": 52085771335,
+    "buildJobConclusion": "success",
+    "ranInBuildJob": true,
+    "printedMarker": true,
+    "marker": "Checked K09 shell contrast handoff",
+    "scriptName": "scripts/check-shell-touch.mjs",
+    "summary": [
+      {
+        "id": 161052748501,
+        "name": "build",
+        "conclusion": "success",
+        "steps": [
+          "Set up job:success",
+          "Checkout:success",
+          "Setup Node.js:success",
+          "Install dependencies:success",
+          "Build static site:success",
+          "Setup Pages:success",
+          "Upload Pages artifact:success",
+          "Post Setup Node.js:success",
+          "Post Checkout:success",
+          "Complete job:success"
+        ]
+      },
+      {
+        "id": 161053016087,
+        "name": "deploy",
+        "conclusion": "success",
+        "steps": [
+          "Set up job:success",
+          "Deploy to GitHub Pages:success",
+          "Complete job:success"
+        ]
+      }
+    ]
+  },
+  "本地check脚本数": 10,
+  "线上96状态汇总": {
+    "环境": "修复后线上v73_96",
+    "目标": "https://liuzqx289t.github.io/gaoxiang-2027/",
+    "总状态数": 96,
+    "错误状态数": 0,
+    "有页面横向溢出状态数": 0,
+    "有未收敛越界元素状态数": 0,
+    "未收敛越界元素总数": 0,
+    "按钮重叠对总数": 0,
+    "低对比文本总出现次数": 0,
+    "有低对比文本状态数": 0,
+    "底部导航遮挡状态数": 0,
+    "锚点被吸顶遮挡次数": 0,
+    "正文缩进非2em状态数": 0,
+    "教材图放大违规总数": 0,
+    "窄屏小按钮总数参考": 4
+  },
+  "本地修复后96状态汇总": {
+    "环境": "第2轮修复后本地96",
+    "目标": "http://127.0.0.1:55843/gaoxiang-2027/",
+    "总状态数": 96,
+    "错误状态数": 0,
+    "有页面横向溢出状态数": 0,
+    "有未收敛越界元素状态数": 0,
+    "未收敛越界元素总数": 0,
+    "按钮重叠对总数": 0,
+    "低对比文本总出现次数": 0,
+    "有低对比文本状态数": 0,
+    "底部导航遮挡状态数": 0,
+    "锚点被吸顶遮挡次数": 0,
+    "正文缩进非2em状态数": 0,
+    "教材图放大违规总数": 0,
+    "窄屏小按钮总数参考": 4
+  },
+  "基线96状态汇总": {
+    "环境": "基线v72本地96",
+    "目标": "http://127.0.0.1:62610/gaoxiang-2027/",
+    "总状态数": 96,
+    "错误状态数": 0,
+    "有页面横向溢出状态数": 0,
+    "有未收敛越界元素状态数": 0,
+    "未收敛越界元素总数": 0,
+    "按钮重叠对总数": 0,
+    "低对比文本总出现次数": 0,
+    "有低对比文本状态数": 0,
+    "底部导航遮挡状态数": 0,
+    "锚点被吸顶遮挡次数": 0,
+    "正文缩进非2em状态数": 0,
+    "教材图放大违规总数": 0,
+    "窄屏小按钮总数参考": 348
+  },
+  "触屏汇总_本地修复前": {
+    "环境": "修复前基线v72本地",
+    "目标": "http://127.0.0.1:63666/",
+    "几何状态总数": 104,
+    "几何状态成功数": 104,
+    "几何错误状态数": 0,
+    "横向溢出状态数": 0,
+    "首页与抽屉低对比状态数": 0,
+    "首页与抽屉低对比总次数": 0,
+    "底栏未激活最小对比度最小值": 7.57,
+    "交互控件跨状态累计出现次数": 6822,
+    "按语义去重后唯一控件数": 340,
+    "去重后小于32控件数": 233,
+    "去重后小于44非文本链接控件数": 307,
+    "原7项PASS数": 7,
+    "原7项总数": 7,
+    "触屏tap测试PASS数": 24,
+    "触屏tap测试总数": 24
+  },
+  "触屏汇总_本地修复后": {
+    "环境": "第2轮修复后本地",
+    "目标": "http://127.0.0.1:55307/",
+    "几何状态总数": 104,
+    "几何状态成功数": 104,
+    "几何错误状态数": 0,
+    "横向溢出状态数": 0,
+    "首页与抽屉低对比状态数": 0,
+    "首页与抽屉低对比总次数": 0,
+    "底栏未激活最小对比度最小值": 7.57,
+    "交互控件跨状态累计出现次数": 6822,
+    "按语义去重后唯一控件数": 341,
+    "去重后小于32控件数": 29,
+    "去重后小于44非文本链接控件数": 307,
+    "原7项PASS数": 7,
+    "原7项总数": 7,
+    "触屏tap测试PASS数": 24,
+    "触屏tap测试总数": 24
+  },
+  "触屏汇总_线上v73": {
+    "环境": "修复后线上v73",
+    "目标": "https://liuzqx289t.github.io/gaoxiang-2027/",
+    "几何状态总数": 104,
+    "几何状态成功数": 104,
+    "几何错误状态数": 0,
+    "横向溢出状态数": 0,
+    "首页与抽屉低对比状态数": 0,
+    "首页与抽屉低对比总次数": 0,
+    "底栏未激活最小对比度最小值": 7.57,
+    "交互控件跨状态累计出现次数": 6797,
+    "按语义去重后唯一控件数": 341,
+    "去重后小于32控件数": 29,
+    "去重后小于44非文本链接控件数": 307,
+    "原7项PASS数": 7,
+    "原7项总数": 7,
+    "触屏tap测试PASS数": 24,
+    "触屏tap测试总数": 24
+  },
+  "回归统计": {
+    "本地PASS": 44,
+    "线上PASS": 44,
+    "合计行数": 88
+  },
+  "触屏tap统计": {
+    "本地": "24/24",
+    "线上": "24/24",
+    "合计": 48
+  },
+  "剩余小于32项分类计数": {
+    "外层 label 已放大的原生复选框（视觉方框保留）": 1,
+    "句内内联文本超链接（WCAG 豁免）": 1,
+    "正文内低频折叠标题 summary（全宽可点）": 3,
+    "正文行内自评下拉框（评估保留）": 18,
+    "默认折叠的同步设置面板控件（保留）": 4,
+    "全宽搜索输入框（宽 294px）": 1,
+    "整图包裹按钮（随图加载撑开）": 1
+  }
+}
