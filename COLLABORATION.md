@@ -49,6 +49,7 @@ Codex 在看板给出输入、范围、优先级和验收标准。QwenWork 自�
 ## 4. 当前认领（进行中任务表）
 
 | 认领方 | 任务主题 | 涉及文件范围 | 开始时间（北京时间） | 状态 |
+| Codex | P2-Q01 派单 | COLLABORATION.md、logs/INDEX.md、本轮日志 | 2026-12-27 11:32 | 进行中 |
 |---|---|---|---|---|
 | Codex | H-02-B 独立验收与派单 | COLLABORATION.md、logs/INDEX.md、本轮日志与明细 | 2026-12-27 11:21 | 已完成，[验收日志](logs/2026-12-27_1121_Codex_H02-B验收与正文派单.md)，已释放 |
 | QwenWork | H-02-B 15条部分外证片段只读核验（Codex 派单验收） | 首批只读审查不改 guide 文件；新增 logs/ 日志与 logs/records/ 明细 | 2026-12-27 10:49 | Codex 已验收通过（QwenWork 已完成只读核验交付并释放文件；[日志](logs/2026-12-27_1108_QwenWork_H02-B十五条补充片段核验.md)，CSV/JSON 已入仓 logs/records/） |
