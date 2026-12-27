@@ -50,6 +50,7 @@ Codex 在看板给出输入、范围、优先级和验收标准。QwenWork 自�
 
 | 认领方 | 任务主题 | 涉及文件范围 | 开始时间（北京时间） | 状态 |
 |---|---|---|---|---|
+| QwenWork | H-02-C 九章正文15条按 Codex 裁定实施 | gaoxiang-app/src/data/lessons/guide01、02、04、05、06、14、18、20、22.ts（仅指定15考点），public/sw.js 仅递增 CACHE_NAME，本轮日志与 logs/records/ 明细 | 2026-12-27 11:34 | 进行中 |
 | Codex | P2-Q01 派单 | COLLABORATION.md、logs/INDEX.md、本轮日志 | 2026-12-27 11:32 | 已完成 [派单日志](logs/2026-12-27_1132_Codex_题库文字化派单.md)，已释放 |
 | Codex | H-02-B 独立验收与派单 | COLLABORATION.md、logs/INDEX.md、本轮日志与明细 | 2026-12-27 11:21 | 已完成，[验收日志](logs/2026-12-27_1121_Codex_H02-B验收与正文派单.md)，已释放 |
 | QwenWork | H-02-B 15条部分外证片段只读核验（Codex 派单验收） | 首批只读审查不改 guide 文件；新增 logs/ 日志与 logs/records/ 明细 | 2026-12-27 10:49 | Codex 已验收通过（QwenWork 已完成只读核验交付并释放文件；[日志](logs/2026-12-27_1108_QwenWork_H02-B十五条补充片段核验.md)，CSV/JSON 已入仓 logs/records/） |
@@ -101,6 +102,8 @@ Codex 在看板给出输入、范围、优先级和验收标准。QwenWork 自�
 - **建议字段**：`id, chapterId, sectionId, type, source, stem, options, answers, explanation, figures, tables, reviewStatus, reviewNotes`。保留章节、填空位置、原顺序及独立选项。真题沿用原来源，其他留空。
 - **逐题核对**：OCR 后逐字对照题图、逐项核选项和答案、逐句核解析。去水印、机构前缀和页码，保留原意、推导、计算及大小写，重点核否定词、0/O、1/l、单位、小数点、百分号、正负号、不等号及上下标。公式用 LaTeX，表格结构化，必要图形保留原图引用和位置。计算用脚本独立复算。以现行 letters 与 answerNotes 纠错为准，冲突另记交 Codex，不擅改或扩写解析。仅 OCR 不得标为已复核。
 - **交付**：每批提交结构化数据、独立日志、同名 logs/records/ 目录下逐题 CSV/JSON、争议清单与保图清单，更新索引和看板。注明本批处理、逐字核验、存疑、保图、发现错误、累计及剩余数量和提交号。验收检查 ID 无缺重、图文一致、判分与纠错保留、疑点可追溯。
+
+- 当前状态：进行中（QwenWork 已登记独家认领 9 个 guide 文件与 sw.js 递增，按逐条验收.csv 实施）。
 
 ### H-03 【首页 23 周计划失效跳转 · 待用户确认修复方案后执行】
 - **现象**（QwenWork 已解析全部 483 个任务块核实）：
