@@ -13,10 +13,10 @@ export function GuidePoints({ points, location }: { points: GuidePoint[]; locati
       {location && <BookFigures location={location} afterBullet={0} />}
       {points.map((p, i) => {
         if (p.group) groupStart = i;
-        const id = location ? location + '-' + (i + 1) : undefined;
+        const id = p.pointId;
         const terms = id && formulaTerms[id];
         return (
-          <Fragment key={p.title}>
+          <Fragment key={id}>
             {p.group && <h4 className="font-bold text-indigo-700 dark:text-indigo-300">{p.group}</h4>}
             <div id={id} className="space-y-2 scroll-mt-20" data-guide={p.guide}>
               <p className="font-semibold">

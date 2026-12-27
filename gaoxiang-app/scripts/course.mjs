@@ -16,15 +16,16 @@ const files={}, bodies={};
 for(const [chapter,sections] of Object.entries(chapters)){
   files[chapter]=output(chapter,sections);
   for(const l of sections){
-    bodies[l.id]=l.introduction?.map(v=>v.text).join(' ')||'';
-    l.paragraphs.forEach((p,i)=>{
-      p.points?.forEach((v,j)=>{
-        bodies[chapter+'.'+l.sectionNo+'.'+(i+1)+'-'+(j+1)]=[l.title,p.heading,v.text,v.formula,v.memory,v.note,...(v.rows??[]).flat()].join(' ');
-        p.points[j]={title:v.title};
-      });
+    function compact(v, heading) {
+      bodies[v.pointId]=[l.title,heading,v.text,v.formula,v.memory,v.note,...(v.rows??[]).flat()].join(' ');
+      return {pointId:v.pointId,title:v.title};
+    }
+    if(l.introduction) l.introduction=l.introduction.map(v=>compact(v,'导言'));
+    l.paragraphs.forEach(p=>{
+      if(p.points) p.points=p.points.map(v=>compact(v,p.heading));
       delete p.body;
     });
-    for(const key of Object.keys(l))if(!['title','sectionNo','paragraphs','id','readMinutes'].includes(key))delete l[key];
+    for(const key of Object.keys(l))if(!['title','sectionNo','paragraphs','introduction','id','readMinutes'].includes(key))delete l[key];
   }
 }
 files.search=output('search',bodies);

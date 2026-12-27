@@ -48,7 +48,7 @@ export const MemoryView: React.FC<MemoryViewProps> = ({
   const [selectedProcess, setSelectedProcess] = useState<ManagementProcess | null>(MANAGEMENT_PROCESSES[0]);
 
   // Flashcards state: ALWAYS defaults to learned chapters!
-  const [cardCat, setCardCat] = useState<'已学章节' | '全部' | '待巩固' | FlashcardItem['category']>('已学章节');
+  const [cardCat, setCardCat] = useState<'已开始章节' | '全部' | '待巩固' | FlashcardItem['category']>('已开始章节');
   const [cardIdx, setCardIdx] = useState(0);
   const [flipped, setFlipped] = useState(false);
 
@@ -94,7 +94,7 @@ export const MemoryView: React.FC<MemoryViewProps> = ({
   const srsMap = progress.flashcardSrs || {};
 
   const filteredCards =
-    cardCat === '已学章节'
+    cardCat === '已开始章节'
       ? learnedCards
       : FLASHCARDS.filter((c) => {
           if (cardCat === '全部') return true;
@@ -405,14 +405,14 @@ export const MemoryView: React.FC<MemoryViewProps> = ({
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
                 <Sparkles className="w-4 h-4 text-amber-500" />
-                <h2 className="font-bold text-base">高频记忆闪卡（精校 {FLASHCARDS.length} 张 · 默认已学章节）</h2>
+                <h2 className="font-bold text-base">高频记忆闪卡（精校 {FLASHCARDS.length} 张 · 默认已开始章节）</h2>
               </div>
               <div className="text-xs font-semibold text-emerald-600 dark:text-emerald-400">
-                已掌握 {Object.values(progress.flashcardMastery).filter((s) => s === 'mastered').length}/{FLASHCARDS.length}
+                已掌握 {FLASHCARDS.filter(c => progress.flashcardMastery[c.id] === 'mastered').length}/{FLASHCARDS.length}
               </div>
             </div>
 
-            {cardCat === '已学章节' && (
+            {cardCat === '已开始章节' && (
               <div
                 className={`rounded-xl px-3.5 py-2.5 text-xs flex flex-wrap items-center justify-between gap-2 border ${
                   hasLearned
@@ -426,8 +426,8 @@ export const MemoryView: React.FC<MemoryViewProps> = ({
               >
                 <span>
                   {hasLearned
-                    ? `📚 当前范围：已学章节（第 ${sortedLearnedList.join('、')} 章）· 共 ${learnedCards.length} 张精华卡片`
-                    : '💡 暂未打卡已学章节，当前默认先展示【第 1 章】精选闪卡；在「课程精讲」打卡任意小节后自动解锁对应章节闪卡！'}
+                    ? `📚 当前范围：已开始章节（第 ${sortedLearnedList.join('、')} 章）· 共 ${learnedCards.length} 张精华卡片`
+                    : '💡 暂未完成任何小节，当前默认先展示【第 1 章】精选闪卡；在「课程精讲」打卡任意小节后自动解锁对应章节闪卡！'}
                 </span>
                 <div className="flex items-center gap-2 shrink-0">
                   {!hasLearned && onNavigate && (
@@ -454,7 +454,7 @@ export const MemoryView: React.FC<MemoryViewProps> = ({
 
             <div className="flex flex-wrap gap-1.5">
               {(
-                ['已学章节', '全部', '待巩固', '基础与标准', '核心辨析与ITTO', '49过程口诀', '八大绩效域', '公式与计算', '法律法规红线', '专业英语'] as const
+                ['已开始章节', '全部', '待巩固', '基础与标准', '核心辨析与ITTO', '49过程口诀', '八大绩效域', '公式与计算', '法律法规红线', '专业英语'] as const
               ).map((cat) => (
                 <button
                   key={cat}
@@ -471,8 +471,8 @@ export const MemoryView: React.FC<MemoryViewProps> = ({
                       : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
                   }`}
                 >
-                  {cat === '已学章节'
-                    ? `已学章节 (${learnedCards.length})`
+                  {cat === '已开始章节'
+                    ? `已开始章节 (${learnedCards.length})`
                     : cat === '全部'
                     ? `全部 (${FLASHCARDS.length})`
                     : cat}

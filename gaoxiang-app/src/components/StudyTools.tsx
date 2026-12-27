@@ -1,3 +1,4 @@
+import {learningStats,practiceLabel} from '../learningStats';
 import {Sync} from "./Sync";
 import {loadCourse} from '../course';
 import { useEffect,useState } from 'react';
@@ -39,19 +40,45 @@ export function Profile({progress:p,navigate,backup,restore}:Props & {backup:()=
    return '掌握 '+known+'/'+group.length+' · 待复习 '+review+' · 未评 '+(group.length-known-review);
  };
  const saved=read<string[]>('gx-bookmarks',[]);
- const answers=Object.values(p.answeredQuestions);
+ const {streaks,overall,chapters,sections,cards,evidence}=learningStats(p);
+ const completed=new Set(p.completedLessonIds);
  const [msg,set]=useState('');
  const previous=localStorage.getItem('gaoxiang_2027_progress_v1_previous');
  const recover=(s:string)=>set(restore(s)?'已恢复学习数据':'未恢复，请检查文件或确认操作');
  return <>
  <section className={box}><h2 className="font-bold text-lg mb-4">我的学习</h2>
- <details className={box}><summary className="cursor-pointer">正文考点自评 · {summary(points)}</summary>
+ <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">{[
+   ['完成小节',lessons.filter(x=>completed.has(x.lesson.id)).length+'/'+lessons.length],
+   ['作答进度',overall.answered+'/'+overall.total],
+   ['最近答对占比',overall.answered?Math.round(100*overall.correct/overall.answered)+'%':'未答'],
+   ['论文草稿',Object.keys(p.essayDrafts).length]
+ ].map(([label,n])=><div key={label} className="bg-slate-50 dark:bg-slate-800 p-3 rounded-xl text-xs">{label}<strong className="block text-xl mt-1">{n}</strong></div>)}</div>
+ <p className="text-xs leading-6 my-2">按每个作答项的最后一次答案统计，双空题分两项。未答项不计入正确率。连续答对至少 3 次的有 {streaks} 项。</p>
+ <p className="py-2 border-t border-slate-200 dark:border-slate-700">专业英语 · {practiceLabel(chapters[25])}</p>
+ <p className="py-2">闪卡 · 已掌握 {cards.mastered} · 模糊 {cards.fuzzy} · 困难 {cards.hard} · 未评 {cards.unseen}</p>
+ <details className="my-3">
+ <summary className="cursor-pointer font-semibold text-indigo-700 dark:text-indigo-300">正文考点自评 · {summary(points)}</summary>
+ <p className="text-xs my-3 leading-5">展开章节查看各节表现，点击小节回到待复习或未评考点。仅展示已核实的考点关联，答题和闪卡记录不会改写自评。</p>
  {Array.from(new Set(points.map(x=>x.chapter))).map(c=>{
    const group=points.filter(x=>x.chapter===c);
-   const next=group.find(x=>ratings[x.id]==='review')??group.find(x=>!ratings[x.id])??group[0];
-   return <button className="block py-2 text-left hover:underline" key={c} onClick={()=>navigate('chapters',next.path+'#'+next.id)}>第 {c} 章 · {summary(group)}</button>
+   const units=lessons.filter(x=>x.chapter===c);
+   return <details key={c} className="border-t border-slate-200 dark:border-slate-700 py-2">
+     <summary className="cursor-pointer leading-6">
+       第 {c} 章 · 已完成 {units.filter(x=>completed.has(x.lesson.id)).length}/{units.length} 节
+       <span className="block text-xs leading-5">{summary(group)}<br/>{practiceLabel(chapters[Number(c)])}</span>
+     </summary>
+     {units.map(({lesson:l,path})=>{
+       const items=group.filter(x=>x.section===l.id);
+       const next=items.find(x=>ratings[x.id]==='review')??items.find(x=>!ratings[x.id])??items[0];
+       return <div key={l.id} className="pl-3 mt-3 text-xs leading-5">
+         <button className="text-left text-sm text-indigo-700 dark:text-indigo-300 hover:underline" onClick={()=>navigate('chapters',next?path+'#'+next.id:path)}>{c}.{l.sectionNo} {l.title} →</button>
+         <p>{items.length?summary(items):'无独立自评项'}</p>
+         <p>{practiceLabel(sections[l.id])}</p>
+         {items.filter(x=>evidence[x.id]).map(x=><button className="block text-left mt-1 hover:underline" key={x.id} onClick={()=>navigate('chapters',path+'#'+x.id)}>{x.title} · {evidence[x.id].join(' / ')}</button>)}
+       </div>
+     })}
+   </details>
  })}</details>
- <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">{[['已学课程',p.completedLessonIds.length+'/'+lessons.length],['已答题目',answers.length],['连续答对 ≥ 3 次',answers.filter(a=>(a.streak??0)>=3).length],['论文草稿',Object.keys(p.essayDrafts).length]].map(([label,n])=><div key={label} className="bg-slate-50 dark:bg-slate-800 p-3 rounded-xl text-xs">{label}<strong className="block text-xl mt-1">{n}</strong></div>)}</div>
  <p className="my-3 text-xs leading-6">刷题答对后按 1、3、7、14、30 天间隔复习。答错后次日重练，错题可随时回看。</p>
  <div className="flex flex-wrap gap-2">{[['wrong','错题重练'],['fav','收藏题目'],['due','到期复习']].map(([k,t])=><button key={k} className={action} disabled={k==='due'&&!due(p).length} onClick={()=>navigate('quiz',k)}>{t}</button>)}</div>
  </section>

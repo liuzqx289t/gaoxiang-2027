@@ -58,6 +58,8 @@ export interface LessonMiniQuiz {
 }
 
 export interface GuidePoint {
+  /** 永久标识，首次取自原位置。移动时保留，不重算、不复用。 */
+  pointId: string;
   title: string;
   guide: number;
   end?: number;

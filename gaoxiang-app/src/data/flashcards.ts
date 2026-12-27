@@ -368,7 +368,7 @@ export const FLASHCARDS: FlashcardItem[] = [
   // ========== 七、精选专业英语高频必背词 (16张 · 去粗取精) ==========
   { id: 'fc-en-1', chapterIds: [1], category: '专业英语', front: 'Digital Transformation', subFront: '第1章高频', back: '数字化转型', tip: '利用数字技术重塑业务模式与组织能力', source: '历年专业英语真题高频术语（第4版教材）' },
   { id: 'fc-en-2', chapterIds: [2], category: '专业英语', front: 'IaaS / PaaS / SaaS', subFront: '第2章高频', back: '基础设施 / 平台 / 软件即服务', tip: 'Infrastructure / Platform / Software as a Service', source: '历年专业英语真题高频术语（第4版教材）' },
-  { id: 'fc-en-3', chapterIds: [6], category: '专业英语', front: 'Sponsor & Project Charter', subFront: '第6/8章高频', back: '项目发起人 & 项目章程', tip: '发起人出资并签发章程，正式授权项目经理', source: '历年专业英语真题高频术语（第4版教材）' },
+  { id: 'fc-en-3', chapterIds: [6, 8], category: '专业英语', front: 'Sponsor & Project Charter', subFront: '第6/8章高频', back: '项目发起人 & 项目章程', tip: '发起人出资并签发章程，正式授权项目经理', source: '历年专业英语真题高频术语（第4版教材）' },
   { id: 'fc-en-4', chapterIds: [6], category: '专业英语', front: 'EEFs & OPAs', subFront: '第6章万能输入', back: '事业环境因素 & 组织过程资产', tip: 'EEF是客观约束条件，OPA是内部模板与经验资产', source: '历年专业英语真题高频术语（第4版教材）' },
   { id: 'fc-en-5', chapterIds: [6], category: '专业英语', front: 'Progressive Elaboration', subFront: '第6章高频', back: '渐进明细', tip: '随信息增多持续细化计划的过程', source: '历年专业英语真题高频术语（第4版教材）' },
   { id: 'fc-en-6', chapterIds: [8], category: '专业英语', front: 'CCB & Defect Repair', subFront: '第8章高频', back: '变更控制委员会 & 缺陷补救', tip: 'CCB审批基准变更；缺陷补救是三类变更请求之一', source: '历年专业英语真题高频术语（第4版教材）' },
@@ -377,7 +377,7 @@ export const FLASHCARDS: FlashcardItem[] = [
   { id: 'fc-en-9', chapterIds: [9, 12], category: '专业英语', front: 'Validate vs. Verify', subFront: '第9/12章必辨', back: '确认（客户外部验收） vs 核实（内部质量检查）', tip: 'Validate Scope=确认范围；Verified=核实通过', source: '历年专业英语真题高频术语（第4版教材）' },
   { id: 'fc-en-10', chapterIds: [10], category: '专业英语', front: 'Crashing vs. Fast Tracking', subFront: '第10章高频', back: '赶工（加成本） vs 快速跟进（并行加风险）', tip: '两大进度压缩技术，常以英文原词命题', source: '历年专业英语真题高频术语（第4版教材）' },
   { id: 'fc-en-11', chapterIds: [10], category: '专业英语', front: 'Resource Leveling / Smoothing', subFront: '第10章高频', back: '资源平衡（常延工期） / 资源平滑（不动关键路径）', source: '历年专业英语真题高频术语（第4版教材）' },
-  { id: 'fc-en-12', chapterIds: [11], category: '专业英语', front: 'Contingency / Management Reserve', subFront: '第11/15章高频', back: '应急储备（基准内） / 管理储备（基准外）', tip: '已知-未知用应急，未知-未知用管理', source: '历年专业英语真题高频术语（第4版教材）' },
+  { id: 'fc-en-12', chapterIds: [11, 15], category: '专业英语', front: 'Contingency / Management Reserve', subFront: '第11/15章高频', back: '应急储备（基准内） / 管理储备（基准外）', tip: '已知-未知用应急，未知-未知用管理', source: '历年专业英语真题高频术语（第4版教材）' },
   { id: 'fc-en-13', chapterIds: [12], category: '专业英语', front: 'QA vs. QC & Quality Audit', subFront: '第12章高频', back: '质量保证 / 质量控制 & 质量审计', tip: 'Quality Audit（独立审查过程合规性）= 管理质量工具', source: '历年专业英语真题高频术语（第4版教材）' },
   { id: 'fc-en-14', chapterIds: [15], category: '专业英语', front: 'Mitigation / Transfer / Avoid', subFront: '第15章高频', back: '风险减轻 / 转移 / 规避', tip: '买保险转嫁第三方 = Transfer；降低概率影响 = Mitigation', source: '历年专业英语真题高频术语（第4版教材）' },
   { id: 'fc-en-15', chapterIds: [17], category: '专业英语', front: 'Stakeholder', subFront: '第17章必考', back: '干系人 / 相关方', tip: '能影响项目、受项目影响或自认为受影响的个人/组织', source: '历年专业英语真题高频术语（第4版教材）' },

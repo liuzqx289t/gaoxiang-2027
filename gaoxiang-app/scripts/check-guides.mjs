@@ -101,7 +101,7 @@ const explained = new Set();
 for (const [chapter, lessons] of Object.entries(CHAPTER_LESSONS)) {
   for (const lesson of lessons) lesson.paragraphs.forEach(({points}, i) => {
     points.forEach((p, j) => {
-      const id = chapter + '.' + lesson.sectionNo + '.' + (i+1) + '-' + (j+1);
+      const id = p.pointId;
       if (p.formula || /[=＝÷×]/.test([p.text, ...(p.rows || []).flat()].join(' '))) {
         assert.ok(formulaTerms[id], '缺少公式说明 ' + id);
       }

@@ -7,14 +7,17 @@ import {CHAPTER_LESSONS} from './catalog';
 export const lessons=Object.entries(CHAPTER_LESSONS).flatMap(([chapter,items])=>items.map((lesson,index)=>({
   chapter,lesson,path:chapter+':'+index
 })));
-export const points=lessons.flatMap(({lesson:l,chapter,path})=>l.paragraphs.flatMap((p,i)=>
-  (p.points??[]).map((v,j)=>({
-    id:chapter+'.'+l.sectionNo+'.'+(i+1)+'-'+(j+1),title:v.title,chapter,path,
-    body:[l.title,p.heading,v.text,v.formula,v.memory,v.note,...(v.rows??[]).flat()].join(' ')
-  }))
-));
+export const points=lessons.flatMap(({lesson:l,chapter,path})=>{
+  const ref=chapter+'.'+l.sectionNo;
+  return [l.introduction,...l.paragraphs.map(p=>p.points)].flatMap((group,i)=>
+    (group??[]).map(v=>({
+      id:v.pointId,title:v.title,chapter,path,section:l.id,
+      ref:i ? ref+'.'+i : ref+' 导言'
+    }))
+  );
+});
 export const searchIndex=(bodies:Record<string,string>)=>[
-  ...points.map(v=>({title:v.id.split('-')[0]+' · '+v.title,body:bodies[v.id]||"",tab:'chapters' as const,path:v.path+'#'+v.id})),
+  ...points.map(v=>({title:v.ref+' · '+v.title,body:bodies[v.id]||"",tab:'chapters' as const,path:v.path+'#'+v.id})),
   ...lessons.map(x=>({title:x.chapter+'.'+x.lesson.sectionNo+' · '+x.lesson.title,body:bodies[x.lesson.id]||"",tab:'chapters' as const,path:x.path})),
   ...QUIZ_QUESTIONS.map(q=>({title:'练习 · '+q.stem,body:q.explanation,tab:'quiz' as const,path:'item:'+q.id})),
 ];
