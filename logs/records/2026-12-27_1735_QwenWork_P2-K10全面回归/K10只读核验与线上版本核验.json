@@ -1,0 +1,34 @@
+{
+  "K09代码提交": "fbb79688448d6f98b09a5412bfc3bef7f7d2149a",
+  "K09文档提交": "36ff87212c4e2d55db54bae57249850217387688",
+  "K10认领提交": "498ae56227fab311c0482e6d7d325c65afdbc97f",
+  "gaoxiangApp子树SHA三点一致证明": {
+    "fbb79688448d6f98b09a5412bfc3bef7f7d2149a": "851dce0be0571c345bf84f55ab555e9b5746b8c4",
+    "36ff87212c4e2d55db54bae57249850217387688": "851dce0be0571c345bf84f55ab555e9b5746b8c4",
+    "498ae56227fab311c0482e6d7d325c65afdbc97f": "851dce0be0571c345bf84f55ab555e9b5746b8c4"
+  },
+  "gaoxiangApp子树SHA完全一致": true,
+  "线上swJsCacheName": "gaoxiang-2027-v73",
+  "线上主JS路径": "assets/index-CJ18u4gh.js",
+  "K09代码本地构建主JS": "assets/index-CJ18u4gh.js（SHA-256 82cb9bb88e147c9fb56db8b3c1cd478c0591b3614f19c256241225d31a9a92f3，与线上字节一致）",
+  "沙箱只读npmRunCheck结果": "EXIT: 0（10 个 CI 检查脚本全通过，未修改任何源文件）",
+  "K03核心回归元数据": {
+    "remoteMainAtRun": "498ae56227fab311c0482e6d7d325c65afdbc97f",
+    "outDir": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\qwenwork\\gx\\k10\\k03-core-out-v73",
+    "total": 41,
+    "pass": 41,
+    "fail": 0,
+    "companionFiles": [
+      "K03未测项与补充观察.json",
+      "K03闪卡筛选期望基准.json",
+      "v66自评键基准1477.json"
+    ],
+    "remoteHistoryUntouched": true
+  },
+  "回归汇总": {
+    "E2E": "52/52 PASS（0 pageerror）",
+    "跨模块浏览器": "44/44 PASS",
+    "K03核心": "41/41 PASS",
+    "CI_check脚本": "10/10 exit 0"
+  }
+}

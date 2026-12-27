@@ -1,0 +1,255 @@
+{
+  "daysFirst4": [
+    {
+      "week": 1,
+      "dayOffset": 1,
+      "blocks": [
+        {
+          "id": "w1-d1-b1",
+          "title": "精读第1章：信息基础、新基建与数字中国“2522”",
+          "minutes": 50
+        },
+        {
+          "id": "w1-d1-b2",
+          "title": "刷第1章配套真题与高频题",
+          "minutes": 45
+        },
+        {
+          "id": "w1-d1-b3",
+          "title": "背诵第1章高频记忆闪卡",
+          "minutes": 25
+        }
+      ]
+    },
+    {
+      "week": 1,
+      "dayOffset": 2,
+      "blocks": [
+        {
+          "id": "w1-d2-b1",
+          "title": "精读第2章：OSI七层、物联网、云计算与大数据4V",
+          "minutes": 50
+        },
+        {
+          "id": "w1-d2-b2",
+          "title": "刷第2章配套真题与高频题",
+          "minutes": 45
+        },
+        {
+          "id": "w1-d2-b3",
+          "title": "背诵第1-2章高频记忆闪卡",
+          "minutes": 25
+        }
+      ]
+    },
+    {
+      "week": 1,
+      "dayOffset": 3,
+      "blocks": [
+        {
+          "id": "w1-d3-b1",
+          "title": "精读第3章：IT治理(EDM) vs IT管理与IT审计四阶段",
+          "minutes": 50
+        },
+        {
+          "id": "w1-d3-b2",
+          "title": "刷第3章配套真题与高频题",
+          "minutes": 45
+        },
+        {
+          "id": "w1-d3-b3",
+          "title": "巩固第1-3章高频记忆闪卡",
+          "minutes": 25
+        }
+      ]
+    },
+    {
+      "week": 1,
+      "dayOffset": 4,
+      "blocks": [
+        {
+          "id": "w1-d4-b1",
+          "title": "精读第4章：战略三角、DCMM五级与等保2.0",
+          "minutes": 50
+        },
+        {
+          "id": "w1-d4-b2",
+          "title": "刷第4章配套真题与高频题",
+          "minutes": 45
+        },
+        {
+          "id": "w1-d4-b3",
+          "title": "巩固第1-4章高频记忆闪卡",
+          "minutes": 25
+        }
+      ]
+    }
+  ],
+  "l1": {
+    "lessonId": "ch1-s1",
+    "chapter": "1",
+    "sectionNo": 1,
+    "title": "信息与信息化",
+    "path": "1:0",
+    "questions": [
+      {
+        "id": "w1",
+        "answer": 3,
+        "optionsLen": 4,
+        "blanks": 0
+      },
+      {
+        "id": "w2",
+        "answer": 0,
+        "optionsLen": 4,
+        "blanks": 0
+      },
+      {
+        "id": "w3",
+        "answer": 1,
+        "optionsLen": 4,
+        "blanks": 0
+      },
+      {
+        "id": "w4",
+        "answer": 1,
+        "optionsLen": 4,
+        "blanks": 0
+      },
+      {
+        "id": "w5",
+        "answer": 2,
+        "optionsLen": 4,
+        "blanks": 0
+      },
+      {
+        "id": "w6",
+        "answer": 0,
+        "optionsLen": 4,
+        "blanks": 0
+      }
+    ]
+  },
+  "l2": {
+    "lessonId": "ch1-s2",
+    "chapter": "1",
+    "sectionNo": 2,
+    "title": "现代化基础设施",
+    "path": "1:1",
+    "questions": [
+      {
+        "id": "w13",
+        "answer": 2,
+        "optionsLen": 4,
+        "blanks": 0
+      },
+      {
+        "id": "w14",
+        "answer": 2,
+        "optionsLen": 4,
+        "blanks": 0
+      },
+      {
+        "id": "w15",
+        "answer": 2,
+        "optionsLen": 4,
+        "blanks": 0
+      },
+      {
+        "id": "w16",
+        "answer": 0,
+        "optionsLen": 4,
+        "blanks": 0
+      },
+      {
+        "id": "w17",
+        "answer": 2,
+        "optionsLen": 4,
+        "blanks": 0
+      },
+      {
+        "id": "w18",
+        "answer": 3,
+        "optionsLen": 4,
+        "blanks": 0
+      }
+    ]
+  },
+  "lessonsFirst4": [
+    {
+      "lessonId": "ch1-s1",
+      "chapter": "1",
+      "sectionNo": 1,
+      "title": "信息与信息化",
+      "path": "1:0"
+    },
+    {
+      "lessonId": "ch1-s2",
+      "chapter": "1",
+      "sectionNo": 2,
+      "title": "现代化基础设施",
+      "path": "1:1"
+    },
+    {
+      "lessonId": "ch1-s3",
+      "chapter": "1",
+      "sectionNo": 3,
+      "title": "现代化创新发展",
+      "path": "1:2"
+    },
+    {
+      "lessonId": "ch1-s4",
+      "chapter": "1",
+      "sectionNo": 4,
+      "title": "数字中国",
+      "path": "1:3"
+    }
+  ],
+  "flashcardsDueSeed": [
+    {
+      "id": "fc-base-6",
+      "chapterIds": [
+        2
+      ],
+      "front": "OSI 七层模型必考层 & TCP vs UDP"
+    },
+    {
+      "id": "fc-base-7",
+      "chapterIds": [
+        2
+      ],
+      "front": "物联网三层架构 & 云计算 IaaS/PaaS/SaaS"
+    },
+    {
+      "id": "fc-base-8",
+      "chapterIds": [
+        2
+      ],
+      "front": "大数据 4V 特征 & 区块链核心特征"
+    }
+  ],
+  "flashcardsNotDueSeed": [
+    {
+      "id": "fc-base-1",
+      "chapterIds": [
+        1
+      ],
+      "front": "香农信息定义 & 信息质量 7 大属性"
+    },
+    {
+      "id": "fc-base-2",
+      "chapterIds": [
+        1
+      ],
+      "front": "国家信息化体系有哪些要素？"
+    }
+  ],
+  "flashcardTotal": 92,
+  "sampleSectionsFrom300": [
+    "ch1-s1",
+    "ch1-s2",
+    "ch1-s3",
+    "ch1-s4",
+    "ch1-s5"
+  ]
+}

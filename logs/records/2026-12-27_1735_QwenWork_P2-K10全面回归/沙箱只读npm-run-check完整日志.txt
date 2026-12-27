@@ -1,0 +1,27 @@
+COMMAND: npm run check
+EXIT: 0
+=== STDOUT ===
+
+> gaoxiang-2027-app@1.0.0 check
+> node scripts/check-guide01.mjs && node scripts/check-guides.mjs && node scripts/check-bank.mjs && node scripts/check-learning.mjs && node scripts/check-question-ui.mjs && node scripts/check-smart-practice.mjs && node scripts/check-wrong-review.mjs && node scripts/check-responsive-layout.mjs && node scripts/check-daily-plan.mjs && node scripts/check-shell-touch.mjs
+
+38 讲义条目，2 项教材选读，11 张图。
+{
+  lessons: 120,
+  sections: 408,
+  points: 1477,
+  processes: 49,
+  figures: 342,
+  files: 382
+}
+Checked 2705 responses and 2704 question/solution pairs
+Checked 1479 fixed IDs, question and card statistics
+Checked K08 question reading, answerNotes priority, ?v=53, keyboard guard and mock answer hiding
+Checked K04 smart practice allocation, caps, edge cases, dual blanks, dedupe, no-highfreq and mock isolation
+Checked K05 wrong review grouping, cross-day migration, intervals untouched, English guard, return path and empty state
+Checked K09 released-file layout rules, dark contrast classes, text typography red lines and prior modules
+Daily plan passed: 483 resume points, time allocation, backlog, pending materials, rollover and weak sections
+Checked K09 shell contrast handoff, deduplicated touch-target classes, K06/K07 timer and plan contracts and typography red lines
+
+=== STDERR ===
+

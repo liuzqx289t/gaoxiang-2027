@@ -1,0 +1,591 @@
+{
+  "baseNow": 1798354398822,
+  "ids": {
+    "w990": "w990",
+    "w32": "w32",
+    "w1054": "w1054",
+    "d73": "w2799-73",
+    "d74": "w2799-74"
+  },
+  "answers": {
+    "w990": 1,
+    "w991": 0,
+    "w1054": 2,
+    "w32": 1,
+    "d73": 3,
+    "d74": 0
+  },
+  "s5Target": {
+    "questionId": "w1054",
+    "indexInStillWrong": 1,
+    "lessonFilter": "9:5",
+    "gxPathExpected": "9:5"
+  },
+  "zeroSeed": {
+    "startDate": "2026-12-09",
+    "examDate": "2027-05-22",
+    "completedTaskIds": [],
+    "completedChapterIds": [],
+    "completedLessonIds": [],
+    "lessonNotes": {},
+    "answeredQuestions": {},
+    "wrongQuestionIds": [],
+    "favoriteQuestionIds": [],
+    "flashcardMastery": {},
+    "flashcardSrs": {},
+    "completedCalcIds": [],
+    "completedCaseIds": [],
+    "essayDrafts": {},
+    "mockRecords": [],
+    "studyMinutesLog": {},
+    "darkMode": false
+  },
+  "scenarios": {
+    "s1": {
+      "seed": {
+        "startDate": "2026-12-09",
+        "examDate": "2027-05-22",
+        "completedTaskIds": [],
+        "completedChapterIds": [],
+        "completedLessonIds": [],
+        "lessonNotes": {},
+        "answeredQuestions": {
+          "w990": {
+            "selected": 0,
+            "correct": false,
+            "due": 1798181598822,
+            "streak": 0,
+            "attempts": 2
+          },
+          "w991": {
+            "selected": 1,
+            "correct": true,
+            "due": 1798267998822,
+            "streak": 1,
+            "attempts": 2
+          },
+          "w1054": {
+            "selected": 1,
+            "correct": false,
+            "due": 1798527198822,
+            "streak": 0,
+            "attempts": 3
+          },
+          "w2799-73": {
+            "selected": 0,
+            "correct": false,
+            "due": 1798613598822,
+            "streak": 0,
+            "attempts": 1
+          },
+          "w2799-74": {
+            "selected": 0,
+            "correct": true,
+            "due": 1798786398822,
+            "streak": 1,
+            "attempts": 2
+          }
+        },
+        "wrongQuestionIds": [
+          "w32",
+          "w2799-73",
+          "w990",
+          "w2799-74",
+          "w1054",
+          "w991"
+        ],
+        "favoriteQuestionIds": [],
+        "flashcardMastery": {},
+        "flashcardSrs": {},
+        "completedCalcIds": [],
+        "completedCaseIds": [],
+        "essayDrafts": {},
+        "mockRecords": [],
+        "studyMinutesLog": {},
+        "darkMode": false
+      },
+      "groups": {
+        "due": {
+          "ids": [
+            "w32",
+            "w990",
+            "w991"
+          ],
+          "fingerprints": [
+            "w32",
+            "w990",
+            "w991"
+          ],
+          "count": 3
+        },
+        "stillWrong": {
+          "ids": [
+            "w1054",
+            "w2799-73"
+          ],
+          "fingerprints": [
+            "w1054",
+            "w2799:73"
+          ],
+          "count": 2
+        },
+        "answeredPending": {
+          "ids": [
+            "w2799-74"
+          ],
+          "fingerprints": [
+            "w2799:74"
+          ],
+          "count": 1
+        },
+        "all": {
+          "ids": [
+            "w32",
+            "w990",
+            "w991",
+            "w1054",
+            "w2799-73",
+            "w2799-74"
+          ],
+          "fingerprints": [
+            "w32",
+            "w990",
+            "w991",
+            "w1054",
+            "w2799:73",
+            "w2799:74"
+          ],
+          "count": 6
+        }
+      }
+    },
+    "s2": {
+      "seed": {
+        "startDate": "2026-12-09",
+        "examDate": "2027-05-22",
+        "completedTaskIds": [],
+        "completedChapterIds": [],
+        "completedLessonIds": [],
+        "lessonNotes": {},
+        "answeredQuestions": {
+          "w990": {
+            "selected": 0,
+            "correct": false,
+            "due": 1798181598822,
+            "streak": 0,
+            "attempts": 1
+          },
+          "w1054": {
+            "selected": 1,
+            "correct": false,
+            "due": 1798527198822,
+            "streak": 0,
+            "attempts": 3
+          }
+        },
+        "wrongQuestionIds": [
+          "w1054",
+          "w990"
+        ],
+        "favoriteQuestionIds": [],
+        "flashcardMastery": {},
+        "flashcardSrs": {},
+        "completedCalcIds": [],
+        "completedCaseIds": [],
+        "essayDrafts": {},
+        "mockRecords": [],
+        "studyMinutesLog": {},
+        "darkMode": false
+      },
+      "groups": {
+        "due": {
+          "ids": [
+            "w990"
+          ],
+          "fingerprints": [
+            "w990"
+          ],
+          "count": 1
+        },
+        "stillWrong": {
+          "ids": [
+            "w1054"
+          ],
+          "fingerprints": [
+            "w1054"
+          ],
+          "count": 1
+        },
+        "answeredPending": {
+          "ids": [],
+          "fingerprints": [],
+          "count": 0
+        },
+        "all": {
+          "ids": [
+            "w990",
+            "w1054"
+          ],
+          "fingerprints": [
+            "w990",
+            "w1054"
+          ],
+          "count": 2
+        }
+      }
+    },
+    "s3": {
+      "seed": {
+        "startDate": "2026-12-09",
+        "examDate": "2027-05-22",
+        "completedTaskIds": [],
+        "completedChapterIds": [],
+        "completedLessonIds": [],
+        "lessonNotes": {},
+        "answeredQuestions": {
+          "w990": {
+            "selected": 0,
+            "correct": false,
+            "due": 1798356198822,
+            "streak": 0,
+            "attempts": 1
+          }
+        },
+        "wrongQuestionIds": [
+          "w990"
+        ],
+        "favoriteQuestionIds": [],
+        "flashcardMastery": {},
+        "flashcardSrs": {},
+        "completedCalcIds": [],
+        "completedCaseIds": [],
+        "essayDrafts": {},
+        "mockRecords": [],
+        "studyMinutesLog": {},
+        "darkMode": false
+      },
+      "groups": {
+        "due": {
+          "ids": [],
+          "fingerprints": [],
+          "count": 0
+        },
+        "stillWrong": {
+          "ids": [
+            "w990"
+          ],
+          "fingerprints": [
+            "w990"
+          ],
+          "count": 1
+        },
+        "answeredPending": {
+          "ids": [],
+          "fingerprints": [],
+          "count": 0
+        },
+        "all": {
+          "ids": [
+            "w990"
+          ],
+          "fingerprints": [
+            "w990"
+          ],
+          "count": 1
+        }
+      }
+    },
+    "s4": {
+      "seed": {
+        "startDate": "2026-12-09",
+        "examDate": "2027-05-22",
+        "completedTaskIds": [],
+        "completedChapterIds": [],
+        "completedLessonIds": [],
+        "lessonNotes": {},
+        "answeredQuestions": {
+          "w2799-73": {
+            "selected": 1,
+            "correct": false,
+            "due": 1798347198822,
+            "streak": 0,
+            "attempts": 1
+          },
+          "w2799-74": {
+            "selected": 2,
+            "correct": false,
+            "due": 1798350798822,
+            "streak": 0,
+            "attempts": 1
+          }
+        },
+        "wrongQuestionIds": [
+          "w2799-74",
+          "w2799-73"
+        ],
+        "favoriteQuestionIds": [],
+        "flashcardMastery": {},
+        "flashcardSrs": {},
+        "completedCalcIds": [],
+        "completedCaseIds": [],
+        "essayDrafts": {},
+        "mockRecords": [],
+        "studyMinutesLog": {},
+        "darkMode": false
+      },
+      "groups": {
+        "due": {
+          "ids": [
+            "w2799-73",
+            "w2799-74"
+          ],
+          "fingerprints": [
+            "w2799:73",
+            "w2799:74"
+          ],
+          "count": 2
+        },
+        "stillWrong": {
+          "ids": [],
+          "fingerprints": [],
+          "count": 0
+        },
+        "answeredPending": {
+          "ids": [],
+          "fingerprints": [],
+          "count": 0
+        },
+        "all": {
+          "ids": [
+            "w2799-73",
+            "w2799-74"
+          ],
+          "fingerprints": [
+            "w2799:73",
+            "w2799:74"
+          ],
+          "count": 2
+        }
+      }
+    },
+    "s5": {
+      "seed": {
+        "startDate": "2026-12-09",
+        "examDate": "2027-05-22",
+        "completedTaskIds": [],
+        "completedChapterIds": [],
+        "completedLessonIds": [],
+        "lessonNotes": {},
+        "answeredQuestions": {
+          "w990": {
+            "selected": 0,
+            "correct": false,
+            "due": 1798440798822,
+            "streak": 0,
+            "attempts": 1
+          },
+          "w1054": {
+            "selected": 1,
+            "correct": false,
+            "due": 1798527198822,
+            "streak": 0,
+            "attempts": 1
+          },
+          "w32": {
+            "selected": 0,
+            "correct": false,
+            "due": 1798613598822,
+            "streak": 0,
+            "attempts": 1
+          }
+        },
+        "wrongQuestionIds": [
+          "w32",
+          "w1054",
+          "w990"
+        ],
+        "favoriteQuestionIds": [],
+        "flashcardMastery": {},
+        "flashcardSrs": {},
+        "completedCalcIds": [],
+        "completedCaseIds": [],
+        "essayDrafts": {},
+        "mockRecords": [],
+        "studyMinutesLog": {},
+        "darkMode": false
+      },
+      "groups": {
+        "due": {
+          "ids": [],
+          "fingerprints": [],
+          "count": 0
+        },
+        "stillWrong": {
+          "ids": [
+            "w990",
+            "w1054",
+            "w32"
+          ],
+          "fingerprints": [
+            "w990",
+            "w1054",
+            "w32"
+          ],
+          "count": 3
+        },
+        "answeredPending": {
+          "ids": [],
+          "fingerprints": [],
+          "count": 0
+        },
+        "all": {
+          "ids": [
+            "w32",
+            "w990",
+            "w1054"
+          ],
+          "fingerprints": [
+            "w32",
+            "w990",
+            "w1054"
+          ],
+          "count": 3
+        }
+      }
+    },
+    "s7b": {
+      "seed": {
+        "startDate": "2026-12-09",
+        "examDate": "2027-05-22",
+        "completedTaskIds": [],
+        "completedChapterIds": [],
+        "completedLessonIds": [],
+        "lessonNotes": {},
+        "answeredQuestions": {
+          "w990": {
+            "selected": 1,
+            "correct": true,
+            "due": 1798527198822,
+            "streak": 1,
+            "attempts": 2
+          }
+        },
+        "wrongQuestionIds": [
+          "w990"
+        ],
+        "favoriteQuestionIds": [],
+        "flashcardMastery": {},
+        "flashcardSrs": {},
+        "completedCalcIds": [],
+        "completedCaseIds": [],
+        "essayDrafts": {},
+        "mockRecords": [],
+        "studyMinutesLog": {},
+        "darkMode": false
+      },
+      "groups": {
+        "due": {
+          "ids": [],
+          "fingerprints": [],
+          "count": 0
+        },
+        "stillWrong": {
+          "ids": [],
+          "fingerprints": [],
+          "count": 0
+        },
+        "answeredPending": {
+          "ids": [
+            "w990"
+          ],
+          "fingerprints": [
+            "w990"
+          ],
+          "count": 1
+        },
+        "all": {
+          "ids": [
+            "w990"
+          ],
+          "fingerprints": [
+            "w990"
+          ],
+          "count": 1
+        }
+      }
+    },
+    "s8": {
+      "seed": {
+        "startDate": "2026-12-09",
+        "examDate": "2027-05-22",
+        "completedTaskIds": [],
+        "completedChapterIds": [],
+        "completedLessonIds": [],
+        "lessonNotes": {},
+        "answeredQuestions": {
+          "w990": {
+            "selected": 0,
+            "correct": false,
+            "due": 1798095198822,
+            "streak": 0,
+            "attempts": 1
+          },
+          "w32": {
+            "selected": 0,
+            "correct": false,
+            "due": 1798267998822,
+            "streak": 0,
+            "attempts": 1
+          }
+        },
+        "wrongQuestionIds": [
+          "w32",
+          "w990"
+        ],
+        "favoriteQuestionIds": [],
+        "flashcardMastery": {},
+        "flashcardSrs": {},
+        "completedCalcIds": [],
+        "completedCaseIds": [],
+        "essayDrafts": {},
+        "mockRecords": [],
+        "studyMinutesLog": {},
+        "darkMode": false
+      },
+      "groups": {
+        "due": {
+          "ids": [
+            "w990",
+            "w32"
+          ],
+          "fingerprints": [
+            "w990",
+            "w32"
+          ],
+          "count": 2
+        },
+        "stillWrong": {
+          "ids": [],
+          "fingerprints": [],
+          "count": 0
+        },
+        "answeredPending": {
+          "ids": [],
+          "fingerprints": [],
+          "count": 0
+        },
+        "all": {
+          "ids": [
+            "w32",
+            "w990"
+          ],
+          "fingerprints": [
+            "w32",
+            "w990"
+          ],
+          "count": 2
+        }
+      }
+    }
+  }
+}
