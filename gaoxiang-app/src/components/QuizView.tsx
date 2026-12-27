@@ -67,7 +67,7 @@ export const QuizView: React.FC<QuizViewProps> = ({
   const [index, setIndex] = useState<number>(0);
 
   // Practice immediate feedback state
-  const [practiceChoice, setPracticeChoice] = useState<number | null>(null);
+  const [roundChoices, setRoundChoices] = useState<Record<string, number>>({});
 
   // Mock Exam state
   const [mockStarted, setMockStarted] = useState(false);
@@ -81,7 +81,7 @@ export const QuizView: React.FC<QuizViewProps> = ({
     if(initialFilter==='due'||initialFilter.startsWith('item:')){
       setMode('review');
       setActiveList(initialFilter==='due'?due(progress):QUIZ_QUESTIONS.filter(q=>q.id===initialFilter.slice(5)));
-      setIndex(0);setPracticeChoice(null);
+      setIndex(0);setRoundChoices({});
     }else if(initialFilter==='fav')setMode('fav');
     else if (initialFilter.startsWith('chapter:')) {
       const parsed = Number(initialFilter.slice('chapter:'.length));
@@ -132,14 +132,14 @@ export const QuizView: React.FC<QuizViewProps> = ({
     setMode('smart');
     setActiveList(buildSmartList());
     setIndex(0);
-    setPracticeChoice(null);
+    setRoundChoices({});
   };
 
   useEffect(() => {
     if (mode === 'smart' && !initialFilter) {
       setActiveList(buildSmartList());
       setIndex(0);
-      setPracticeChoice(null);
+      setRoundChoices({});
     }
   }, []);
 
@@ -152,12 +152,12 @@ export const QuizView: React.FC<QuizViewProps> = ({
           : QUIZ_QUESTIONS.filter((q) => q.examSession === examSession);
       setActiveList(list);
       setIndex(0);
-      setPracticeChoice(null);
+      setRoundChoices({});
     } else if (mode === 'chapter') {
       const list = QUIZ_QUESTIONS.filter((q) => q.chapterId === selectedChapterId);
       setActiveList(list);
       setIndex(0);
-      setPracticeChoice(null);
+      setRoundChoices({});
     } else if (mode === 'practice') {
       const list =
         category === '全部题目'
@@ -165,17 +165,17 @@ export const QuizView: React.FC<QuizViewProps> = ({
           : QUIZ_QUESTIONS.filter((q) => q.category === category);
       setActiveList(list);
       setIndex(0);
-      setPracticeChoice(null);
+      setRoundChoices({});
     } else if (mode === 'wrong') {
       const list = QUIZ_QUESTIONS.filter((q) => progress.wrongQuestionIds.includes(q.id));
       setActiveList(list);
       setIndex(0);
-      setPracticeChoice(null);
+      setRoundChoices({});
     } else if (mode === 'fav') {
       const list = QUIZ_QUESTIONS.filter((q) => progress.favoriteQuestionIds.includes(q.id));
       setActiveList(list);
       setIndex(0);
-      setPracticeChoice(null);
+      setRoundChoices({});
     }
   }, [mode, category, selectedChapterId, examSession, mode==='wrong'?progress.wrongQuestionIds.length:0, mode==='fav'?progress.favoriteQuestionIds.length:0]);
 
@@ -206,7 +206,7 @@ export const QuizView: React.FC<QuizViewProps> = ({
     setMode('random');
     setActiveList(shuffle(QUIZ_QUESTIONS).slice(0, 20));
     setIndex(0);
-    setPracticeChoice(null);
+    setRoundChoices({});
   };
 
   const startMock75 = () => {
@@ -267,15 +267,14 @@ export const QuizView: React.FC<QuizViewProps> = ({
       setMockAnswers((prev) => ({ ...prev, [currentQ.id]: optIdx }));
       return;
     }
-    if (practiceChoice !== null) return;
+    if (roundChoices[currentQ.id] !== undefined) return;
     const isCorrect = optIdx === currentQ.answer;
-    setPracticeChoice(optIdx);
+    setRoundChoices((prev) => ({ ...prev, [currentQ.id]: optIdx }));
     onRecordAnswer(currentQ.id, optIdx, isCorrect);
     // Speed efficiency: auto-advance smoothly on correct answer so 100% attention stays on mistakes!
     if (isCorrect && autoAdvance && index < activeList.length - 1) {
       setTimeout(() => {
         setIndex((curr) => (curr < activeList.length - 1 ? curr + 1 : curr));
-        setPracticeChoice(null);
       }, 550);
     }
   };
@@ -283,22 +282,30 @@ export const QuizView: React.FC<QuizViewProps> = ({
   const goQuestion = (nextIdx: number) => {
     if (nextIdx < 0 || nextIdx >= activeList.length) return;
     setIndex(nextIdx);
-    setPracticeChoice(null);
   };
 
   // Full keyboard shortcuts for high-speed drilling (1-4 / A-D, Enter/Right, Left, F)
   useEffect(() => {
     if ((mode === 'mock' && !mockStarted) || !currentQ) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement || e.target instanceof HTMLSelectElement || (e.target instanceof HTMLElement && e.target.isContentEditable)) return;
       const k = e.key.toLowerCase();
+      if (e.key === 'Enter') {
+        // 焦点在按钮上时交给浏览器原生按钮点击，避免“切下一题 + 对复用聚焦按钮误触 click”双重动作
+        if (e.target instanceof HTMLButtonElement) return;
+        if (index < activeList.length - 1) goQuestion(index + 1);
+        return;
+      }
       if (k === '1' || k === 'a') handleSelectOption(0);
       else if (k === '2' || k === 'b') handleSelectOption(1);
       else if (k === '3' || k === 'c') handleSelectOption(2);
       else if (k === '4' || k === 'd') handleSelectOption(3);
-      else if (e.key === 'ArrowRight' || e.key === 'Enter') {
+      else if (e.key === 'ArrowRight') {
+        e.preventDefault();
         if (index < activeList.length - 1) goQuestion(index + 1);
       } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
         if (index > 0) goQuestion(index - 1);
       } else if (k === 'f') {
         onToggleFavorite(currentQ.id);
@@ -306,7 +313,7 @@ export const QuizView: React.FC<QuizViewProps> = ({
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [mode, mockStarted, mockSubmitted, currentQ?.id, index, practiceChoice, autoAdvance, activeList.length]);
+  }, [mode, mockStarted, mockSubmitted, currentQ?.id, index, roundChoices, mockAnswers, autoAdvance, activeList.length]);
 
   const mockBreakdown = useMemo(() => {
     if (!mockSubmitted) return [];
@@ -708,10 +715,10 @@ export const QuizView: React.FC<QuizViewProps> = ({
             <div className="text-base sm:text-lg font-semibold leading-relaxed"><QuestionImage key={currentQ.id} q={currentQ}/></div>
 
             {/* Options */}
-            <div className="grid grid-cols-4 gap-2">
+            <div className="grid grid-cols-4 gap-2 sm:gap-3" role="group" aria-label="选项作答区">
               {currentQ.options.map((_, idx) => {
-                const chosen = mode === 'mock' ? mockAnswers[currentQ.id] : practiceChoice;
-                const showResult = mode === 'mock' ? mockSubmitted : practiceChoice !== null;
+                const chosen = mode === 'mock' ? mockAnswers[currentQ.id] : (roundChoices[currentQ.id] ?? null);
+                const showResult = mode === 'mock' ? mockSubmitted : chosen !== null;
                 const isSelected = chosen === idx;
                 const isRight = idx === currentQ.answer;
 
@@ -726,17 +733,19 @@ export const QuizView: React.FC<QuizViewProps> = ({
                     cls = 'bg-rose-50 dark:bg-rose-950/50 border-rose-500 text-rose-900 dark:text-rose-100';
                   }
                 } else if (isSelected) {
-                  cls = 'bg-indigo-600 text-white border-indigo-600';
+                  cls = 'bg-indigo-600 text-white border-indigo-600 shadow-xs';
                 }
 
                 return (
                   <button
                     key={idx}
+                    type="button"
                     onClick={() => handleSelectOption(idx)}
-                    className={`w-full justify-center p-2 rounded-xl border-2 transition flex items-center gap-1 cursor-pointer ${cls}`}
+                    aria-pressed={isSelected}
+                    className={`w-full justify-center min-h-12 sm:min-h-14 py-3 px-2 rounded-xl border-2 transition flex items-center justify-center gap-1.5 cursor-pointer ${cls}`}
                   >
                     <span
-                      className={`shrink-0 w-6 h-6 rounded-full text-xs font-bold flex items-center justify-center ${
+                      className={`shrink-0 w-8 h-8 rounded-full text-sm font-bold flex items-center justify-center ${
                         showResult && isRight
                           ? 'bg-emerald-600 text-white'
                           : showResult && isSelected && !isRight
@@ -751,15 +760,22 @@ export const QuizView: React.FC<QuizViewProps> = ({
                       {OPTION_LETTERS[idx]}
                     </span>
 
-                    {showResult && isRight && <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />}
-                    {showResult && isSelected && !isRight && <XCircle className="w-5 h-5 text-rose-600 shrink-0" />}
+                    {showResult && isRight && <CheckCircle2 aria-hidden className="w-5 h-5 text-emerald-600 shrink-0 hidden sm:block" />}
+                    {showResult && isSelected && !isRight && <XCircle aria-hidden className="w-5 h-5 text-rose-600 shrink-0 hidden sm:block" />}
                   </button>
                 );
               })}
             </div>
+            <p className="text-xs text-slate-500 leading-5 -mt-2">
+              {mode === 'mock' && !mockSubmitted
+                ? '模考进行中：答案与解析已隐藏，交卷后统一显示。键盘 1–4 或 A–D 选答，←/→ 或 Enter 切题。'
+                : mode !== 'mock' && roundChoices[currentQ.id] !== undefined
+                ? '本题本轮已作答（右侧答题卡同步标记），可点击“上一题/下一题”或答题卡题号继续。键盘 ←/→ 切题。'
+                : '点击上方选项或按键盘 1–4 / A–D 作答；←/→ 或 Enter 切题，F 收藏本题。'}
+            </p>
 
             {/* Detailed Explanation */}
-            {((mode !== 'mock' && practiceChoice !== null) || (mode === 'mock' && mockSubmitted)) && (
+            {((mode !== 'mock' && roundChoices[currentQ.id] !== undefined) || (mode === 'mock' && mockSubmitted)) && (
               <div className={`rounded-xl p-4 border space-y-2 ${dk ? 'bg-slate-900 border-slate-700' : 'bg-indigo-50/60 border-indigo-200'}`}>
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="font-bold text-sm text-indigo-700 dark:text-indigo-300">
@@ -810,6 +826,13 @@ export const QuizView: React.FC<QuizViewProps> = ({
               <span>机考答题卡（点击题号速跳）</span>
               <span className="text-slate-400">共 {activeList.length} 题</span>
             </div>
+            <p className="text-[11px] text-slate-500 leading-4">
+              {mode === 'mock' && !mockSubmitted
+                ? '模考未交卷：蓝色为已选答、琥珀色为标记复查，不显示对错颜色'
+                : mode === 'mock'
+                ? '已交卷：绿色为答对、红色为答错'
+                : `本轮作答染色（已答 ${activeList.filter(q => roundChoices[q.id] !== undefined).length} / ${activeList.length}）：绿对红错，切回不丢本轮状态`}
+            </p>
             <div className="grid grid-cols-6 sm:grid-cols-8 lg:grid-cols-6 gap-1.5 max-h-80 overflow-y-auto pr-1">
               {activeList.map((q, i) => {
                 const isCurr = i === index;
@@ -828,9 +851,9 @@ export const QuizView: React.FC<QuizViewProps> = ({
                     pillCls = 'bg-indigo-600 text-white border-indigo-600';
                   }
                 } else {
-                  const rec = progress.answeredQuestions[q.id];
-                  if (rec) {
-                    pillCls = rec.correct
+                  const rc = roundChoices[q.id];
+                  if (rc !== undefined) {
+                    pillCls = rc === q.answer
                       ? 'bg-emerald-100 text-emerald-700 border-emerald-300 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-700'
                       : 'bg-rose-100 text-rose-700 border-rose-300 dark:bg-rose-950/60 dark:text-rose-300 dark:border-rose-700';
                   }
