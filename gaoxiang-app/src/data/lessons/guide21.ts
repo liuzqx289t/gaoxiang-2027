@@ -57,7 +57,7 @@ export const guide21: Record<string, GuidePoint[]> = {
     {"title": "概率未知时的选择", "text": "若只有收益表而不知道各状态的概率，决策者的态度就会影响选择。下面的准则均以收益越大越好为前提。若题目给出的是成本，选择方向需要相应调整。", "guide": 0, "book": "634", "supplement": true},
     {"title": "乐观准则（大中取大 max-max）", "text": "选各方案最大收益中的最大值。", "guide": 0, "book": "634", "supplement": true},
     {"title": "悲观准则（小中取大 max-min / 华德准则）", "text": "选各方案最小收益中的最大值。", "guide": 0, "book": "634", "supplement": true},
-    {"title": "折中准则（赫威茨准则）", "text": "乐观系数α × 最大值 + (1 - α) × 最小值，取最大。", "guide": 0, "book": "634", "supplement": true},
+    {"title": "折中准则（赫威茨准则）", "text": "当题目给定乐观系数α时，对每个方案计算 α × 最大收益 + (1 - α) × 最小收益，选择得分最高的方案。α是对最好结果的权重，不代表该结果发生的概率。", "guide": 0, "book": "634", "supplement": true},
     {"title": "等可能准则（拉普拉斯准则）", "text": "假设各状态概率相等求算术平均，取最大。", "guide": 0, "book": "634", "supplement": true},
     {"title": "最小最大悔值准则", "text": "先逐列找出每个自然状态下的最高收益，用它减去同列各方案收益得到悔值。再逐行找每个方案的最大悔值，选择其中最小者。若是成本表，悔值改为该格成本减同列最低成本。", "guide": 0, "book": "634", "supplement": true},
   ],
