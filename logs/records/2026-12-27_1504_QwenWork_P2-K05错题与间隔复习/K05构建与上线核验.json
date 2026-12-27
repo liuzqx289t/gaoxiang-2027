@@ -1,0 +1,78 @@
+{
+  "认领提交": "91e1d4eaf3c93b1af2da2f5ed7c46675aec68e39",
+  "代码提交": "6523abdb604b5487a83507c03b302e73ebb6a66d",
+  "codeVerify": {
+    "codeCommitSha": "6523abdb604b5487a83507c03b302e73ebb6a66d",
+    "parentSha": "91e1d4eaf3c93b1af2da2f5ed7c46675aec68e39",
+    "claimSha": "91e1d4eaf3c93b1af2da2f5ed7c46675aec68e39",
+    "actionsRunId": 52072051953,
+    "actionsConclusion": "success",
+    "actionsHtmlUrl": "https://github.com/liuzqx289t/gaoxiang-2027/actions/runs/52072051953",
+    "swCacheBefore": "gaoxiang-2027-v69",
+    "swCacheAfter": "gaoxiang-2027-v70",
+    "liveSwCacheSeen": "const CACHE_NAME = 'gaoxiang-2027-v70';",
+    "liveHtmlStatus": "200",
+    "liveJsAsset": "assets/index-BTPN5dEz.js",
+    "localJsAsset": "assets/index-BTPN5dEz.js",
+    "liveJsSha256": "5feb64f0c57c615993447ced9b643d4230d0dd9a757410a1ed000d069b3c7c62",
+    "localJsSha256": "5feb64f0c57c615993447ced9b643d4230d0dd9a757410a1ed000d069b3c7c62",
+    "localJsSize": 1532403,
+    "liveMatchesLocalBuild": true,
+    "liveSwByteIdentical": true,
+    "verifiedAtBeijing": "2026-12-27T15:00:20.453+08:00"
+  },
+  "ciCheckProof": {
+    "runId": 52072051953,
+    "buildJobConclusion": "success",
+    "ranInBuildJob": true,
+    "printedMarker": true,
+    "marker": "Checked K05 wrong review",
+    "scriptName": "scripts/check-wrong-review.mjs"
+  },
+  "远端树文件字节比对": [
+    {
+      "路径": "gaoxiang-app/src/components/QuizView.tsx",
+      "blobSha": "1550a19bf9b0f4c84d642b73787df84c63c15666",
+      "字节数": 44641,
+      "与本地一致": true
+    },
+    {
+      "路径": "gaoxiang-app/src/wrongReview.ts",
+      "blobSha": "0a9e08a49f757944ea224c148573e7e8d36a8e92",
+      "字节数": 6207,
+      "与本地一致": true
+    },
+    {
+      "路径": "gaoxiang-app/src/components/WrongReviewPanel.tsx",
+      "blobSha": "f7c6a0ed44c4fc67f25a6a0b0101d65f9a043d4d",
+      "字节数": 4029,
+      "与本地一致": true
+    },
+    {
+      "路径": "gaoxiang-app/scripts/check-wrong-review.mjs",
+      "blobSha": "538c957acbbd793b72fa26d633d478ed50c72c0c",
+      "字节数": 13455,
+      "与本地一致": true
+    },
+    {
+      "路径": "gaoxiang-app/public/sw.js",
+      "blobSha": "9c29c10777a61bce73af93ed81d445113f5cb315",
+      "字节数": 2367,
+      "与本地一致": true
+    }
+  ],
+  "复习间隔与due源文件未改动核验": {
+    "useStudyProgress未变": true,
+    "studyTs未变": true,
+    "全部未改": true
+  },
+  "远端packageJsonCheck命令": "node scripts/check-guide01.mjs && node scripts/check-guides.mjs && node scripts/check-bank.mjs && node scripts/check-learning.mjs && node scripts/check-question-ui.mjs && node scripts/check-smart-practice.mjs && node scripts/check-wrong-review.mjs",
+  "回归套件计数": {
+    "K05本地": "16/16",
+    "K05线上": "16/16",
+    "K08本地回归": "14/14",
+    "K04本地回归": "14/14",
+    "K08线上回归": "14/14",
+    "K04线上回归": "14/14"
+  }
+}

@@ -1,0 +1,9 @@
+﻿编号,项目,预期,实测,结果
+U01,三组互斥分组与到期口径,错题按到期（与 study.ts due() 同口径：有 due 看 due<=now，无 due 在错题本也算到期且排序键 0 最前）、仍答错（未到期且非最近答对）、已答对待巩固（未到期且 correct===true）互斥划分；三组之和=all 且并集不重不漏；all 保持题库顺序；已答对但已到期的 w991 仍归到期,"6 题样本 all 顺序按题库 [a,b,c,d,e]，due 序列 [c,a,b]，stillWrong [d]，pending [e]，三组数量 3+1+1=5=all，并集 Set=5",PASS
+U02,跨日时间迁移,今天未到期（明天 due）的答错题在“仍答错”；时间推进过 due 后进入“到期”；重答答对（streak 0→1、due +1 天）后迁入“已答对待巩固”且仍留在错题本；手动移出后各组为 0,day1 stillWrong=1/due=0 → 跨日 day2 due=1/stillWrong=0 → 重答答对后 pending=1/due=0/all=1 → 手动移出全 0,PASS
+U03,下标查找与空列表边界,findQuestionIndex 命中返回精确下标；id 不在列表返回 0；空列表返回 0 不越界,index 3、回退 0、空数组返回 0 均通过,PASS
+U03b,返回目标解析（跨组找回与回退）,原题在原分组原位时直接返回原分组下标；原题重答后跨组迁移时自动在其它组找到并返回新分组；已不在整个错题本时回退原分组下标 0,3 项 deepEqual 全部精确匹配预期对象,PASS
+U04,英语无正文精讲拦截,canReviewLesson 对全部专业英语（chapterId=25）返回 false；中文题返回 true 且 lessonFilterFor 与原有跳转参数一致（9.6 → '9:5'）,全部 82 个英语作答项 canReviewLesson 全 false，中文 w 题 9:5 精确一致,PASS
+U05,返回点存取与一次性消费,保存后首次 consume 返回完整 point 并删除存储；第二次为 null；超期、损坏 JSON、非法 group 均返回 null 并清理；storage 抛异常不炸流程,全部场景通过（含 badStorage 抛错兜底）,PASS
+U06,WrongReviewPanel SSR 契约,SSR 渲染 4 个分组按钮（含计数可访问名）与刷新按钮；空错题本 4 组全 0 且显示空本提示,到期 (0)/仍答错 (0)/已答对待巩固 (0)/全部错题 (0) 与非空计数全部在 HTML 中匹配,PASS
+U07,复用间隔与 H-04 不自动移出契约,"wrongReview.ts 不重定义间隔表、不写 localStorage、不 import ./study；useStudyProgress.ts 保持 86400000*[1,1,3,7,14,30][streak] 且无 wrongSet.delete；深冻结入参不报错不改数组",静态源码断言与运行时冻结测试全过；推送提交上 useStudyProgress.ts 与 study.ts 与认领基线逐字节一致（核验 true）,PASS
