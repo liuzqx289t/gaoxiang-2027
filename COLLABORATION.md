@@ -50,6 +50,7 @@ Codex 在看板给出输入、范围、优先级和验收标准。QwenWork 自�
 
 | 认领方 | 任务主题 | 涉及文件范围 | 开始时间（北京时间） | 状态 |
 |---|---|---|---|---|
+| Codex | H-02-B 独立验收与派单 | COLLABORATION.md、logs/INDEX.md、本轮日志与明细 | 2026-12-27 11:21 | 进行中 |
 | QwenWork | H-02-B 15条部分外证片段只读核验（Codex 派单验收） | 首批只读审查不改 guide 文件；新增 logs/ 日志与 logs/records/ 明细 | 2026-12-27 10:49 | 待 Codex 验收（QwenWork 已完成只读核验交付并释放文件；[日志](logs/2026-12-27_1108_QwenWork_H02-B十五条补充片段核验.md)，CSV/JSON 已入仓 logs/records/） |
 | QwenWork | H-03 首页学习计划资料筹备标注与对应精讲跳转（用户直接指派方案 B） | gaoxiang-app/src/types.ts、src/data/studyPlan.ts、src/components/TodayView.tsx、public/sw.js（仅递增版本） | 2026-12-27 10:49 | 已完成（[日志](logs/2026-12-27_1049_QwenWork_首页计划方案B资料筹备标注与精讲映射.md)，代码提交 2258e73，文件已释放） |
 | Codex | 项目统筹及批量校对分工 | AGENTS.md、COLLABORATION.md、logs/INDEX.md、本轮日志 | 2026-12-27 10:41 | 已完成 [本次文档提交](logs/2026-12-27_1041_Codex_项目统筹与批量核验分工.md)，已释放 |
