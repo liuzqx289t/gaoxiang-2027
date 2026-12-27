@@ -1,4 +1,6 @@
 import {QuestionImage} from "./LessonPractice";
+import { pickSmartPractice } from '../smartPractice';
+import type { SmartPracticePlan } from '../smartPractice';
 import React, { useState, useEffect, useMemo } from 'react';
 import {
   CheckCircle2,
@@ -68,6 +70,7 @@ export const QuizView: React.FC<QuizViewProps> = ({
 
   // Practice immediate feedback state
   const [roundChoices, setRoundChoices] = useState<Record<string, number>>({});
+  const [smartPlan, setSmartPlan] = useState<SmartPracticePlan>(() => pickSmartPractice(QUIZ_QUESTIONS, progress, { max: 25 }));
 
   // Mock Exam state
   const [mockStarted, setMockStarted] = useState(false);
@@ -103,43 +106,21 @@ export const QuizView: React.FC<QuizViewProps> = ({
     }
   }, [initialFilter]);
 
-  const buildSmartList = () => {
-    // Priority: 1) Wrong questions  2) Unattempted 2023-2026 real exam questions  3) Other unattempted  4) Rest
-    const isRecentReal = (q: QuizQuestion) => /^202[3-6]/.test(q.source);
-    const wrong = QUIZ_QUESTIONS.filter((q) => progress.wrongQuestionIds.includes(q.id));
-    const unattemptedRecentReal = QUIZ_QUESTIONS.filter(
-      (q) => !progress.answeredQuestions[q.id] && isRecentReal(q)
-    );
-    const unattemptedHigh = QUIZ_QUESTIONS.filter(
-      (q) => !progress.answeredQuestions[q.id] && !isRecentReal(q) && q.difficulty === '高频真题'
-    );
-    const unattemptedOther = QUIZ_QUESTIONS.filter(
-      (q) => !progress.answeredQuestions[q.id] && !isRecentReal(q) && q.difficulty !== '高频真题'
-    );
-    const rest = QUIZ_QUESTIONS.filter(
-      (q) => !progress.wrongQuestionIds.includes(q.id) && !!progress.answeredQuestions[q.id]
-    );
-    const ordered = [...wrong, ...unattemptedRecentReal, ...unattemptedHigh, ...unattemptedOther, ...rest];
-    const seen = new Set<string>();
-    return ordered.filter((q) => {
-      if (seen.has(q.id)) return false;
-      seen.add(q.id);
-      return true;
-    }).slice(0, 25);
-  };
+  // P2-K04：智能推题抽离至 src/smartPractice.ts（按到期、薄弱、已学小节未答分配，最多 25 项，附推荐理由，不依赖难度/高频标签）
+  const buildSmartPlan = () => pickSmartPractice(QUIZ_QUESTIONS, progress, { max: 25 });
 
   const startSmartDrill = () => {
+    const plan = buildSmartPlan();
     setMode('smart');
-    setActiveList(buildSmartList());
+    setActiveList(plan.items);
+    setSmartPlan(plan);
     setIndex(0);
     setRoundChoices({});
   };
 
   useEffect(() => {
     if (mode === 'smart' && !initialFilter) {
-      setActiveList(buildSmartList());
-      setIndex(0);
-      setRoundChoices({});
+      startSmartDrill();
     }
   }, []);
 
@@ -475,6 +456,19 @@ export const QuizView: React.FC<QuizViewProps> = ({
         )}
       </div>
 
+      {/* P2-K04 智能推题推荐说明（仅说明本次列表构成与原因，不影响其它模式） */}
+      {mode === 'smart' && (
+        <div className={`rounded-2xl border p-3.5 sm:p-4 text-xs space-y-1.5 ${dk ? 'bg-slate-800 border-slate-700 text-slate-200' : 'bg-indigo-50/60 border-indigo-100 text-slate-700'}`}>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <b className="text-sm font-bold text-indigo-700 dark:text-indigo-300">智能推题推荐说明（最多 {smartPlan.summary.max} 项）</b>
+            <span className="font-semibold">
+              本次 {smartPlan.summary.total} 项：到期 {smartPlan.summary.due} · 薄弱 {smartPlan.summary.weak} · 已学小节未答 {smartPlan.summary.learnedUnanswered} · 未答补充 {smartPlan.summary.unansweredFill}
+            </span>
+          </div>
+          <p className="leading-5 text-slate-600 dark:text-slate-300">{smartPlan.note}</p>
+        </div>
+      )}
+
       {/* Exam Session Filter for Real Past Exams Mode */}
       {mode === 'session' && (
         <div className="flex flex-wrap gap-1.5">
@@ -662,6 +656,11 @@ export const QuizView: React.FC<QuizViewProps> = ({
                 <span className="px-2 py-0.5 rounded bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 text-xs font-medium">
                   {currentQ.chapterId===25?'英语':'第'+currentQ.chapterId+'章'}
                 </span>
+                {mode === 'smart' && smartPlan.reasonById[currentQ.id] && (
+                  <span className="px-2 py-0.5 rounded bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-200 text-xs font-semibold">
+                    推荐理由：{smartPlan.reasonById[currentQ.id]}
+                  </span>
+                )}
               </div>
 
               <div className="flex items-center gap-1.5">
