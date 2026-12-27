@@ -1,9 +1,7 @@
-import React, { useState, useEffect, useRef, useMemo } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   CheckCircle2,
   Circle,
-  Play,
-  Pause,
   RotateCcw,
   ArrowRight,
   Clock,
@@ -11,13 +9,13 @@ import {
   ChevronUp,
   Download,
   Upload,
-  Check,
   Calendar
 } from 'lucide-react';
 import { STUDY_PLAN_WEEKS } from '../data/studyPlan';
 import { CHAPTER_GUIDES } from '../data/chapters';
 import { TOTAL_LESSON_COUNT } from '../catalog';
-import { QUIZ_QUESTIONS } from '../data/questions';
+import { dailyPlan, days, localDate } from '../dailyPlan';
+import { due, useSaved } from '../study';
 import { FLASHCARDS } from '../data/flashcards';
 
 import type { AppTab, StudyProgressState } from '../types';
@@ -41,73 +39,59 @@ export const TodayView: React.FC<TodayViewProps> = ({
   onExportBackup,
   onImportBackup
 }) => {
-  // Automatically lock onto the exact next uncompleted day in the 23-week plan
-  const currentPos = useMemo(() => {
-    for (const w of STUDY_PLAN_WEEKS) {
-      for (const d of w.dailyTemplate) {
-        const allDone = d.blocks.every((b) => progress.completedTaskIds.includes(b.id));
-        if (!allDone) return { week: w.week, day: d.dayOffset };
-      }
-    }
-    return { week: STUDY_PLAN_WEEKS.length, day: 7 };
-  }, [progress.completedTaskIds]);
-
-  const [selectedWeek, setSelectedWeek] = useState<number>(currentPos.week);
-  const [selectedDay, setSelectedDay] = useState<number>(currentPos.day);
-  const [showDrawer, setShowDrawer] = useState<boolean>(false);
-
-  // Subtle focus timer
-  const [secondsLeft, setSecondsLeft] = useState<number>(25 * 60);
-  const [timerRunning, setTimerRunning] = useState<boolean>(false);
-  const [importMsg, setImportMsg] = useState<string>('');
+  const [clock, setClock] = useState(Date.now);
+  const [preview,setPreview] = useState<number|null>(null);
+  const [showDrawer, setShowDrawer] = useState(false);
+  const [importMsg, setImportMsg] = useState('');
   const fileInputRef = useRef<HTMLInputElement>(null);
-
-  useEffect(() => {
-    if (!timerRunning) return;
-    const id = window.setInterval(() => {
-      setSecondsLeft((prev) => {
-        if (prev <= 1) {
-          setTimerRunning(false);
-          onAddStudyMinutes(25);
-          return 25 * 60;
-        }
-        return prev - 1;
-      });
-    }, 1000);
-    return () => window.clearInterval(id);
-  }, [timerRunning, onAddStudyMinutes]);
-
-  const today = new Date();
-  const examTarget = new Date(`${progress.examDate}T08:30:00`);
-  const daysRemaining = Math.max(0, Math.ceil((examTarget.getTime() - today.getTime()) / (1000 * 60 * 60 * 24)));
-  const todayStr = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
-  const todayMinutes = progress.studyMinutesLog[todayStr] || 0;
-
-  const weekObj = STUDY_PLAN_WEEKS.find((w) => w.week === selectedWeek) || STUDY_PLAN_WEEKS[0];
-  const dayObj = weekObj.dailyTemplate.find((d) => d.dayOffset === selectedDay) || weekObj.dailyTemplate[0];
-
-  // Find the FIRST uncompleted step today — that is our ONE Primary Focus!
-  const nextStepIdx = dayObj.blocks.findIndex((b) => !progress.completedTaskIds.includes(b.id));
-  const allTodayDone = nextStepIdx === -1;
-
-  // Compact 3-subject readiness numbers
-  const completedLessons = progress.completedLessonIds || [];
-  const totalAnswered = Object.keys(progress.answeredQuestions).length;
-  const totalCorrect = Object.values(progress.answeredQuestions).filter((a) => a.correct).length;
-  const accuracy = totalAnswered > 0 ? totalCorrect / totalAnswered : 0;
-
-  // Check urgent review badge
-  const wrongCount = progress.wrongQuestionIds.length;
-  const dueCards = FLASHCARDS.filter((c) => {
-    const rec = (progress.flashcardSrs || {})[c.id];
-    return rec && rec.nextReviewAt <= Date.now();
-  }).length;
-
-  const formatTimer = (sec: number) => {
-    const m = Math.floor(sec / 60);
-    const s = sec % 60;
-    return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
-  };
+  const [budget,setBudget]=useSaved('gx-daily-budget',120);
+  const [manual,setManual]=useState('');
+  const today=localDate(new Date(clock));
+  const spent=progress.studyMinutesLog[today]||0;
+  const dueCount=due(progress).length;
+  const dueCards=FLASHCARDS.filter(c=>progress.flashcardSrs[c.id]?.nextReviewAt<=clock).length;
+  const plan=dailyPlan(progress,today,budget,dueCount,dueCards);
+  const active=preview??(plan.index<0?days.length-1:plan.index);
+  const dayObj=days[active];
+  const selectedWeek=dayObj.week;
+  const selectedDay=dayObj.dayOffset;
+  const weekObj=STUDY_PLAN_WEEKS[selectedWeek-1];
+  const completedLessons=progress.completedLessonIds;
+  const [paused,setPaused]=useState(()=>Number(sessionStorage.getItem('gx-focus-left'))||1500);
+  const [deadline,setDeadline]=useState(()=>Number(sessionStorage.getItem('gx-focus-end'))||0);
+  const left=deadline?Math.max(0,Math.ceil((deadline-clock)/1000)):paused;
+  useEffect(()=>{
+    const tick=()=>setClock(Date.now());
+    const id=window.setInterval(tick,deadline?1000:30000);
+    window.addEventListener('focus',tick);
+    return ()=>{window.clearInterval(id);window.removeEventListener('focus',tick)};
+  },[deadline]);
+  useEffect(()=>{
+    if(deadline && clock>=deadline){
+      if(sessionStorage.getItem('gx-focus-end')===String(deadline)){
+        sessionStorage.removeItem('gx-focus-end');
+        onAddStudyMinutes(25);
+      }
+      setDeadline(0);
+      setPaused(1500);
+    }
+  },[clock,deadline,onAddStudyMinutes]);
+  function timer(reset=false){
+    if(deadline||reset){
+      if(reset) sessionStorage.removeItem('gx-focus-left');
+      else sessionStorage.setItem('gx-focus-left',String(left));
+      setPaused(reset?1500:left);
+      sessionStorage.removeItem('gx-focus-end');
+      setDeadline(0);
+    }else{
+      const now=Date.now();
+      const end=now+paused*1000;
+      sessionStorage.removeItem('gx-focus-left');
+      sessionStorage.setItem('gx-focus-end',String(end));
+      setClock(now);
+      setDeadline(end);
+    }
+  }
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -115,6 +99,7 @@ export const TodayView: React.FC<TodayViewProps> = ({
     const reader = new FileReader();
     reader.onload = () => {
       const ok = onImportBackup(String(reader.result || ''));
+      if(ok) {setPreview(null);timer(true);}
       setImportMsg(ok ? '进度已恢复' : '备份文件无效');
       setTimeout(() => setImportMsg(''), 3000);
     };
@@ -122,240 +107,91 @@ export const TodayView: React.FC<TodayViewProps> = ({
     e.target.value = '';
   };
 
-  const goNextDay = () => {
-    if (selectedDay < 7) {
-      setSelectedDay(selectedDay + 1);
-    } else if (selectedWeek < STUDY_PLAN_WEEKS.length) {
-      setSelectedWeek(selectedWeek + 1);
-      setSelectedDay(1);
-    }
-  };
-
-  const dk = progress.darkMode;
-  const cardCls = dk ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200/90 shadow-xs';
-
+  const dk=progress.darkMode;
+  const cardCls=dk?'bg-slate-900 border-slate-800':'bg-white border-slate-200 shadow-xs';
+  const quiet='text-xs leading-5 text-slate-600 dark:text-slate-300';
+  const link='inline-flex items-center justify-center rounded-xl px-3 py-2 min-h-10 font-semibold text-sm bg-indigo-50 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-200 hover:underline';
+  const recommended=preview===null;
+  const next=plan.tasks[0]?.block.id;
+  const pending=dayObj.blocks.filter(b=>!progress.completedTaskIds.includes(b.id));
   return (
-    <div className="max-w-3xl mx-auto space-y-6 py-1">
-      {/* 1. Calm Single-Row Status Strip */}
-      <div className={`rounded-2xl border px-5 py-4 flex flex-wrap items-center justify-between gap-4 ${cardCls}`}>
-        <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-sm">
-          <div>
-            <span className="text-slate-400 text-xs">距计划考试日（可调整）</span>
-            <div className="font-extrabold text-lg leading-tight">
-              {daysRemaining} <span className="text-xs font-normal text-slate-400">天</span>
-            </div>
-          </div>
-          <div className="h-7 w-px bg-slate-200 dark:bg-slate-800 hidden sm:block" />
-          <div>
-            <span className="text-slate-400 text-xs">今日学习</span>
-            <div className="font-extrabold text-lg leading-tight">
-              {todayMinutes} <span className="text-xs font-normal text-slate-400">/ 120 分钟</span>
-            </div>
-          </div>
-          <div className="h-7 w-px bg-slate-200 dark:bg-slate-800 hidden sm:block" />
-          <div>
-            <span className="text-slate-400 text-xs">学习记录 · 本机</span>
-            <div className="text-xs font-semibold mt-1 flex flex-wrap gap-3">
-              <span>答题正确率 {totalAnswered?Math.round(accuracy*100)+'%':'—'}</span>
-              <span>草稿 {Object.keys(progress.essayDrafts).length} 篇</span>
-            </div>
-          </div>
+    <div className="max-w-3xl mx-auto space-y-4">
+      <section className={`rounded-2xl border p-4 sm:p-6 space-y-4 ${cardCls}`}>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h1 className="text-xl font-bold">今日安排</h1>
+          <span className={quiet}>{plan.exam<0?'计划考期已过，请更新考试日期':plan.exam===0?'今天是计划考试日':'距计划考试日 '+plan.exam+' 天'}</span>
         </div>
-
-        {/* Minimal inline 25m focus clock */}
-        <div className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border ${dk ? 'bg-slate-800 border-slate-700' : 'bg-slate-50 border-slate-200'}`}>
-          <Clock className="w-3.5 h-3.5 text-slate-400" />
-          <span className="font-mono text-sm font-bold tabular-nums">{formatTimer(secondsLeft)}</span>
-          <button
-            onClick={() => setTimerRunning((v) => !v)}
-            className="p-1 rounded-lg bg-indigo-600 text-white hover:bg-indigo-700 cursor-pointer"
-            title={timerRunning ? '暂停专注钟' : '开始25分钟番茄钟'}
-          >
-            {timerRunning ? <Pause className="w-3 h-3" /> : <Play className="w-3 h-3" />}
-          </button>
-          <button
-            onClick={() => {
-              setTimerRunning(false);
-              setSecondsLeft(25 * 60);
-            }}
-            className="p-1 rounded-lg text-slate-400 hover:text-slate-600 cursor-pointer"
-            title="重置"
-          >
-            <RotateCcw className="w-3 h-3" />
-          </button>
+        <div className="flex flex-wrap justify-between gap-3 items-center">
+          <label className="text-sm">每日目标
+            <select aria-label="每日目标" className="ml-2 rounded-lg border border-slate-400 bg-white dark:bg-slate-800 p-2 font-semibold" value={budget} onChange={e=>setBudget(Number(e.target.value))}>
+              {[30,60,90,120,150,180].map(n=><option key={n} value={n}>{n} 分钟</option>)}
+            </select>
+          </label>
+          <strong className="text-sm" aria-live="polite">已记 {spent} 分钟 · {plan.remaining?'还剩 '+plan.remaining+' 分钟':'今日目标已达成'}</strong>
         </div>
-      </div>
-
-      {/* Optional single quiet reminder ONLY when wrong questions or due flashcards exist */}
-      {(wrongCount > 0 || dueCards > 0) && (
-        <div className={`rounded-xl border px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs ${dk ? 'bg-slate-900/70 border-slate-800' : 'bg-indigo-50/50 border-indigo-100'}`}>
-          <span className="text-slate-600 dark:text-slate-300">
-            💡 复习提醒：
-            {wrongCount > 0 && <strong className="text-rose-600 dark:text-rose-400 mx-1">{wrongCount} 道错题待清</strong>}
-            {dueCards > 0 && <strong className="text-indigo-600 dark:text-indigo-400 mx-1">{dueCards} 张到期闪卡待巩固</strong>}
-          </span>
-          <div className="flex gap-2">
-            {wrongCount > 0 && (
-              <button
-                onClick={() => onNavigate('quiz', 'wrong')}
-                className="font-bold text-rose-600 dark:text-rose-400 hover:underline cursor-pointer"
-              >
-                去清错题 →
-              </button>
-            )}
-            {dueCards > 0 && (
-              <button
-                onClick={() => onNavigate('memory', 'flashcards')}
-                className="font-bold text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer"
-              >
-                去刷闪卡 →
-              </button>
-            )}
+        <div role="progressbar" aria-label="今日学习时长" aria-valuenow={Math.min(spent,budget)} aria-valuemin={0} aria-valuemax={budget} className="h-2 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-700">
+          <div className="h-full bg-indigo-600 dark:bg-indigo-300" style={{width:Math.min(100,spent/budget*100)+'%'}}/>
+        </div>
+        <div className="flex flex-wrap gap-3 items-center justify-between">
+          <div className="flex items-center gap-1">
+            <Clock size={16}/><span className="tabular-nums font-semibold">{Math.floor(left/60)}:{String(left%60).padStart(2,'0')}</span>
+            <button className={link} onClick={()=>timer()}>{deadline?'暂停':paused===1500?'开始专注':'继续计时'}</button>
+            <button aria-label="重置专注钟" className="p-3" onClick={()=>timer(true)}><RotateCcw size={16}/></button>
           </div>
+          <form className="flex items-center gap-2" onSubmit={e=>{e.preventDefault();onAddStudyMinutes(Number(manual));setManual('')}}>
+            <input aria-label="补记分钟数" type="number" inputMode="numeric" required min="1" max="1440" value={manual} onChange={e=>setManual(e.target.value)} placeholder="分钟" className="w-20 p-2 text-sm border border-slate-400 rounded-lg bg-transparent placeholder:text-slate-600 dark:placeholder:text-slate-300"/>
+            <button className={link}>补记时长</button>
+          </form>
         </div>
-      )}
+        <p className={quiet}>专注满 25 分钟，回到首页自动记时。勾选任务只标记完成。</p>
+        {(dueCount>0||dueCards>0)&&<div className="flex flex-wrap gap-2 border-t border-slate-200 dark:border-slate-700 pt-3">
+          {dueCount>0&&<button className={link} onClick={()=>onNavigate('quiz','due')}>到期复习 {dueCount}{plan.quizMinutes>0?' · 建议 '+plan.quizMinutes+' 分钟':''}</button>}
+          {dueCards>0&&<button className={link} onClick={()=>onNavigate('memory','due-cards')}>到期闪卡 {dueCards}{plan.flashMinutes>0?' · 建议 '+plan.flashMinutes+' 分钟':''}</button>}
+        </div>}
+      </section>
 
-      {/* 2. THE ONE CLEAR FOCUS: Today's 3-Step Guided Path */}
-      <div className={`rounded-3xl border p-6 sm:p-8 space-y-6 ${cardCls}`}>
-        <div className="space-y-1.5">
-          <div className="flex items-center justify-between gap-2">
-            <span className="text-xs font-bold text-indigo-600 dark:text-indigo-400">
-              第 {weekObj.week} 周 · {dayObj.dayName}（{weekObj.phaseName}）
-            </span>
-            <span className="text-xs text-slate-400">
-              共 {dayObj.blocks.reduce((s, b) => s + b.minutes, 0)} 分钟
-            </span>
-          </div>
-          <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight">
-            {allTodayDone ? '🎉 今日 2 小时任务已全部完成！' : `今天只需按顺序做这 3 件事`}
-          </h1>
-          <p className="text-sm text-slate-500 dark:text-slate-400">
-            今日主题：{dayObj.focus}
-          </p>
+      <section className={`rounded-2xl border p-4 sm:p-6 space-y-4 ${cardCls}`}>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <span className="text-sm font-bold text-indigo-800 dark:text-indigo-200">{recommended?'接续计划':'查看计划'} · 第 {selectedWeek} 周 · 第 {selectedDay} 天</span>
+          {!recommended&&<button className={link} onClick={()=>setPreview(null)}>回到今日安排</button>}
         </div>
-
-        {/* Clean Vertical 3-Step Checklist (ONLY the active step gets the solid indigo CTA button!) */}
-        <div className="space-y-3">
-          {dayObj.blocks.map((block, idx) => {
-            const isDone = progress.completedTaskIds.includes(block.id);
-            const isCurrent = idx === nextStepIdx;
-            return (
-              <div
-                key={block.id}
-                className={`rounded-2xl border p-4 sm:p-5 transition ${
-                  isCurrent
-                    ? dk
-                      ? 'border-indigo-500 bg-indigo-950/30 ring-1 ring-indigo-500/40'
-                      : 'border-indigo-500 bg-indigo-50/40 ring-1 ring-indigo-500/20'
-                    : isDone
-                    ? dk
-                      ? 'border-slate-800 bg-slate-900/40 opacity-75'
-                      : 'border-slate-200 bg-slate-50/70 opacity-75'
-                    : dk
-                    ? 'border-slate-800 bg-slate-900/40'
-                    : 'border-slate-200 bg-white'
-                }`}
-              >
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                  <div className="flex items-start gap-3.5">
-                    <button
-                      onClick={() => onToggleTask(block.id, block.minutes)}
-                      className="mt-0.5 shrink-0 cursor-pointer"
-                      title={isDone ? '取消完成' : '标记完成'}
-                    >
-                      {isDone ? (
-                        <CheckCircle2 className="w-6 h-6 text-emerald-500" />
-                      ) : isCurrent ? (
-                        <div className="w-6 h-6 rounded-full bg-indigo-600 text-white text-xs font-extrabold flex items-center justify-center">
-                          {idx + 1}
-                        </div>
-                      ) : (
-                        <Circle className="w-6 h-6 text-slate-300 dark:text-slate-600" />
-                      )}
-                    </button>
-                    <div>
-                      <div className="flex flex-wrap items-center gap-2">
-                        <span className="text-xs font-semibold text-slate-400">
-                          第 {idx + 1} 步 · {block.minutes} 分钟
-                        </span>
-                        {block.materialPending && (
-                          <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-200 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-800">
-                            资料筹备中
-                          </span>
-                        )}
-                        {isCurrent && (
-                          <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-indigo-600 text-white">
-                            现在开始
-                          </span>
-                        )}
-                      </div>
-                      {block.materialPending && (
-                        <p className="text-xs font-semibold text-amber-700 dark:text-amber-300 mt-1">
-                          待补充资料（可先学对应精讲）
-                        </p>
-                      )}
-                      <div className={`text-base font-bold mt-0.5 ${isDone ? 'line-through text-slate-400' : ''}`}>
-                        {block.title}
-                      </div>
-                      <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
-                        {block.detail}
-                      </p>
-                    </div>
-                  </div>
-
-                  {isCurrent ? (
-                    <button
-                      onClick={() => onNavigate(block.targetTab, block.targetFilter)}
-                      className="shrink-0 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold shadow-sm transition cursor-pointer"
-                    >
-                      <span>{block.materialPending ? '先学对应精讲' : '开始学习'}</span>
-                      <ArrowRight className="w-4 h-4" />
-                    </button>
-                  ) : (
-                    <button
-                      onClick={() => onNavigate(block.targetTab, block.targetFilter)}
-                      className={`shrink-0 inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl border text-xs font-semibold transition cursor-pointer ${
-                        dk
-                          ? 'border-slate-700 text-slate-300 hover:bg-slate-800'
-                          : 'border-slate-200 text-slate-600 hover:bg-slate-50'
-                      }`}
-                    >
-                      <span>{block.materialPending ? (isDone ? '再学一遍精讲' : '先学对应精讲') : isDone ? '再看一遍' : '提前看'}</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </button>
-                  )}
-                </div>
-              </div>
-            );
-          })}
-        </div>
-
-        {/* All Done Celebration -> Move to Next Day */}
-        {allTodayDone && (
-          <div className="pt-2 flex flex-wrap items-center justify-between gap-3">
-            <span className="text-sm text-emerald-600 dark:text-emerald-400 font-semibold flex items-center gap-1.5">
-              <Check className="w-4 h-4" /> 太棒了！你又离 2027 年 5 月拿证近了一步。
-            </span>
-            <button
-              onClick={goNextDay}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold cursor-pointer"
-            >
-              <span>预览下一天任务</span>
-              <ArrowRight className="w-4 h-4" />
+        <h2 className="font-bold text-lg">{recommended&&plan.index<0?'23 周计划已完成':dayObj.focus}</h2>
+        {recommended&&<p className={quiet}>
+          {plan.backlog>0&&progress.completedTaskIds.length>0?'从上次未完成的任务接着学，不用一天补齐。':''}
+          {!plan.remaining?'今天已达标，以下内容可留到明天。':plan.index<0?'可以复习错题或回顾薄弱章节。':plan.free>0?'完成本组后还可自由复习 '+plan.free+' 分钟。':'按剩余时间安排，未完成的部分下次继续。'}
+        </p>}
+        {dayObj.blocks.map(block=>{
+          const done=progress.completedTaskIds.includes(block.id);
+          const minutes=recommended?plan.tasks.find(t=>t.block.id===block.id)?.minutes:undefined;
+          const primary=recommended&&next===block.id;
+          return <article key={block.id} className="border-t border-slate-200 dark:border-slate-700 pt-4 flex gap-2 items-start">
+            <button className="p-2 -ml-2 text-indigo-700 dark:text-indigo-300" aria-label={(done?'取消完成':'标记完成')+' · '+block.title} aria-pressed={done}
+              onClick={()=>onToggleTask(block.id,0)}>
+              {done?<CheckCircle2/>:<Circle/>}
             </button>
-          </div>
-        )}
-      </div>
-
+            <div className="flex-1 min-w-0 space-y-1.5">
+              <div className={quiet}>{done?'已完成':minutes?'本次建议 '+minutes+' 分钟':recommended?'稍后继续':'计划任务'} · 全程约 {block.minutes} 分钟</div>
+              <h3 className={done?'line-through text-slate-600 dark:text-slate-300':'font-semibold'}>{block.title}</h3>
+              {!done&&<p className={quiet}>{block.detail}</p>}
+              {block.materialPending&&<p className="text-xs text-amber-800 dark:text-amber-300">资料筹备中 · 待补充资料（可先学对应精讲）</p>}
+              <button onClick={()=>onNavigate(block.targetTab,block.targetFilter)}
+                className={primary?'inline-flex items-center gap-2 text-sm font-semibold bg-indigo-700 text-white px-4 py-2.5 rounded-xl hover:bg-indigo-800':link}>
+                {block.materialPending?'先学对应精讲':done?'再看一遍':primary?'开始学习':'查看任务'}<ArrowRight size={16}/>
+              </button>
+            </div>
+          </article>
+        })}
+        {!pending.length&&active<days.length-1&&<button className={link} onClick={()=>setPreview(active+1)}>预览下一天任务</button>}
+      </section>
       {/* 3. Subtle Collapsible Drawer for Full 23-Week Plan & Settings (Hidden by default!) */}
       <div className={`rounded-2xl border overflow-hidden ${cardCls}`}>
         <button
           onClick={() => setShowDrawer((v) => !v)}
-          className="w-full px-5 py-3.5 flex items-center justify-between text-xs font-bold text-slate-500 dark:text-slate-400 hover:text-indigo-600 transition cursor-pointer"
+          className="w-full px-5 py-3.5 flex items-center justify-between text-xs font-bold text-slate-600 dark:text-slate-300 hover:text-indigo-600 transition cursor-pointer"
         >
           <span className="flex items-center gap-2">
             <Calendar className="w-4 h-4" />
-            切换日期 / 查看 23 周总计划 · 考期设置 · 进度备份
+            查看 23 周总计划 · 考期设置 · 进度备份
           </span>
           {showDrawer ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
         </button>
@@ -364,19 +200,18 @@ export const TodayView: React.FC<TodayViewProps> = ({
           <div className="px-5 pb-5 pt-2 space-y-4 border-t border-slate-100 dark:border-slate-800">
             {/* Week & Day Switcher */}
             <div className="space-y-2">
-              <div className="flex items-center justify-between text-xs text-slate-500">
+              <div className="flex items-center justify-between text-xs text-slate-600 dark:text-slate-300">
                 <span>选择周次（共 23 周，W9 为春节轻学周）</span>
-                <span>微课总进度：{completedLessons.length}/{TOTAL_LESSON_COUNT} 节 · {progress.completedChapterIds.length}/{CHAPTER_GUIDES.length} 章</span>
+                <span>课程进度 {completedLessons.length}/{TOTAL_LESSON_COUNT} 节 · {progress.completedChapterIds.length}/{CHAPTER_GUIDES.length} 章</span>
               </div>
               <div className="flex gap-1.5 overflow-x-auto pb-1">
                 {STUDY_PLAN_WEEKS.map((w) => (
                   <button
                     key={w.week}
                     onClick={() => {
-                      setSelectedWeek(w.week);
-                      setSelectedDay(1);
+                      setPreview((w.week-1)*7);
                     }}
-                    className={`shrink-0 px-2.5 py-1 rounded-lg text-xs font-semibold border cursor-pointer ${
+                    className={`shrink-0 min-h-10 px-2.5 py-1 rounded-lg text-xs font-semibold border cursor-pointer ${
                       selectedWeek === w.week
                         ? 'bg-indigo-600 text-white border-indigo-600'
                         : dk
@@ -388,12 +223,12 @@ export const TodayView: React.FC<TodayViewProps> = ({
                   </button>
                 ))}
               </div>
-              <div className="grid grid-cols-7 gap-1.5">
+              <div className="grid grid-cols-4 sm:grid-cols-7 gap-1.5">
                 {weekObj.dailyTemplate.map((d) => (
                   <button
                     key={d.dayOffset}
-                    onClick={() => setSelectedDay(d.dayOffset)}
-                    className={`py-1.5 rounded-lg text-xs font-semibold border cursor-pointer ${
+                    onClick={() => setPreview((selectedWeek-1)*7+d.dayOffset-1)}
+                    className={`min-h-10 py-1.5 rounded-lg text-xs font-semibold border cursor-pointer ${
                       selectedDay === d.dayOffset
                         ? 'bg-indigo-600 text-white border-indigo-600'
                         : dk
@@ -401,7 +236,7 @@ export const TodayView: React.FC<TodayViewProps> = ({
                         : 'bg-white border-slate-200 text-slate-600'
                     }`}
                   >
-                    {d.dayName}
+                    第{d.dayOffset}天
                   </button>
                 ))}
               </div>
@@ -410,7 +245,7 @@ export const TodayView: React.FC<TodayViewProps> = ({
             {/* Settings & Backup */}
             <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-100 dark:border-slate-800 text-xs">
               <div className="flex items-center gap-2">
-                <span className="text-slate-500">目标考期：</span>
+                <span className="text-slate-600 dark:text-slate-300">目标考期</span>
                 <input
                   type="date"
                   value={progress.examDate}
@@ -437,11 +272,11 @@ export const TodayView: React.FC<TodayViewProps> = ({
                   <Upload className="w-3.5 h-3.5" /> 导入进度
                 </button>
                 <input ref={fileInputRef} type="file" accept=".json" onChange={handleFileChange} className="hidden" />
-                {importMsg && <span className="text-emerald-600 font-semibold">{importMsg}</span>}
+                {importMsg && <span className="text-emerald-800 dark:text-emerald-300 font-semibold">{importMsg}</span>}
               </div>
             </div>
 
-            <div className="text-[11px] text-slate-400">
+            <div className="text-[11px] text-slate-600 dark:text-slate-300">
               2027 年报名条件、考试日期、时长及合格标准以
               <a href="https://www.ruankao.org.cn/" target="_blank" rel="noreferrer" className="underline">中国计算机技术职业资格网</a>
               和当地考试机构的正式通知为准。

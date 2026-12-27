@@ -66,7 +66,7 @@ export default function App() {
       setSection('learn');
       setLearnSub('chapters');
     } else if (tab === 'memory') {
-      if (filter === 'flashcards') {
+      if (filter === 'flashcards' || filter === 'due-cards') {
         setSection('practice');
         setPracticeSub('flashcards');
       } else {
@@ -114,7 +114,7 @@ export default function App() {
         <div className="max-w-6xl mx-auto px-4 h-14 flex items-center justify-between gap-4">
           {/* Brand */}
           <button
-            onClick={() => setSection('today')}
+            onClick={() => navigate('dashboard')}
             className="flex items-center gap-2.5 cursor-pointer shrink-0"
           >
             <div className="w-8 h-8 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-xs">
@@ -122,7 +122,7 @@ export default function App() {
             </div>
             <div className="text-left">
               <div className="font-extrabold text-sm tracking-tight leading-none">高项通关宝</div>
-              <div className="text-[10px] text-slate-400 mt-0.5">2027 · 零基础每日2小时</div>
+              <div className="text-[10px] text-slate-600 dark:text-slate-300 mt-0.5">2027 · 信息系统项目管理师</div>
             </div>
           </button>
 
@@ -140,14 +140,14 @@ export default function App() {
                   }}
                   className={`inline-flex items-center gap-1.5 px-4 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
                     active
-                      ? 'bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-xs'
+                      ? 'bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-300 shadow-xs'
                       : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
                   }`}
                 >
                   <Icon className="w-3.5 h-3.5" />
                   <span>{item.label}</span>
                   {item.id === 'practice' && practiceBadge > 0 && (
-                    <span className="ml-0.5 px-1.5 py-0.2 rounded-full bg-rose-500 text-white text-[10px] font-extrabold">
+                    <span className="ml-0.5 px-1.5 py-0.2 rounded-full bg-rose-700 text-white text-[10px] font-extrabold">
                       {practiceBadge}
                     </span>
                   )}
@@ -160,7 +160,7 @@ export default function App() {
           <button
             onClick={toggleDarkMode}
             className={`p-2 rounded-xl border transition cursor-pointer ${
-              dk ? 'border-slate-700 text-amber-300 hover:bg-slate-800' : 'border-slate-200 text-slate-500 hover:bg-slate-100'
+              dk ? 'border-slate-700 text-amber-300 hover:bg-slate-800' : 'border-slate-200 text-slate-600 hover:bg-slate-100'
             }`}
             title={dk ? '切换浅色模式' : '切换夜间模式'}
           >
@@ -199,7 +199,7 @@ export default function App() {
                     className={`px-4 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
                       learnSub === t.id
                         ? 'bg-indigo-600 text-white'
-                        : 'text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
+                        : 'text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white'
                     }`}
                   >
                     {t.label}
@@ -238,11 +238,11 @@ export default function App() {
                 ].map((t) => (
                   <button
                     key={t.id}
-                    onClick={() => setPracticeSub(t.id as typeof practiceSub)}
+                    onClick={() => {setDeepFilter(undefined);setPracticeSub(t.id as typeof practiceSub)}}
                     className={`px-4 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
                       practiceSub === t.id
                         ? 'bg-indigo-600 text-white'
-                        : 'text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
+                        : 'text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white'
                     }`}
                   >
                     {t.label}
@@ -265,7 +265,7 @@ export default function App() {
             {practiceSub === 'flashcards' && (
               <MemoryView
                 progress={progress}
-                initialSubTab="flashcards"
+                initialSubTab={deepFilter==='due-cards'?'due-cards':'flashcards'}
                 flashcardsOnly={true}
                 onSetFlashcardStatus={setFlashcardStatus}
                 onNavigate={navigate}
@@ -297,13 +297,13 @@ export default function App() {
                 setDeepFilter(undefined);
               }}
               className={`relative flex flex-col items-center justify-center py-1 rounded-xl text-[11px] font-bold cursor-pointer ${
-                active ? 'text-indigo-600 dark:text-indigo-400' : 'text-slate-400'
+                active ? 'text-indigo-600 dark:text-indigo-300' : 'text-slate-600 dark:text-slate-300'
               }`}
             >
               <Icon className="w-5 h-5 mb-0.5" />
               <span>{item.label}</span>
               {item.id === 'practice' && practiceBadge > 0 && (
-                <span className="absolute top-0.5 right-4 w-2 h-2 rounded-full bg-rose-500" />
+                <span className="absolute top-0.5 right-4 w-2 h-2 rounded-full bg-rose-700" />
               )}
             </button>
           );

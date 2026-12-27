@@ -47,8 +47,8 @@ export const MemoryView: React.FC<MemoryViewProps> = ({
   );
   const [selectedProcess, setSelectedProcess] = useState<ManagementProcess | null>(MANAGEMENT_PROCESSES[0]);
 
-  // Flashcards state: ALWAYS defaults to learned chapters!
-  const [cardCat, setCardCat] = useState<'已开始章节' | '全部' | '待巩固' | FlashcardItem['category']>('已开始章节');
+  // 首页到期入口覆盖全部章节。
+  const [cardCat, setCardCat] = useState<'到期闪卡' | '已开始章节' | '全部' | '待巩固' | FlashcardItem['category']>(initialSubTab==='due-cards'?'到期闪卡':'已开始章节');
   const [cardIdx, setCardIdx] = useState(0);
   const [flipped, setFlipped] = useState(false);
 
@@ -97,6 +97,7 @@ export const MemoryView: React.FC<MemoryViewProps> = ({
     cardCat === '已开始章节'
       ? learnedCards
       : FLASHCARDS.filter((c) => {
+          if (cardCat === '到期闪卡') return srsMap[c.id]?.nextReviewAt <= Date.now();
           if (cardCat === '全部') return true;
           if (cardCat === '待巩固') {
             const st = progress.flashcardMastery[c.id];
@@ -143,12 +144,16 @@ export const MemoryView: React.FC<MemoryViewProps> = ({
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [effectiveTab, currentCard?.id, filteredCards.length]);
+  }, [effectiveTab, cardCat, currentCard?.id, filteredCards.length]);
 
   const handleMarkCard = (status: 'mastered' | 'fuzzy' | 'hard') => {
     if (!currentCard) return;
     onSetFlashcardStatus(currentCard.id, status);
     setFlipped(false);
+    if(cardCat==='到期闪卡'){
+      setCardIdx(safeIdx>=filteredCards.length-1?0:safeIdx);
+      return;
+    }
     setTimeout(() => {
       if (safeIdx < filteredCards.length - 1) {
         setCardIdx(safeIdx + 1);
@@ -454,7 +459,7 @@ export const MemoryView: React.FC<MemoryViewProps> = ({
 
             <div className="flex flex-wrap gap-1.5">
               {(
-                ['已开始章节', '全部', '待巩固', '基础与标准', '核心辨析与ITTO', '49过程口诀', '八大绩效域', '公式与计算', '法律法规红线', '专业英语'] as const
+                ['已开始章节', '到期闪卡', '全部', '待巩固', '基础与标准', '核心辨析与ITTO', '49过程口诀', '八大绩效域', '公式与计算', '法律法规红线', '专业英语'] as const
               ).map((cat) => (
                 <button
                   key={cat}
@@ -596,7 +601,7 @@ export const MemoryView: React.FC<MemoryViewProps> = ({
           ) : (
             <div className={`rounded-2xl border p-12 text-center ${dk ? 'bg-slate-800 border-slate-700' : 'bg-white border-slate-200'}`}>
               <div className="text-3xl mb-2">🎉</div>
-              <div className="font-bold">太棒了！当前分类下所有闪卡均已掌握！</div>
+              <div className="font-bold">{cardCat==='到期闪卡'?'当前没有到期闪卡':'当前分类下没有待练闪卡'}</div>
               <button
                 onClick={() => setCardCat('全部')}
                 className="mt-3 px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold cursor-pointer"

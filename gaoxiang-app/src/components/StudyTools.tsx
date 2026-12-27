@@ -1,3 +1,4 @@
+import {weakestSection} from '../dailyPlan';
 import {learningStats,practiceLabel} from '../learningStats';
 import {Sync} from "./Sync";
 import {loadCourse} from '../course';
@@ -18,17 +19,21 @@ export function Start({progress:p,navigate}:Props){
    if(term&&!index)loadCourse('search').then(data=>setIndex(searchIndex(data)),()=>setFailed(true));
  },[term,index]);
  const hits=term&&index?index.filter(x=>(x.title+x.body).toLowerCase().includes(term)).sort((a,b)=>Number(b.title.toLowerCase().includes(term))-Number(a.title.toLowerCase().includes(term))):[];
- const count=due(p).length;
+ const weak=weakestSection(learningStats(p).sections);
+ const target=weak&&lessons.find(x=>x.lesson.id===weak[0]);
  const last=lessons.find(x=>x.path===read('gx-path',''));
- const next=last??lessons.find(x=>!p.completedLessonIds.includes(x.lesson.id))??lessons[0];
+ const next=last&&!p.completedLessonIds.includes(last.lesson.id)?last:
+   lessons.find(x=>!p.completedLessonIds.includes(x.lesson.id))??last??lessons[0];
  return <section className={box+" max-w-3xl mx-auto"}>
  <input type="search" className={field} aria-label="全局搜索" placeholder="搜索课程正文和配套练习" value={text} onChange={e=>set(e.target.value)}/>
  {term?<div className="max-h-80 overflow-auto">
  <p className="text-xs my-2">{index?hits.length+" 条结果":failed?"联网后重新输入":"加载中"} · 点击进入所在节或题目</p>
- {hits.map(x=><button className="block text-left w-full truncate py-2 hover:text-indigo-500" key={x.tab+x.path+x.title} onClick={()=>navigate(x.tab,x.path)}>{x.title}</button>)}
+ {hits.map(x=><button className="block text-left w-full truncate py-2 hover:text-indigo-700 dark:hover:text-indigo-300" key={x.tab+x.path+x.title} onClick={()=>navigate(x.tab,x.path)}>{x.title}</button>)}
  </div>:<div className="flex gap-2 flex-wrap items-center mt-3">
  <button className={action+' mr-auto'} onClick={()=>navigate('chapters',next.path)}>{last?'继续':'开始'}学习 · {next.chapter}.{next.lesson.sectionNo} {next.lesson.title}</button>
- <button disabled={!count} className={action} onClick={()=>navigate('quiz','due')}>到期复习 {count}</button>
+ {target&&weak&&<button className={action+' text-left'} onClick={()=>navigate('chapters',target.path)}>
+   薄弱节 {target.chapter}.{target.lesson.sectionNo} · 最近答对 {weak[1].correct}/{weak[1].answered} 项
+ </button>}
  <button className={action} onClick={()=>navigate('quiz','wrong')}>错题 {p.wrongQuestionIds.length}</button></div>}
  </section>
 }
