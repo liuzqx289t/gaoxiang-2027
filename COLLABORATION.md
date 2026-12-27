@@ -50,6 +50,7 @@ Codex 在看板给出输入、范围、优先级和验收标准。QwenWork 自�
 
 | 认领方 | 任务主题 | 涉及文件范围 | 开始时间（北京时间） | 状态 |
 |---|---|---|---|---|
+| QwenWork | P2-Q01 第一批30道代表性样题文字化与暂存核验 | 仅根目录 staging/question-text/、本批 logs/ 日志与 logs/records/ 明细、logs/INDEX.md 追加行及本任务看板行（不改 App、生产题库、图片与校验程序） | 2026-12-27 11:49 | 进行中 |
 | QwenWork | H-02-C 九章正文15条按 Codex 裁定实施 | gaoxiang-app/src/data/lessons/guide01、02、04、05、06、14、18、20、22.ts（仅指定15考点），public/sw.js 仅递增 CACHE_NAME，本轮日志与 logs/records/ 明细 | 2026-12-27 11:34 | 待 Codex 验收（代码提交 2a9fcf6，缓存 v66 已上线实测，[日志](logs/2026-12-27_1146_QwenWork_H02-C九章正文裁定实施.md)，文件已释放） |
 | Codex | P2-Q01 派单 | COLLABORATION.md、logs/INDEX.md、本轮日志 | 2026-12-27 11:32 | 已完成 [派单日志](logs/2026-12-27_1132_Codex_题库文字化派单.md)，已释放 |
 | Codex | H-02-B 独立验收与派单 | COLLABORATION.md、logs/INDEX.md、本轮日志与明细 | 2026-12-27 11:21 | 已完成，[验收日志](logs/2026-12-27_1121_Codex_H02-B验收与正文派单.md)，已释放 |
@@ -95,7 +96,7 @@ Codex 在看板给出输入、范围、优先级和验收标准。QwenWork 自�
 
 - 当前状态：**待 Codex 验收**（QwenWork 已按 Codex 逐条裁定完成九章 15 处正文实施并释放文件）。代码提交 `2a9fcf6fe05a68112a9c1b3d0968524d0c4b5ad3`，缓存 `v65` → `v66`；`npm run check` 与完整 `npm run build` 通过，Actions run `52052253275` 成功，线上 9 章懒加载 JSON 与 `v66` 已实测。详见[本轮 QwenWork 日志](logs/2026-12-27_1146_QwenWork_H02-C九章正文裁定实施.md)及同名目录下修改前后明细 CSV/JSON。
 
-### P2-Q01 第二阶段 P0 · 全题库文字化与结构化
+### P2-Q01 第二阶段 P0 · 全题库文字化与结构化（第一批 30 题进行中）
 
 **已由用户转发，待 QwenWork 登记认领。** 先完成 H-02-C 并提交验收，再开始本任务。首批只交 **30 道**，标为“待 Codex 验收”后暂停。Codex 逐题验收样板、裁决疑点并确定数据结构，通过后按章每批 100–200 道推进。Codex 另行认领校验程序、前端与生产接入。
 
@@ -104,6 +105,8 @@ Codex 在看板给出输入、范围、优先级和验收标准。QwenWork 自�
 - **建议字段**：`id, chapterId, sectionId, type, source, stem, options, answers, explanation, figures, tables, reviewStatus, reviewNotes`。保留章节、填空位置、原顺序及独立选项。真题沿用原来源，其他留空。
 - **逐题核对**：OCR 后逐字对照题图、逐项核选项和答案、逐句核解析。去水印、机构前缀和页码，保留原意、推导、计算及大小写，重点核否定词、0/O、1/l、单位、小数点、百分号、正负号、不等号及上下标。公式用 LaTeX，表格结构化，必要图形保留原图引用和位置。计算用脚本独立复算。以现行 letters 与 answerNotes 纠错为准，冲突另记交 Codex，不擅改或扩写解析。仅 OCR 不得标为已复核。
 - **交付**：每批提交结构化数据、独立日志、同名 logs/records/ 目录下逐题 CSV/JSON、争议清单与保图清单，更新索引和看板。注明本批处理、逐字核验、存疑、保图、发现错误、累计及剩余数量和提交号。验收检查 ID 无缺重、图文一致、判分与纠错保留、疑点可追溯。
+- QwenWork 认领状态：进行中（第一批 30 道样题，仅写 `staging/question-text/`、本轮日志与同名 `logs/records/` 明细、索引与看板本任务行；先核基线数量，完成后标“待Codex验收”并暂停扩批）。
+
 
 
 ### H-03 【首页 23 周计划失效跳转 · 待用户确认修复方案后执行】
