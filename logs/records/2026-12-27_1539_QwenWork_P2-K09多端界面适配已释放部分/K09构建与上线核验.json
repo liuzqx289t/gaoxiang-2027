@@ -1,0 +1,143 @@
+{
+  "认领提交": "c7911a24d55dae286c071d950c7288cc065ff4b8",
+  "代码提交": "8d6f5dbf1a11ec9ebd9fd7964549ad7d9ee5ca8c",
+  "codeVerify": {
+    "codeCommitSha": "8d6f5dbf1a11ec9ebd9fd7964549ad7d9ee5ca8c",
+    "parentSha": "c7911a24d55dae286c071d950c7288cc065ff4b8",
+    "claimSha": "c7911a24d55dae286c071d950c7288cc065ff4b8",
+    "actionsRunId": 52075463983,
+    "actionsConclusion": "success",
+    "actionsHtmlUrl": "https://github.com/liuzqx289t/gaoxiang-2027/actions/runs/52075463983",
+    "swCacheBefore": "gaoxiang-2027-v70",
+    "swCacheAfter": "gaoxiang-2027-v71",
+    "liveSwCacheSeen": "const CACHE_NAME = 'gaoxiang-2027-v71';",
+    "liveHtmlStatus": "200",
+    "liveJsAsset": "assets/index-CO1T_sC5.js",
+    "localJsAsset": "assets/index-CO1T_sC5.js",
+    "liveJsSha256": "1309e952b9b1541609b30b55e389cfff687fb1275ed9364bdb87e0eb514e0bb7",
+    "localJsSha256": "1309e952b9b1541609b30b55e389cfff687fb1275ed9364bdb87e0eb514e0bb7",
+    "localJsSize": 1534052,
+    "cssAsset": "assets/index-F8E7leuM.css",
+    "liveMatchesLocalBuild": true,
+    "liveSwByteIdentical": true,
+    "unreleasedFilesUntouched": [
+      {
+        "文件": "src/App.tsx",
+        "未改动": true
+      },
+      {
+        "文件": "src/components/TodayView.tsx",
+        "未改动": true
+      },
+      {
+        "文件": "src/components/StudyTools.tsx",
+        "未改动": true
+      }
+    ],
+    "verifiedAtBeijing": "2026-12-27T15:32:59.600+08:00"
+  },
+  "ciCheckProof": {
+    "runId": 52075463983,
+    "buildJobConclusion": "success",
+    "ranInBuildJob": true,
+    "printedMarker": true,
+    "marker": "Checked K09 released-file layout rules",
+    "scriptName": "scripts/check-responsive-layout.mjs"
+  },
+  "远端树文件字节比对": [
+    {
+      "路径": "gaoxiang-app/src/index.css",
+      "字节数": 1200,
+      "与本地一致": true
+    },
+    {
+      "路径": "gaoxiang-app/src/components/ChaptersView.tsx",
+      "字节数": 30321,
+      "与本地一致": true
+    },
+    {
+      "路径": "gaoxiang-app/src/components/GuidePoints.tsx",
+      "字节数": 4375,
+      "与本地一致": true
+    },
+    {
+      "路径": "gaoxiang-app/src/components/LessonPractice.tsx",
+      "字节数": 9245,
+      "与本地一致": true
+    },
+    {
+      "路径": "gaoxiang-app/src/components/MemoryView.tsx",
+      "字节数": 29368,
+      "与本地一致": true
+    },
+    {
+      "路径": "gaoxiang-app/src/components/QuizView.tsx",
+      "字节数": 44743,
+      "与本地一致": true
+    },
+    {
+      "路径": "gaoxiang-app/src/components/ReviewHub.tsx",
+      "字节数": 16477,
+      "与本地一致": true
+    },
+    {
+      "路径": "gaoxiang-app/scripts/check-responsive-layout.mjs",
+      "字节数": 6219,
+      "与本地一致": true
+    }
+  ],
+  "远端sw与推送版本字节一致": true,
+  "核心指标汇总": {
+    "修复前基线v70": {
+      "环境": "K09修复前基线v70",
+      "目标": "http://127.0.0.1:62190/gaoxiang-2027/",
+      "总状态数": 96,
+      "错误状态数": 0,
+      "有页面横向溢出状态数": 0,
+      "有未收敛越界元素状态数": 0,
+      "未收敛越界元素总数": 0,
+      "按钮重叠对总数": 0,
+      "低对比文本总出现次数": 223,
+      "有低对比文本状态数": 52,
+      "底部导航遮挡状态数": 0,
+      "锚点被吸顶遮挡次数": 0,
+      "正文缩进非2em状态数": 0,
+      "教材图放大违规总数": 0,
+      "窄屏小按钮总数参考": 352
+    },
+    "修复后本地": {
+      "环境": "K09修复后本地",
+      "目标": "http://127.0.0.1:57519/gaoxiang-2027/",
+      "总状态数": 96,
+      "错误状态数": 0,
+      "有页面横向溢出状态数": 0,
+      "有未收敛越界元素状态数": 0,
+      "未收敛越界元素总数": 0,
+      "按钮重叠对总数": 0,
+      "低对比文本总出现次数": 33,
+      "有低对比文本状态数": 4,
+      "底部导航遮挡状态数": 0,
+      "锚点被吸顶遮挡次数": 0,
+      "正文缩进非2em状态数": 0,
+      "教材图放大违规总数": 0,
+      "窄屏小按钮总数参考": 356
+    },
+    "修复后线上": {
+      "环境": "K09修复后线上v71",
+      "目标": "https://liuzqx289t.github.io/gaoxiang-2027/",
+      "总状态数": 96,
+      "错误状态数": 0,
+      "有页面横向溢出状态数": 0,
+      "有未收敛越界元素状态数": 0,
+      "未收敛越界元素总数": 0,
+      "按钮重叠对总数": 0,
+      "低对比文本总出现次数": 33,
+      "有低对比文本状态数": 4,
+      "底部导航遮挡状态数": 0,
+      "锚点被吸顶遮挡次数": 0,
+      "正文缩进非2em状态数": 0,
+      "教材图放大违规总数": 0,
+      "窄屏小按钮总数参考": 324
+    }
+  }
+}

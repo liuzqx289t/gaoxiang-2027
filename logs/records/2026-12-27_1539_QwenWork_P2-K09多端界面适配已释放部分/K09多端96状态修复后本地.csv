@@ -1,0 +1,97 @@
+﻿宽度,模式,主标签,视图ID,视图,pageOverflowPx,unclippedCount,overlapButtonPairs,lowContrastCount,smallButtons,bottomNavOccluded,anchorOccluded,bodyIndentCount,bodyIndentOk,bookFigureViolations
+360,浅色,首页,V01,五标签-首页（只读：含Codex K07未释放文件）,0,0,0,7,3,false,false,0,true,0
+360,浅色,学习,V02,学习-第1章精讲（正文缩进/教材图/考点/概念表/内嵌练习）,0,0,0,0,3,false,false,0,true,0
+360,浅色,学习,V03,学习-9.6宽表题精讲与内嵌宽表格题,0,0,0,0,1,false,false,2,true,0
+360,浅色,学习,V04,学习-专项复习弹层（展开首个专项详情）,0,0,0,0,16,false,false,0,true,0
+360,浅色,学习,V05,学习-49过程矩阵与绩效域 MemoryView,0,0,0,0,8,false,false,0,true,0
+360,浅色,刷题,V06,刷题-智能推题（说明卡与推荐理由徽标）,0,0,0,0,5,false,false,0,true,0
+360,浅色,刷题,V07,刷题-按章节作答后解析与答题卡（第9章前两题）,0,0,0,0,22,false,false,0,true,0
+360,浅色,刷题,V08,刷题-错题分组面板（含已答错题列表）,0,0,0,0,3,false,false,0,true,0
+360,浅色,刷题,V09,刷题-75题模考未交卷态（隐藏答案模式）,0,0,0,0,6,false,false,0,true,0
+360,浅色,刷题,V10,刷题-高频记忆闪卡（MemoryView 闪卡子标签）,0,0,0,0,14,false,false,0,true,0
+360,浅色,素材,V11,五标签-素材（只读：Project 在 Codex K07 范围 StudyTools.tsx）,0,0,0,0,0,false,false,0,true,0
+360,浅色,我的,V12,五标签-我的（只读：Profile 在 Codex K07 范围 StudyTools.tsx，展开折叠块）,0,0,0,0,2,false,false,0,true,0
+360,暗色,首页,V01,五标签-首页（只读：含Codex K07未释放文件）,0,0,0,0,3,false,false,0,true,0
+360,暗色,学习,V02,学习-第1章精讲（正文缩进/教材图/考点/概念表/内嵌练习）,0,0,0,0,3,false,false,0,true,0
+360,暗色,学习,V03,学习-9.6宽表题精讲与内嵌宽表格题,0,0,0,0,1,false,false,2,true,0
+360,暗色,学习,V04,学习-专项复习弹层（展开首个专项详情）,0,0,0,0,16,false,false,0,true,0
+360,暗色,学习,V05,学习-49过程矩阵与绩效域 MemoryView,0,0,0,0,8,false,false,0,true,0
+360,暗色,刷题,V06,刷题-智能推题（说明卡与推荐理由徽标）,0,0,0,0,5,false,false,0,true,0
+360,暗色,刷题,V07,刷题-按章节作答后解析与答题卡（第9章前两题）,0,0,0,0,22,false,false,0,true,0
+360,暗色,刷题,V08,刷题-错题分组面板（含已答错题列表）,0,0,0,0,3,false,false,0,true,0
+360,暗色,刷题,V09,刷题-75题模考未交卷态（隐藏答案模式）,0,0,0,0,7,false,false,0,true,0
+360,暗色,刷题,V10,刷题-高频记忆闪卡（MemoryView 闪卡子标签）,0,0,0,0,14,false,false,0,true,0
+360,暗色,素材,V11,五标签-素材（只读：Project 在 Codex K07 范围 StudyTools.tsx）,0,0,0,0,0,false,false,0,true,0
+360,暗色,我的,V12,五标签-我的（只读：Profile 在 Codex K07 范围 StudyTools.tsx，展开折叠块）,0,0,0,0,2,false,false,0,true,0
+390,浅色,首页,V01,五标签-首页（只读：含Codex K07未释放文件）,0,0,0,8,4,false,false,0,true,0
+390,浅色,学习,V02,学习-第1章精讲（正文缩进/教材图/考点/概念表/内嵌练习）,0,0,0,0,3,false,false,0,true,0
+390,浅色,学习,V03,学习-9.6宽表题精讲与内嵌宽表格题,0,0,0,0,1,false,false,2,true,0
+390,浅色,学习,V04,学习-专项复习弹层（展开首个专项详情）,0,0,0,0,19,false,false,0,true,0
+390,浅色,学习,V05,学习-49过程矩阵与绩效域 MemoryView,0,0,0,0,10,false,false,0,true,0
+390,浅色,刷题,V06,刷题-智能推题（说明卡与推荐理由徽标）,0,0,0,0,4,false,false,0,true,0
+390,浅色,刷题,V07,刷题-按章节作答后解析与答题卡（第9章前两题）,0,0,0,0,23,false,false,0,true,0
+390,浅色,刷题,V08,刷题-错题分组面板（含已答错题列表）,0,0,0,0,7,false,false,0,true,0
+390,浅色,刷题,V09,刷题-75题模考未交卷态（隐藏答案模式）,0,0,0,0,6,false,false,0,true,0
+390,浅色,刷题,V10,刷题-高频记忆闪卡（MemoryView 闪卡子标签）,0,0,0,0,14,false,false,0,true,0
+390,浅色,素材,V11,五标签-素材（只读：Project 在 Codex K07 范围 StudyTools.tsx）,0,0,0,0,0,false,false,0,true,0
+390,浅色,我的,V12,五标签-我的（只读：Profile 在 Codex K07 范围 StudyTools.tsx，展开折叠块）,0,0,0,0,3,false,false,0,true,0
+390,暗色,首页,V01,五标签-首页（只读：含Codex K07未释放文件）,0,0,0,0,4,false,false,0,true,0
+390,暗色,学习,V02,学习-第1章精讲（正文缩进/教材图/考点/概念表/内嵌练习）,0,0,0,0,3,false,false,0,true,0
+390,暗色,学习,V03,学习-9.6宽表题精讲与内嵌宽表格题,0,0,0,0,1,false,false,2,true,0
+390,暗色,学习,V04,学习-专项复习弹层（展开首个专项详情）,0,0,0,0,19,false,false,0,true,0
+390,暗色,学习,V05,学习-49过程矩阵与绩效域 MemoryView,0,0,0,0,10,false,false,0,true,0
+390,暗色,刷题,V06,刷题-智能推题（说明卡与推荐理由徽标）,0,0,0,0,4,false,false,0,true,0
+390,暗色,刷题,V07,刷题-按章节作答后解析与答题卡（第9章前两题）,0,0,0,0,23,false,false,0,true,0
+390,暗色,刷题,V08,刷题-错题分组面板（含已答错题列表）,0,0,0,0,7,false,false,0,true,0
+390,暗色,刷题,V09,刷题-75题模考未交卷态（隐藏答案模式）,0,0,0,0,7,false,false,0,true,0
+390,暗色,刷题,V10,刷题-高频记忆闪卡（MemoryView 闪卡子标签）,0,0,0,0,14,false,false,0,true,0
+390,暗色,素材,V11,五标签-素材（只读：Project 在 Codex K07 范围 StudyTools.tsx）,0,0,0,0,0,false,false,0,true,0
+390,暗色,我的,V12,五标签-我的（只读：Profile 在 Codex K07 范围 StudyTools.tsx，展开折叠块）,0,0,0,0,3,false,false,0,true,0
+768,浅色,首页,V01,五标签-首页（只读：含Codex K07未释放文件）,0,0,0,9,0,false,false,0,true,0
+768,浅色,学习,V02,学习-第1章精讲（正文缩进/教材图/考点/概念表/内嵌练习）,0,0,0,0,0,false,false,2,true,0
+768,浅色,学习,V03,学习-9.6宽表题精讲与内嵌宽表格题,0,0,0,0,0,false,false,2,true,0
+768,浅色,学习,V04,学习-专项复习弹层（展开首个专项详情）,0,0,0,0,0,false,false,0,true,0
+768,浅色,学习,V05,学习-49过程矩阵与绩效域 MemoryView,0,0,0,0,0,false,false,0,true,0
+768,浅色,刷题,V06,刷题-智能推题（说明卡与推荐理由徽标）,0,0,0,0,0,false,false,0,true,0
+768,浅色,刷题,V07,刷题-按章节作答后解析与答题卡（第9章前两题）,0,0,0,0,0,false,false,0,true,0
+768,浅色,刷题,V08,刷题-错题分组面板（含已答错题列表）,0,0,0,0,0,false,false,0,true,0
+768,浅色,刷题,V09,刷题-75题模考未交卷态（隐藏答案模式）,0,0,0,0,0,false,false,0,true,0
+768,浅色,刷题,V10,刷题-高频记忆闪卡（MemoryView 闪卡子标签）,0,0,0,0,0,false,false,0,true,0
+768,浅色,素材,V11,五标签-素材（只读：Project 在 Codex K07 范围 StudyTools.tsx）,0,0,0,0,0,false,false,0,true,0
+768,浅色,我的,V12,五标签-我的（只读：Profile 在 Codex K07 范围 StudyTools.tsx，展开折叠块）,0,0,0,0,0,false,false,0,true,0
+768,暗色,首页,V01,五标签-首页（只读：含Codex K07未释放文件）,0,0,0,0,0,false,false,0,true,0
+768,暗色,学习,V02,学习-第1章精讲（正文缩进/教材图/考点/概念表/内嵌练习）,0,0,0,0,0,false,false,2,true,0
+768,暗色,学习,V03,学习-9.6宽表题精讲与内嵌宽表格题,0,0,0,0,0,false,false,2,true,0
+768,暗色,学习,V04,学习-专项复习弹层（展开首个专项详情）,0,0,0,0,0,false,false,0,true,0
+768,暗色,学习,V05,学习-49过程矩阵与绩效域 MemoryView,0,0,0,0,0,false,false,0,true,0
+768,暗色,刷题,V06,刷题-智能推题（说明卡与推荐理由徽标）,0,0,0,0,0,false,false,0,true,0
+768,暗色,刷题,V07,刷题-按章节作答后解析与答题卡（第9章前两题）,0,0,0,0,0,false,false,0,true,0
+768,暗色,刷题,V08,刷题-错题分组面板（含已答错题列表）,0,0,0,0,0,false,false,0,true,0
+768,暗色,刷题,V09,刷题-75题模考未交卷态（隐藏答案模式）,0,0,0,0,0,false,false,0,true,0
+768,暗色,刷题,V10,刷题-高频记忆闪卡（MemoryView 闪卡子标签）,0,0,0,0,0,false,false,0,true,0
+768,暗色,素材,V11,五标签-素材（只读：Project 在 Codex K07 范围 StudyTools.tsx）,0,0,0,0,0,false,false,0,true,0
+768,暗色,我的,V12,五标签-我的（只读：Profile 在 Codex K07 范围 StudyTools.tsx，展开折叠块）,0,0,0,0,0,false,false,0,true,0
+1366,浅色,首页,V01,五标签-首页（只读：含Codex K07未释放文件）,0,0,0,9,0,false,false,0,true,0
+1366,浅色,学习,V02,学习-第1章精讲（正文缩进/教材图/考点/概念表/内嵌练习）,0,0,0,0,0,false,false,1,true,0
+1366,浅色,学习,V03,学习-9.6宽表题精讲与内嵌宽表格题,0,0,0,0,0,false,false,2,true,0
+1366,浅色,学习,V04,学习-专项复习弹层（展开首个专项详情）,0,0,0,0,0,false,false,0,true,0
+1366,浅色,学习,V05,学习-49过程矩阵与绩效域 MemoryView,0,0,0,0,0,false,false,0,true,0
+1366,浅色,刷题,V06,刷题-智能推题（说明卡与推荐理由徽标）,0,0,0,0,0,false,false,0,true,0
+1366,浅色,刷题,V07,刷题-按章节作答后解析与答题卡（第9章前两题）,0,0,0,0,0,false,false,0,true,0
+1366,浅色,刷题,V08,刷题-错题分组面板（含已答错题列表）,0,0,0,0,0,false,false,0,true,0
+1366,浅色,刷题,V09,刷题-75题模考未交卷态（隐藏答案模式）,0,0,0,0,0,false,false,0,true,0
+1366,浅色,刷题,V10,刷题-高频记忆闪卡（MemoryView 闪卡子标签）,0,0,0,0,0,false,false,0,true,0
+1366,浅色,素材,V11,五标签-素材（只读：Project 在 Codex K07 范围 StudyTools.tsx）,0,0,0,0,0,false,false,0,true,0
+1366,浅色,我的,V12,五标签-我的（只读：Profile 在 Codex K07 范围 StudyTools.tsx，展开折叠块）,0,0,0,0,0,false,false,0,true,0
+1366,暗色,首页,V01,五标签-首页（只读：含Codex K07未释放文件）,0,0,0,0,0,false,false,0,true,0
+1366,暗色,学习,V02,学习-第1章精讲（正文缩进/教材图/考点/概念表/内嵌练习）,0,0,0,0,0,false,false,1,true,0
+1366,暗色,学习,V03,学习-9.6宽表题精讲与内嵌宽表格题,0,0,0,0,0,false,false,2,true,0
+1366,暗色,学习,V04,学习-专项复习弹层（展开首个专项详情）,0,0,0,0,0,false,false,0,true,0
+1366,暗色,学习,V05,学习-49过程矩阵与绩效域 MemoryView,0,0,0,0,0,false,false,0,true,0
+1366,暗色,刷题,V06,刷题-智能推题（说明卡与推荐理由徽标）,0,0,0,0,0,false,false,0,true,0
+1366,暗色,刷题,V07,刷题-按章节作答后解析与答题卡（第9章前两题）,0,0,0,0,0,false,false,0,true,0
+1366,暗色,刷题,V08,刷题-错题分组面板（含已答错题列表）,0,0,0,0,0,false,false,0,true,0
+1366,暗色,刷题,V09,刷题-75题模考未交卷态（隐藏答案模式）,0,0,0,0,0,false,false,0,true,0
+1366,暗色,刷题,V10,刷题-高频记忆闪卡（MemoryView 闪卡子标签）,0,0,0,0,0,false,false,0,true,0
+1366,暗色,素材,V11,五标签-素材（只读：Project 在 Codex K07 范围 StudyTools.tsx）,0,0,0,0,0,false,false,0,true,0
+1366,暗色,我的,V12,五标签-我的（只读：Profile 在 Codex K07 范围 StudyTools.tsx，展开折叠块）,0,0,0,0,0,false,false,0,true,0
