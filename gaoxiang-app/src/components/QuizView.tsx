@@ -1,6 +1,18 @@
 import {QuestionImage} from "./LessonPractice";
 import { pickSmartPractice } from '../smartPractice';
 import type { SmartPracticePlan } from '../smartPractice';
+import {
+  groupWrongQuestions,
+  filterWrongByGroup,
+  findQuestionIndex,
+  resolveWrongReturnTarget,
+  canReviewLesson,
+  lessonFilterFor,
+  saveWrongReturnPoint,
+  consumeWrongReturnPoint
+} from '../wrongReview';
+import type { WrongGroupKey, WrongGroups } from '../wrongReview';
+import { WrongReviewPanel } from './WrongReviewPanel';
 import React, { useState, useEffect, useMemo } from 'react';
 import {
   CheckCircle2,
@@ -71,6 +83,9 @@ export const QuizView: React.FC<QuizViewProps> = ({
   // Practice immediate feedback state
   const [roundChoices, setRoundChoices] = useState<Record<string, number>>({});
   const [smartPlan, setSmartPlan] = useState<SmartPracticePlan>(() => pickSmartPractice(QUIZ_QUESTIONS, progress, { max: 25 }));
+  const [wrongGroup, setWrongGroup] = useState<WrongGroupKey>('all');
+  // 直接按当前 progress 与当前时间计算分组计数（不用 useMemo 按 progress 缓存，避免仅时间推进跨日时读到旧时间缓存）
+  const wrongGroups: WrongGroups = groupWrongQuestions(QUIZ_QUESTIONS, progress);
 
   // Mock Exam state
   const [mockStarted, setMockStarted] = useState(false);
@@ -93,6 +108,7 @@ export const QuizView: React.FC<QuizViewProps> = ({
         setMode('chapter');
       }
     } else if (initialFilter === 'wrong') {
+      applyWrongGroup('all');
       setMode('wrong');
     } else if (initialFilter === 'smart') {
       startSmartDrill();
@@ -118,13 +134,24 @@ export const QuizView: React.FC<QuizViewProps> = ({
     setRoundChoices({});
   };
 
+  // P2-K05：错题分组列表计算与切换（复用现有 wrongQuestionIds、due 口径与复习间隔，不自动移出）。
+  // 当前练习队列 activeList 仅在显式动作（进入错题模式、切组、刷新、手动移出当前项、精讲返回）时更新；作答中途不重排不移走当前题。
+  const applyWrongGroup = (g: WrongGroupKey, preferId?: string) => {
+    const gs = groupWrongQuestions(QUIZ_QUESTIONS, progress);
+    setWrongGroup(g);
+    const list = filterWrongByGroup(gs, g);
+    setActiveList(list);
+    setIndex(findQuestionIndex(list, preferId));
+    setRoundChoices({});
+  };
+
   useEffect(() => {
     if (mode === 'smart' && !initialFilter) {
       startSmartDrill();
     }
   }, []);
 
-  // Update active question list when mode/category/session/chapter changes (except random/mock managed explicitly)
+  // Update active question list when mode/category/session/chapter changes (except random/mock and wrong round queue managed explicitly)
   useEffect(() => {
     if (mode === 'session') {
       const list =
@@ -148,17 +175,14 @@ export const QuizView: React.FC<QuizViewProps> = ({
       setIndex(0);
       setRoundChoices({});
     } else if (mode === 'wrong') {
-      const list = QUIZ_QUESTIONS.filter((q) => progress.wrongQuestionIds.includes(q.id));
-      setActiveList(list);
-      setIndex(0);
-      setRoundChoices({});
+      // 错题队列由 applyWrongGroup、handleRemoveWrongCurrent 与返回恢复 effect 显式维护，避免重答/移出触发中途重排或误清空队列
     } else if (mode === 'fav') {
       const list = QUIZ_QUESTIONS.filter((q) => progress.favoriteQuestionIds.includes(q.id));
       setActiveList(list);
       setIndex(0);
       setRoundChoices({});
     }
-  }, [mode, category, selectedChapterId, examSession, mode==='wrong'?progress.wrongQuestionIds.length:0, mode==='fav'?progress.favoriteQuestionIds.length:0]);
+  }, [mode, category, selectedChapterId, examSession, mode==='wrong'?progress.wrongQuestionIds.length:0, mode==='fav'?progress.favoriteQuestionIds.length:0, wrongGroup]);
 
   // Use a deadline so background tabs cannot stretch the exam.
   useEffect(() => {
@@ -173,6 +197,50 @@ export const QuizView: React.FC<QuizViewProps> = ({
   useEffect(()=>{
     if (mockStarted && !mockSubmitted && mockSecLeft===0) finishMock();
   },[mockStarted,mockSubmitted,mockSecLeft]);
+
+  // P2-K05 返回路径：从错题“回看对应精讲”跳到精讲后，点导航“刷题”返回时恢复到原题所在分组与位置（一次性消费标记）。
+  // 声明在所有初始列表 useEffect 之后执行，确保批量状态更新覆盖初始模式/列表初始化。
+  useEffect(() => {
+    try {
+      const point = consumeWrongReturnPoint(sessionStorage);
+      if (!point) return;
+      const gs = groupWrongQuestions(QUIZ_QUESTIONS, progress);
+      const target = resolveWrongReturnTarget(gs, point);
+      const list = filterWrongByGroup(gs, target.group);
+      setWrongGroup(target.group);
+      setMode('wrong');
+      setActiveList(list);
+      setIndex(target.index);
+      setRoundChoices({});
+    } catch {}
+  }, []);
+
+  // P2-K05 回看对应精讲：英语 chapterId===25 无正文精讲由 canReviewLesson 拦截；错题模式保存一次性返回点
+  const handleReviewLesson = () => {
+    if (!currentQ || !onNavigate || !canReviewLesson(currentQ)) return;
+    if (mode === 'wrong') {
+      try {
+        saveWrongReturnPoint(sessionStorage, { questionId: currentQ.id, group: wrongGroup, savedAt: Date.now() });
+      } catch {}
+    }
+    onNavigate('chapters', lessonFilterFor(currentQ));
+  };
+
+  // P2-K05 手动移出当前错题：仅从当前队列剔除该项，保留其余队列项与本轮作答状态，不触发改组重排
+  const handleRemoveWrongCurrent = () => {
+    if (!currentQ) return;
+    const removeId = currentQ.id;
+    const nextList = activeList.filter((q) => q.id !== removeId);
+    onRemoveWrong(removeId);
+    setActiveList(nextList);
+    setIndex(Math.min(index, Math.max(0, nextList.length - 1)));
+    setRoundChoices((prev) => {
+      if (!(removeId in prev)) return prev;
+      const next = { ...prev };
+      delete next[removeId];
+      return next;
+    });
+  };
 
   const shuffle = <T,>(arr: T[]): T[] => {
     const copy = [...arr];
@@ -404,7 +472,7 @@ export const QuizView: React.FC<QuizViewProps> = ({
             75题全真模拟考
           </button>
           <button
-            onClick={() => setMode('wrong')}
+            onClick={() => { applyWrongGroup(wrongGroup); setMode('wrong'); }}
             className={`px-3.5 py-2 rounded-xl text-xs font-bold cursor-pointer ${
               mode === 'wrong'
                 ? 'bg-amber-500 text-slate-950'
@@ -467,6 +535,17 @@ export const QuizView: React.FC<QuizViewProps> = ({
           </div>
           <p className="leading-5 text-slate-600 dark:text-slate-300">{smartPlan.note}</p>
         </div>
+      )}
+
+      {/* P2-K05 错题与间隔复习分组面板 */}
+      {mode === 'wrong' && (
+        <WrongReviewPanel
+          groups={wrongGroups}
+          group={wrongGroup}
+          onSelectGroup={(g) => applyWrongGroup(g)}
+          onRefresh={() => applyWrongGroup(wrongGroup, currentQ?.id)}
+          darkMode={dk}
+        />
       )}
 
       {/* Exam Session Filter for Real Past Exams Mode */}
@@ -686,9 +765,24 @@ export const QuizView: React.FC<QuizViewProps> = ({
                   </button>
                 )}
 
+                {mode === 'wrong' && canReviewLesson(currentQ) && onNavigate && (
+                  <button
+                    type="button"
+                    data-action="wrong-review-lesson"
+                    onClick={handleReviewLesson}
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold cursor-pointer"
+                  >
+                    <BookOpen className="w-3.5 h-3.5" /> 回看对应精讲 →
+                  </button>
+                )}
+
+                {mode === 'wrong' && !canReviewLesson(currentQ) && (
+                  <span className="px-2 py-1 rounded-lg bg-slate-100 dark:bg-slate-700 text-xs text-slate-500 dark:text-slate-300">英语无中文正文精讲</span>
+                )}
+
                 {mode === 'wrong' && (
                   <button
-                    onClick={() => onRemoveWrong(currentQ.id)}
+                    onClick={handleRemoveWrongCurrent}
                     className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-xs font-semibold cursor-pointer"
                   >
                     <Trash2 className="w-3.5 h-3.5" /> 移出错题本
@@ -782,7 +876,7 @@ export const QuizView: React.FC<QuizViewProps> = ({
                   </div>
                   {onNavigate && currentQ.chapterId!==25 && (
                     <button
-                      onClick={() => onNavigate('chapters', currentQ.chapterId+':'+Math.max(0,currentQ.section-1))}
+                      onClick={handleReviewLesson}
                       className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold cursor-pointer"
                     >
                       <BookOpen className="w-3.5 h-3.5" />
@@ -880,7 +974,7 @@ export const QuizView: React.FC<QuizViewProps> = ({
         <div className={`rounded-2xl border p-12 text-center ${dk ? 'bg-slate-800 border-slate-700' : 'bg-white border-slate-200'}`}>
           <div className="text-3xl mb-2">✨</div>
           <div className="font-bold">
-            {mode === 'chapter' ? '本章暂无配套习题' : mode==='fav'?'暂未收藏习题':mode==='wrong'?'暂无错题':'暂无可练习题目'}
+            {mode === 'chapter' ? '本章暂无配套习题' : mode==='fav'?'暂未收藏习题':mode==='wrong'?(wrongGroups.all.length===0?'暂无错题':'当前分组暂无题目，可切换其他分组'):'暂无可练习题目'}
           </div>
           <button
             onClick={() => setMode('practice')}
