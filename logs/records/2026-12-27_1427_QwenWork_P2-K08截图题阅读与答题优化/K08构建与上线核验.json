@@ -1,0 +1,61 @@
+{
+  "认领提交": "58bcf895a8d2ad9b0708817c0d80699af55c4f66",
+  "代码提交": "a56cb610eb684f90ab71a96e1c1997de98cafcb7",
+  "codeVerify": {
+    "codeCommitSha": "a56cb610eb684f90ab71a96e1c1997de98cafcb7",
+    "parentSha": "58bcf895a8d2ad9b0708817c0d80699af55c4f66",
+    "claimHeadBefore": "58bcf895a8d2ad9b0708817c0d80699af55c4f66",
+    "actionsRunId": 52068246805,
+    "actionsConclusion": "success",
+    "actionsHtmlUrl": "https://github.com/liuzqx289t/gaoxiang-2027/actions/runs/52068246805",
+    "swCacheBefore": "gaoxiang-2027-v67",
+    "swCacheAfter": "gaoxiang-2027-v68",
+    "liveSwCacheSeen": "const CACHE_NAME = 'gaoxiang-2027-v68';",
+    "liveHtmlStatus": "200",
+    "liveJsAsset": "assets/index-CEcEX7TX.js",
+    "localJsAsset": "assets/index-CEcEX7TX.js",
+    "liveJsSha256": "6d40fa941cf79c81538b6aa6045b353cf16ccbb6636e957b49c78f2097fbfb3a",
+    "localJsSha256": "6d40fa941cf79c81538b6aa6045b353cf16ccbb6636e957b49c78f2097fbfb3a",
+    "liveMatchesLocalBuild": true,
+    "liveSwByteIdentical": true,
+    "verifiedAtBeijing": "2026-12-27T14:22:52.672+08:00"
+  },
+  "ciCheckProof": {
+    "runId": 52068246805,
+    "jobName": "build",
+    "jobConclusion": "success",
+    "ranCheckQuestionUi": true,
+    "printedCheckedK08": true
+  },
+  "远端树文件字节比对": [
+    {
+      "路径": "gaoxiang-app/src/components/LessonPractice.tsx",
+      "blobSha": "d76653382847943627e94156a2a5611c9efa502d",
+      "字节数": 8356,
+      "与本地一致": true
+    },
+    {
+      "路径": "gaoxiang-app/src/components/QuizView.tsx",
+      "blobSha": "711db432ec588e8a26f978c591362fea6e5a3500",
+      "字节数": 39633,
+      "与本地一致": true
+    },
+    {
+      "路径": "gaoxiang-app/scripts/check-question-ui.mjs",
+      "blobSha": "d61abcea515eda331963414f8692e8671460e05a",
+      "字节数": 5433,
+      "与本地一致": true
+    },
+    {
+      "路径": "gaoxiang-app/public/sw.js",
+      "blobSha": "e0a90b485c7ebb6633f63ff9b4c16e7363ac5b21",
+      "字节数": 2367,
+      "与本地一致": true
+    }
+  ],
+  "远端packageJsonCheck命令": "node scripts/check-guide01.mjs && node scripts/check-guides.mjs && node scripts/check-bank.mjs && node scripts/check-learning.mjs && node scripts/check-question-ui.mjs",
+  "本地命令结果": {
+    "npm run check": "exit 0",
+    "npm run build": "exit 0（含 prebuild check + course.mjs + tsc -b + vite build）"
+  }
+}
