@@ -1,0 +1,362 @@
+[
+  {
+    "width": 360,
+    "mode": "light",
+    "tab": "首页",
+    "overflow": false,
+    "clipped": false,
+    "overlap": false,
+    "buttons": 7
+  },
+  {
+    "width": 360,
+    "mode": "light",
+    "tab": "学习",
+    "overflow": false,
+    "clipped": false,
+    "overlap": false,
+    "buttons": 7
+  },
+  {
+    "width": 360,
+    "mode": "light",
+    "tab": "刷题",
+    "overflow": false,
+    "clipped": false,
+    "overlap": false,
+    "buttons": 7
+  },
+  {
+    "width": 360,
+    "mode": "light",
+    "tab": "素材",
+    "overflow": false,
+    "clipped": false,
+    "overlap": false,
+    "buttons": 7
+  },
+  {
+    "width": 360,
+    "mode": "light",
+    "tab": "我的",
+    "overflow": false,
+    "clipped": false,
+    "overlap": false,
+    "buttons": 7
+  },
+  {
+    "width": 360,
+    "mode": "dark",
+    "tab": "首页",
+    "overflow": false,
+    "clipped": false,
+    "overlap": false,
+    "buttons": 7
+  },
+  {
+    "width": 360,
+    "mode": "dark",
+    "tab": "学习",
+    "overflow": false,
+    "clipped": false,
+    "overlap": false,
+    "buttons": 7
+  },
+  {
+    "width": 360,
+    "mode": "dark",
+    "tab": "刷题",
+    "overflow": false,
+    "clipped": false,
+    "overlap": false,
+    "buttons": 7
+  },
+  {
+    "width": 360,
+    "mode": "dark",
+    "tab": "素材",
+    "overflow": false,
+    "clipped": false,
+    "overlap": false,
+    "buttons": 7
+  },
+  {
+    "width": 360,
+    "mode": "dark",
+    "tab": "我的",
+    "overflow": false,
+    "clipped": false,
+    "overlap": false,
+    "buttons": 7
+  },
+  {
+    "width": 390,
+    "mode": "light",
+    "tab": "首页",
+    "overflow": false,
+    "clipped": false,
+    "overlap": false,
+    "buttons": 7
+  },
+  {
+    "width": 390,
+    "mode": "light",
+    "tab": "学习",
+    "overflow": false,
+    "clipped": false,
+    "overlap": false,
+    "buttons": 7
+  },
+  {
+    "width": 390,
+    "mode": "light",
+    "tab": "刷题",
+    "overflow": false,
+    "clipped": false,
+    "overlap": false,
+    "buttons": 7
+  },
+  {
+    "width": 390,
+    "mode": "light",
+    "tab": "素材",
+    "overflow": false,
+    "clipped": false,
+    "overlap": false,
+    "buttons": 7
+  },
+  {
+    "width": 390,
+    "mode": "light",
+    "tab": "我的",
+    "overflow": false,
+    "clipped": false,
+    "overlap": false,
+    "buttons": 7
+  },
+  {
+    "width": 390,
+    "mode": "dark",
+    "tab": "首页",
+    "overflow": false,
+    "clipped": false,
+    "overlap": false,
+    "buttons": 7
+  },
+  {
+    "width": 390,
+    "mode": "dark",
+    "tab": "学习",
+    "overflow": false,
+    "clipped": false,
+    "overlap": false,
+    "buttons": 7
+  },
+  {
+    "width": 390,
+    "mode": "dark",
+    "tab": "刷题",
+    "overflow": false,
+    "clipped": false,
+    "overlap": false,
+    "buttons": 7
+  },
+  {
+    "width": 390,
+    "mode": "dark",
+    "tab": "素材",
+    "overflow": false,
+    "clipped": false,
+    "overlap": false,
+    "buttons": 7
+  },
+  {
+    "width": 390,
+    "mode": "dark",
+    "tab": "我的",
+    "overflow": false,
+    "clipped": false,
+    "overlap": false,
+    "buttons": 7
+  },
+  {
+    "width": 768,
+    "mode": "light",
+    "tab": "首页",
+    "overflow": false,
+    "clipped": false,
+    "overlap": false,
+    "buttons": 7
+  },
+  {
+    "width": 768,
+    "mode": "light",
+    "tab": "学习",
+    "overflow": false,
+    "clipped": false,
+    "overlap": false,
+    "buttons": 7
+  },
+  {
+    "width": 768,
+    "mode": "light",
+    "tab": "刷题",
+    "overflow": false,
+    "clipped": false,
+    "overlap": false,
+    "buttons": 7
+  },
+  {
+    "width": 768,
+    "mode": "light",
+    "tab": "素材",
+    "overflow": false,
+    "clipped": false,
+    "overlap": false,
+    "buttons": 7
+  },
+  {
+    "width": 768,
+    "mode": "light",
+    "tab": "我的",
+    "overflow": false,
+    "clipped": false,
+    "overlap": false,
+    "buttons": 7
+  },
+  {
+    "width": 768,
+    "mode": "dark",
+    "tab": "首页",
+    "overflow": false,
+    "clipped": false,
+    "overlap": false,
+    "buttons": 7
+  },
+  {
+    "width": 768,
+    "mode": "dark",
+    "tab": "学习",
+    "overflow": false,
+    "clipped": false,
+    "overlap": false,
+    "buttons": 7
+  },
+  {
+    "width": 768,
+    "mode": "dark",
+    "tab": "刷题",
+    "overflow": false,
+    "clipped": false,
+    "overlap": false,
+    "buttons": 7
+  },
+  {
+    "width": 768,
+    "mode": "dark",
+    "tab": "素材",
+    "overflow": false,
+    "clipped": false,
+    "overlap": false,
+    "buttons": 7
+  },
+  {
+    "width": 768,
+    "mode": "dark",
+    "tab": "我的",
+    "overflow": false,
+    "clipped": false,
+    "overlap": false,
+    "buttons": 7
+  },
+  {
+    "width": 1366,
+    "mode": "light",
+    "tab": "首页",
+    "overflow": false,
+    "clipped": false,
+    "overlap": false,
+    "buttons": 7
+  },
+  {
+    "width": 1366,
+    "mode": "light",
+    "tab": "学习",
+    "overflow": false,
+    "clipped": false,
+    "overlap": false,
+    "buttons": 7
+  },
+  {
+    "width": 1366,
+    "mode": "light",
+    "tab": "刷题",
+    "overflow": false,
+    "clipped": false,
+    "overlap": false,
+    "buttons": 7
+  },
+  {
+    "width": 1366,
+    "mode": "light",
+    "tab": "素材",
+    "overflow": false,
+    "clipped": false,
+    "overlap": false,
+    "buttons": 7
+  },
+  {
+    "width": 1366,
+    "mode": "light",
+    "tab": "我的",
+    "overflow": false,
+    "clipped": false,
+    "overlap": false,
+    "buttons": 7
+  },
+  {
+    "width": 1366,
+    "mode": "dark",
+    "tab": "首页",
+    "overflow": false,
+    "clipped": false,
+    "overlap": false,
+    "buttons": 7
+  },
+  {
+    "width": 1366,
+    "mode": "dark",
+    "tab": "学习",
+    "overflow": false,
+    "clipped": false,
+    "overlap": false,
+    "buttons": 7
+  },
+  {
+    "width": 1366,
+    "mode": "dark",
+    "tab": "刷题",
+    "overflow": false,
+    "clipped": false,
+    "overlap": false,
+    "buttons": 7
+  },
+  {
+    "width": 1366,
+    "mode": "dark",
+    "tab": "素材",
+    "overflow": false,
+    "clipped": false,
+    "overlap": false,
+    "buttons": 7
+  },
+  {
+    "width": 1366,
+    "mode": "dark",
+    "tab": "我的",
+    "overflow": false,
+    "clipped": false,
+    "overlap": false,
+    "buttons": 7
+  }
+]

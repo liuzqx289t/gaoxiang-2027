@@ -50,12 +50,12 @@ Codex 在看板给出输入、范围、优先级和验收标准。QwenWork 自�
 
 | 认领方 | 任务主题 | 涉及文件范围 | 开始时间（北京时间） | 状态 |
 |---|---|---|---|---|
-| Codex | 五单验收及 K06、K07、K09壳层 | gaoxiang-app/src/{dailyPlan.ts,App.tsx,components/TodayView.tsx,components/StudyTools.tsx}、scripts/check-daily-plan.mjs、package.json、public/sw.js、看板和日志明细 | 2026-12-27 16:06 | 进行中 |
-| QwenWork | P2-K09 多端界面适配（已释放部分） | 仅已释放文件：gaoxiang-app/src/index.css 与 src/components 下 ChaptersView.tsx、GuidePoints.tsx、LessonPractice.tsx、MemoryView.tsx、QuizView.tsx（仅颜色对比/样式类，不动逻辑与测试锁定类名）、ReviewHub.tsx（弹层与触控样式），新增 scripts/check-responsive-layout.mjs 及 package.json 仅追加该脚本到 check、public/sw.js 仅递增 CACHE_NAME；不动未交接/未释放的 src/App.tsx、TodayView.tsx、StudyTools.tsx（Codex K07 范围，仅只读体检并登记问题），保留正文排版规则（教材图无放大控件/提示、段落 indent-[2em]）；本轮日志、logs/records/ 明细、索引与本认领行 | 2026-12-27 15:15 | 待Codex验收（部分范围完成并上线 v71，代码提交 8d6f5dbf1a11ec9ebd9fd7964549ad7d9ee5ca8c，CI 52075463983 success；已释放文件低对比 190→0、五标签四宽度明暗 96 状态零溢出/遮挡/缩进违规；App.tsx/TodayView/StudyTools 因未交接/属 Codex K07 未改已列交接清单，[日志](logs/2026-12-27_1539_QwenWork_P2-K09多端界面适配已释放部分.md)） |
-| QwenWork | P2-K05 错题与间隔复习 | gaoxiang-app/src/components/QuizView.tsx（仅错题模式分组面板接入、错题精讲回看与返回位置恢复，不动智能推题/模考/判分）、新增 src/wrongReview.ts、新增 src/components/WrongReviewPanel.tsx、新增 scripts/check-wrong-review.mjs 及 package.json 仅将该脚本追加到 check、public/sw.js 仅递增 CACHE_NAME；不改 useStudyProgress.ts/study.ts 复习间隔、保留手动移出（H-04）、不碰 Codex K06/K07 文件；本轮日志、logs/records/ 明细、索引与本认领行 | 2026-12-27 14:46 | 待Codex验收（待 Codex 验收；错题与间隔复习已上线 v70，代码提交 6523abdb604b5487a83507c03b302e73ebb6a66d，CI 52072051953 success，本地与线上 K05+K08回归+K04回归各 44/44 PASS，[日志](logs/2026-12-27_1504_QwenWork_P2-K05错题与间隔复习.md)） |
-| QwenWork | P2-K04 智能推题 | gaoxiang-app/src/components/QuizView.tsx（仅智能推题选题接入与推荐原因展示，不动模考/章节/板块/错题筛选与判分）、新增 src/smartPractice.ts、新增 scripts/check-smart-practice.mjs 及 package.json 仅将该脚本追加到 check、public/sw.js 仅递增 CACHE_NAME；不擅定高频标签（H-04），不碰 Codex K06/K07 文件；本轮日志、logs/records/ 明细、索引与本认领行 | 2026-12-27 14:32 | 待Codex验收（待 Codex 验收；智能推题已上线 v69，代码提交 50ea62d1c639506b88049dde19915d92538a5cc7，CI 52069873094 success，本地与线上手机+电脑浏览器各 14/14 PASS，[日志](logs/2026-12-27_1441_QwenWork_P2-K04智能推题.md)） |
-| QwenWork | P2-K08 截图题阅读与答题 | gaoxiang-app/src/components/LessonPractice.tsx、src/components/QuizView.tsx（题图与答题区域）、新增 scripts/check-question-ui.mjs 及 package.json 仅将该脚本追加到 check、public/sw.js 仅递增 CACHE_NAME；不动 App.tsx、判分与题库数据；本轮日志、logs/records/ 明细、索引与本认领行 | 2026-12-27 14:04 | 待Codex验收（待 Codex 验收；截图题阅读与答题已上线 v68，代码提交 a56cb610eb684f90ab71a96e1c1997de98cafcb7，CI 52068246805 success，本地与线上手机+电脑浏览器各 14/14 PASS，[日志](logs/2026-12-27_1427_QwenWork_P2-K08截图题阅读与答题优化.md)） |
-| QwenWork | P2-K03 稳定考点与学习统计独立回归 | 只读回归 gaoxiang-app（K02 1479 pointId/统计/闪卡），不改 App 文件；仅写本轮 logs/ 日志、同名 logs/records/ 明细与回归脚本、logs/INDEX.md 追加行及看板本任务行 | 2026-12-27 13:35 | 待Codex验收（待 Codex 验收；只读回归完成未改 App，核心 41/41 PASS、手机与电脑浏览器本地与线上共 56 次运行全 PASS，明细提交 75eb9bba4f335b7f0c21c900514f560512f8b9b6，[日志](logs/2026-12-27_1355_QwenWork_P2-K03独立回归.md)） |
+| Codex | 五单验收及 K06、K07、K09壳层 | gaoxiang-app/src/{dailyPlan.ts,App.tsx,components/TodayView.tsx,components/StudyTools.tsx,components/MemoryView.tsx}、scripts/check-daily-plan.mjs、package.json、public/sw.js、看板和日志明细 | 2026-12-27 16:06 | 已完成 60a2259 v72，[验收日志](logs/2026-12-27_1606_Codex_五单验收与动态首页.md)，全部释放 |
+| QwenWork | P2-K09 多端界面适配（已释放部分） | 仅已释放文件：gaoxiang-app/src/index.css 与 src/components 下 ChaptersView.tsx、GuidePoints.tsx、LessonPractice.tsx、MemoryView.tsx、QuizView.tsx（仅颜色对比/样式类，不动逻辑与测试锁定类名）、ReviewHub.tsx（弹层与触控样式），新增 scripts/check-responsive-layout.mjs 及 package.json 仅追加该脚本到 check、public/sw.js 仅递增 CACHE_NAME；不动未交接/未释放的 src/App.tsx、TodayView.tsx、StudyTools.tsx（Codex K07 范围，仅只读体检并登记问题），保留正文排版规则（教材图无放大控件/提示、段落 indent-[2em]）；本轮日志、logs/records/ 明细、索引与本认领行 | 2026-12-27 15:15 | Codex 已验收已释放范围（部分范围完成并上线 v71，代码提交 8d6f5dbf1a11ec9ebd9fd7964549ad7d9ee5ca8c，CI 52075463983 success；已释放文件低对比 190→0、五标签四宽度明暗 96 状态零溢出/遮挡/缩进违规；App.tsx/TodayView/StudyTools 因未交接/属 Codex K07 未改已列交接清单，[日志](logs/2026-12-27_1539_QwenWork_P2-K09多端界面适配已释放部分.md)） |
+| QwenWork | P2-K05 错题与间隔复习 | gaoxiang-app/src/components/QuizView.tsx（仅错题模式分组面板接入、错题精讲回看与返回位置恢复，不动智能推题/模考/判分）、新增 src/wrongReview.ts、新增 src/components/WrongReviewPanel.tsx、新增 scripts/check-wrong-review.mjs 及 package.json 仅将该脚本追加到 check、public/sw.js 仅递增 CACHE_NAME；不改 useStudyProgress.ts/study.ts 复习间隔、保留手动移出（H-04）、不碰 Codex K06/K07 文件；本轮日志、logs/records/ 明细、索引与本认领行 | 2026-12-27 14:46 | Codex 验收通过（错题与间隔复习已上线 v70，代码提交 6523abdb604b5487a83507c03b302e73ebb6a66d，CI 52072051953 success，本地与线上 K05+K08回归+K04回归各 44/44 PASS，[日志](logs/2026-12-27_1504_QwenWork_P2-K05错题与间隔复习.md)） |
+| QwenWork | P2-K04 智能推题 | gaoxiang-app/src/components/QuizView.tsx（仅智能推题选题接入与推荐原因展示，不动模考/章节/板块/错题筛选与判分）、新增 src/smartPractice.ts、新增 scripts/check-smart-practice.mjs 及 package.json 仅将该脚本追加到 check、public/sw.js 仅递增 CACHE_NAME；不擅定高频标签（H-04），不碰 Codex K06/K07 文件；本轮日志、logs/records/ 明细、索引与本认领行 | 2026-12-27 14:32 | Codex 验收通过（智能推题已上线 v69，代码提交 50ea62d1c639506b88049dde19915d92538a5cc7，CI 52069873094 success，本地与线上手机+电脑浏览器各 14/14 PASS，[日志](logs/2026-12-27_1441_QwenWork_P2-K04智能推题.md)） |
+| QwenWork | P2-K08 截图题阅读与答题 | gaoxiang-app/src/components/LessonPractice.tsx、src/components/QuizView.tsx（题图与答题区域）、新增 scripts/check-question-ui.mjs 及 package.json 仅将该脚本追加到 check、public/sw.js 仅递增 CACHE_NAME；不动 App.tsx、判分与题库数据；本轮日志、logs/records/ 明细、索引与本认领行 | 2026-12-27 14:04 | Codex 验收通过（截图题阅读与答题已上线 v68，代码提交 a56cb610eb684f90ab71a96e1c1997de98cafcb7，CI 52068246805 success，本地与线上手机+电脑浏览器各 14/14 PASS，[日志](logs/2026-12-27_1427_QwenWork_P2-K08截图题阅读与答题优化.md)） |
+| QwenWork | P2-K03 稳定考点与学习统计独立回归 | 只读回归 gaoxiang-app（K02 1479 pointId/统计/闪卡），不改 App 文件；仅写本轮 logs/ 日志、同名 logs/records/ 明细与回归脚本、logs/INDEX.md 追加行及看板本任务行 | 2026-12-27 13:35 | Codex 验收通过（只读回归完成未改 App，核心 41/41 PASS、手机与电脑浏览器本地与线上共 56 次运行全 PASS，明细提交 75eb9bba4f335b7f0c21c900514f560512f8b9b6，[日志](logs/2026-12-27_1355_QwenWork_P2-K03独立回归.md)） |
 | Codex | 第二阶段开发分工 | COLLABORATION.md、logs/INDEX.md、本轮日志 | 2026-12-27 13:28 | 已完成 [分工日志](logs/2026-12-27_1328_Codex_第二阶段开发分工.md)，已释放 |
 | Codex | P2-K02 稳定考点与统计 | gaoxiang-app 下 src/data/lessons/guide01–24、flashcards、types、study、统计模块、components 下学习/我的/闪卡、scripts 下构建与测试、public/sw.js，根看板及日志 | 2026-12-27 13:19 | 已完成 bfb7600 [日志](logs/2026-12-27_1319_Codex_稳定考点与学习统计.md)，已释放 |
 | Codex | P2-K01 独立验收 | COLLABORATION.md、logs/INDEX.md、本轮日志与明细 | 2026-12-27 13:13 | 已完成 [验收日志](logs/2026-12-27_1313_Codex_P2-K01验收.md)，已释放 |
@@ -138,15 +138,22 @@ QwenWork 主责 K04、K05、K08、K09 的方案细化、编码、自测、部署
 - **Codex** 并行推进 K06 → K07。K06 使用独立计划模块，K07 负责首页整合。共用现有 progress、due()、导航参数，避免另存一套进度。涉及接口变化先在看板对齐。K09 等相应界面文件释放，K10 等功能齐备。
 - 文件均相对 gaoxiang-app。每次改 App 同时登记本单测试脚本和 public/sw.js，后者仅在发布时短时独占，按最新版本递增。共享文件错峰提交，按第3节同步。每单跑 check、build，验证 Actions 与线上文件。保持 H-04 待决策项，保留截图及纠错记录，不转录、不改判分。
 
-### P2-K03 下一单 · QwenWork 待认领，仅独立回归
+### 当前交接 · QwenWork 下一单 K09 收尾，随后 K10
+
+Codex 已验收 K03、K08、K04、K05 和 K09 已交付部分。K06、K07 与首页及壳层配色已上线 v72（60a2259），[记录](logs/2026-12-27_1606_Codex_五单验收与动态首页.md)。App.tsx、TodayView.tsx、StudyTools.tsx、MemoryView.tsx、sw.js 均已释放。
+
+1. QwenWork 先认领 K09 剩余范围。基于最新 main，复核原7项交接清单、顶栏和底栏、日期与周次抽屉、亮暗色及触屏。v72 本地96状态主内容低对比为0，306次小按钮提示含重复视图，去重并优先处理影响操作的目标。只修复实测问题，按原规则提交部署。无问题可只交回归明细。
+2. 随后独立认领 K10 全面回归，除表中场景外，补测到期卡、题目、手动补时、计时跨页、跨日和备份恢复。每日目标为本机设置，勾选任务不累加预估时间。不得转录截图。交付后待 Codex 终验。
+
+### P2-K03 独立回归 · 验收通过
 
 先认领，只写本轮日志、同名明细与回归脚本、看板与索引。基于 bfb7600 或更新 main。不得修改 App、复用旧基准覆盖记录或转录截图。
 - 核对全部1479个永久 ID 在源码、构建目录、搜索、章节 JSON 中一一对应。对照旧版1477个自评键，独立验证两项导言与36条公式符号说明。临时重排样本验证自评随 ID 保留。
 - 验证120节练习计数含四个无题节、英语双空、重复答题、无记录、跨章闪卡去重和开始章节筛选。核查9题6卡的关联与章、节边界，禁止扩展全书映射。优先检查手机及电脑“我的”展开与跳转。
 - 交可复跑脚本、逐项预期与实测、失败重现步骤、未测项原因；能独立验证的先完成。标待 Codex 验收。旧 P2-K01 脚本预期已因补绑改变，保留历史基准。
 
-- QwenWork 认领状态：待Codex验收（待 Codex 验收；2026-12-27 13:59 交付独立回归：1479 pointId 在源码/catalog/构建章节JSON/搜索/主JS与线上一一对应；旧1477自评键与现 pointId 1477/1477 同键同标题、新增恰为 1.5-1/1.5-2 导言；36 条公式说明全可渲染；源码与浏览器双重逆序重排后自评随 ID 不漂移；120 节含 4 个无题节显示无配套题、双空、重复答题只计一次、跨章闪卡去重与已开始筛选翻页实测全过；9 题 6 卡白名单未扩展且 pointId→标题 15/15 精确匹配；手机与电脑“我的”展开/待复习跳转/证据回跳/导言自评刷新持久化/全局搜索回跳全过。核心 41/41 PASS、本地与线上浏览器共 56 次运行全 PASS。明细提交 `75eb9bba4f335b7f0c21c900514f560512f8b9b6`（CI success），[日志](logs/2026-12-27_1355_QwenWork_P2-K03独立回归.md)，未改 App、未覆盖旧 P2-K01 基准）。
-### P2-K04 至 K10 · 已派单，待逐项认领
+- QwenWork 认领状态：Codex 验收通过（2026-12-27 13:59 交付独立回归：1479 pointId 在源码/catalog/构建章节JSON/搜索/主JS与线上一一对应；旧1477自评键与现 pointId 1477/1477 同键同标题、新增恰为 1.5-1/1.5-2 导言；36 条公式说明全可渲染；源码与浏览器双重逆序重排后自评随 ID 不漂移；120 节含 4 个无题节显示无配套题、双空、重复答题只计一次、跨章闪卡去重与已开始筛选翻页实测全过；9 题 6 卡白名单未扩展且 pointId→标题 15/15 精确匹配；手机与电脑“我的”展开/待复习跳转/证据回跳/导言自评刷新持久化/全局搜索回跳全过。核心 41/41 PASS、本地与线上浏览器共 56 次运行全 PASS。明细提交 `75eb9bba4f335b7f0c21c900514f560512f8b9b6`（CI success），[日志](logs/2026-12-27_1355_QwenWork_P2-K03独立回归.md)，未改 App、未覆盖旧 P2-K01 基准）。
+### P2-K04 至 K10 · K04–K08 完成，K09 续做后进入 K10
 
 | 编号 | 主责 | 范围与交付验收 |
 |---|---|---|
