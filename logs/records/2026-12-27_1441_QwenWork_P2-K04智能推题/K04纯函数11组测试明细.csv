@@ -1,0 +1,12 @@
+﻿编号,项目,预期,实测,结果
+U01,零进度,到期0/薄弱0/已学小节未答0，返回25项全部由其它未答题补足；每项含非空推荐原因；不修改入参,items=25，unansweredFill=25，前 25 项与题库前 25 顺序一致，note 说明未答补充，入参 JSON 前后一致,PASS
+U02,上限 25 与自定义 max,80 道到期题最多选 25 且 capped=true；max=10 选 10；候选仅 12 题时选 12 且 capped=false；max=0 返回 0,25/25/capped=true、10、capped=true、12/capped=false、0 全部符合,PASS
+U03,优先级顺序,到期 > 薄弱（未来到期但最近答错）> 已学小节未答 > 未答补充；复合条件题归入最高优先级到期,q0 同时到期+错题+已学小节 → 归 due 排第 1；q1 未来到期答错归 weak 排第 2,PASS
+U04,已学小节未答题边界,9.6 小节 21 题中 1 题已答对未到期时，仅 20 题进已学小节未练，另 5 题用未答补充；整章完成视为已学；英语 chapterId=25 不归入中文小节进度,learnedUnanswered=20、unansweredFill=5；completedChapterIds=[9] 判定 isLearnedSection=true；w2799-73 为 false,PASS
+U05,题量不足（小池子）,候选池仅 5 题时返回 5 项且不重复、capped=false,返回 5 项、id 全部属于池子、Set 大小 5,PASS
+U06,全部答过,全池答对且未到期无薄弱时返回 0 项并给出原因（不硬凑）；其中 3 题到期时返回恰好 3 项到期题,全答过返回 0 且 note 含“已答过”；3 题到期时返回 3 项全为 due,PASS
+U07,双空题 w2799（73/74 空）,两空作为独立作答项可同时入选、同时入选时相邻展示且总数按作答项计 ≤25；74 未进候选名额时只为 73 不强拉 74,bothPlan 25 项含 73 与 74 且索引差为 1；only73 在 max=10 截断下只含 73 不含 74,PASS
+U08,去重（跨类重叠）,40 道题同时满足到期+错题+已学小节时仅入一次，全部归 due，id 集合大小等于列表长度,返回 25 项全为 due、Set 大小 25、reasonById 键数 25,PASS
+U09,不擅定高频标签（H-04）,把输入题 difficulty 设为不同值（含“高频真题”）结果完全一致；代码不读 .difficulty；所有推荐理由与 note 不含“高频”字样,两组 difficulty 不同输入的 items.id 序列与 reasonById 完全 deepEqual；源码正则检查无 .difficulty；文案零“高频”,PASS
+U10,纯函数与入参冻结,对 progress 与池子对象做 Object.freeze 深冻结后调用不抛异常、不修改入参,深冻结入参后调用成功且输出满足全部公共不变量,PASS
+U11,不影响模考（源码静态契约）,startMock75 组卷代码块不含智能推题引用；QuizView 引用 smartPractice 且显示推荐理由与说明卡；smartPractice 不 import ./study 或 ./catalog（保证 prebuild check 在无 catalog.ts 时可跑）,startMock75 代码块零 smartPractice/smartPlan/buildSmart；import 约束与集成点全部符合,PASS

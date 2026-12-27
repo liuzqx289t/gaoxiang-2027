@@ -1,0 +1,62 @@
+{
+  "认领提交": "c21b34916c30410177968998429b4c3c7e1ef94f",
+  "代码提交": "50ea62d1c639506b88049dde19915d92538a5cc7",
+  "codeVerify": {
+    "codeCommitSha": "50ea62d1c639506b88049dde19915d92538a5cc7",
+    "parentSha": "c21b34916c30410177968998429b4c3c7e1ef94f",
+    "claimSha": "c21b34916c30410177968998429b4c3c7e1ef94f",
+    "actionsRunId": 52069873094,
+    "actionsConclusion": "success",
+    "actionsHtmlUrl": "https://github.com/liuzqx289t/gaoxiang-2027/actions/runs/52069873094",
+    "swCacheBefore": "gaoxiang-2027-v68",
+    "swCacheAfter": "gaoxiang-2027-v69",
+    "liveSwCacheSeen": "const CACHE_NAME = 'gaoxiang-2027-v69';",
+    "liveHtmlStatus": "200",
+    "liveJsAsset": "assets/index-D12hfrIP.js",
+    "localJsAsset": "assets/index-D12hfrIP.js",
+    "liveJsSha256": "dd799b730d9d2c20988de9b4321c905418d3b124be340ed049424e73e5936f96",
+    "localJsSha256": "dd799b730d9d2c20988de9b4321c905418d3b124be340ed049424e73e5936f96",
+    "liveMatchesLocalBuild": true,
+    "liveSwByteIdentical": true,
+    "verifiedAtBeijing": "2026-12-27T14:38:46.261+08:00"
+  },
+  "ciCheckProof": {
+    "runId": 52069873094,
+    "buildJobConclusion": "success",
+    "ranInBuildJob": true,
+    "printedMarker": true,
+    "marker": "Checked K04 smart practice",
+    "scriptName": "scripts/check-smart-practice.mjs"
+  },
+  "远端树文件字节比对": [
+    {
+      "路径": "gaoxiang-app/src/components/QuizView.tsx",
+      "blobSha": "d1ee614410607d62815576fea38aa7ebdfa27989",
+      "字节数": 40269,
+      "与本地一致": true
+    },
+    {
+      "路径": "gaoxiang-app/src/smartPractice.ts",
+      "blobSha": "60cb0acb86ec636ba5062982565d0e4916c4a2a1",
+      "字节数": 7836,
+      "与本地一致": true
+    },
+    {
+      "路径": "gaoxiang-app/scripts/check-smart-practice.mjs",
+      "blobSha": "6ead5ba4e4c04f2b235af63b3d30e33e436f20c2",
+      "字节数": 15248,
+      "与本地一致": true
+    },
+    {
+      "路径": "gaoxiang-app/public/sw.js",
+      "blobSha": "9f281662a775215dea37329d5139aa5ebce00485",
+      "字节数": 2367,
+      "与本地一致": true
+    }
+  ],
+  "远端packageJsonCheck命令": "node scripts/check-guide01.mjs && node scripts/check-guides.mjs && node scripts/check-bank.mjs && node scripts/check-learning.mjs && node scripts/check-question-ui.mjs && node scripts/check-smart-practice.mjs",
+  "本地命令结果": {
+    "npm run check": "exit 0（含 check-smart-practice.mjs）",
+    "npm run build": "exit 0（prebuild + tsc -b + vite build）"
+  }
+}
