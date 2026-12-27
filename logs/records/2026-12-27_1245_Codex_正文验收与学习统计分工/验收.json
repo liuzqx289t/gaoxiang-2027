@@ -1,0 +1,137 @@
+[
+  {
+    "id": 248,
+    "section": "1.4.2",
+    "title": "数字政府的五个新特征",
+    "file": "1-bd993443abb43710.json",
+    "fieldDifferences": [],
+    "onlineByteMatch": true,
+    "decision": "通过"
+  },
+  {
+    "id": 262,
+    "section": "1.4.2",
+    "title": "一网通办、跨省通办、一网统管",
+    "file": "1-bd993443abb43710.json",
+    "fieldDifferences": [],
+    "onlineByteMatch": true,
+    "decision": "通过"
+  },
+  {
+    "id": 280,
+    "section": "1.4.3",
+    "title": "智慧城市发展成熟度",
+    "file": "1-bd993443abb43710.json",
+    "fieldDifferences": [],
+    "onlineByteMatch": true,
+    "decision": "通过"
+  },
+  {
+    "id": 342,
+    "section": "1.5.1",
+    "title": "基本原理",
+    "file": "1-bd993443abb43710.json",
+    "fieldDifferences": [],
+    "onlineByteMatch": true,
+    "decision": "通过"
+  },
+  {
+    "id": 576,
+    "section": "2.2.3",
+    "title": "主要特征",
+    "file": "2-0b007fbc27cec0b5.json",
+    "fieldDifferences": [],
+    "onlineByteMatch": true,
+    "decision": "通过"
+  },
+  {
+    "id": 955,
+    "section": "4.2.1",
+    "title": "八个能力域与二十八个能力项",
+    "file": "4-b00ee6897fedace3.json",
+    "fieldDifferences": [],
+    "onlineByteMatch": true,
+    "decision": "通过"
+  },
+  {
+    "id": 1188,
+    "section": "5.2.2",
+    "title": "元数据",
+    "file": "5-733f1d5d98b8506c.json",
+    "fieldDifferences": [],
+    "onlineByteMatch": true,
+    "decision": "通过"
+  },
+  {
+    "id": 1191,
+    "section": "5.2.2",
+    "title": "数据元",
+    "file": "5-733f1d5d98b8506c.json",
+    "fieldDifferences": [],
+    "onlineByteMatch": true,
+    "decision": "通过"
+  },
+  {
+    "id": 1342,
+    "section": "5.4.2",
+    "title": "安全空间",
+    "file": "5-733f1d5d98b8506c.json",
+    "fieldDifferences": [],
+    "onlineByteMatch": true,
+    "decision": "通过"
+  },
+  {
+    "id": 1417,
+    "section": "6.1.2",
+    "title": "与过程的关系",
+    "file": "6-048dcb15780264ee.json",
+    "fieldDifferences": [],
+    "onlineByteMatch": true,
+    "decision": "通过"
+  },
+  {
+    "id": 4556,
+    "section": "14.1.2",
+    "title": "反馈循环",
+    "file": "14-4ccbd3b9a1742e11.json",
+    "fieldDifferences": [],
+    "onlineByteMatch": true,
+    "decision": "通过"
+  },
+  {
+    "id": 6452,
+    "section": "18.7.1",
+    "title": "七类度量内容",
+    "file": "18-78b397761e4322c0.json",
+    "fieldDifferences": [],
+    "onlineByteMatch": true,
+    "decision": "通过"
+  },
+  {
+    "id": 6797,
+    "section": "20.2.2",
+    "title": "支持角色",
+    "file": "20-13a7064549c881af.json",
+    "fieldDifferences": [],
+    "onlineByteMatch": true,
+    "decision": "通过"
+  },
+  {
+    "id": 6858,
+    "section": "20.3.4",
+    "title": "五个成熟度级别",
+    "file": "20-13a7064549c881af.json",
+    "fieldDifferences": [],
+    "onlineByteMatch": true,
+    "decision": "通过"
+  },
+  {
+    "id": 7321,
+    "section": "22.2.4",
+    "title": "评估类型",
+    "file": "22-73ce3dee914a37c5.json",
+    "fieldDifferences": [],
+    "onlineByteMatch": true,
+    "decision": "通过"
+  }
+]
