@@ -1,0 +1,149 @@
+{
+  "说明": "由 verify-k03.mjs 直接从仓库 flashcards.ts 真实数据生成；“已开始章节”顺序即 FLASHCARDS 数组原顺序",
+  "卡front到ID映射": {
+    "香农信息定义 & 信息质量 7 大属性": "fc-base-1",
+    "国家信息化体系有哪些要素？": "fc-base-2",
+    "新基建三大类（信融创）": "fc-base-3",
+    "数字中国建设“2522”整体框架": "fc-base-4",
+    "数字经济“四化” & 数字化转型本质": "fc-base-5",
+    "OSI 七层模型必考层 & TCP vs UDP": "fc-base-6",
+    "物联网三层架构 & 云计算 IaaS/PaaS/SaaS": "fc-base-7",
+    "大数据 4V 特征 & 区块链核心特征": "fc-base-8",
+    "IT 治理 vs IT 管理 & IT 审计 4 阶段": "fc-base-9",
+    "DCMM 五级成熟度（必背第3级名称！）": "fc-base-10",
+    "CMMI 五级成熟度 & ITSS 四要素": "fc-base-11",
+    "容灾 RPO vs RTO & 黑盒 vs 白盒测试": "fc-base-12",
+    "项目 vs 项目集 vs 项目组合核心差异": "fc-core-1",
+    "5 种组织结构 PM 权力顺序 & PMO 三型": "fc-core-2",
+    "第4版 12 项项目管理原则核心关键词": "fc-core-3",
+    "可行性研究三阶段 & 承建方立项核心": "fc-core-4",
+    "工作绩效数据 / 信息 / 报告分别出自哪里？": "fc-core-5",
+    "整体变更控制 8 步黄金流程": "fc-core-6",
+    "变更请求的三大类型辨析": "fc-core-7",
+    "范围基准三件套 & WBS 两大核心原则": "fc-core-8",
+    "控制质量 vs 确认范围（顺序 + 输出）": "fc-core-9",
+    "资源平衡 vs 资源平滑核心区别": "fc-core-10",
+    "赶工 vs 快速跟进（进度压缩双法）": "fc-core-11",
+    "成本基准（BAC）vs 项目总预算": "fc-core-12",
+    "质量 vs 等级 & 质量成本（COQ）四类": "fc-core-13",
+    "RACI 铁律、塔克曼五阶段 & 控制资源": "fc-core-14",
+    "风险应对：威胁 5 策略 vs 机会 5 策略": "fc-core-15",
+    "三大合同风险分配 & RFI / RFQ / RFP": "fc-core-16",
+    "权力/利益方格四象限管理策略": "fc-core-17",
+    "三大配置库权限、版本号规则 & FCA/PCA": "fc-core-18",
+    "平衡计分卡（BSC）四维度与因果链": "fc-core-19",
+    "BPR vs BPI & 知识管理 SECI 模型": "fc-core-20",
+    "项目整合管理（7个过程）": "fc-p-1",
+    "项目范围管理（6个过程）": "fc-p-2",
+    "项目进度管理（6个过程）": "fc-p-3",
+    "项目成本管理（4个过程）": "fc-p-4",
+    "项目质量管理（3个过程）": "fc-p-5",
+    "项目资源管理（6个过程）": "fc-p-6",
+    "项目沟通管理（3个过程）": "fc-p-7",
+    "项目风险管理（7个过程）": "fc-p-8",
+    "项目采购管理（3个过程）": "fc-p-9",
+    "项目干系人管理（4个过程）": "fc-p-10",
+    "八大项目绩效域总口诀 & 49过程总数": "fc-pd-1",
+    "交付绩效域的 5 大预期目标": "fc-pd-2",
+    "不确定性绩效域：三维度 & 广义应对": "fc-pd-3",
+    "度量绩效域：6 大常见度量陷阱": "fc-pd-4",
+    "干系人绩效域的 4 大预期目标": "fc-pd-5",
+    "团队绩效域的 4 大预期目标": "fc-pd-6",
+    "规划绩效域：估算的 4 个关键维度": "fc-pd-7",
+    "开发方法绩效域：4 种交付节奏": "fc-pd-8",
+    "项目工作绩效域重点管什么？": "fc-pd-9",
+    "有效度量指标的 SMART 原则": "fc-pd-10",
+    "挣值管理四大核心判断公式": "fc-calc-1",
+    "完工估算 EAC：非典型 vs 典型公式": "fc-calc-2",
+    "双因素（CPI×SPI）EAC & TCPI 公式": "fc-calc-3",
+    "总时差（TF）与自由时差（FF）公式": "fc-calc-4",
+    "三点估算（PERT 贝塔分布）公式": "fc-calc-5",
+    "正态分布三大完工概率区间": "fc-calc-6",
+    "多活动串联路径的总标准差怎么算？": "fc-calc-7",
+    "沟通渠道数量公式": "fc-calc-8",
+    "决策树 EMV 公式 & 后悔值法口诀": "fc-calc-9",
+    "FPIF 合同总体假设点 PTA 公式": "fc-calc-10",
+    "净现值（NPV）与动态投资回收期": "fc-calc-11",
+    "最小生成树（避圈法）& 线性规划秒杀法": "fc-calc-12",
+    "依法必须招标项目：招标文件开始发出至投标截止的最短时间？": "fc-law-1",
+    "可能影响投标文件编制的澄清或修改，通知时限是什么？": "fc-law-2",
+    "招投标：中标通知书发出后多久签合同？": "fc-law-3",
+    "投标保证金 & 履约保证金上限？": "fc-law-4",
+    "退还投标保证金 & 资格预审发售期？": "fc-law-5",
+    "依法必须招标项目的评标委员会人数与专家比例？": "fc-law-6",
+    "联合体投标的资质与责任？": "fc-law-7",
+    "政府采购法核心红线（添购/公告/保存）": "fc-law-8",
+    "专利权三大保护期限（现行新法）": "fc-law-9",
+    "软件著作权与注册商标保护期": "fc-law-10",
+    "委托开发软件未约定著作权归谁？": "fc-law-11",
+    "必须招标的工程资金门槛 & 五级标准": "fc-law-12",
+    "Digital Transformation": "fc-en-1",
+    "IaaS / PaaS / SaaS": "fc-en-2",
+    "Sponsor & Project Charter": "fc-en-3",
+    "EEFs & OPAs": "fc-en-4",
+    "Progressive Elaboration": "fc-en-5",
+    "CCB & Defect Repair": "fc-en-6",
+    "Work Performance Data / Info / Report": "fc-en-7",
+    "Scope Creep": "fc-en-8",
+    "Validate vs. Verify": "fc-en-9",
+    "Crashing vs. Fast Tracking": "fc-en-10",
+    "Resource Leveling / Smoothing": "fc-en-11",
+    "Contingency / Management Reserve": "fc-en-12",
+    "QA vs. QC & Quality Audit": "fc-en-13",
+    "Mitigation / Transfer / Avoid": "fc-en-14",
+    "Stakeholder": "fc-en-15",
+    "Performance Domain & Tailoring": "fc-en-16"
+  },
+  "场景": {
+    "空进度(默认第1章)": {
+      "completedLessonIds": [],
+      "expectedIds": [
+        "fc-base-1",
+        "fc-base-2",
+        "fc-base-3",
+        "fc-base-4",
+        "fc-base-5",
+        "fc-en-1"
+      ]
+    },
+    "仅学第6章": {
+      "completedLessonIds": [
+        "ch6-s1"
+      ],
+      "expectedIds": [
+        "fc-core-1",
+        "fc-core-2",
+        "fc-core-3",
+        "fc-en-3",
+        "fc-en-4",
+        "fc-en-5"
+      ]
+    },
+    "仅学第8章(验fc-en-3补绑)": {
+      "completedLessonIds": [
+        "ch8-s1"
+      ],
+      "expectedIds": [
+        "fc-core-5",
+        "fc-core-6",
+        "fc-core-7",
+        "fc-p-1",
+        "fc-en-3",
+        "fc-en-6",
+        "fc-en-7"
+      ]
+    },
+    "仅学第15章(验fc-en-12补绑)": {
+      "completedLessonIds": [
+        "ch15-s1"
+      ],
+      "expectedIds": [
+        "fc-core-15",
+        "fc-p-8",
+        "fc-calc-9",
+        "fc-en-12",
+        "fc-en-14"
+      ]
+    }
+  }
+}
