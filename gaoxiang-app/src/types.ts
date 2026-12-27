@@ -15,6 +15,7 @@ export interface DailyTaskBlock {
   detail: string;
   targetTab: AppTab;
   targetFilter?: string;
+  materialPending?: boolean; // 对应专项资料（计算/案例/论文等）筹备中，当前引导先学对应精讲
 }
 
 export interface StudyWeekPlan {

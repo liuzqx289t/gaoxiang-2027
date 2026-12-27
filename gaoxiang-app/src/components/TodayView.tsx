@@ -274,16 +274,26 @@ export const TodayView: React.FC<TodayViewProps> = ({
                       )}
                     </button>
                     <div>
-                      <div className="flex items-center gap-2">
+                      <div className="flex flex-wrap items-center gap-2">
                         <span className="text-xs font-semibold text-slate-400">
                           第 {idx + 1} 步 · {block.minutes} 分钟
                         </span>
+                        {block.materialPending && (
+                          <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-200 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-800">
+                            资料筹备中
+                          </span>
+                        )}
                         {isCurrent && (
                           <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-indigo-600 text-white">
                             现在开始
                           </span>
                         )}
                       </div>
+                      {block.materialPending && (
+                        <p className="text-xs font-semibold text-amber-700 dark:text-amber-300 mt-1">
+                          待补充资料（可先学对应精讲）
+                        </p>
+                      )}
                       <div className={`text-base font-bold mt-0.5 ${isDone ? 'line-through text-slate-400' : ''}`}>
                         {block.title}
                       </div>
@@ -298,7 +308,7 @@ export const TodayView: React.FC<TodayViewProps> = ({
                       onClick={() => onNavigate(block.targetTab, block.targetFilter)}
                       className="shrink-0 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold shadow-sm transition cursor-pointer"
                     >
-                      <span>开始学习</span>
+                      <span>{block.materialPending ? '先学对应精讲' : '开始学习'}</span>
                       <ArrowRight className="w-4 h-4" />
                     </button>
                   ) : (
@@ -310,7 +320,7 @@ export const TodayView: React.FC<TodayViewProps> = ({
                           : 'border-slate-200 text-slate-600 hover:bg-slate-50'
                       }`}
                     >
-                      <span>{isDone ? '再看一遍' : '提前看'}</span>
+                      <span>{block.materialPending ? (isDone ? '再学一遍精讲' : '先学对应精讲') : isDone ? '再看一遍' : '提前看'}</span>
                       <ArrowRight className="w-3.5 h-3.5" />
                     </button>
                   )}

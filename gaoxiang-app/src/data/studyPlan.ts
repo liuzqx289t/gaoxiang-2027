@@ -19,6 +19,153 @@ interface WeekBlueprint {
 
 const DAY_NAMES = ['周一', '周二', '周三', '周四', '周五', '周六', '周日'];
 
+// 方案 B（用户 2026-12-27 在对话中选定）：计算、案例、论文专项资料及“计算与运筹学”独立题类尚未接入时，
+// 计划任务明确显示“资料筹备中 / 待补充资料（可先学对应精讲）”，按钮直达对应的章节精讲小节。
+// targetFilter 格式为 "<chapterId>:<0-based section index>"（ChaptersView 按 lessons[idx] 定位，全站 sectionNo 均为连续 1..N）。
+interface LessonTarget {
+  ch: number;
+  sec: number;
+  label: string;
+}
+
+const TARGETS = {
+  change: { ch: 8, sec: 8, label: '8.8 实施整体变更控制' },
+  scopeControl: { ch: 9, sec: 8, label: '9.8 控制范围' },
+  wbs: { ch: 9, sec: 6, label: '9.6 创建 WBS' },
+  cpm: { ch: 10, sec: 7, label: '10.7 制订进度计划' },
+  pert: { ch: 10, sec: 6, label: '10.6 估算活动持续时间' },
+  scheduleControl: { ch: 10, sec: 8, label: '10.8 控制进度' },
+  costControl: { ch: 11, sec: 6, label: '11.6 控制成本' },
+  qualityMgmt: { ch: 12, sec: 4, label: '12.4 管理质量' },
+  teamBuild: { ch: 13, sec: 6, label: '13.6 建设团队' },
+  commMgmt: { ch: 14, sec: 4, label: '14.4 管理沟通' },
+  emv: { ch: 15, sec: 6, label: '15.6 实施定量风险分析' },
+  riskResp: { ch: 15, sec: 7, label: '15.7 规划风险应对' },
+  contract: { ch: 16, sec: 6, label: '16.6 项目合同管理' },
+  stakePlan: { ch: 17, sec: 4, label: '17.4 规划干系人参与' },
+  stakeManage: { ch: 17, sec: 5, label: '17.5 管理干系人参与' },
+  domainStake: { ch: 18, sec: 1, label: '18.1 干系人绩效域' },
+  domainTeam: { ch: 18, sec: 2, label: '18.2 团队绩效域' },
+  domainDev: { ch: 18, sec: 3, label: '18.3 开发方法和生命周期绩效域' },
+  domainPlan: { ch: 18, sec: 4, label: '18.4 规划绩效域' },
+  domainWork: { ch: 18, sec: 5, label: '18.5 项目工作绩效域' },
+  domainDelivery: { ch: 18, sec: 6, label: '18.6 交付绩效域' },
+  domainMeasure: { ch: 18, sec: 7, label: '18.7 度量绩效域' },
+  domainUncertain: { ch: 18, sec: 8, label: '18.8 不确定性绩效域' },
+  config: { ch: 19, sec: 1, label: '19.1 配置管理' },
+  econ: { ch: 21, sec: 1, label: '21.1 工程经济学' },
+  or: { ch: 21, sec: 2, label: '21.2 运筹学' },
+  feasibility: { ch: 7, sec: 2, label: '7.2 项目可行性研究' }
+} satisfies Record<string, LessonTarget>;
+
+const TOPIC_RULES: [RegExp, LessonTarget][] = [
+  [/交付绩效域/, TARGETS.domainDelivery],
+  [/不确定性绩效域/, TARGETS.domainUncertain],
+  [/度量绩效域/, TARGETS.domainMeasure],
+  [/规划绩效域/, TARGETS.domainPlan],
+  [/团队绩效域/, TARGETS.domainTeam],
+  [/干系人绩效域/, TARGETS.domainStake],
+  [/生命周期绩效域|开发方法和生命周期/, TARGETS.domainDev],
+  [/项目工作绩效域/, TARGETS.domainWork],
+  [/AI[^。]{0,12}安全|安全与风险|风险与AI安全/i, TARGETS.riskResp],
+  [/整合/, TARGETS.change],
+  [/范围/, TARGETS.wbs],
+  [/进度|工期/, TARGETS.cpm],
+  [/成本/, TARGETS.costControl],
+  [/质量/, TARGETS.qualityMgmt],
+  [/资源|人力资源/, TARGETS.teamBuild],
+  [/沟通/, TARGETS.commMgmt],
+  [/风险/, TARGETS.riskResp],
+  [/采购|合同/, TARGETS.contract],
+  [/干系人/, TARGETS.stakePlan],
+  [/配置/, TARGETS.config],
+  [/立项|可行性/, TARGETS.feasibility]
+];
+
+const CALC_RULES: [RegExp, LessonTarget][] = [
+  [/线性规划|运输问题|指派问题|运筹|图论/, TARGETS.or],
+  [/投资回收期|净现值|NPV|IRR/, TARGETS.econ],
+  [/决策树|EMV|预期货币价值/, TARGETS.emv],
+  [/三点估算|PERT|区间概率/, TARGETS.pert],
+  [/CPM|关键路径|六标时|六时标|网络图|工期压缩|赶工/, TARGETS.cpm],
+  [/EVM|挣值|TCPI|EAC/, TARGETS.costControl]
+];
+
+function firstRuleTarget(text: string, rules: [RegExp, LessonTarget][]): LessonTarget | undefined {
+  let bestIndex = Infinity;
+  let bestOrder = Infinity;
+  let found: LessonTarget | undefined;
+  for (let i = 0; i < rules.length; i++) {
+    const m = rules[i][0].exec(text);
+    if (m && (m.index < bestIndex || (m.index === bestIndex && i < bestOrder))) {
+      bestIndex = m.index;
+      bestOrder = i;
+      found = rules[i][1];
+    }
+  }
+  return found;
+}
+
+const CASE_TARGETS: Record<string, LessonTarget> = {
+  'case-integration': TARGETS.change,
+  'case-scope': TARGETS.scopeControl,
+  'case-schedule': TARGETS.scheduleControl,
+  'case-cost': TARGETS.costControl,
+  'case-quality': TARGETS.qualityMgmt,
+  'case-risk': TARGETS.riskResp,
+  'case-procurement': TARGETS.contract,
+  'case-stakeholder': TARGETS.stakeManage,
+  'case-config': TARGETS.config
+};
+
+function normalizePlanBlock(block: DailyTaskBlock): DailyTaskBlock {
+  const isSpecPending = block.targetTab === 'calc' || block.targetTab === 'cases' || block.targetTab === 'essay';
+  const isQuizCalcPending = block.targetTab === 'quiz' && block.targetFilter === '计算与运筹学';
+  if (!isSpecPending && !isQuizCalcPending) return block;
+
+  let target: LessonTarget;
+  let categoryText: string;
+  let extraTip = '';
+
+  if (block.targetTab === 'calc') {
+    categoryText = '计算专项题库、计算器与演算实验室';
+    if (block.targetFilter === 'pert') target = TARGETS.pert;
+    else if (block.targetFilter === 'evm') target = TARGETS.costControl;
+    else if (block.targetFilter === 'cpm') target = TARGETS.cpm;
+    else target = firstRuleTarget(block.title, CALC_RULES) ?? firstRuleTarget(block.detail, CALC_RULES) ?? TARGETS.costControl;
+  } else if (block.targetTab === 'cases') {
+    categoryText = '案例分析题库、评分点与万能话术模板';
+    if (block.targetFilter === 'case-domain') {
+      target = firstRuleTarget(block.title, TOPIC_RULES) ?? TARGETS.domainWork;
+    } else if (block.targetFilter === 'templates') {
+      target = TARGETS.change;
+    } else {
+      target = (block.targetFilter && CASE_TARGETS[block.targetFilter]) || TARGETS.change;
+    }
+  } else if (block.targetTab === 'essay') {
+    categoryText = '论文提纲范文库与论文写作工作台';
+    if (block.targetFilter === 'projects') {
+      target = TARGETS.feasibility;
+      extraTip = '个人项目背景也可先在顶部「素材」页自行整理。';
+    } else {
+      target = firstRuleTarget(block.title, TOPIC_RULES) ?? firstRuleTarget(block.detail, TOPIC_RULES) ?? TARGETS.feasibility;
+    }
+  } else {
+    categoryText = '“计算与运筹学”独立题库分类（第21章亦暂无配套截图题）';
+    target = block.title.includes('进度') ? TARGETS.cpm : TARGETS.or;
+  }
+
+  return {
+    ...block,
+    label: '资料筹备中',
+    title: '先学对应精讲：' + target.label,
+    detail: `原专项任务「${block.title}」暂未开放（${categoryText}筹备中），现先学习对应精讲打基础。${extraTip}`,
+    targetTab: 'chapters',
+    targetFilter: `${target.ch}:${target.sec - 1}`,
+    materialPending: true
+  };
+}
+
 const buildWeeks = (blueprints: WeekBlueprint[]): StudyWeekPlan[] =>
   blueprints.map((w) => ({
     week: w.week,
@@ -65,7 +212,7 @@ const buildWeeks = (blueprints: WeekBlueprint[]): StudyWeekPlan[] =>
             targetTab: d.b3[2],
             targetFilter: d.b3[3]
           }
-        ]
+        ].map(normalizePlanBlock)
       };
     })
   }));
