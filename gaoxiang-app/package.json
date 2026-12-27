@@ -9,7 +9,7 @@
     "preview": "vite preview --host",
     "start": "node server.mjs",
     "gen-audio": "node scripts/pregenerate-audio.mjs",
-    "check": "node scripts/check-guide01.mjs && node scripts/check-guides.mjs && node scripts/check-bank.mjs && node scripts/check-learning.mjs && node scripts/check-question-ui.mjs && node scripts/check-smart-practice.mjs && node scripts/check-wrong-review.mjs && node scripts/check-responsive-layout.mjs && node scripts/check-daily-plan.mjs",
+    "check": "node scripts/check-guide01.mjs && node scripts/check-guides.mjs && node scripts/check-bank.mjs && node scripts/check-learning.mjs && node scripts/check-question-ui.mjs && node scripts/check-smart-practice.mjs && node scripts/check-wrong-review.mjs && node scripts/check-responsive-layout.mjs && node scripts/check-daily-plan.mjs && node scripts/check-shell-touch.mjs",
     "predev": "node scripts/course.mjs",
     "prebuild": "npm run check && node scripts/course.mjs"
   },

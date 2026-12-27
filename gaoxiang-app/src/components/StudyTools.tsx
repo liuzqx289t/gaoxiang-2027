@@ -62,7 +62,7 @@ export function Profile({progress:p,navigate,backup,restore}:Props & {backup:()=
  <p className="py-2 border-t border-slate-200 dark:border-slate-700">专业英语 · {practiceLabel(chapters[25])}</p>
  <p className="py-2">闪卡 · 已掌握 {cards.mastered} · 模糊 {cards.fuzzy} · 困难 {cards.hard} · 未评 {cards.unseen}</p>
  <details className="my-3">
- <summary className="cursor-pointer font-semibold text-indigo-700 dark:text-indigo-300">正文考点自评 · {summary(points)}</summary>
+ <summary className="cursor-pointer py-1.5 font-semibold text-indigo-700 dark:text-indigo-300">正文考点自评 · {summary(points)}</summary>
  <p className="text-xs my-3 leading-5">展开章节查看各节表现，点击小节回到待复习或未评考点。仅展示已核实的考点关联，答题和闪卡记录不会改写自评。</p>
  {Array.from(new Set(points.map(x=>x.chapter))).map(c=>{
    const group=points.filter(x=>x.chapter===c);
@@ -76,10 +76,10 @@ export function Profile({progress:p,navigate,backup,restore}:Props & {backup:()=
        const items=group.filter(x=>x.section===l.id);
        const next=items.find(x=>ratings[x.id]==='review')??items.find(x=>!ratings[x.id])??items[0];
        return <div key={l.id} className="pl-3 mt-3 text-xs leading-5">
-         <button className="text-left text-sm text-indigo-700 dark:text-indigo-300 hover:underline" onClick={()=>navigate('chapters',next?path+'#'+next.id:path)}>{c}.{l.sectionNo} {l.title} →</button>
+         <button className="text-left text-sm text-indigo-700 dark:text-indigo-300 hover:underline py-2 min-h-9" onClick={()=>navigate('chapters',next?path+'#'+next.id:path)}>{c}.{l.sectionNo} {l.title} →</button>
          <p>{items.length?summary(items):'无独立自评项'}</p>
          <p>{practiceLabel(sections[l.id])}</p>
-         {items.filter(x=>evidence[x.id]).map(x=><button className="block text-left mt-1 hover:underline" key={x.id} onClick={()=>navigate('chapters',path+'#'+x.id)}>{x.title} · {evidence[x.id].join(' / ')}</button>)}
+         {items.filter(x=>evidence[x.id]).map(x=><button className="block text-left mt-1 py-1.5 hover:underline" key={x.id} onClick={()=>navigate('chapters',path+'#'+x.id)}>{x.title} · {evidence[x.id].join(' / ')}</button>)}
        </div>
      })}
    </details>

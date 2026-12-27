@@ -138,7 +138,7 @@ export default function App() {
                     setSection(item.id); window.scrollTo(0,0);
                     setDeepFilter(undefined);
                   }}
-                  className={`inline-flex items-center gap-1.5 px-4 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
+                  className={`inline-flex items-center gap-1.5 px-4 py-1.5 min-h-9 rounded-lg text-xs font-bold transition cursor-pointer ${
                     active
                       ? 'bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-300 shadow-xs'
                       : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
@@ -159,7 +159,7 @@ export default function App() {
           {/* Quiet Theme Toggle */}
           <button
             onClick={toggleDarkMode}
-            className={`p-2 rounded-xl border transition cursor-pointer ${
+            className={`p-2 min-h-10 min-w-10 inline-flex items-center justify-center rounded-xl border transition cursor-pointer ${
               dk ? 'border-slate-700 text-amber-300 hover:bg-slate-800' : 'border-slate-200 text-slate-600 hover:bg-slate-100'
             }`}
             title={dk ? '切换浅色模式' : '切换夜间模式'}
@@ -196,7 +196,7 @@ export default function App() {
                   <button
                     key={t.id}
                     onClick={() => setLearnSub(t.id as typeof learnSub)}
-                    className={`px-4 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
+                    className={`px-4 py-1.5 min-h-9 rounded-lg text-xs font-bold transition cursor-pointer ${
                       learnSub === t.id
                         ? 'bg-indigo-600 text-white'
                         : 'text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white'
@@ -239,7 +239,7 @@ export default function App() {
                   <button
                     key={t.id}
                     onClick={() => {setDeepFilter(undefined);setPracticeSub(t.id as typeof practiceSub)}}
-                    className={`px-4 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
+                    className={`px-4 py-1.5 min-h-9 rounded-lg text-xs font-bold transition cursor-pointer ${
                       practiceSub === t.id
                         ? 'bg-indigo-600 text-white'
                         : 'text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white'

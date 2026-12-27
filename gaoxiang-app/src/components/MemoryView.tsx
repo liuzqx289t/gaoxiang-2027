@@ -248,7 +248,7 @@ export const MemoryView: React.FC<MemoryViewProps> = ({
                                   <button
                                     key={p.id}
                                     onClick={() => toggleProcessMaskReveal(p)}
-                                    className={`w-full text-left px-2 py-1.5 rounded-lg text-[11px] font-medium transition cursor-pointer border ${
+                                    className={`w-full text-left px-2 py-1.5 min-h-8 rounded-lg text-[11px] font-medium transition cursor-pointer border ${
                                       isSel
                                         ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm'
                                         : dk
@@ -438,7 +438,7 @@ export const MemoryView: React.FC<MemoryViewProps> = ({
                   {!hasLearned && onNavigate && (
                     <button
                       onClick={() => onNavigate('chapters', '1')}
-                      className="inline-flex items-center gap-1 font-bold text-indigo-700 dark:text-indigo-300 hover:underline cursor-pointer"
+                      className="inline-flex items-center gap-1 min-h-8 font-bold text-indigo-700 dark:text-indigo-300 hover:underline cursor-pointer"
                     >
                       <BookOpen className="w-3.5 h-3.5" /> 去学第1章
                     </button>
@@ -449,7 +449,7 @@ export const MemoryView: React.FC<MemoryViewProps> = ({
                       setCardIdx(0);
                       setFlipped(false);
                     }}
-                    className="font-bold text-emerald-700 dark:text-emerald-300 hover:underline cursor-pointer"
+                    className="inline-flex items-center min-h-8 font-bold text-emerald-700 dark:text-emerald-300 hover:underline cursor-pointer"
                   >
                     查看全部 {FLASHCARDS.length} 张 →
                   </button>
@@ -468,7 +468,7 @@ export const MemoryView: React.FC<MemoryViewProps> = ({
                     setCardIdx(0);
                     setFlipped(false);
                   }}
-                  className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer ${
+                  className={`px-3 py-1.5 min-h-9 rounded-xl text-xs font-semibold transition cursor-pointer ${
                     cardCat === cat
                       ? 'bg-indigo-600 text-white shadow-xs'
                       : dk
@@ -579,7 +579,7 @@ export const MemoryView: React.FC<MemoryViewProps> = ({
                     setFlipped(false);
                     setCardIdx((i) => (i > 0 ? i - 1 : filteredCards.length - 1));
                   }}
-                  className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border text-xs font-semibold cursor-pointer ${
+                  className={`inline-flex items-center gap-1 px-3 py-1.5 min-h-9 rounded-lg border text-xs font-semibold cursor-pointer ${
                     dk ? 'border-slate-700 hover:bg-slate-800' : 'border-slate-200 hover:bg-slate-100'
                   }`}
                 >
@@ -590,7 +590,7 @@ export const MemoryView: React.FC<MemoryViewProps> = ({
                     setFlipped(false);
                     setCardIdx((i) => (i + 1) % filteredCards.length);
                   }}
-                  className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border text-xs font-semibold cursor-pointer ${
+                  className={`inline-flex items-center gap-1 px-3 py-1.5 min-h-9 rounded-lg border text-xs font-semibold cursor-pointer ${
                     dk ? 'border-slate-700 hover:bg-slate-800' : 'border-slate-200 hover:bg-slate-100'
                   }`}
                 >

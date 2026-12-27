@@ -11,6 +11,11 @@
     text-size-adjust: 100%;
   }
 
+  /* K09 触屏壳层收尾：交互控件去除双击缩放延迟，保留捏合缩放与平移，不影响正文排版 */
+  button, [role="button"], summary, select {
+    touch-action: manipulation;
+  }
+
   /* Custom subtle scrollbar */
   ::-webkit-scrollbar {
     width: 6px;

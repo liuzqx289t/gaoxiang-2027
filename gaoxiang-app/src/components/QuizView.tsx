@@ -498,7 +498,7 @@ export const QuizView: React.FC<QuizViewProps> = ({
         </fieldset>
 
         {mode !== 'mock' && (
-          <label className="inline-flex items-center gap-2 text-xs font-semibold cursor-pointer select-none">
+          <label className="inline-flex items-center gap-2 py-1.5 text-xs font-semibold cursor-pointer select-none">
             <input
               type="checkbox"
               checked={autoAdvance}
@@ -516,7 +516,7 @@ export const QuizView: React.FC<QuizViewProps> = ({
             </span>
             <button
               onClick={finishMock}
-              className="px-3.5 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold cursor-pointer"
+              className="px-3.5 py-1.5 min-h-9 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold cursor-pointer"
             >
               交卷评分 ({Object.keys(mockAnswers).length}/{activeList.length})
             </button>
@@ -584,7 +584,7 @@ export const QuizView: React.FC<QuizViewProps> = ({
               <button
                 key={ch.id} disabled={!cnt}
                 onClick={() => setSelectedChapterId(ch.id)}
-                className={`px-2.5 py-1.5 rounded-xl text-xs font-medium border transition cursor-pointer ${
+                className={`px-2.5 py-1.5 min-h-8 rounded-xl text-xs font-medium border transition cursor-pointer ${
                   selectedChapterId === ch.id
                     ? 'bg-indigo-600 text-white border-indigo-600'
                     : dk
@@ -752,7 +752,7 @@ export const QuizView: React.FC<QuizViewProps> = ({
                           : [...prev, currentQ.id]
                       )
                     }
-                    className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold border cursor-pointer ${
+                    className={`inline-flex items-center gap-1 px-2.5 py-1 min-h-8 rounded-lg text-xs font-semibold border cursor-pointer ${
                       mockFlags.includes(currentQ.id)
                         ? 'bg-amber-500 text-slate-950 border-amber-500'
                         : dk
@@ -770,7 +770,7 @@ export const QuizView: React.FC<QuizViewProps> = ({
                     type="button"
                     data-action="wrong-review-lesson"
                     onClick={handleReviewLesson}
-                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold cursor-pointer"
+                    className="inline-flex items-center gap-1 px-2.5 py-1 min-h-9 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold cursor-pointer"
                   >
                     <BookOpen className="w-3.5 h-3.5" /> 回看对应精讲 →
                   </button>
@@ -783,7 +783,7 @@ export const QuizView: React.FC<QuizViewProps> = ({
                 {mode === 'wrong' && (
                   <button
                     onClick={handleRemoveWrongCurrent}
-                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-700 text-white text-xs font-semibold cursor-pointer"
+                    className="inline-flex items-center gap-1 px-2.5 py-1 min-h-9 rounded-lg bg-emerald-700 text-white text-xs font-semibold cursor-pointer"
                   >
                     <Trash2 className="w-3.5 h-3.5" /> 移出错题本
                   </button>
@@ -791,7 +791,7 @@ export const QuizView: React.FC<QuizViewProps> = ({
 
                 <button
                   onClick={() => onToggleFavorite(currentQ.id)}
-                  className={`p-1.5 rounded-lg border cursor-pointer ${
+                  className={`p-1.5 min-h-8 min-w-8 inline-flex items-center justify-center rounded-lg border cursor-pointer ${
                     progress.favoriteQuestionIds.includes(currentQ.id)
                       ? 'bg-amber-100 border-amber-300 text-amber-600 dark:bg-amber-950/60 dark:border-amber-700'
                       : dk
@@ -877,7 +877,7 @@ export const QuizView: React.FC<QuizViewProps> = ({
                   {onNavigate && currentQ.chapterId!==25 && (
                     <button
                       onClick={handleReviewLesson}
-                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold cursor-pointer"
+                      className="inline-flex items-center gap-1 px-2.5 py-1 min-h-9 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold cursor-pointer"
                     >
                       <BookOpen className="w-3.5 h-3.5" />
                       回看第 {currentQ.chapterId} 章精讲补漏 →

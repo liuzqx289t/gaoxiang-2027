@@ -206,7 +206,7 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
                 <button
                   key={p}
                   onClick={() => setPriorityFilter(p)}
-                  className={`px-2 py-0.5 rounded text-[11px] font-bold cursor-pointer ${
+                  className={`px-2 py-0.5 min-h-8 rounded text-[11px] font-bold cursor-pointer ${
                     priorityFilter === p ? 'bg-indigo-600 text-white' : dk ? 'text-slate-300 hover:text-white' : 'text-slate-600 hover:text-indigo-700'
                   }`}
                 >
@@ -404,17 +404,17 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
             </div>
 
             <div className="flex flex-wrap gap-2 items-center">
-              <button className="text-xs font-semibold px-2.5 py-1.5 rounded-lg cursor-pointer bg-indigo-600 text-white hover:bg-indigo-700" onClick={() => setShowReview(true)}>
+              <button className="text-xs font-semibold px-2.5 py-1.5 min-h-9 rounded-lg cursor-pointer bg-indigo-600 text-white hover:bg-indigo-700" onClick={() => setShowReview(true)}>
                 专项复习
               </button>
               {!cramMode && (
-                <button className="text-xs px-2 py-1.5 rounded-lg border border-slate-300" onClick={bookmark}>
+                <button className="text-xs px-2 py-1.5 min-h-9 rounded-lg border border-slate-300" onClick={bookmark}>
                   {saved.includes(activeLesson.id) ? '★ 已收藏' : '☆ 收藏'}
                 </button>
               )}
               <button
                 onClick={() => setCramMode((v) => !v)}
-                className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer ${
+                className={`inline-flex items-center gap-1 px-2.5 py-1.5 min-h-9 rounded-lg text-xs font-semibold border transition cursor-pointer ${
                   cramMode
                     ? 'bg-amber-500 text-slate-950 border-amber-500'
                     : dk

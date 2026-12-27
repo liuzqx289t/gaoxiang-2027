@@ -36,7 +36,7 @@ export const WrongReviewPanel: React.FC<WrongReviewPanelProps> = ({
           type="button"
           data-action="refresh-wrong-group"
           onClick={onRefresh}
-          className="cursor-pointer rounded-lg border border-amber-300 bg-amber-50 px-3 py-1.5 text-xs font-semibold text-amber-800 hover:bg-amber-100 dark:bg-amber-950/50 dark:text-amber-200"
+          className="cursor-pointer rounded-lg border border-amber-300 bg-amber-50 px-3 py-1.5 min-h-8 text-xs font-semibold text-amber-800 hover:bg-amber-100 dark:bg-amber-950/50 dark:text-amber-200"
         >
           刷新分组列表
         </button>

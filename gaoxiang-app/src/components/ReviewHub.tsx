@@ -25,7 +25,7 @@ const areas = Object.entries(PROCESS_MNEMONICS).map(([area, memory]) => {
 });
 const all = areas.flatMap((a) => a.rows);
 const line = 'border-b border-slate-200 dark:border-slate-700 py-3';
-const link = 'text-indigo-700 dark:text-indigo-300 font-medium hover:underline cursor-pointer';
+const link = 'text-indigo-700 dark:text-indigo-300 font-medium py-1.5 hover:underline cursor-pointer';
 const hint = 'text-xs leading-5 text-slate-500 dark:text-slate-400';
 const plain = (s: string) => s.replace(/[【】]/g, '');
 

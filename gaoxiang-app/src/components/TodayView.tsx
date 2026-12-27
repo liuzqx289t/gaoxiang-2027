@@ -136,7 +136,7 @@ export const TodayView: React.FC<TodayViewProps> = ({
           <div className="flex items-center gap-1">
             <Clock size={16}/><span className="tabular-nums font-semibold">{Math.floor(left/60)}:{String(left%60).padStart(2,'0')}</span>
             <button className={link} onClick={()=>timer()}>{deadline?'暂停':paused===1500?'开始专注':'继续计时'}</button>
-            <button aria-label="重置专注钟" className="p-3" onClick={()=>timer(true)}><RotateCcw size={16}/></button>
+            <button aria-label="重置专注钟" className="p-3 min-h-11 min-w-11 inline-flex items-center justify-center" onClick={()=>timer(true)}><RotateCcw size={16}/></button>
           </div>
           <form className="flex items-center gap-2" onSubmit={e=>{e.preventDefault();onAddStudyMinutes(Number(manual));setManual('')}}>
             <input aria-label="补记分钟数" type="number" inputMode="numeric" required min="1" max="1440" value={manual} onChange={e=>setManual(e.target.value)} placeholder="分钟" className="w-20 p-2 text-sm border border-slate-400 rounded-lg bg-transparent placeholder:text-slate-600 dark:placeholder:text-slate-300"/>
@@ -248,16 +248,17 @@ export const TodayView: React.FC<TodayViewProps> = ({
                 <span className="text-slate-600 dark:text-slate-300">目标考期</span>
                 <input
                   type="date"
+                  aria-label="目标考期"
                   value={progress.examDate}
                   onChange={(e) => e.target.value && onSetExamDate(e.target.value)}
-                  className={`px-2 py-1 rounded-lg border text-xs ${dk ? 'bg-slate-800 border-slate-700' : 'bg-slate-50 border-slate-200'}`}
+                  className={`px-2 py-1 min-h-10 rounded-lg border text-xs ${dk ? 'bg-slate-800 border-slate-700' : 'bg-slate-50 border-slate-200'}`}
                 />
               </div>
 
               <div className="flex items-center gap-2">
                 <button
                   onClick={onExportBackup}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border font-semibold cursor-pointer ${
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 min-h-10 rounded-lg border font-semibold cursor-pointer ${
                     dk ? 'border-slate-700 hover:bg-slate-800' : 'border-slate-200 hover:bg-slate-50'
                   }`}
                 >
@@ -265,7 +266,7 @@ export const TodayView: React.FC<TodayViewProps> = ({
                 </button>
                 <button
                   onClick={() => fileInputRef.current?.click()}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border font-semibold cursor-pointer ${
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 min-h-10 rounded-lg border font-semibold cursor-pointer ${
                     dk ? 'border-slate-700 hover:bg-slate-800' : 'border-slate-200 hover:bg-slate-50'
                   }`}
                 >

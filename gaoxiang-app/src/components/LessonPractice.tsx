@@ -30,7 +30,7 @@ export function QuestionImage({q,solution=false}:{q:QuizQuestion;solution?:boole
       <div className="flex items-center justify-between gap-2 text-xs text-slate-600 dark:text-slate-300">
         <span>{solution?'解析图（白底展示，可放大核对推导细节）':'题图（点击图或右侧按钮可放大阅读宽图与表格）'}</span>
         <button type="button" aria-label={large?'恢复大小':'放大阅读'} onClick={()=>zoom(v=>!v)}
-          className="shrink-0 cursor-pointer rounded-lg border border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-700 px-2.5 py-1 font-semibold text-indigo-700 dark:text-indigo-200 hover:bg-indigo-50 dark:hover:bg-slate-600">
+          className="shrink-0 cursor-pointer rounded-lg border border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-700 px-2.5 py-1 min-h-8 font-semibold text-indigo-700 dark:text-indigo-200 hover:bg-indigo-50 dark:hover:bg-slate-600">
           {large?'恢复适应宽度':'放大阅读'}
         </button>
       </div>
