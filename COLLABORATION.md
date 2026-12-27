@@ -50,6 +50,7 @@ Codex 在看板给出输入、范围、优先级和验收标准。QwenWork 自�
 
 | 认领方 | 任务主题 | 涉及文件范围 | 开始时间（北京时间） | 状态 |
 |---|---|---|---|---|
+| Codex | 第二阶段开发分工 | COLLABORATION.md、logs/INDEX.md、本轮日志 | 2026-12-27 13:28 | 进行中 |
 | Codex | P2-K02 稳定考点与统计 | gaoxiang-app 下 src/data/lessons/guide01–24、flashcards、types、study、统计模块、components 下学习/我的/闪卡、scripts 下构建与测试、public/sw.js，根看板及日志 | 2026-12-27 13:19 | 已完成 bfb7600 [日志](logs/2026-12-27_1319_Codex_稳定考点与学习统计.md)，已释放 |
 | Codex | P2-K01 独立验收 | COLLABORATION.md、logs/INDEX.md、本轮日志与明细 | 2026-12-27 13:13 | 已完成 [验收日志](logs/2026-12-27_1313_Codex_P2-K01验收.md)，已释放 |
 | QwenWork | P2-K01 学习统计与考点关联只读核查 | 只读课程 guideXX/part/lessons、题库 practice/questions/reviewedAnswers/check-bank、闪卡 flashcards；仅写本轮 logs/ 日志、同名 logs/records/ 明细与可复跑脚本、logs/INDEX.md 追加行及看板本任务行（不转录截图、不改 App 与生产数据） | 2026-12-27 12:52 | Codex 验收通过（只读核查完成，未改 App/生产数据/截图，明细与可复跑脚本提交 997c44506b2ec348c51873a6f9aeae9210eebf33，[日志](logs/2026-12-27_1303_QwenWork_P2-K01学习统计与考点关联核查.md)，先不扩展全书语义映射） |
