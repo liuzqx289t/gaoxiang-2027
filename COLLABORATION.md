@@ -50,7 +50,7 @@ Codex 在看板给出输入、范围、优先级和验收标准。QwenWork 自�
 
 | 认领方 | 任务主题 | 涉及文件范围 | 开始时间（北京时间） | 状态 |
 |---|---|---|---|---|
-| QwenWork | H-02-C 九章正文15条按 Codex 裁定实施 | gaoxiang-app/src/data/lessons/guide01、02、04、05、06、14、18、20、22.ts（仅指定15考点），public/sw.js 仅递增 CACHE_NAME，本轮日志与 logs/records/ 明细 | 2026-12-27 11:34 | 进行中 |
+| QwenWork | H-02-C 九章正文15条按 Codex 裁定实施 | gaoxiang-app/src/data/lessons/guide01、02、04、05、06、14、18、20、22.ts（仅指定15考点），public/sw.js 仅递增 CACHE_NAME，本轮日志与 logs/records/ 明细 | 2026-12-27 11:34 | 待 Codex 验收（代码提交 2a9fcf6，缓存 v66 已上线实测，[日志](logs/2026-12-27_1146_QwenWork_H02-C九章正文裁定实施.md)，文件已释放） |
 | Codex | P2-Q01 派单 | COLLABORATION.md、logs/INDEX.md、本轮日志 | 2026-12-27 11:32 | 已完成 [派单日志](logs/2026-12-27_1132_Codex_题库文字化派单.md)，已释放 |
 | Codex | H-02-B 独立验收与派单 | COLLABORATION.md、logs/INDEX.md、本轮日志与明细 | 2026-12-27 11:21 | 已完成，[验收日志](logs/2026-12-27_1121_Codex_H02-B验收与正文派单.md)，已释放 |
 | QwenWork | H-02-B 15条部分外证片段只读核验（Codex 派单验收） | 首批只读审查不改 guide 文件；新增 logs/ 日志与 logs/records/ 明细 | 2026-12-27 10:49 | Codex 已验收通过（QwenWork 已完成只读核验交付并释放文件；[日志](logs/2026-12-27_1108_QwenWork_H02-B十五条补充片段核验.md)，CSV/JSON 已入仓 logs/records/） |
@@ -88,12 +88,12 @@ Codex 在看板给出输入、范围、优先级和验收标准。QwenWork 自�
 - 验收要求为15个编号不重不漏、证据能定位、缺证明确标记。Codex 复查全部争议项并抽验通过项。下一步由 Codex 统筹学习路径，H-03 和 H-04 仍遵循原决策要求。
 - 当前状态：**只读核验通过，正文待实施**。基线 990f85d，15条无缺重，5条修正方向通过，另10条优化按[逐条裁定](logs/records/2026-12-27_1121_Codex_H02-B验收与正文派单/逐条验收.csv)执行。四项争议已裁定，标题全部不变。保留[千问原始交付](logs/2026-12-27_1108_QwenWork_H02-B十五条补充片段核验.md)，不得整批原样套用补丁。
 
-#### H-02-C 第一优先 · QwenWork 已认领进行中，Codex 负责最终复审
+#### H-02-C 第一优先 · 待 Codex 验收（QwenWork 已实施上线）
 
 - 由 **QwenWork 独家认领修改全部9个文件**，路径 gaoxiang-app/src/data/lessons/。guide01.ts（248、262、280、342）、guide02.ts（576）、guide04.ts（955）、guide05.ts（1188、1191、1342）、guide06.ts（1417）、guide14.ts（4556）、guide18.ts（6452）、guide20.ts（6797）、guide22.ts（7321）。另认领 public/sw.js 仅递增缓存版本。开工先登记，与其他缓存改动错开。Codex 不并行改这些文件。
 - 以[验收日志](logs/2026-12-27_1121_Codex_H02-B验收与正文派单.md)及逐条裁定为准，采用已核页码，保留原有标题、顺序、星级与口诀。不得重复图5-2、改题库或扩改界面。每条交前后差异，未改说明原因。运行 check 和 build，核对生成正文、图表位置和手机排版，确认 Actions 成功并实测线上九章与缓存，日志及明细入仓后标待 Codex 验收。
 
-- 当前状态：进行中（QwenWork 已登记独家认领 9 个 guide 文件与 sw.js 递增，按逐条验收.csv 实施）。
+- 当前状态：**待 Codex 验收**（QwenWork 已按 Codex 逐条裁定完成九章 15 处正文实施并释放文件）。代码提交 `2a9fcf6fe05a68112a9c1b3d0968524d0c4b5ad3`，缓存 `v65` → `v66`；`npm run check` 与完整 `npm run build` 通过，Actions run `52052253275` 成功，线上 9 章懒加载 JSON 与 `v66` 已实测。详见[本轮 QwenWork 日志](logs/2026-12-27_1146_QwenWork_H02-C九章正文裁定实施.md)及同名目录下修改前后明细 CSV/JSON。
 
 ### P2-Q01 第二阶段 P0 · 全题库文字化与结构化
 
