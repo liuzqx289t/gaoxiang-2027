@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback } from 'react';
 import type { StudyProgressState, MockExamRecord } from '../types';
+import { STORAGE_KEY, persist, migrateCards } from "../progressStorage";
 
 import {snapshot,validate,keys,validExtra} from '../study';
 import {QUIZ_QUESTIONS} from '../data/questions';
@@ -9,7 +10,6 @@ function currentBank(p:StudyProgressState):StudyProgressState{
     wrongQuestionIds:p.wrongQuestionIds.filter(id=>live.has(id)),favoriteQuestionIds:p.favoriteQuestionIds.filter(id=>live.has(id)),
     completedCaseIds:[],completedCalcIds:[]};
 }
-const STORAGE_KEY = 'gaoxiang_2027_progress_v1';
 
 const getTodayStr = () => {
   const d = new Date();
@@ -39,25 +39,11 @@ export const DEFAULT_PROGRESS: StudyProgressState = {
   darkMode: false
 };
 
-export function useStudyProgress() {
-  const [progress, setProgress] = useState<StudyProgressState>(() => {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) return DEFAULT_PROGRESS;
-      const parsed = JSON.parse(raw);
-      return currentBank({ ...DEFAULT_PROGRESS, ...parsed });
-    } catch {
-      return DEFAULT_PROGRESS;
-    }
-  });
-
-  useEffect(() => {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
-    } catch {
-      console.error('学习进度未能保存');
-    }
-  }, [progress]);
+export function useStudyProgress(initial: StudyProgressState) {
+  const [progress, setProgress] = useState(() => currentBank(initial));
+  const [saveStatus, setSaveStatus] = useState<ReturnType<typeof persist>>('saved');
+  const retrySave = useCallback(() => setSaveStatus(persist(progress)), [progress]);
+  useEffect(retrySave, [retrySave]);
 
   const toggleTask = useCallback((taskId: string, minutes = 30) => {
     const today = getTodayStr();
@@ -273,7 +259,7 @@ export function useStudyProgress() {
 
   const importBackup = useCallback((jsonText: string): boolean => {
     try {
-      const parsed = JSON.parse(jsonText);
+      const parsed = migrateCards(JSON.parse(jsonText));
       if (!validate(parsed) || (parsed.version!==undefined && parsed.version!==2)) return false;
       const {extras,version,...rest}=parsed;
       if(version===2 && (!extras || !keys.every(k=>validExtra(k,extras[k])))) return false;
@@ -297,7 +283,7 @@ export function useStudyProgress() {
   }, []);
 
   return {
-    progress,
+    progress, saveStatus, retrySave,
     toggleTask,
     toggleChapter,
     toggleLesson,

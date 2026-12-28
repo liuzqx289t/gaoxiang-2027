@@ -9,7 +9,8 @@ import {
   Sun,
   UserRound, GraduationCap
 } from 'lucide-react';
-import { useStudyProgress } from './hooks/useStudyProgress';
+import { startup, recover } from "./progressStorage";
+import { DEFAULT_PROGRESS, useStudyProgress } from './hooks/useStudyProgress';
 import { TodayView } from './components/TodayView';
 import { ChaptersView } from './components/ChaptersView';
 import { MemoryView } from './components/MemoryView';
@@ -30,8 +31,38 @@ const MAIN_NAV: { id: PrimarySection; label: string; icon: React.ComponentType<{
 ];
 
 export default function App() {
+  const [state] = useState(() => startup(DEFAULT_PROGRESS));
+  const [error, setError] = useState(false);
+  if (state.kind === 'ready') return <Workspace initial={state.initial}/>;
+  const button = 'min-h-11 rounded-lg bg-blue-800 text-white px-4 py-2';
+  return <main className="max-w-xl mx-auto p-6 space-y-4 text-slate-900 bg-white">
+    <h1 className="text-xl font-bold">学习进度暂时无法读取</h1>
+    {state.kind === 'blocked' ? <p>请允许浏览器使用本地存储后重试。</p> : <>
+      <p>已暂停写入。{state.candidate
+        ? '可从本机副本恢复学习进度，副本可能缺少最近的修改。'
+        : '未找到有效副本。可以重新开始，再从“我的”导入备份。'}书签、素材和自评保持原样。</p>
+      <button className={button} onClick={()=>{
+        const action = state.candidate ? '从本机副本恢复' : '重新开始';
+        if (!window.confirm('将保留异常数据并'+action+'，确认继续？')) return;
+        try { recover(state,DEFAULT_PROGRESS); window.location.reload(); }
+        catch { setError(true); }
+      }}>{state.candidate ? '从本机副本恢复' : '保留异常数据并重新开始'}</button>
+      <button className={button} onClick={()=>{
+        const a=document.createElement('a');
+        a.href=URL.createObjectURL(new Blob([JSON.stringify({raw:state.raw,copy:state.copy})],{type:'application/json'}));
+        a.download='学习进度异常数据.json';
+        a.click();
+        URL.revokeObjectURL(a.href);
+      }}>下载原始数据供排查</button>
+    </>}
+    <button className={button} onClick={()=>window.location.reload()}>刷新重试</button>
+    {error && <p role="alert">恢复失败，请检查存储空间并刷新重试。</p>}
+  </main>;
+}
+
+function Workspace({initial}:{initial:typeof DEFAULT_PROGRESS}) {
   const {
-    progress,
+    progress, saveStatus, retrySave,
     toggleTask,
     toggleChapter,
     toggleLesson,
@@ -48,7 +79,7 @@ export default function App() {
     setExamDate,
     exportBackup,
     importBackup
-  } = useStudyProgress();
+  } = useStudyProgress(initial);
   useSync(importBackup);
 
   // Primary top navigation + focused sub-tab inside each bucket
@@ -171,6 +202,13 @@ export default function App() {
 
       {/* Main Content Area with generous breathing room */}
       <main className="max-w-6xl mx-auto px-4 sm:px-6 py-5 sm:py-7 pb-24 md:pb-12">
+        {saveStatus !== 'saved' && <div role="alert" className="mb-4 p-3 rounded-lg bg-amber-100 text-amber-950">
+          {saveStatus==='partial' ? '进度已保存，本机副本未更新。' :
+            saveStatus==='invalid' ? '进度格式异常，已暂停保存。' : '最新进度未保存，请检查存储空间。'}
+          请先导出备份，避免刷新后丢失记录。
+          <button className="min-h-11 px-3 underline" onClick={exportBackup}>立即导出</button>
+          <button className="min-h-11 px-3 underline" onClick={retrySave}>重试保存</button>
+        </div>}
         {section==='mine' && <Profile progress={progress} navigate={navigate} backup={exportBackup} restore={importBackup}/>}
         {section==='today' && <Start progress={progress} navigate={navigate}/>}
         {section === 'today' && (
