@@ -3,6 +3,12 @@ import {build} from 'esbuild';
 const result = await build({
   stdin:{contents:`export * from './src/progressStorage';
     export {DEFAULT_PROGRESS} from './src/hooks/useStudyProgress';`,resolveDir:process.cwd()},
+  // The course catalog is generated after npm run check on a clean checkout.
+  // Storage tests use the real validation and defaults, never lesson navigation.
+  plugins:[{name:'storage-only',setup(build){
+    build.onResolve({filter:/^\.\/catalog$/},()=>({path:'catalog',namespace:'storage-only'}));
+    build.onLoad({filter:/.*/,namespace:'storage-only'},()=>({contents:'export const CHAPTER_LESSONS = {};'}));
+  }}],
   platform:'node',bundle:true,write:false,format:'cjs'
 });
 const mod = {exports:{}};
