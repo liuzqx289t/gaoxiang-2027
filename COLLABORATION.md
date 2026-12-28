@@ -50,6 +50,7 @@ Codex 在看板给出输入、范围、优先级和验收标准。QwenWork 自�
 
 | 认领方 | 任务主题 | 涉及文件范围 | 开始时间（北京时间） | 状态 |
 |---|---|---|---|---|
+| Codex | P3-01、P3-03 首批进度保护与派单 | 看板、日志、索引、明细，gaoxiang-app 下 src/{App.tsx,hooks/useStudyProgress.ts,progressStorage.ts,study.ts,components/StudyTools.tsx}、public/sw.js、scripts/check-progress-storage.mjs、package.json | 2026-12-28 16:40 | 进行中 |
 | Codex | K09验收与K10终验、OBS-01 | 根看板、日志与明细、gaoxiang-app/src/components/TodayView.tsx、public/sw.js | 2026-12-27 17:47 | 已完成，文件已释放。[终验日志](logs/2026-12-27_1747_Codex_第二阶段终验.md) |
 | QwenWork | P2-K10 全面回归 | 仅本轮 logs/ 日志、同名 logs/records/ 明细（含可复跑只读测试脚本与种子/期望数据 JSON）与 logs/INDEX.md 末尾追加行、看板本任务认领行；只读回归线上生产站点（当前 v73，gaoxiang-app 代码提交 fbb7968）与本地已同步源码纯函数检查；不修改 gaoxiang-app 下任何文件（不改 src、package.json、public/sw.js、判分/题库/进度逻辑，sw.js 保持 gaoxiang-2027-v73 不递增），不转录截图；发现缺陷登记交原开发方另轮修复，Codex 独立复核关键路径后结项，状态标待Codex终验 | 2026-12-27 17:20 | Codex 终验通过，v73 线上 52/52，OBS-01 已修，NT-02 已补测，详见本轮终验日志 |
 | QwenWork | P2-K09 剩余壳层与触屏体验复核 | 基于最新 main 实测去重定位小触控目标并只修影响操作项，修改已释放/已交接文件：gaoxiang-app/src/App.tsx（顶/底栏及二级子标签触控样式）、src/components/TodayView.tsx（抽屉日期框 aria 与导出导入/重置热区样式，不改 K06/K07 逻辑）、src/components/StudyTools.tsx（我的自评跳转按钮与折叠标题热区）、src/components/ReviewHub.tsx（link 跳转按钮热区）、src/components/ChaptersView.tsx（筛选与工具栏热区）、src/components/MemoryView.tsx（矩阵过程按钮/翻页/分类与跳转热区，不动筛选逻辑）、src/components/QuizView.tsx（错题回看移出/模考标记交卷收藏/章节按钮热区，不动判分模考逻辑）、src/components/LessonPractice.tsx（放大阅读辅助按钮热区）、src/components/WrongReviewPanel.tsx（刷新分组按钮热区）、src/index.css（touch-action 通用规则，不写 text-indent）；src/components/GuidePoints.tsx 评估保留不改（避免撑大 1479 考点正文行距）；新增 scripts/check-shell-touch.mjs 及 package.json 仅追加该脚本到 check（保留全部既有检查脚本），public/sw.js 仅递增 CACHE_NAME；不动题库/错题规则/自评映射，不转录截图，保留正文排版规则；本轮日志、logs/records/ 明细、索引与本认领行 | 2026-12-27 16:19 | Codex 验收通过，7/7、104 状态、24/24 tap，保留 29 项例外，文件已释放 |
@@ -76,6 +77,18 @@ Codex 在看板给出输入、范围、优先级和验收标准。QwenWork 自�
 | Codex | H-01 两处正文修订、H-02 补充片段核验及存档 | gaoxiang-app/src/data/lessons/guide04、05、06、15、16、21、23.ts，public/sw.js 仅递增版本，logs/ 下本轮记录及共享索引 | 2026-12-27 10:34 | 本轮已完成 [f98ffe7 日志](logs/2026-12-27_1034_Codex_组合与索赔及补充片段复核.md)，文件已释放 |
 
 ## 5. 待办与交接清单（按优先级排列；未认领项任何一方均可在看板登记后接手）
+### 第三阶段 · 网页正式发布优先
+
+保留 v74 可用功能及用户数据。冻结计算、案例、论文专项新增内容，不恢复旧题、不转录题图。按下表先后及前置条件认领，交付后由 Codex 验收。
+
+| 节点 | Codex | QwenWork |
+|---|---|---|
+| 1.0 | P3-01 入口架构、P3-03 本地进度保护、P3-05 发布与回滚 | P3-04 性能基线与优化、P3-02 入口整理 |
+| 1.1 | P3-08 首页、P3-10 学习数据 | P3-06 视觉规范、07 阅读、09 刷题、11 搜索 |
+| 1.2 | P3-12 多设备同步、15 终验 | P3-13 安装与离线、14 稳定性 |
+
+**QwenWork 当前最高优先级 P3-04A，待接手，只读性能基线。** 先登记认领。只写本单日志、同名 records 目录、索引及看板本行与认领行。基于最新 main 生产构建，记录提交、缓存版本和测试环境。390 与 1366 各测冷启动和热启动至少三轮，记录首页、首次打开章节、刷题和搜索的请求数、传输量、耗时、主包与图片占用，区分压缩与原始大小、SW 与 HTTP 缓存。记录 LCP、CLS 和交互延迟，实验室数据不冒充真实用户 INP。提交逐次 JSON、汇总中位数、复跑脚本、按收益排序的瓶颈及回归风险。禁止改应用或触发真实同步。交付标待 Codex 验收。P3-04B 实施待基线裁定，P3-02 等入口审查与文件释放，二者勿并发抢改。
+
 
 ### H-01 【紧交接 · Codex 第 51 轮末尾两处已查明但未提交的修订】
 - **来源**：Codex 分享记录最后一轮（第 51 轮，耗时约 37.7 分钟）最后的进度说明原话：“我查到两处需要收紧的表述。UML 组合关系里，整体销毁时一并销毁的是当时仍属于它的部分。合同索赔里，证明实际损失适用于按损失索赔的情形。我会同步修订正文和核验记录，避免把这两条记成无条件规则。”
