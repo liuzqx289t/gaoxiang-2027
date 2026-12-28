@@ -89,10 +89,12 @@ function Workspace({initial}:{initial:typeof DEFAULT_PROGRESS}) {
   const [deepFilter, setDeepFilter] = useState<string | undefined>(undefined);
 
   // Unified router that keeps all 161-day study plan deep links working seamlessly!
-  const navigate = (tab: AppTab, filter?: string) => {
+  const navigate = (tab: AppTab | PrimarySection, filter?: string) => {
     setDeepFilter(filter);
     if (tab === 'dashboard') {
       setSection('today');
+    } else if (tab === 'mine') {
+      setSection('mine');
     } else if (tab === 'chapters') {
       setSection('learn');
       setLearnSub('chapters');

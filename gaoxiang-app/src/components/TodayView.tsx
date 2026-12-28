@@ -11,7 +11,7 @@ import {
   Upload,
   Calendar
 } from 'lucide-react';
-import { STUDY_PLAN_WEEKS } from '../data/studyPlan';
+import { STUDY_PLAN_WEEKS, planBlockAction } from '../data/studyPlan';
 import { CHAPTER_GUIDES } from '../data/chapters';
 import { TOTAL_LESSON_COUNT } from '../catalog';
 import { dailyPlan, days, localDate } from '../dailyPlan';
@@ -23,7 +23,7 @@ import type { AppTab, StudyProgressState } from '../types';
 interface TodayViewProps {
   progress: StudyProgressState;
   onToggleTask: (taskId: string, minutes: number) => void;
-  onNavigate: (tab: AppTab, filter?: string) => void;
+  onNavigate: (tab: AppTab | 'mine', filter?: string) => void;
   onAddStudyMinutes: (minutes: number) => void;
   onSetExamDate: (date: string) => void;
   onExportBackup: () => void;
@@ -43,6 +43,7 @@ export const TodayView: React.FC<TodayViewProps> = ({
   const [preview,setPreview] = useState<number|null>(null);
   const [showDrawer, setShowDrawer] = useState(false);
   const [importMsg, setImportMsg] = useState('');
+  const [exportTaskId, setExportTaskId] = useState<string|null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [budget,setBudget]=useSaved('gx-daily-budget',120);
   const [manual,setManual]=useState('');
@@ -107,10 +108,17 @@ export const TodayView: React.FC<TodayViewProps> = ({
     e.target.value = '';
   };
 
+  const handlePlanExport = (taskId: string) => {
+    onExportBackup();
+    setExportTaskId(taskId);
+    window.setTimeout(() => setExportTaskId(prev => prev === taskId ? null : prev), 3000);
+  };
+
   const dk=progress.darkMode;
   const cardCls=dk?'bg-slate-900 border-slate-800':'bg-white border-slate-200 shadow-xs';
   const quiet='text-xs leading-5 text-slate-600 dark:text-slate-300';
   const link='inline-flex items-center justify-center rounded-xl px-3 py-2 min-h-10 font-semibold text-sm bg-indigo-50 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-200 hover:underline';
+  const primaryCls='inline-flex items-center gap-2 text-sm font-semibold bg-indigo-700 text-white px-4 py-2.5 rounded-xl hover:bg-indigo-800';
   const recommended=preview===null;
   const next=plan.tasks[0]?.block.id;
   const pending=dayObj.blocks.filter(b=>!progress.completedTaskIds.includes(b.id));
@@ -164,7 +172,8 @@ export const TodayView: React.FC<TodayViewProps> = ({
           const done=progress.completedTaskIds.includes(block.id);
           const minutes=recommended?plan.tasks.find(t=>t.block.id===block.id)?.minutes:undefined;
           const primary=recommended&&next===block.id;
-          return <article key={block.id} className="border-t border-slate-200 dark:border-slate-700 pt-4 flex gap-2 items-start">
+          const action=planBlockAction(block);
+          return <article key={block.id} data-task-id={block.id} className="border-t border-slate-200 dark:border-slate-700 pt-4 flex gap-2 items-start">
             <button className="p-2 -ml-2 text-indigo-700 dark:text-indigo-300" aria-label={(done?'取消完成':'标记完成')+' · '+block.title} aria-pressed={done}
               onClick={()=>onToggleTask(block.id,0)}>
               {done?<CheckCircle2/>:<Circle/>}
@@ -173,11 +182,22 @@ export const TodayView: React.FC<TodayViewProps> = ({
               <div className={quiet}>{done?'已完成':minutes?'本次建议 '+minutes+' 分钟':recommended?'稍后继续':'计划任务'} · 全程约 {block.minutes} 分钟</div>
               <h3 className={done?'line-through text-slate-600 dark:text-slate-300':'font-semibold'}>{block.title}</h3>
               {!done&&<p className={quiet}>{block.detail}</p>}
-              {block.materialPending&&<p className="text-xs text-amber-800 dark:text-amber-300">资料筹备中 · 待补充资料（可先学对应精讲）</p>}
-              <button onClick={()=>onNavigate(block.targetTab,block.targetFilter)}
-                className={primary?'inline-flex items-center gap-2 text-sm font-semibold bg-indigo-700 text-white px-4 py-2.5 rounded-xl hover:bg-indigo-800':link}>
-                {block.materialPending?'先学对应精讲':done?'再看一遍':primary?'开始学习':'查看任务'}<ArrowRight size={16}/>
-              </button>
+              {block.materialPending&&<p className="text-xs text-amber-800 dark:text-amber-300">专项资料未开放 · 暂以对应精讲替代</p>}
+              {action.kind==='check-only'&&(
+                <p className={quiet} data-entry-kind="check-only">线下提醒 · 完成后勾选即可</p>
+              )}
+              {action.kind==='export'&&(
+                <div className="space-y-1">
+                  <button type="button" onClick={()=>handlePlanExport(block.id)} className={link}>{action.label}<Download size={16}/></button>
+                  {exportTaskId===block.id&&<p role="status" className={quiet}>已触发备份下载，导出后可勾选本任务</p>}
+                </div>
+              )}
+              {action.kind==='navigate'&&(
+                <button type="button" onClick={()=>onNavigate(action.tab,action.filter)}
+                  className={primary?primaryCls:link}>
+                  {action.label ?? (done?'再看一遍':primary?'开始学习':'查看任务')}<ArrowRight size={16}/>
+                </button>
+              )}
             </div>
           </article>
         })}

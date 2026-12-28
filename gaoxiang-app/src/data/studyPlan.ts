@@ -1,4 +1,4 @@
-import type { StudyWeekPlan, DailyTaskBlock } from '../types';
+import type { AppTab, StudyWeekPlan, DailyTaskBlock } from '../types';
 
 interface WeekBlueprint {
   week: number;
@@ -118,7 +118,97 @@ const CASE_TARGETS: Record<string, LessonTarget> = {
   'case-config': TARGETS.config
 };
 
+export type PlanBlockAction =
+  | { kind: 'check-only' }
+  | { kind: 'export'; label: string }
+  | { kind: 'navigate'; tab: AppTab | 'mine'; filter?: string; label?: string };
+
+// P3-02：原 19 个 targetTab='dashboard' 的计划项逐条分类处理（ID、分钟、勾选与预览逻辑保持不变）：
+// 1) 导出直达已有导出功能：w20-d6-b3；2) 数据/成绩回顾直达已有功能：4 条；
+// 3) 其余 14 条线下提醒只保留完成勾选，不渲染前进跳转按钮（其中 w16-d7-b2 原标题含未开放承诺需去误导）。
+const EXPORT_BACKUP_TASK_ID = 'w20-d6-b3';
+
+interface DashboardReviewSpec {
+  tab: AppTab | 'mine';
+  filter?: string;
+  title?: string;
+  detail: string;
+  buttonLabel: string;
+}
+
+const DASHBOARD_REVIEW_SPECS: Record<string, DashboardReviewSpec> = {
+  'w10-d6-b3': {
+    tab: 'quiz',
+    filter: 'mock',
+    detail: '前往刷题页模考入口查看“历史模考成绩曲线”（完成模考后自动记录成绩），并结合错题制定下周补强点',
+    buttonLabel: '查看模考成绩'
+  },
+  'w12-d7-b1': {
+    tab: 'quiz',
+    filter: 'wrong',
+    detail: '前往错题本按到期、仍答错、待巩固分组回顾近期错题（计算与案例专项题库暂未开放）',
+    buttonLabel: '回顾错题本'
+  },
+  'w19-d7-b1': {
+    tab: 'quiz',
+    filter: 'mock',
+    title: '复核个人成绩曲线（模考成绩记录）',
+    detail: '前往刷题页模考入口查看已有的历史模考成绩记录（每日小节与作答统计也可在「我的」页查看）',
+    buttonLabel: '查看成绩曲线'
+  },
+  'w21-d7-b1': {
+    tab: 'mine',
+    detail: '前往「我的」页查看完成小节、作答进度、最近答对占比等已有学习统计',
+    buttonLabel: '查看学习统计'
+  }
+};
+
+export function planBlockAction(block: DailyTaskBlock): PlanBlockAction {
+  if (block.id === EXPORT_BACKUP_TASK_ID && block.targetTab === 'dashboard') {
+    return { kind: 'export', label: '导出进度备份' };
+  }
+  const review = DASHBOARD_REVIEW_SPECS[block.id];
+  if (review && block.targetTab === (review.tab === 'mine' ? 'dashboard' : review.tab)) {
+    if (review.tab === 'mine') return { kind: 'navigate', tab: 'mine', label: review.buttonLabel };
+    return { kind: 'navigate', tab: review.tab, filter: review.filter, label: review.buttonLabel };
+  }
+  if (block.targetTab === 'dashboard') {
+    // 原首页自跳转中剩余的均为线下提醒：只保留完成勾选，不做原地跳转
+    return { kind: 'check-only' };
+  }
+  if (block.materialPending) {
+    return { kind: 'navigate', tab: 'chapters', filter: block.targetFilter, label: '查看对应精讲' };
+  }
+  return { kind: 'navigate', tab: block.targetTab, filter: block.targetFilter };
+}
+
 function normalizePlanBlock(block: DailyTaskBlock): DailyTaskBlock {
+  if (block.targetTab === 'dashboard') {
+    if (block.id === EXPORT_BACKUP_TASK_ID) {
+      return { ...block, targetTab: 'dashboard', targetFilter: 'export-backup' };
+    }
+    const review = DASHBOARD_REVIEW_SPECS[block.id];
+    if (review) {
+      return {
+        ...block,
+        title: review.title ?? block.title,
+        detail: review.detail,
+        targetTab: review.tab === 'mine' ? 'dashboard' : review.tab,
+        targetFilter: review.tab === 'mine' ? 'mine-stats' : review.filter
+      };
+    }
+    if (block.id === 'w16-d7-b2') {
+      return {
+        ...block,
+        title: '回顾阶段三进度（自我复盘）',
+        detail: '案例与论文专项资料暂未开放，本条仅作线下阶段进度自我复盘提醒，完成后勾选即可',
+        targetTab: 'dashboard',
+        targetFilter: ''
+      };
+    }
+    return { ...block, targetTab: 'dashboard', targetFilter: '' };
+  }
+
   const isSpecPending = block.targetTab === 'calc' || block.targetTab === 'cases' || block.targetTab === 'essay';
   const isQuizCalcPending = block.targetTab === 'quiz' && block.targetFilter === '计算与运筹学';
   if (!isSpecPending && !isQuizCalcPending) return block;
@@ -155,15 +245,18 @@ function normalizePlanBlock(block: DailyTaskBlock): DailyTaskBlock {
     target = block.title.includes('进度') ? TARGETS.cpm : TARGETS.or;
   }
 
-  return {
+  // 保留全部章节目的地映射；title/detail 保留原任务本意，不再用“先学对应精讲”覆盖标题造成重复与重名
+  const normalized: DailyTaskBlock = {
     ...block,
     label: '资料筹备中',
-    title: '先学对应精讲：' + target.label,
-    detail: `原专项任务「${block.title}」暂未开放（${categoryText}筹备中），现先学习对应精讲打基础。${extraTip}`,
     targetTab: 'chapters',
     targetFilter: `${target.ch}:${target.sec - 1}`,
     materialPending: true
   };
+  // 保留参考变量说明未开放类别来源（extraTip/categoryText 供后续维护对照，不在标题/详情中重复堆叠提示）
+  void categoryText;
+  void extraTip;
+  return normalized;
 }
 
 const buildWeeks = (blueprints: WeekBlueprint[]): StudyWeekPlan[] =>
