@@ -1,0 +1,49 @@
+﻿viewport,mode,round,stage,networkRequests,status200Count,status304Count,networkTransferBytes,networkRawBodyBytes,cdpResponses,cdpFromServiceWorker,cdpFromDiskCache,cdpEncodedDataLengthSum,imageCount200,imageTransferBytes,courseJsonCount200,courseJsonTransferBytes,lcpMs,cls,actionLatencyMs,stageWindowWallMs,cacheEntries,cacheRawBytes,topFiles
+390,cold,1,home,10,10,0,1020502,3207521,4,0,0,510835,2,1056,0,0,440,0,,1868,5,1602842,assets/index-SIE6ClN2.js x2=995790B; assets/index-mkICtFuw.css x2=21228B; index.html x2=1150B; icon.svg x2=1056B; sw.js x1=898B; manifest.webmanifest x1=380B
+390,cold,1,lessonFirst,1,1,0,14199,48825,1,1,0,0,0,0,1,14199,440,0,69.5,1005,6,1651667,generated-course/1-6dca94970254baa9.json x1=14199B
+390,cold,1,quiz,1,1,0,21110,21110,1,1,0,0,1,21110,0,0,440,0,63.8,1000,7,1672777,practice/w1.webp x1=21110B
+390,cold,1,search,1,1,0,104730,318236,1,1,0,0,0,0,1,104730,440,0,8.2,881,8,1991013,generated-course/search-89e40e15491d1548.json x1=104730B
+390,cold,2,home,10,10,0,1020502,3207521,4,0,0,510835,2,1056,0,0,128,0,,1854,5,1602842,assets/index-SIE6ClN2.js x2=995790B; assets/index-mkICtFuw.css x2=21228B; index.html x2=1150B; icon.svg x2=1056B; sw.js x1=898B; manifest.webmanifest x1=380B
+390,cold,2,lessonFirst,1,1,0,14199,48825,1,1,0,0,0,0,1,14199,128,0,72.9,1010,6,1651667,generated-course/1-6dca94970254baa9.json x1=14199B
+390,cold,2,quiz,1,1,0,21110,21110,1,1,0,0,1,21110,0,0,128,0,63.9,1001,7,1672777,practice/w1.webp x1=21110B
+390,cold,2,search,1,1,0,104730,318236,1,1,0,0,0,0,1,104730,128,0,9.9,899,8,1991013,generated-course/search-89e40e15491d1548.json x1=104730B
+390,cold,3,home,10,10,0,1020502,3207521,4,0,0,510835,2,1056,0,0,132,0,,1847,5,1602842,assets/index-SIE6ClN2.js x2=995790B; assets/index-mkICtFuw.css x2=21228B; index.html x2=1150B; icon.svg x2=1056B; sw.js x1=898B; manifest.webmanifest x1=380B
+390,cold,3,lessonFirst,1,1,0,14199,48825,1,1,0,0,0,0,1,14199,132,0,75,1020,6,1651667,generated-course/1-6dca94970254baa9.json x1=14199B
+390,cold,3,quiz,1,1,0,21110,21110,1,1,0,0,1,21110,0,0,132,0,66.2,1000,7,1672777,practice/w1.webp x1=21110B
+390,cold,3,search,1,1,0,104730,318236,1,1,0,0,0,0,1,104730,132,0,8.7,902,8,1991013,generated-course/search-89e40e15491d1548.json x1=104730B
+390,warm,1,home,5,4,1,509612,1604679,4,4,3,0,1,528,0,0,120,0,,1846,8,1991013,assets/index-SIE6ClN2.js x1=497895B; assets/index-mkICtFuw.css x1=10614B; index.html x1=575B; icon.svg x1=528B
+390,warm,1,lessonFirst,1,1,0,14199,48825,1,1,1,0,0,0,1,14199,120,0,69,998,8,1991013,generated-course/1-6dca94970254baa9.json x1=14199B
+390,warm,1,quiz,1,1,0,21110,21110,1,1,1,0,1,21110,0,0,120,0,116.9,1055,8,1991013,practice/w1.webp x1=21110B
+390,warm,1,search,1,1,0,104730,318236,1,1,1,0,0,0,1,104730,120,0,15.4,896,8,1991013,generated-course/search-89e40e15491d1548.json x1=104730B
+390,warm,2,home,5,4,1,509612,1604679,4,4,3,0,1,528,0,0,132,0,,1847,8,1991013,assets/index-SIE6ClN2.js x1=497895B; assets/index-mkICtFuw.css x1=10614B; index.html x1=575B; icon.svg x1=528B
+390,warm,2,lessonFirst,1,1,0,14199,48825,1,1,1,0,0,0,1,14199,132,0,69.8,1005,8,1991013,generated-course/1-6dca94970254baa9.json x1=14199B
+390,warm,2,quiz,1,1,0,21110,21110,1,1,1,0,1,21110,0,0,132,0,128.2,1056,8,1991013,practice/w1.webp x1=21110B
+390,warm,2,search,1,1,0,104730,318236,1,1,1,0,0,0,1,104730,132,0,14.1,915,8,1991013,generated-course/search-89e40e15491d1548.json x1=104730B
+390,warm,3,home,5,4,1,509612,1604679,4,4,3,0,1,528,0,0,128,0,,1853,8,1991013,assets/index-SIE6ClN2.js x1=497895B; assets/index-mkICtFuw.css x1=10614B; index.html x1=575B; icon.svg x1=528B
+390,warm,3,lessonFirst,1,1,0,14199,48825,1,1,1,0,0,0,1,14199,128,0,76.9,1005,8,1991013,generated-course/1-6dca94970254baa9.json x1=14199B
+390,warm,3,quiz,1,1,0,21110,21110,1,1,1,0,1,21110,0,0,128,0,123.8,1057,8,1991013,practice/w1.webp x1=21110B
+390,warm,3,search,1,1,0,104730,318236,1,1,1,0,0,0,1,104730,128,0,13.5,914,8,1991013,generated-course/search-89e40e15491d1548.json x1=104730B
+1366,cold,1,home,10,10,0,1020502,3207521,4,0,0,510835,2,1056,0,0,132,0,,1850,5,1602842,assets/index-SIE6ClN2.js x2=995790B; assets/index-mkICtFuw.css x2=21228B; index.html x2=1150B; icon.svg x2=1056B; sw.js x1=898B; manifest.webmanifest x1=380B
+1366,cold,1,lessonFirst,2,2,0,35069,69695,2,2,0,0,1,20870,1,14199,132,0,100.5,1039,7,1672537,textbook/3-0.webp x1=20870B; generated-course/1-6dca94970254baa9.json x1=14199B
+1366,cold,1,quiz,1,1,0,21110,21110,1,1,0,0,1,21110,0,0,132,0,63.9,998,8,1693647,practice/w1.webp x1=21110B
+1366,cold,1,search,1,1,0,104730,318236,1,1,0,0,0,0,1,104730,132,0,7.1,875,9,2011883,generated-course/search-89e40e15491d1548.json x1=104730B
+1366,cold,2,home,10,10,0,1020502,3207521,4,0,0,510835,2,1056,0,0,132,0,,1856,5,1602842,assets/index-SIE6ClN2.js x2=995790B; assets/index-mkICtFuw.css x2=21228B; index.html x2=1150B; icon.svg x2=1056B; sw.js x1=898B; manifest.webmanifest x1=380B
+1366,cold,2,lessonFirst,2,2,0,35069,69695,2,2,0,0,1,20870,1,14199,132,0,106.6,1030,7,1672537,textbook/3-0.webp x1=20870B; generated-course/1-6dca94970254baa9.json x1=14199B
+1366,cold,2,quiz,1,1,0,21110,21110,1,1,0,0,1,21110,0,0,132,0,65.9,996,8,1693647,practice/w1.webp x1=21110B
+1366,cold,2,search,1,1,0,104730,318236,1,1,0,0,0,0,1,104730,132,0,6.9,863,9,2011883,generated-course/search-89e40e15491d1548.json x1=104730B
+1366,cold,3,home,10,10,0,1020502,3207521,4,0,0,510835,2,1056,0,0,132,0,,1862,5,1602842,assets/index-SIE6ClN2.js x2=995790B; assets/index-mkICtFuw.css x2=21228B; index.html x2=1150B; icon.svg x2=1056B; sw.js x1=898B; manifest.webmanifest x1=380B
+1366,cold,3,lessonFirst,2,2,0,35069,69695,2,2,0,0,1,20870,1,14199,132,0,100,1033,7,1672537,textbook/3-0.webp x1=20870B; generated-course/1-6dca94970254baa9.json x1=14199B
+1366,cold,3,quiz,1,1,0,21110,21110,1,1,0,0,1,21110,0,0,132,0,64.7,1004,8,1693647,practice/w1.webp x1=21110B
+1366,cold,3,search,1,1,0,104730,318236,1,1,0,0,0,0,1,104730,132,0,7.4,889,9,2011883,generated-course/search-89e40e15491d1548.json x1=104730B
+1366,warm,1,home,4,4,0,509612,1602312,4,4,3,0,1,528,0,0,124,0,,1857,9,2011883,assets/index-SIE6ClN2.js x1=497895B; assets/index-mkICtFuw.css x1=10614B; index.html x1=575B; icon.svg x1=528B
+1366,warm,1,lessonFirst,3,2,1,35069,72062,2,2,2,0,1,20870,1,14199,124,0,98.8,1023,9,2011883,textbook/3-0.webp x1=20870B; generated-course/1-6dca94970254baa9.json x1=14199B
+1366,warm,1,quiz,1,1,0,21110,21110,1,1,1,0,1,21110,0,0,124,0,94.8,1038,9,2011883,practice/w1.webp x1=21110B
+1366,warm,1,search,1,1,0,104730,318236,1,1,1,0,0,0,1,104730,124,0,6.6,890,9,2011883,generated-course/search-89e40e15491d1548.json x1=104730B
+1366,warm,2,home,4,4,0,509612,1602312,4,4,3,0,1,528,0,0,128,0,,1845,9,2011883,assets/index-SIE6ClN2.js x1=497895B; assets/index-mkICtFuw.css x1=10614B; index.html x1=575B; icon.svg x1=528B
+1366,warm,2,lessonFirst,3,2,1,35069,72062,2,2,2,0,1,20870,1,14199,128,0,100.4,1026,9,2011883,textbook/3-0.webp x1=20870B; generated-course/1-6dca94970254baa9.json x1=14199B
+1366,warm,2,quiz,1,1,0,21110,21110,1,1,1,0,1,21110,0,0,128,0,111.8,1051,9,2011883,practice/w1.webp x1=21110B
+1366,warm,2,search,1,1,0,104730,318236,1,1,1,0,0,0,1,104730,128,0,12,906,9,2011883,generated-course/search-89e40e15491d1548.json x1=104730B
+1366,warm,3,home,4,4,0,509612,1602312,4,4,3,0,1,528,0,0,136,0,,1845,9,2011883,assets/index-SIE6ClN2.js x1=497895B; assets/index-mkICtFuw.css x1=10614B; index.html x1=575B; icon.svg x1=528B
+1366,warm,3,lessonFirst,3,2,1,35069,72062,2,2,2,0,1,20870,1,14199,136,0,96.2,1033,9,2011883,textbook/3-0.webp x1=20870B; generated-course/1-6dca94970254baa9.json x1=14199B
+1366,warm,3,quiz,1,1,0,21110,21110,1,1,1,0,1,21110,0,0,136,0,86.6,1027,9,2011883,practice/w1.webp x1=21110B
+1366,warm,3,search,1,1,0,104730,318236,1,1,1,0,0,0,1,104730,136,0,9.9,888,9,2011883,generated-course/search-89e40e15491d1548.json x1=104730B

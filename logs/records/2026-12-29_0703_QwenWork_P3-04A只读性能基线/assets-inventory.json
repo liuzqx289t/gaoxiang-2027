@@ -1,0 +1,175 @@
+{
+  "totalDistFiles": 5821,
+  "totalDistRawBytes": 297431402,
+  "mainAssets": {
+    "assets/index-mkICtFuw.css": {
+      "rawBytes": 62795,
+      "gzipBytes": 10614,
+      "sha256": "8f110ac4df447c1075acbe9550f0a055d89674967011644d3aeb53a49e3f0880"
+    },
+    "assets/index-SIE6ClN2.js": {
+      "rawBytes": 1537372,
+      "gzipBytes": 497895,
+      "sha256": "780f1540c233d879983a9ced8d7fefc5cef4c0fc04050e7f1a58c6b10d0a0af0"
+    },
+    "index.html": {
+      "rawBytes": 1045,
+      "gzipBytes": 575,
+      "sha256": "f980613bf591272b714833b8384c075395ec8606d7f916ff366b1cb8d45177c5"
+    },
+    "manifest.webmanifest": {
+      "rawBytes": 530,
+      "gzipBytes": 380,
+      "sha256": "474da1e13faded7111e985288bb32ab06c5b6d6ca2f9c3f6733d7155dad8f471"
+    },
+    "sw.js": {
+      "rawBytes": 2367,
+      "gzipBytes": 898,
+      "sha256": "3b0bfb6b868e58f5d4efba852fb7aacda879fe7bd26f9adfe6728515bbf50f06"
+    }
+  },
+  "cacheName": "gaoxiang-2027-v75",
+  "practiceDir": {
+    "files": 5408,
+    "rawBytes": 265294882
+  },
+  "textbookDir": {
+    "files": 382,
+    "rawBytes": 29117292
+  },
+  "generatedCourseCount": 25,
+  "generatedCourseTotalRawBytes": 1414019,
+  "generatedCourseTotalGzipBytes": 345969,
+  "searchIndexFile": {
+    "file": "search-89e40e15491d1548.json",
+    "rawBytes": 318236,
+    "gzipBytes": 104730
+  },
+  "courseFilesSortedByRawDesc": [
+    {
+      "file": "search-89e40e15491d1548.json",
+      "rawBytes": 318236,
+      "gzipBytes": 104730
+    },
+    {
+      "file": "15-13155bedc8faefbe.json",
+      "rawBytes": 82895,
+      "gzipBytes": 16727
+    },
+    {
+      "file": "8-e9e890aef94c4dca.json",
+      "rawBytes": 76239,
+      "gzipBytes": 14565
+    },
+    {
+      "file": "13-a2adf9fc0ac05247.json",
+      "rawBytes": 68718,
+      "gzipBytes": 14347
+    },
+    {
+      "file": "10-aea4e60d88417f5e.json",
+      "rawBytes": 64464,
+      "gzipBytes": 12571
+    },
+    {
+      "file": "16-794dec96f649cf5b.json",
+      "rawBytes": 57233,
+      "gzipBytes": 11710
+    },
+    {
+      "file": "18-15588a27e1ace4f3.json",
+      "rawBytes": 55406,
+      "gzipBytes": 13063
+    },
+    {
+      "file": "5-6f016f8081fd0ca9.json",
+      "rawBytes": 54029,
+      "gzipBytes": 12277
+    },
+    {
+      "file": "9-623752e30553cf13.json",
+      "rawBytes": 52651,
+      "gzipBytes": 10911
+    },
+    {
+      "file": "1-6dca94970254baa9.json",
+      "rawBytes": 48825,
+      "gzipBytes": 14199
+    },
+    {
+      "file": "11-15ec71ab0d789420.json",
+      "rawBytes": 47071,
+      "gzipBytes": 10097
+    },
+    {
+      "file": "12-e1f325bc6717189a.json",
+      "rawBytes": 46939,
+      "gzipBytes": 10004
+    },
+    {
+      "file": "17-78e7f5f909d17301.json",
+      "rawBytes": 45860,
+      "gzipBytes": 9633
+    },
+    {
+      "file": "14-075ad88cea4eec59.json",
+      "rawBytes": 43124,
+      "gzipBytes": 9163
+    },
+    {
+      "file": "2-63625587bc089ea5.json",
+      "rawBytes": 40108,
+      "gzipBytes": 9089
+    },
+    {
+      "file": "21-387a5570fb47b4ac.json",
+      "rawBytes": 38169,
+      "gzipBytes": 8159
+    },
+    {
+      "file": "24-5b2d7e2bffa0e73f.json",
+      "rawBytes": 35799,
+      "gzipBytes": 7796
+    },
+    {
+      "file": "23-9bbe7f339173b408.json",
+      "rawBytes": 35532,
+      "gzipBytes": 8698
+    },
+    {
+      "file": "20-ba7e88e2c8662f87.json",
+      "rawBytes": 33849,
+      "gzipBytes": 8080
+    },
+    {
+      "file": "6-62407b2b45a039bf.json",
+      "rawBytes": 33345,
+      "gzipBytes": 8316
+    },
+    {
+      "file": "19-efbbbe8789219bfb.json",
+      "rawBytes": 31381,
+      "gzipBytes": 7111
+    },
+    {
+      "file": "3-a17e0e26e4d50315.json",
+      "rawBytes": 29766,
+      "gzipBytes": 6803
+    },
+    {
+      "file": "4-69849b5212b152f3.json",
+      "rawBytes": 27487,
+      "gzipBytes": 6363
+    },
+    {
+      "file": "22-174965d66fbfce93.json",
+      "rawBytes": 24798,
+      "gzipBytes": 6242
+    },
+    {
+      "file": "7-b13595a7e3fac392.json",
+      "rawBytes": 22095,
+      "gzipBytes": 5315
+    }
+  ]
+}

@@ -1,0 +1,247 @@
+{
+  "note": "esbuild charset=utf8 + NODE_ENV=production minify metafile bytesInOutput 归因（CSS 以 empty loader 忽略）。受控于离线单入口模拟，不含 Vite/Rollup 插件替换微差，仅用于模块构成占比归因。",
+  "appDirBasename": "gaoxiang-app",
+  "esbuildTotalJsBytes": 1533573,
+  "dataModulesBytes": 1157293,
+  "dataModulesPct": 75.46,
+  "groups": [
+    {
+      "group": "src/data/practice.ts (2704题元数据)",
+      "bytesInOutput": 441708,
+      "pctOfBundle": 28.8,
+      "moduleCount": 1
+    },
+    {
+      "group": "src/catalog.ts (课程骨架与ReviewHub bullets等)",
+      "bytesInOutput": 361004,
+      "pctOfBundle": 23.54,
+      "moduleCount": 1
+    },
+    {
+      "group": "src/data/ 其它数据模块",
+      "bytesInOutput": 275052,
+      "pctOfBundle": 17.94,
+      "moduleCount": 14
+    },
+    {
+      "group": "node_modules (React/Lucide等第三方库)",
+      "bytesInOutput": 231098,
+      "pctOfBundle": 15.07,
+      "moduleCount": 57
+    },
+    {
+      "group": "src/ 业务代码与组件（不含catalog.ts）",
+      "bytesInOutput": 140977,
+      "pctOfBundle": 9.19,
+      "moduleCount": 24
+    },
+    {
+      "group": "src/data/studyPlan.ts (23周483任务)",
+      "bytesInOutput": 79529,
+      "pctOfBundle": 5.19,
+      "moduleCount": 1
+    }
+  ],
+  "topModules": [
+    {
+      "module": "src/data/practice.ts",
+      "bytesInOutput": 441708,
+      "pctOfBundle": 28.8
+    },
+    {
+      "module": "src/catalog.ts",
+      "bytesInOutput": 361004,
+      "pctOfBundle": 23.54
+    },
+    {
+      "module": "node_modules/react-dom/cjs/react-dom-client.production.js",
+      "bytesInOutput": 205849,
+      "pctOfBundle": 13.42
+    },
+    {
+      "module": "src/data/studyPlan.ts",
+      "bytesInOutput": 79529,
+      "pctOfBundle": 5.19
+    },
+    {
+      "module": "src/data/chapters.ts",
+      "bytesInOutput": 52020,
+      "pctOfBundle": 3.39
+    },
+    {
+      "module": "src/data/processesAndDomains.ts",
+      "bytesInOutput": 45741,
+      "pctOfBundle": 2.98
+    },
+    {
+      "module": "src/data/flashcards.ts",
+      "bytesInOutput": 34445,
+      "pctOfBundle": 2.25
+    },
+    {
+      "module": "src/data/bookFigures.ts",
+      "bytesInOutput": 30036,
+      "pctOfBundle": 1.96
+    },
+    {
+      "module": "src/data/comparisons.ts",
+      "bytesInOutput": 26246,
+      "pctOfBundle": 1.71
+    },
+    {
+      "module": "src/components/QuizView.tsx",
+      "bytesInOutput": 24838,
+      "pctOfBundle": 1.62
+    },
+    {
+      "module": "src/data/chapterFormulas.ts",
+      "bytesInOutput": 19594,
+      "pctOfBundle": 1.28
+    },
+    {
+      "module": "src/components/MemoryView.tsx",
+      "bytesInOutput": 18618,
+      "pctOfBundle": 1.21
+    },
+    {
+      "module": "src/components/ChaptersView.tsx",
+      "bytesInOutput": 16796,
+      "pctOfBundle": 1.1
+    },
+    {
+      "module": "src/data/sectionImportance.ts",
+      "bytesInOutput": 15586,
+      "pctOfBundle": 1.02
+    },
+    {
+      "module": "src/data/reviewTools.ts",
+      "bytesInOutput": 14315,
+      "pctOfBundle": 0.93
+    },
+    {
+      "module": "src/data/reviewTopics.ts",
+      "bytesInOutput": 13744,
+      "pctOfBundle": 0.9
+    },
+    {
+      "module": "src/data/reviewedAnswers.ts",
+      "bytesInOutput": 12941,
+      "pctOfBundle": 0.84
+    },
+    {
+      "module": "src/components/TodayView.tsx",
+      "bytesInOutput": 11457,
+      "pctOfBundle": 0.75
+    },
+    {
+      "module": "src/components/ReviewHub.tsx",
+      "bytesInOutput": 10297,
+      "pctOfBundle": 0.67
+    },
+    {
+      "module": "src/App.tsx",
+      "bytesInOutput": 9053,
+      "pctOfBundle": 0.59
+    },
+    {
+      "module": "src/components/LessonPractice.tsx",
+      "bytesInOutput": 8016,
+      "pctOfBundle": 0.52
+    },
+    {
+      "module": "node_modules/react/cjs/react.production.js",
+      "bytesInOutput": 7969,
+      "pctOfBundle": 0.52
+    },
+    {
+      "module": "src/components/StudyTools.tsx",
+      "bytesInOutput": 7955,
+      "pctOfBundle": 0.52
+    },
+    {
+      "module": "src/data/formulaTerms.ts",
+      "bytesInOutput": 7205,
+      "pctOfBundle": 0.47
+    },
+    {
+      "module": "src/hooks/useStudyProgress.ts",
+      "bytesInOutput": 4978,
+      "pctOfBundle": 0.32
+    },
+    {
+      "module": "src/components/Sync.tsx",
+      "bytesInOutput": 3736,
+      "pctOfBundle": 0.24
+    },
+    {
+      "module": "node_modules/react-dom/cjs/react-dom.production.js",
+      "bytesInOutput": 3666,
+      "pctOfBundle": 0.24
+    },
+    {
+      "module": "node_modules/scheduler/cjs/scheduler.production.js",
+      "bytesInOutput": 3662,
+      "pctOfBundle": 0.24
+    },
+    {
+      "module": "src/components/GuidePoints.tsx",
+      "bytesInOutput": 3168,
+      "pctOfBundle": 0.21
+    },
+    {
+      "module": "src/components/ConceptTable.tsx",
+      "bytesInOutput": 3167,
+      "pctOfBundle": 0.21
+    },
+    {
+      "module": "src/components/WrongReviewPanel.tsx",
+      "bytesInOutput": 3024,
+      "pctOfBundle": 0.2
+    },
+    {
+      "module": "src/smartPractice.ts",
+      "bytesInOutput": 2978,
+      "pctOfBundle": 0.19
+    },
+    {
+      "module": "src/components/ChapterDiagram.tsx",
+      "bytesInOutput": 2957,
+      "pctOfBundle": 0.19
+    },
+    {
+      "module": "src/study.ts",
+      "bytesInOutput": 2685,
+      "pctOfBundle": 0.18
+    },
+    {
+      "module": "src/data/reviewStars.ts",
+      "bytesInOutput": 2133,
+      "pctOfBundle": 0.14
+    },
+    {
+      "module": "src/wrongReview.ts",
+      "bytesInOutput": 1673,
+      "pctOfBundle": 0.11
+    },
+    {
+      "module": "src/progressStorage.ts",
+      "bytesInOutput": 1244,
+      "pctOfBundle": 0.08
+    },
+    {
+      "module": "src/learningStats.ts",
+      "bytesInOutput": 1137,
+      "pctOfBundle": 0.07
+    },
+    {
+      "module": "src/dailyPlan.ts",
+      "bytesInOutput": 1053,
+      "pctOfBundle": 0.07
+    },
+    {
+      "module": "src/components/ChapterFocus.tsx",
+      "bytesInOutput": 962,
+      "pctOfBundle": 0.06
+    }
+  ]
+}

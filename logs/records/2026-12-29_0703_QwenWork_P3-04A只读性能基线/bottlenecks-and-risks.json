@@ -1,0 +1,84 @@
+[
+  {
+    "rank": 1,
+    "id": "B1-SW-SWR-UNCONDITIONAL-REVALIDATION",
+    "title": "SW 静态资源缓存优先但无条件后台 fetch 回源，热启动与重复访问每次重下全量资源",
+    "benefitRankReason": "每次热启动/重复访问均产生约 0.5 MB 主包+样式回源流量（首页）及对应 JSON/题图/索引全量回源；改动仅限 sw.js 静态资源分支缓存策略，不触碰业务数据与统计口径，收益确定且流量节省比例极高（热启动重复传输可削减约 99%）",
+    "evidence": {
+      "localWarmHome390": "服务器收到 5 个请求（200=4, 304=1），实际网络传输 509612 B（497.7 KiB），原始 1604679 B；而页面 CDP 显示 4 个响应全部 fromServiceWorker，页面 CDP encodedDataLength 合计 0",
+      "localWarmDetailStages": "热启动 lessonFirst/quiz/search 服务器仍各收到 1 次 200 全量下载（390 分别为 14199 B、21110 B、104730 B），与冷启动首次下载字节完全相同",
+      "livePagePerspectiveContrast": "线上页面视角 PerformanceResourceTiming 热启动首页 transferSize=0（3 个资源全由 SW 返回，LCP 中位数 390 为 384 ms、1366 为 388 ms），说明回源发生在 SW 线程后台、用户无感但网络流量真实发生"
+    },
+    "rootCause": "public/sw.js 第 49-61 行（非导航 GET）：caches.match 命中返回 cached 的同时无条件执行 fetch(event.request) 后台更新，且该 SW fetch 在浏览器内绕过 HTTP 缓存重验证（服务器全部回 200 全量而非 304）",
+    "estimatedSavings": "热启动重复静态资源回源：首页每次可省约 497.7 KiB（主JS+CSS 等），章节 JSON/题图/搜索索引重复访问的回源同样可省（按实际重复访问频次线性累积）",
+    "suggestionForP304B": "带内容 hash 的不可变资源（/assets/*.js、*.css、generated-course/*-<hash>.json 等）采用纯 Cache-first（命中即返回、不发后台回源 fetch）；HTML 导航继续保持 Network-first（现网升级链路依赖它，务必保留）；无 hash 资源可用 ETag 条件请求",
+    "regressionRisks": "1) 升级链路：若误把 HTML 改为 Cache-first 会导致发新版用户看到旧版 —— 保持 HTML Network-first 不动，并复测 Codex v74→v75 同类跨版本升级实测；2) CACHE_NAME 必须递增、activate 清理旧缓存逻辑保留；3) 断网刷新已缓存资源必须全过"
+  },
+  {
+    "rank": 2,
+    "id": "B2-SW-INSTALL-PRECACHE-DUPLICATE-DOWNLOAD",
+    "title": "SW install 预缓存与首屏加载重叠，冷启动首访主 JS/CSS/HTML/icon 被重复下载 2 次",
+    "benefitRankReason": "冷启动首访主传输可直接减少约 0.5 MB（冷启动首页网络传输减少约 50%），同样只需在 sw.js 内调整预缓存时机或方式，不改业务代码",
+    "evidence": {
+      "coldHomeServerLog": "本地服务器日志：冷启动首页 390 与 1366 各轮完全一致为 10 个 200 请求，网络传输 1020502 B（原始 3207521 B）；文件级拆解为 index.js x2（995,790 B）+ index.css x2（21,228 B）+ index.html x2（1,150 B）+ icon.svg x2（1,056 B）+ sw.js x1（898 B）+ manifest x1（380 B）",
+      "livePageOnlyView": "线上页面 PerformanceResourceTiming 仅见 3 个资源 transferSize 合计 510,910 B（encodedBodySize 510,010 B、decodedBodySize 1,601,267 B），证明另约一半流量发生在页面视角之外的 SW install 预缓存线程",
+      "duplicateBytesExact": "重复下载部分（第二份 js+css+html+icon）合计约 509612 B（约占冷启动首页全链路传输的 49.9%）"
+    },
+    "rootCause": "public/sw.js install 处理器：fetch(\"./\", {cache: \"reload\"}) 与 cache.addAll([...PRECACHE_URLS, ...assets]) 使用绕过 HTTP 缓存的 reload 语义，把页面首屏刚下载完的 HTML/JS/CSS 与图标重新拉取一遍",
+    "estimatedSavings": "冷启动首页网络传输由约 1,020,502 B 降至约 510 KB 量级（预计减少约 509612 B 压缩传输）",
+    "suggestionForP304B": "避免在 install 中强制 cache:\"reload\" 拉取首屏已加载资源；可将非关键离线预缓存推迟到页面 load 完成后的闲时（且请求不带强制 reload 以复用 HTTP 缓存），或 install 仅预缓存最小离线壳并确保首屏静态资源经正常缓存流程入库",
+    "regressionRisks": "预缓存缩减/延后会影响“首次安装后立刻断网刷新”的就绪窗口 —— 必须按现有 v75 离线验收标准复测断网刷新与 SW 激活升级（与 P3-13 缓存预热衔接）"
+  },
+  {
+    "rank": 3,
+    "id": "B3-MAIN-BUNDLE-DATA-HEAVY-SINGLE-CHUNK",
+    "title": "主 JS 单 chunk 1.54 MB（gzip 497.9 KB），约 75% minify 字节来自首屏非必需的静态数据模块",
+    "benefitRankReason": "潜在首屏下载与 JS 解析收益大（题库元数据 practice.ts 单项占 28.8%），但涉及 study.ts/统计/计划/刷题的模块依赖解耦，改动风险高于纯 SW 策略调整，故列第 3，需 Codex 裁定并与 P3-08/P3-11 等协同",
+    "evidence": {
+      "viteMainBundle": "index JS 原始 1537372 B（gzip level6 为 497895 B，线上 Fastly HEAD content-length 实测 498,845 B），CSS 原始 62795 B（gzip 10614 B）；Vite 发出 >500 kB chunk 警告",
+      "esbuildAttributionTotal": 1533573,
+      "dataModulesBytes": 1157293,
+      "dataModulesPct": 75.46,
+      "groups": [
+        "src/data/practice.ts (2704题元数据): 441708 B (28.8%)",
+        "src/catalog.ts (课程骨架与ReviewHub bullets等): 361004 B (23.54%)",
+        "src/data/ 其它数据模块: 275052 B (17.94%)",
+        "node_modules (React/Lucide等第三方库): 231098 B (15.07%)",
+        "src/ 业务代码与组件（不含catalog.ts）: 140977 B (9.19%)",
+        "src/data/studyPlan.ts (23周483任务): 79529 B (5.19%)"
+      ]
+    },
+    "rootCause": "src/App.tsx 静态导入全部五个标签页组件，公共模块 study.ts 等同步引入 src/data/practice.ts（441.7 KB minify）与 catalog.ts（含 ReviewHub bullets，361.0 KB minify）等大数据模块，首屏首页仅需今日计划与少量统计却打包了全部",
+    "estimatedSavings": "若仅将 2704 题元数据从首屏同步链路剥离并按需加载，理论可减约 0.2-0.44 MB minify（具体 gzip 节省以实施后构建实测为准；数据模块间存在共享边界，不承诺线性全减）",
+    "suggestionForP304B": "优先评估低风险拆包：动态 import() 拆分非首屏标签页组件（如刷题 QuizView、素材、我的），检查 study.ts 是否因顶层引用题库元数据把 practice.ts 拉进首屏；catalog.ts 中供 ReviewHub 的 bullets 可评估移至按需 JSON。先做无副作用 manualChunks/动态导入边界，再评估题库异步化",
+    "regressionRisks": "题库元数据若改为异步加载，首页 due 到期题数、错题角标 practiceBadge、K04 智能推题、K05 错题分组、learningStats、check-learning.mjs 等同步计算会出现首帧空数据闪烁或计数偏差 —— 需重点回归 K03 核心 41 项与 K10 场景及 11 项 check 脚本"
+  },
+  {
+    "rank": 4,
+    "id": "B4-SEARCH-INDEX-318KB-FIRST-SEARCH",
+    "title": "搜索索引 JSON 原始 310.8 KiB（占全部课程生成 JSON 原始量的 22.5%），首次搜索需下载索引",
+    "benefitRankReason": "当前线上实测首搜体验已较快（冷搜到最后输入后结果约 0.21-0.23s、热搜 0.01-0.016s），且 course.ts 内存 Map 保证同一会话只 fetch 一次，因此仅列观察项，不建议本轮优先改造",
+    "evidence": {
+      "searchIndex": "search-89e40e15491d1548.json 原始 318236 B、gzip 104730 B；25 个 generated-course JSON 原始合计 1414019 B（gzip 合计 345969 B），其中搜索索引占原始 22.5%",
+      "latency": "线上冷搜延迟中位数 390=315.9 ms、1366=315.6 ms；线上热搜中位数 390=14.2 ms、1366=7.6 ms"
+    },
+    "rootCause": "搜索索引包含全部三级标题与正文字段，首次非空输入才触发 loadCourse(\"search\")（当前设计合理，不拖慢首页）",
+    "estimatedSavings": "若未来裁剪索引结构可省几十 KB gzip，但当前绝对收益与紧迫性低于 B1-B3",
+    "suggestionForP304B": "保持现状观察；若后续真实移动慢网反馈首搜慢，再考虑精简字段或预压缩分片索引",
+    "regressionRisks": "改索引结构需同步改 StudyTools.tsx 的 searchIndex/过滤逻辑，影响全局搜索标题排序与跳转（非本轮建议范围）"
+  },
+  {
+    "rank": 5,
+    "id": "B5-IMAGES-LAZY-LOADING-OK",
+    "title": "图片目录总量大（题库约 253 MB + 教材约 27.8 MB）但当前懒加载与按需渲染有效，非首屏瓶颈",
+    "benefitRankReason": "实测首屏与首次进入各页的图片下载已最小化，不建议为跑分改动题图或教材图（遵守不动题图清洗与原图清晰度纪律）",
+    "evidence": {
+      "totals": "practice/ 5408 张共 265294882 B；textbook/ 382 张共 29117292 B",
+      "firstLoadMeasured": "首页图片 200 仅 icon.svg（无教材图/题图）；首次打开第 1 章：390 手机首屏 0 张教材图（首屏视口未达第一张图，原生懒加载未触发），1366 桌面首屏仅加载 1 张 textbook/3-0.webp（20,870 B）；刷题首屏仅加载 1 张题干图 practice/w1.webp（21,110 B），解析图未提前加载"
+    },
+    "rootCause": "非缺陷，属于现状良好表现记录（排除图片为当前首屏主瓶颈的假设）",
+    "estimatedSavings": "无需批量处理图片；盲目重压图片收益低且违反题图清晰度规则",
+    "suggestionForP304B": "保持图片懒加载与答题后显示解析图现状",
+    "regressionRisks": "若误改 loading 属性为 eager 会导致刷题/章节图片集中预载、流量暴涨 —— 列为 P3-04B 禁止触碰红线之一"
+  }
+]

@@ -1,0 +1,1768 @@
+{
+  "environment": {
+    "target": "https://liuzqx289t.github.io/gaoxiang-2027/",
+    "testedAtIso": "2026-12-28T23:01:51.120Z",
+    "browserVersion": "159.0.4402.78",
+    "cpuModel": "Intel(R) Core(TM) i5-14400F",
+    "cpuCores": 16,
+    "totalMemGB": 31.69,
+    "networkCondition": "本机真实公网链路（未设网络节流、未做移动 CPU 降速），实验室值非 CrUX 真实用户数据",
+    "note": "PerformanceResourceTiming 为页面视角：SW 返回给页面的响应 transferSize 记 0（冷启动 SW 经 clients.claim() 接管后课程JSON/题图/索引均经 SW 返回）。SW 后台回源与预缓存的网络流量以 run-perf-baseline.cjs 本地服务器日志口径为准。actionLatencyMs 不含固定等待，非真实用户 INP。"
+  },
+  "summary": [
+    {
+      "viewport": 390,
+      "mode": "cold",
+      "stage": "home",
+      "runs": 3,
+      "resourceCount": 3,
+      "transferSizeSum": 510910,
+      "encodedBodySizeSum": 510010,
+      "decodedBodySizeSum": 1601267,
+      "zeroTransferCount": 0,
+      "lcpMs": 980,
+      "fcpMs": 980,
+      "cls": 0,
+      "actionLatencyMs": null,
+      "swControlled": true,
+      "byInitiatorType": {
+        "script": {
+          "count": 1,
+          "transferSize": 499145,
+          "encodedBodySize": 498845,
+          "decodedBodySize": 1537372
+        },
+        "link": {
+          "count": 1,
+          "transferSize": 10938,
+          "encodedBodySize": 10638,
+          "decodedBodySize": 62795
+        },
+        "other": {
+          "count": 1,
+          "transferSize": 827,
+          "encodedBodySize": 527,
+          "decodedBodySize": 1100
+        }
+      }
+    },
+    {
+      "viewport": 390,
+      "mode": "cold",
+      "stage": "lessonFirst",
+      "runs": 3,
+      "resourceCount": 1,
+      "transferSizeSum": 0,
+      "encodedBodySizeSum": 48825,
+      "decodedBodySizeSum": 48825,
+      "zeroTransferCount": 1,
+      "lcpMs": 980,
+      "fcpMs": 980,
+      "cls": 0,
+      "actionLatencyMs": 293.9,
+      "swControlled": true,
+      "byInitiatorType": {
+        "fetch": {
+          "count": 1,
+          "transferSize": 0,
+          "encodedBodySize": 48825,
+          "decodedBodySize": 48825
+        }
+      }
+    },
+    {
+      "viewport": 390,
+      "mode": "cold",
+      "stage": "quiz",
+      "runs": 3,
+      "resourceCount": 1,
+      "transferSizeSum": 0,
+      "encodedBodySizeSum": 21110,
+      "decodedBodySizeSum": 21110,
+      "zeroTransferCount": 1,
+      "lcpMs": 980,
+      "fcpMs": 980,
+      "cls": 0,
+      "actionLatencyMs": 64.8,
+      "swControlled": true,
+      "byInitiatorType": {
+        "img": {
+          "count": 1,
+          "transferSize": 0,
+          "encodedBodySize": 21110,
+          "decodedBodySize": 21110
+        }
+      }
+    },
+    {
+      "viewport": 390,
+      "mode": "cold",
+      "stage": "search",
+      "runs": 3,
+      "resourceCount": 1,
+      "transferSizeSum": 0,
+      "encodedBodySizeSum": 318236,
+      "decodedBodySizeSum": 318236,
+      "zeroTransferCount": 1,
+      "lcpMs": 980,
+      "fcpMs": 980,
+      "cls": 0,
+      "actionLatencyMs": 315.9,
+      "swControlled": true,
+      "byInitiatorType": {
+        "fetch": {
+          "count": 1,
+          "transferSize": 0,
+          "encodedBodySize": 318236,
+          "decodedBodySize": 318236
+        }
+      }
+    },
+    {
+      "viewport": 390,
+      "mode": "warm",
+      "stage": "home",
+      "runs": 3,
+      "resourceCount": 3,
+      "transferSizeSum": 0,
+      "encodedBodySizeSum": 1601267,
+      "decodedBodySizeSum": 1601267,
+      "zeroTransferCount": 3,
+      "lcpMs": 384,
+      "fcpMs": 384,
+      "cls": 0,
+      "actionLatencyMs": null,
+      "swControlled": true,
+      "byInitiatorType": {
+        "script": {
+          "count": 1,
+          "transferSize": 0,
+          "encodedBodySize": 1537372,
+          "decodedBodySize": 1537372
+        },
+        "link": {
+          "count": 1,
+          "transferSize": 0,
+          "encodedBodySize": 62795,
+          "decodedBodySize": 62795
+        },
+        "other": {
+          "count": 1,
+          "transferSize": 0,
+          "encodedBodySize": 1100,
+          "decodedBodySize": 1100
+        }
+      }
+    },
+    {
+      "viewport": 390,
+      "mode": "warm",
+      "stage": "lessonFirst",
+      "runs": 3,
+      "resourceCount": 1,
+      "transferSizeSum": 0,
+      "encodedBodySizeSum": 48825,
+      "decodedBodySizeSum": 48825,
+      "zeroTransferCount": 1,
+      "lcpMs": 384,
+      "fcpMs": 384,
+      "cls": 0,
+      "actionLatencyMs": 107.8,
+      "swControlled": true,
+      "byInitiatorType": {
+        "fetch": {
+          "count": 1,
+          "transferSize": 0,
+          "encodedBodySize": 48825,
+          "decodedBodySize": 48825
+        }
+      }
+    },
+    {
+      "viewport": 390,
+      "mode": "warm",
+      "stage": "quiz",
+      "runs": 3,
+      "resourceCount": 1,
+      "transferSizeSum": 0,
+      "encodedBodySizeSum": 21110,
+      "decodedBodySizeSum": 21110,
+      "zeroTransferCount": 1,
+      "lcpMs": 384,
+      "fcpMs": 384,
+      "cls": 0,
+      "actionLatencyMs": 88.9,
+      "swControlled": true,
+      "byInitiatorType": {
+        "img": {
+          "count": 1,
+          "transferSize": 0,
+          "encodedBodySize": 21110,
+          "decodedBodySize": 21110
+        }
+      }
+    },
+    {
+      "viewport": 390,
+      "mode": "warm",
+      "stage": "search",
+      "runs": 3,
+      "resourceCount": 1,
+      "transferSizeSum": 0,
+      "encodedBodySizeSum": 318236,
+      "decodedBodySizeSum": 318236,
+      "zeroTransferCount": 1,
+      "lcpMs": 384,
+      "fcpMs": 384,
+      "cls": 0,
+      "actionLatencyMs": 14.2,
+      "swControlled": true,
+      "byInitiatorType": {
+        "fetch": {
+          "count": 1,
+          "transferSize": 0,
+          "encodedBodySize": 318236,
+          "decodedBodySize": 318236
+        }
+      }
+    },
+    {
+      "viewport": 1366,
+      "mode": "cold",
+      "stage": "home",
+      "runs": 3,
+      "resourceCount": 3,
+      "transferSizeSum": 510910,
+      "encodedBodySizeSum": 510010,
+      "decodedBodySizeSum": 1601267,
+      "zeroTransferCount": 0,
+      "lcpMs": 1188,
+      "fcpMs": 1188,
+      "cls": 0,
+      "actionLatencyMs": null,
+      "swControlled": true,
+      "byInitiatorType": {
+        "script": {
+          "count": 1,
+          "transferSize": 499145,
+          "encodedBodySize": 498845,
+          "decodedBodySize": 1537372
+        },
+        "link": {
+          "count": 1,
+          "transferSize": 10938,
+          "encodedBodySize": 10638,
+          "decodedBodySize": 62795
+        },
+        "other": {
+          "count": 1,
+          "transferSize": 827,
+          "encodedBodySize": 527,
+          "decodedBodySize": 1100
+        }
+      }
+    },
+    {
+      "viewport": 1366,
+      "mode": "cold",
+      "stage": "lessonFirst",
+      "runs": 3,
+      "resourceCount": 2,
+      "transferSizeSum": 0,
+      "encodedBodySizeSum": 69695,
+      "decodedBodySizeSum": 69695,
+      "zeroTransferCount": 2,
+      "lcpMs": 1188,
+      "fcpMs": 1188,
+      "cls": 0,
+      "actionLatencyMs": 364,
+      "swControlled": true,
+      "byInitiatorType": {
+        "fetch": {
+          "count": 1,
+          "transferSize": 0,
+          "encodedBodySize": 48825,
+          "decodedBodySize": 48825
+        },
+        "img": {
+          "count": 1,
+          "transferSize": 0,
+          "encodedBodySize": 20870,
+          "decodedBodySize": 20870
+        }
+      }
+    },
+    {
+      "viewport": 1366,
+      "mode": "cold",
+      "stage": "quiz",
+      "runs": 3,
+      "resourceCount": 1,
+      "transferSizeSum": 0,
+      "encodedBodySizeSum": 21110,
+      "decodedBodySizeSum": 21110,
+      "zeroTransferCount": 1,
+      "lcpMs": 1188,
+      "fcpMs": 1188,
+      "cls": 0,
+      "actionLatencyMs": 65.3,
+      "swControlled": true,
+      "byInitiatorType": {
+        "img": {
+          "count": 1,
+          "transferSize": 0,
+          "encodedBodySize": 21110,
+          "decodedBodySize": 21110
+        }
+      }
+    },
+    {
+      "viewport": 1366,
+      "mode": "cold",
+      "stage": "search",
+      "runs": 3,
+      "resourceCount": 1,
+      "transferSizeSum": 0,
+      "encodedBodySizeSum": 318236,
+      "decodedBodySizeSum": 318236,
+      "zeroTransferCount": 1,
+      "lcpMs": 1188,
+      "fcpMs": 1188,
+      "cls": 0,
+      "actionLatencyMs": 315.6,
+      "swControlled": true,
+      "byInitiatorType": {
+        "fetch": {
+          "count": 1,
+          "transferSize": 0,
+          "encodedBodySize": 318236,
+          "decodedBodySize": 318236
+        }
+      }
+    },
+    {
+      "viewport": 1366,
+      "mode": "warm",
+      "stage": "home",
+      "runs": 3,
+      "resourceCount": 3,
+      "transferSizeSum": 0,
+      "encodedBodySizeSum": 1601267,
+      "decodedBodySizeSum": 1601267,
+      "zeroTransferCount": 3,
+      "lcpMs": 388,
+      "fcpMs": 388,
+      "cls": 0,
+      "actionLatencyMs": null,
+      "swControlled": true,
+      "byInitiatorType": {
+        "script": {
+          "count": 1,
+          "transferSize": 0,
+          "encodedBodySize": 1537372,
+          "decodedBodySize": 1537372
+        },
+        "link": {
+          "count": 1,
+          "transferSize": 0,
+          "encodedBodySize": 62795,
+          "decodedBodySize": 62795
+        },
+        "other": {
+          "count": 1,
+          "transferSize": 0,
+          "encodedBodySize": 1100,
+          "decodedBodySize": 1100
+        }
+      }
+    },
+    {
+      "viewport": 1366,
+      "mode": "warm",
+      "stage": "lessonFirst",
+      "runs": 3,
+      "resourceCount": 2,
+      "transferSizeSum": 0,
+      "encodedBodySizeSum": 69695,
+      "decodedBodySizeSum": 69695,
+      "zeroTransferCount": 2,
+      "lcpMs": 388,
+      "fcpMs": 388,
+      "cls": 0,
+      "actionLatencyMs": 139.1,
+      "swControlled": true,
+      "byInitiatorType": {
+        "fetch": {
+          "count": 1,
+          "transferSize": 0,
+          "encodedBodySize": 48825,
+          "decodedBodySize": 48825
+        },
+        "img": {
+          "count": 1,
+          "transferSize": 0,
+          "encodedBodySize": 20870,
+          "decodedBodySize": 20870
+        }
+      }
+    },
+    {
+      "viewport": 1366,
+      "mode": "warm",
+      "stage": "quiz",
+      "runs": 3,
+      "resourceCount": 1,
+      "transferSizeSum": 0,
+      "encodedBodySizeSum": 21110,
+      "decodedBodySizeSum": 21110,
+      "zeroTransferCount": 1,
+      "lcpMs": 388,
+      "fcpMs": 388,
+      "cls": 0,
+      "actionLatencyMs": 94.2,
+      "swControlled": true,
+      "byInitiatorType": {
+        "img": {
+          "count": 1,
+          "transferSize": 0,
+          "encodedBodySize": 21110,
+          "decodedBodySize": 21110
+        }
+      }
+    },
+    {
+      "viewport": 1366,
+      "mode": "warm",
+      "stage": "search",
+      "runs": 3,
+      "resourceCount": 1,
+      "transferSizeSum": 0,
+      "encodedBodySizeSum": 318236,
+      "decodedBodySizeSum": 318236,
+      "zeroTransferCount": 1,
+      "lcpMs": 388,
+      "fcpMs": 388,
+      "cls": 0,
+      "actionLatencyMs": 7.6,
+      "swControlled": true,
+      "byInitiatorType": {
+        "fetch": {
+          "count": 1,
+          "transferSize": 0,
+          "encodedBodySize": 318236,
+          "decodedBodySize": 318236
+        }
+      }
+    }
+  ],
+  "runs": [
+    {
+      "viewport": 390,
+      "mode": "cold",
+      "round": 1,
+      "stages": {
+        "home": {
+          "resourceCount": 3,
+          "transferSizeSum": 510910,
+          "encodedBodySizeSum": 510010,
+          "decodedBodySizeSum": 1601267,
+          "zeroTransferCount": 0,
+          "byInitiatorType": {
+            "script": {
+              "count": 1,
+              "transferSize": 499145,
+              "encodedBodySize": 498845,
+              "decodedBodySize": 1537372
+            },
+            "link": {
+              "count": 1,
+              "transferSize": 10938,
+              "encodedBodySize": 10638,
+              "decodedBodySize": 62795
+            },
+            "other": {
+              "count": 1,
+              "transferSize": 827,
+              "encodedBodySize": 527,
+              "decodedBodySize": 1100
+            }
+          },
+          "lcp": 1252,
+          "fcp": 1252,
+          "cls": 0,
+          "navTtfb": 517.4000000059605,
+          "navDuration": 1115,
+          "swControlled": true
+        },
+        "lessonFirst": {
+          "resourceCount": 1,
+          "transferSizeSum": 0,
+          "encodedBodySizeSum": 48825,
+          "decodedBodySizeSum": 48825,
+          "zeroTransferCount": 1,
+          "byInitiatorType": {
+            "fetch": {
+              "count": 1,
+              "transferSize": 0,
+              "encodedBodySize": 48825,
+              "decodedBodySize": 48825
+            }
+          },
+          "lcp": 1252,
+          "fcp": 1252,
+          "cls": 0,
+          "navTtfb": 517.4000000059605,
+          "navDuration": 1115,
+          "swControlled": true,
+          "actionToDomReadyMs": 298
+        },
+        "quiz": {
+          "resourceCount": 1,
+          "transferSizeSum": 0,
+          "encodedBodySizeSum": 21110,
+          "decodedBodySizeSum": 21110,
+          "zeroTransferCount": 1,
+          "byInitiatorType": {
+            "img": {
+              "count": 1,
+              "transferSize": 0,
+              "encodedBodySize": 21110,
+              "decodedBodySize": 21110
+            }
+          },
+          "lcp": 1252,
+          "fcp": 1252,
+          "cls": 0,
+          "navTtfb": 517.4000000059605,
+          "navDuration": 1115,
+          "swControlled": true,
+          "actionToDomReadyMs": 64.4
+        },
+        "search": {
+          "resourceCount": 1,
+          "transferSizeSum": 0,
+          "encodedBodySizeSum": 318236,
+          "decodedBodySizeSum": 318236,
+          "zeroTransferCount": 1,
+          "byInitiatorType": {
+            "fetch": {
+              "count": 1,
+              "transferSize": 0,
+              "encodedBodySize": 318236,
+              "decodedBodySize": 318236
+            }
+          },
+          "lcp": 1252,
+          "fcp": 1252,
+          "cls": 0,
+          "navTtfb": 517.4000000059605,
+          "navDuration": 1115,
+          "swControlled": true,
+          "actionToResultMs": 320.9
+        }
+      }
+    },
+    {
+      "viewport": 390,
+      "mode": "cold",
+      "round": 2,
+      "stages": {
+        "home": {
+          "resourceCount": 3,
+          "transferSizeSum": 510910,
+          "encodedBodySizeSum": 510010,
+          "decodedBodySizeSum": 1601267,
+          "zeroTransferCount": 0,
+          "byInitiatorType": {
+            "script": {
+              "count": 1,
+              "transferSize": 499145,
+              "encodedBodySize": 498845,
+              "decodedBodySize": 1537372
+            },
+            "link": {
+              "count": 1,
+              "transferSize": 10938,
+              "encodedBodySize": 10638,
+              "decodedBodySize": 62795
+            },
+            "other": {
+              "count": 1,
+              "transferSize": 827,
+              "encodedBodySize": 527,
+              "decodedBodySize": 1100
+            }
+          },
+          "lcp": 968,
+          "fcp": 968,
+          "cls": 0,
+          "navTtfb": 485.79999999701977,
+          "navDuration": 907.8999999910593,
+          "swControlled": true
+        },
+        "lessonFirst": {
+          "resourceCount": 1,
+          "transferSizeSum": 0,
+          "encodedBodySizeSum": 48825,
+          "decodedBodySizeSum": 48825,
+          "zeroTransferCount": 1,
+          "byInitiatorType": {
+            "fetch": {
+              "count": 1,
+              "transferSize": 0,
+              "encodedBodySize": 48825,
+              "decodedBodySize": 48825
+            }
+          },
+          "lcp": 968,
+          "fcp": 968,
+          "cls": 0,
+          "navTtfb": 485.79999999701977,
+          "navDuration": 907.8999999910593,
+          "swControlled": true,
+          "actionToDomReadyMs": 293.9
+        },
+        "quiz": {
+          "resourceCount": 1,
+          "transferSizeSum": 0,
+          "encodedBodySizeSum": 21110,
+          "decodedBodySizeSum": 21110,
+          "zeroTransferCount": 1,
+          "byInitiatorType": {
+            "img": {
+              "count": 1,
+              "transferSize": 0,
+              "encodedBodySize": 21110,
+              "decodedBodySize": 21110
+            }
+          },
+          "lcp": 968,
+          "fcp": 968,
+          "cls": 0,
+          "navTtfb": 485.79999999701977,
+          "navDuration": 907.8999999910593,
+          "swControlled": true,
+          "actionToDomReadyMs": 68
+        },
+        "search": {
+          "resourceCount": 1,
+          "transferSizeSum": 0,
+          "encodedBodySizeSum": 318236,
+          "decodedBodySizeSum": 318236,
+          "zeroTransferCount": 1,
+          "byInitiatorType": {
+            "fetch": {
+              "count": 1,
+              "transferSize": 0,
+              "encodedBodySize": 318236,
+              "decodedBodySize": 318236
+            }
+          },
+          "lcp": 968,
+          "fcp": 968,
+          "cls": 0,
+          "navTtfb": 485.79999999701977,
+          "navDuration": 907.8999999910593,
+          "swControlled": true,
+          "actionToResultMs": 315.9
+        }
+      }
+    },
+    {
+      "viewport": 390,
+      "mode": "cold",
+      "round": 3,
+      "stages": {
+        "home": {
+          "resourceCount": 3,
+          "transferSizeSum": 510910,
+          "encodedBodySizeSum": 510010,
+          "decodedBodySizeSum": 1601267,
+          "zeroTransferCount": 0,
+          "byInitiatorType": {
+            "script": {
+              "count": 1,
+              "transferSize": 499145,
+              "encodedBodySize": 498845,
+              "decodedBodySize": 1537372
+            },
+            "link": {
+              "count": 1,
+              "transferSize": 10938,
+              "encodedBodySize": 10638,
+              "decodedBodySize": 62795
+            },
+            "other": {
+              "count": 1,
+              "transferSize": 827,
+              "encodedBodySize": 527,
+              "decodedBodySize": 1100
+            }
+          },
+          "lcp": 980,
+          "fcp": 980,
+          "cls": 0,
+          "navTtfb": 468.70000000298023,
+          "navDuration": 922.2999999970198,
+          "swControlled": true
+        },
+        "lessonFirst": {
+          "resourceCount": 1,
+          "transferSizeSum": 0,
+          "encodedBodySizeSum": 48825,
+          "decodedBodySizeSum": 48825,
+          "zeroTransferCount": 1,
+          "byInitiatorType": {
+            "fetch": {
+              "count": 1,
+              "transferSize": 0,
+              "encodedBodySize": 48825,
+              "decodedBodySize": 48825
+            }
+          },
+          "lcp": 980,
+          "fcp": 980,
+          "cls": 0,
+          "navTtfb": 468.70000000298023,
+          "navDuration": 922.2999999970198,
+          "swControlled": true,
+          "actionToDomReadyMs": 282.5
+        },
+        "quiz": {
+          "resourceCount": 1,
+          "transferSizeSum": 0,
+          "encodedBodySizeSum": 21110,
+          "decodedBodySizeSum": 21110,
+          "zeroTransferCount": 1,
+          "byInitiatorType": {
+            "img": {
+              "count": 1,
+              "transferSize": 0,
+              "encodedBodySize": 21110,
+              "decodedBodySize": 21110
+            }
+          },
+          "lcp": 980,
+          "fcp": 980,
+          "cls": 0,
+          "navTtfb": 468.70000000298023,
+          "navDuration": 922.2999999970198,
+          "swControlled": true,
+          "actionToDomReadyMs": 64.8
+        },
+        "search": {
+          "resourceCount": 1,
+          "transferSizeSum": 0,
+          "encodedBodySizeSum": 318236,
+          "decodedBodySizeSum": 318236,
+          "zeroTransferCount": 1,
+          "byInitiatorType": {
+            "fetch": {
+              "count": 1,
+              "transferSize": 0,
+              "encodedBodySize": 318236,
+              "decodedBodySize": 318236
+            }
+          },
+          "lcp": 980,
+          "fcp": 980,
+          "cls": 0,
+          "navTtfb": 468.70000000298023,
+          "navDuration": 922.2999999970198,
+          "swControlled": true,
+          "actionToResultMs": 209.2
+        }
+      }
+    },
+    {
+      "viewport": 390,
+      "mode": "warm",
+      "round": 1,
+      "stages": {
+        "home": {
+          "resourceCount": 3,
+          "transferSizeSum": 0,
+          "encodedBodySizeSum": 1601267,
+          "decodedBodySizeSum": 1601267,
+          "zeroTransferCount": 3,
+          "byInitiatorType": {
+            "script": {
+              "count": 1,
+              "transferSize": 0,
+              "encodedBodySize": 1537372,
+              "decodedBodySize": 1537372
+            },
+            "link": {
+              "count": 1,
+              "transferSize": 0,
+              "encodedBodySize": 62795,
+              "decodedBodySize": 62795
+            },
+            "other": {
+              "count": 1,
+              "transferSize": 0,
+              "encodedBodySize": 1100,
+              "decodedBodySize": 1100
+            }
+          },
+          "lcp": 428,
+          "fcp": 428,
+          "cls": 0,
+          "navTtfb": 254.20000000298023,
+          "navDuration": 355.79999999701977,
+          "swControlled": true
+        },
+        "lessonFirst": {
+          "resourceCount": 1,
+          "transferSizeSum": 0,
+          "encodedBodySizeSum": 48825,
+          "decodedBodySizeSum": 48825,
+          "zeroTransferCount": 1,
+          "byInitiatorType": {
+            "fetch": {
+              "count": 1,
+              "transferSize": 0,
+              "encodedBodySize": 48825,
+              "decodedBodySize": 48825
+            }
+          },
+          "lcp": 428,
+          "fcp": 428,
+          "cls": 0,
+          "navTtfb": 254.20000000298023,
+          "navDuration": 355.79999999701977,
+          "swControlled": true,
+          "actionToDomReadyMs": 108.1
+        },
+        "quiz": {
+          "resourceCount": 1,
+          "transferSizeSum": 0,
+          "encodedBodySizeSum": 21110,
+          "decodedBodySizeSum": 21110,
+          "zeroTransferCount": 1,
+          "byInitiatorType": {
+            "img": {
+              "count": 1,
+              "transferSize": 0,
+              "encodedBodySize": 21110,
+              "decodedBodySize": 21110
+            }
+          },
+          "lcp": 428,
+          "fcp": 428,
+          "cls": 0,
+          "navTtfb": 254.20000000298023,
+          "navDuration": 355.79999999701977,
+          "swControlled": true,
+          "actionToDomReadyMs": 94.1
+        },
+        "search": {
+          "resourceCount": 1,
+          "transferSizeSum": 0,
+          "encodedBodySizeSum": 318236,
+          "decodedBodySizeSum": 318236,
+          "zeroTransferCount": 1,
+          "byInitiatorType": {
+            "fetch": {
+              "count": 1,
+              "transferSize": 0,
+              "encodedBodySize": 318236,
+              "decodedBodySize": 318236
+            }
+          },
+          "lcp": 428,
+          "fcp": 428,
+          "cls": 0,
+          "navTtfb": 254.20000000298023,
+          "navDuration": 355.79999999701977,
+          "swControlled": true,
+          "actionToResultMs": 7.3
+        }
+      }
+    },
+    {
+      "viewport": 390,
+      "mode": "warm",
+      "round": 2,
+      "stages": {
+        "home": {
+          "resourceCount": 3,
+          "transferSizeSum": 0,
+          "encodedBodySizeSum": 1601267,
+          "decodedBodySizeSum": 1601267,
+          "zeroTransferCount": 3,
+          "byInitiatorType": {
+            "script": {
+              "count": 1,
+              "transferSize": 0,
+              "encodedBodySize": 1537372,
+              "decodedBodySize": 1537372
+            },
+            "link": {
+              "count": 1,
+              "transferSize": 0,
+              "encodedBodySize": 62795,
+              "decodedBodySize": 62795
+            },
+            "other": {
+              "count": 1,
+              "transferSize": 0,
+              "encodedBodySize": 1100,
+              "decodedBodySize": 1100
+            }
+          },
+          "lcp": 384,
+          "fcp": 384,
+          "cls": 0,
+          "navTtfb": 256.20000000298023,
+          "navDuration": 316.80000001192093,
+          "swControlled": true
+        },
+        "lessonFirst": {
+          "resourceCount": 1,
+          "transferSizeSum": 0,
+          "encodedBodySizeSum": 48825,
+          "decodedBodySizeSum": 48825,
+          "zeroTransferCount": 1,
+          "byInitiatorType": {
+            "fetch": {
+              "count": 1,
+              "transferSize": 0,
+              "encodedBodySize": 48825,
+              "decodedBodySize": 48825
+            }
+          },
+          "lcp": 384,
+          "fcp": 384,
+          "cls": 0,
+          "navTtfb": 256.20000000298023,
+          "navDuration": 316.80000001192093,
+          "swControlled": true,
+          "actionToDomReadyMs": 107.8
+        },
+        "quiz": {
+          "resourceCount": 1,
+          "transferSizeSum": 0,
+          "encodedBodySizeSum": 21110,
+          "decodedBodySizeSum": 21110,
+          "zeroTransferCount": 1,
+          "byInitiatorType": {
+            "img": {
+              "count": 1,
+              "transferSize": 0,
+              "encodedBodySize": 21110,
+              "decodedBodySize": 21110
+            }
+          },
+          "lcp": 384,
+          "fcp": 384,
+          "cls": 0,
+          "navTtfb": 256.20000000298023,
+          "navDuration": 316.80000001192093,
+          "swControlled": true,
+          "actionToDomReadyMs": 88.9
+        },
+        "search": {
+          "resourceCount": 1,
+          "transferSizeSum": 0,
+          "encodedBodySizeSum": 318236,
+          "decodedBodySizeSum": 318236,
+          "zeroTransferCount": 1,
+          "byInitiatorType": {
+            "fetch": {
+              "count": 1,
+              "transferSize": 0,
+              "encodedBodySize": 318236,
+              "decodedBodySize": 318236
+            }
+          },
+          "lcp": 384,
+          "fcp": 384,
+          "cls": 0,
+          "navTtfb": 256.20000000298023,
+          "navDuration": 316.80000001192093,
+          "swControlled": true,
+          "actionToResultMs": 16.9
+        }
+      }
+    },
+    {
+      "viewport": 390,
+      "mode": "warm",
+      "round": 3,
+      "stages": {
+        "home": {
+          "resourceCount": 3,
+          "transferSizeSum": 0,
+          "encodedBodySizeSum": 1601267,
+          "decodedBodySizeSum": 1601267,
+          "zeroTransferCount": 3,
+          "byInitiatorType": {
+            "script": {
+              "count": 1,
+              "transferSize": 0,
+              "encodedBodySize": 1537372,
+              "decodedBodySize": 1537372
+            },
+            "link": {
+              "count": 1,
+              "transferSize": 0,
+              "encodedBodySize": 62795,
+              "decodedBodySize": 62795
+            },
+            "other": {
+              "count": 1,
+              "transferSize": 0,
+              "encodedBodySize": 1100,
+              "decodedBodySize": 1100
+            }
+          },
+          "lcp": 380,
+          "fcp": 380,
+          "cls": 0,
+          "navTtfb": 256.19999998807907,
+          "navDuration": 315.5,
+          "swControlled": true
+        },
+        "lessonFirst": {
+          "resourceCount": 1,
+          "transferSizeSum": 0,
+          "encodedBodySizeSum": 48825,
+          "decodedBodySizeSum": 48825,
+          "zeroTransferCount": 1,
+          "byInitiatorType": {
+            "fetch": {
+              "count": 1,
+              "transferSize": 0,
+              "encodedBodySize": 48825,
+              "decodedBodySize": 48825
+            }
+          },
+          "lcp": 380,
+          "fcp": 380,
+          "cls": 0,
+          "navTtfb": 256.19999998807907,
+          "navDuration": 315.5,
+          "swControlled": true,
+          "actionToDomReadyMs": 97.2
+        },
+        "quiz": {
+          "resourceCount": 1,
+          "transferSizeSum": 0,
+          "encodedBodySizeSum": 21110,
+          "decodedBodySizeSum": 21110,
+          "zeroTransferCount": 1,
+          "byInitiatorType": {
+            "img": {
+              "count": 1,
+              "transferSize": 0,
+              "encodedBodySize": 21110,
+              "decodedBodySize": 21110
+            }
+          },
+          "lcp": 380,
+          "fcp": 380,
+          "cls": 0,
+          "navTtfb": 256.19999998807907,
+          "navDuration": 315.5,
+          "swControlled": true,
+          "actionToDomReadyMs": 87.7
+        },
+        "search": {
+          "resourceCount": 1,
+          "transferSizeSum": 0,
+          "encodedBodySizeSum": 318236,
+          "decodedBodySizeSum": 318236,
+          "zeroTransferCount": 1,
+          "byInitiatorType": {
+            "fetch": {
+              "count": 1,
+              "transferSize": 0,
+              "encodedBodySize": 318236,
+              "decodedBodySize": 318236
+            }
+          },
+          "lcp": 380,
+          "fcp": 380,
+          "cls": 0,
+          "navTtfb": 256.19999998807907,
+          "navDuration": 315.5,
+          "swControlled": true,
+          "actionToResultMs": 14.2
+        }
+      }
+    },
+    {
+      "viewport": 1366,
+      "mode": "cold",
+      "round": 1,
+      "stages": {
+        "home": {
+          "resourceCount": 3,
+          "transferSizeSum": 510910,
+          "encodedBodySizeSum": 510010,
+          "decodedBodySizeSum": 1601267,
+          "zeroTransferCount": 0,
+          "byInitiatorType": {
+            "script": {
+              "count": 1,
+              "transferSize": 499145,
+              "encodedBodySize": 498845,
+              "decodedBodySize": 1537372
+            },
+            "link": {
+              "count": 1,
+              "transferSize": 10938,
+              "encodedBodySize": 10638,
+              "decodedBodySize": 62795
+            },
+            "other": {
+              "count": 1,
+              "transferSize": 827,
+              "encodedBodySize": 527,
+              "decodedBodySize": 1100
+            }
+          },
+          "lcp": 1224,
+          "fcp": 1224,
+          "cls": 0,
+          "navTtfb": 581.4000000059605,
+          "navDuration": 1165.4000000059605,
+          "swControlled": true
+        },
+        "lessonFirst": {
+          "resourceCount": 2,
+          "transferSizeSum": 0,
+          "encodedBodySizeSum": 69695,
+          "decodedBodySizeSum": 69695,
+          "zeroTransferCount": 2,
+          "byInitiatorType": {
+            "fetch": {
+              "count": 1,
+              "transferSize": 0,
+              "encodedBodySize": 48825,
+              "decodedBodySize": 48825
+            },
+            "img": {
+              "count": 1,
+              "transferSize": 0,
+              "encodedBodySize": 20870,
+              "decodedBodySize": 20870
+            }
+          },
+          "lcp": 1224,
+          "fcp": 1224,
+          "cls": 0,
+          "navTtfb": 581.4000000059605,
+          "navDuration": 1165.4000000059605,
+          "swControlled": true,
+          "actionToDomReadyMs": 371
+        },
+        "quiz": {
+          "resourceCount": 1,
+          "transferSizeSum": 0,
+          "encodedBodySizeSum": 21110,
+          "decodedBodySizeSum": 21110,
+          "zeroTransferCount": 1,
+          "byInitiatorType": {
+            "img": {
+              "count": 1,
+              "transferSize": 0,
+              "encodedBodySize": 21110,
+              "decodedBodySize": 21110
+            }
+          },
+          "lcp": 1224,
+          "fcp": 1224,
+          "cls": 0,
+          "navTtfb": 581.4000000059605,
+          "navDuration": 1165.4000000059605,
+          "swControlled": true,
+          "actionToDomReadyMs": 65.4
+        },
+        "search": {
+          "resourceCount": 1,
+          "transferSizeSum": 0,
+          "encodedBodySizeSum": 318236,
+          "decodedBodySizeSum": 318236,
+          "zeroTransferCount": 1,
+          "byInitiatorType": {
+            "fetch": {
+              "count": 1,
+              "transferSize": 0,
+              "encodedBodySize": 318236,
+              "decodedBodySize": 318236
+            }
+          },
+          "lcp": 1224,
+          "fcp": 1224,
+          "cls": 0,
+          "navTtfb": 581.4000000059605,
+          "navDuration": 1165.4000000059605,
+          "swControlled": true,
+          "actionToResultMs": 315.6
+        }
+      }
+    },
+    {
+      "viewport": 1366,
+      "mode": "cold",
+      "round": 2,
+      "stages": {
+        "home": {
+          "resourceCount": 3,
+          "transferSizeSum": 510910,
+          "encodedBodySizeSum": 510010,
+          "decodedBodySizeSum": 1601267,
+          "zeroTransferCount": 0,
+          "byInitiatorType": {
+            "script": {
+              "count": 1,
+              "transferSize": 499145,
+              "encodedBodySize": 498845,
+              "decodedBodySize": 1537372
+            },
+            "link": {
+              "count": 1,
+              "transferSize": 10938,
+              "encodedBodySize": 10638,
+              "decodedBodySize": 62795
+            },
+            "other": {
+              "count": 1,
+              "transferSize": 827,
+              "encodedBodySize": 527,
+              "decodedBodySize": 1100
+            }
+          },
+          "lcp": 1188,
+          "fcp": 1188,
+          "cls": 0,
+          "navTtfb": 654.5999999940395,
+          "navDuration": 1126.2999999970198,
+          "swControlled": true
+        },
+        "lessonFirst": {
+          "resourceCount": 2,
+          "transferSizeSum": 0,
+          "encodedBodySizeSum": 69695,
+          "decodedBodySizeSum": 69695,
+          "zeroTransferCount": 2,
+          "byInitiatorType": {
+            "fetch": {
+              "count": 1,
+              "transferSize": 0,
+              "encodedBodySize": 48825,
+              "decodedBodySize": 48825
+            },
+            "img": {
+              "count": 1,
+              "transferSize": 0,
+              "encodedBodySize": 20870,
+              "decodedBodySize": 20870
+            }
+          },
+          "lcp": 1188,
+          "fcp": 1188,
+          "cls": 0,
+          "navTtfb": 654.5999999940395,
+          "navDuration": 1126.2999999970198,
+          "swControlled": true,
+          "actionToDomReadyMs": 364
+        },
+        "quiz": {
+          "resourceCount": 1,
+          "transferSizeSum": 0,
+          "encodedBodySizeSum": 21110,
+          "decodedBodySizeSum": 21110,
+          "zeroTransferCount": 1,
+          "byInitiatorType": {
+            "img": {
+              "count": 1,
+              "transferSize": 0,
+              "encodedBodySize": 21110,
+              "decodedBodySize": 21110
+            }
+          },
+          "lcp": 1188,
+          "fcp": 1188,
+          "cls": 0,
+          "navTtfb": 654.5999999940395,
+          "navDuration": 1126.2999999970198,
+          "swControlled": true,
+          "actionToDomReadyMs": 65.3
+        },
+        "search": {
+          "resourceCount": 1,
+          "transferSizeSum": 0,
+          "encodedBodySizeSum": 318236,
+          "decodedBodySizeSum": 318236,
+          "zeroTransferCount": 1,
+          "byInitiatorType": {
+            "fetch": {
+              "count": 1,
+              "transferSize": 0,
+              "encodedBodySize": 318236,
+              "decodedBodySize": 318236
+            }
+          },
+          "lcp": 1188,
+          "fcp": 1188,
+          "cls": 0,
+          "navTtfb": 654.5999999940395,
+          "navDuration": 1126.2999999970198,
+          "swControlled": true,
+          "actionToResultMs": 312.2
+        }
+      }
+    },
+    {
+      "viewport": 1366,
+      "mode": "cold",
+      "round": 3,
+      "stages": {
+        "home": {
+          "resourceCount": 3,
+          "transferSizeSum": 510910,
+          "encodedBodySizeSum": 510010,
+          "decodedBodySizeSum": 1601267,
+          "zeroTransferCount": 0,
+          "byInitiatorType": {
+            "script": {
+              "count": 1,
+              "transferSize": 499145,
+              "encodedBodySize": 498845,
+              "decodedBodySize": 1537372
+            },
+            "link": {
+              "count": 1,
+              "transferSize": 10938,
+              "encodedBodySize": 10638,
+              "decodedBodySize": 62795
+            },
+            "other": {
+              "count": 1,
+              "transferSize": 827,
+              "encodedBodySize": 527,
+              "decodedBodySize": 1100
+            }
+          },
+          "lcp": 1052,
+          "fcp": 1052,
+          "cls": 0,
+          "navTtfb": 540.2999999970198,
+          "navDuration": 994.2999999970198,
+          "swControlled": true
+        },
+        "lessonFirst": {
+          "resourceCount": 2,
+          "transferSizeSum": 0,
+          "encodedBodySizeSum": 69695,
+          "decodedBodySizeSum": 69695,
+          "zeroTransferCount": 2,
+          "byInitiatorType": {
+            "fetch": {
+              "count": 1,
+              "transferSize": 0,
+              "encodedBodySize": 48825,
+              "decodedBodySize": 48825
+            },
+            "img": {
+              "count": 1,
+              "transferSize": 0,
+              "encodedBodySize": 20870,
+              "decodedBodySize": 20870
+            }
+          },
+          "lcp": 1052,
+          "fcp": 1052,
+          "cls": 0,
+          "navTtfb": 540.2999999970198,
+          "navDuration": 994.2999999970198,
+          "swControlled": true,
+          "actionToDomReadyMs": 333.1
+        },
+        "quiz": {
+          "resourceCount": 1,
+          "transferSizeSum": 0,
+          "encodedBodySizeSum": 21110,
+          "decodedBodySizeSum": 21110,
+          "zeroTransferCount": 1,
+          "byInitiatorType": {
+            "img": {
+              "count": 1,
+              "transferSize": 0,
+              "encodedBodySize": 21110,
+              "decodedBodySize": 21110
+            }
+          },
+          "lcp": 1052,
+          "fcp": 1052,
+          "cls": 0,
+          "navTtfb": 540.2999999970198,
+          "navDuration": 994.2999999970198,
+          "swControlled": true,
+          "actionToDomReadyMs": 64.1
+        },
+        "search": {
+          "resourceCount": 1,
+          "transferSizeSum": 0,
+          "encodedBodySizeSum": 318236,
+          "decodedBodySizeSum": 318236,
+          "zeroTransferCount": 1,
+          "byInitiatorType": {
+            "fetch": {
+              "count": 1,
+              "transferSize": 0,
+              "encodedBodySize": 318236,
+              "decodedBodySize": 318236
+            }
+          },
+          "lcp": 1052,
+          "fcp": 1052,
+          "cls": 0.0934692993832652,
+          "navTtfb": 540.2999999970198,
+          "navDuration": 994.2999999970198,
+          "swControlled": true,
+          "actionToResultMs": 828.5
+        }
+      }
+    },
+    {
+      "viewport": 1366,
+      "mode": "warm",
+      "round": 1,
+      "stages": {
+        "home": {
+          "resourceCount": 3,
+          "transferSizeSum": 0,
+          "encodedBodySizeSum": 1601267,
+          "decodedBodySizeSum": 1601267,
+          "zeroTransferCount": 3,
+          "byInitiatorType": {
+            "script": {
+              "count": 1,
+              "transferSize": 0,
+              "encodedBodySize": 1537372,
+              "decodedBodySize": 1537372
+            },
+            "link": {
+              "count": 1,
+              "transferSize": 0,
+              "encodedBodySize": 62795,
+              "decodedBodySize": 62795
+            },
+            "other": {
+              "count": 1,
+              "transferSize": 0,
+              "encodedBodySize": 1100,
+              "decodedBodySize": 1100
+            }
+          },
+          "lcp": 432,
+          "fcp": 432,
+          "cls": 0,
+          "navTtfb": 247.40000000596046,
+          "navDuration": 347.40000000596046,
+          "swControlled": true
+        },
+        "lessonFirst": {
+          "resourceCount": 2,
+          "transferSizeSum": 0,
+          "encodedBodySizeSum": 69695,
+          "decodedBodySizeSum": 69695,
+          "zeroTransferCount": 2,
+          "byInitiatorType": {
+            "fetch": {
+              "count": 1,
+              "transferSize": 0,
+              "encodedBodySize": 48825,
+              "decodedBodySize": 48825
+            },
+            "img": {
+              "count": 1,
+              "transferSize": 0,
+              "encodedBodySize": 20870,
+              "decodedBodySize": 20870
+            }
+          },
+          "lcp": 432,
+          "fcp": 432,
+          "cls": 0,
+          "navTtfb": 247.40000000596046,
+          "navDuration": 347.40000000596046,
+          "swControlled": true,
+          "actionToDomReadyMs": 139.1
+        },
+        "quiz": {
+          "resourceCount": 1,
+          "transferSizeSum": 0,
+          "encodedBodySizeSum": 21110,
+          "decodedBodySizeSum": 21110,
+          "zeroTransferCount": 1,
+          "byInitiatorType": {
+            "img": {
+              "count": 1,
+              "transferSize": 0,
+              "encodedBodySize": 21110,
+              "decodedBodySize": 21110
+            }
+          },
+          "lcp": 432,
+          "fcp": 432,
+          "cls": 0,
+          "navTtfb": 247.40000000596046,
+          "navDuration": 347.40000000596046,
+          "swControlled": true,
+          "actionToDomReadyMs": 93.1
+        },
+        "search": {
+          "resourceCount": 1,
+          "transferSizeSum": 0,
+          "encodedBodySizeSum": 318236,
+          "decodedBodySizeSum": 318236,
+          "zeroTransferCount": 1,
+          "byInitiatorType": {
+            "fetch": {
+              "count": 1,
+              "transferSize": 0,
+              "encodedBodySize": 318236,
+              "decodedBodySize": 318236
+            }
+          },
+          "lcp": 432,
+          "fcp": 432,
+          "cls": 0,
+          "navTtfb": 247.40000000596046,
+          "navDuration": 347.40000000596046,
+          "swControlled": true,
+          "actionToResultMs": 7.2
+        }
+      }
+    },
+    {
+      "viewport": 1366,
+      "mode": "warm",
+      "round": 2,
+      "stages": {
+        "home": {
+          "resourceCount": 3,
+          "transferSizeSum": 0,
+          "encodedBodySizeSum": 1601267,
+          "decodedBodySizeSum": 1601267,
+          "zeroTransferCount": 3,
+          "byInitiatorType": {
+            "script": {
+              "count": 1,
+              "transferSize": 0,
+              "encodedBodySize": 1537372,
+              "decodedBodySize": 1537372
+            },
+            "link": {
+              "count": 1,
+              "transferSize": 0,
+              "encodedBodySize": 62795,
+              "decodedBodySize": 62795
+            },
+            "other": {
+              "count": 1,
+              "transferSize": 0,
+              "encodedBodySize": 1100,
+              "decodedBodySize": 1100
+            }
+          },
+          "lcp": 380,
+          "fcp": 380,
+          "cls": 0,
+          "navTtfb": 250.8999999910593,
+          "navDuration": 318,
+          "swControlled": true
+        },
+        "lessonFirst": {
+          "resourceCount": 2,
+          "transferSizeSum": 0,
+          "encodedBodySizeSum": 69695,
+          "decodedBodySizeSum": 69695,
+          "zeroTransferCount": 2,
+          "byInitiatorType": {
+            "fetch": {
+              "count": 1,
+              "transferSize": 0,
+              "encodedBodySize": 48825,
+              "decodedBodySize": 48825
+            },
+            "img": {
+              "count": 1,
+              "transferSize": 0,
+              "encodedBodySize": 20870,
+              "decodedBodySize": 20870
+            }
+          },
+          "lcp": 380,
+          "fcp": 380,
+          "cls": 0,
+          "navTtfb": 250.8999999910593,
+          "navDuration": 318,
+          "swControlled": true,
+          "actionToDomReadyMs": 133.6
+        },
+        "quiz": {
+          "resourceCount": 1,
+          "transferSizeSum": 0,
+          "encodedBodySizeSum": 21110,
+          "decodedBodySizeSum": 21110,
+          "zeroTransferCount": 1,
+          "byInitiatorType": {
+            "img": {
+              "count": 1,
+              "transferSize": 0,
+              "encodedBodySize": 21110,
+              "decodedBodySize": 21110
+            }
+          },
+          "lcp": 380,
+          "fcp": 380,
+          "cls": 0,
+          "navTtfb": 250.8999999910593,
+          "navDuration": 318,
+          "swControlled": true,
+          "actionToDomReadyMs": 94.2
+        },
+        "search": {
+          "resourceCount": 1,
+          "transferSizeSum": 0,
+          "encodedBodySizeSum": 318236,
+          "decodedBodySizeSum": 318236,
+          "zeroTransferCount": 1,
+          "byInitiatorType": {
+            "fetch": {
+              "count": 1,
+              "transferSize": 0,
+              "encodedBodySize": 318236,
+              "decodedBodySize": 318236
+            }
+          },
+          "lcp": 380,
+          "fcp": 380,
+          "cls": 0,
+          "navTtfb": 250.8999999910593,
+          "navDuration": 318,
+          "swControlled": true,
+          "actionToResultMs": 8.2
+        }
+      }
+    },
+    {
+      "viewport": 1366,
+      "mode": "warm",
+      "round": 3,
+      "stages": {
+        "home": {
+          "resourceCount": 3,
+          "transferSizeSum": 0,
+          "encodedBodySizeSum": 1601267,
+          "decodedBodySizeSum": 1601267,
+          "zeroTransferCount": 3,
+          "byInitiatorType": {
+            "script": {
+              "count": 1,
+              "transferSize": 0,
+              "encodedBodySize": 1537372,
+              "decodedBodySize": 1537372
+            },
+            "link": {
+              "count": 1,
+              "transferSize": 0,
+              "encodedBodySize": 62795,
+              "decodedBodySize": 62795
+            },
+            "other": {
+              "count": 1,
+              "transferSize": 0,
+              "encodedBodySize": 1100,
+              "decodedBodySize": 1100
+            }
+          },
+          "lcp": 388,
+          "fcp": 388,
+          "cls": 0,
+          "navTtfb": 249.3999999910593,
+          "navDuration": 318.8999999910593,
+          "swControlled": true
+        },
+        "lessonFirst": {
+          "resourceCount": 2,
+          "transferSizeSum": 0,
+          "encodedBodySizeSum": 69695,
+          "decodedBodySizeSum": 69695,
+          "zeroTransferCount": 2,
+          "byInitiatorType": {
+            "fetch": {
+              "count": 1,
+              "transferSize": 0,
+              "encodedBodySize": 48825,
+              "decodedBodySize": 48825
+            },
+            "img": {
+              "count": 1,
+              "transferSize": 0,
+              "encodedBodySize": 20870,
+              "decodedBodySize": 20870
+            }
+          },
+          "lcp": 388,
+          "fcp": 388,
+          "cls": 0,
+          "navTtfb": 249.3999999910593,
+          "navDuration": 318.8999999910593,
+          "swControlled": true,
+          "actionToDomReadyMs": 159.2
+        },
+        "quiz": {
+          "resourceCount": 1,
+          "transferSizeSum": 0,
+          "encodedBodySizeSum": 21110,
+          "decodedBodySizeSum": 21110,
+          "zeroTransferCount": 1,
+          "byInitiatorType": {
+            "img": {
+              "count": 1,
+              "transferSize": 0,
+              "encodedBodySize": 21110,
+              "decodedBodySize": 21110
+            }
+          },
+          "lcp": 388,
+          "fcp": 388,
+          "cls": 0,
+          "navTtfb": 249.3999999910593,
+          "navDuration": 318.8999999910593,
+          "swControlled": true,
+          "actionToDomReadyMs": 119.7
+        },
+        "search": {
+          "resourceCount": 1,
+          "transferSizeSum": 0,
+          "encodedBodySizeSum": 318236,
+          "decodedBodySizeSum": 318236,
+          "zeroTransferCount": 1,
+          "byInitiatorType": {
+            "fetch": {
+              "count": 1,
+              "transferSize": 0,
+              "encodedBodySize": 318236,
+              "decodedBodySize": 318236
+            }
+          },
+          "lcp": 388,
+          "fcp": 388,
+          "cls": 0,
+          "navTtfb": 249.3999999910593,
+          "navDuration": 318.8999999910593,
+          "swControlled": true,
+          "actionToResultMs": 7.6
+        }
+      }
+    }
+  ]
+}

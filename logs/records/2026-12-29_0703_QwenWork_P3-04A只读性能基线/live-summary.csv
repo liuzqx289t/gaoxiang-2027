@@ -1,0 +1,17 @@
+﻿viewport,mode,stage,runs,resourceCount,transferSizeSum,encodedBodySizeSum,decodedBodySizeSum,zeroTransferCount,lcpMs,fcpMs,cls,actionLatencyMs,swControlled
+390,cold,home,3,3,510910,510010,1601267,0,980,980,0,,true
+390,cold,lessonFirst,3,1,0,48825,48825,1,980,980,0,293.9,true
+390,cold,quiz,3,1,0,21110,21110,1,980,980,0,64.8,true
+390,cold,search,3,1,0,318236,318236,1,980,980,0,315.9,true
+390,warm,home,3,3,0,1601267,1601267,3,384,384,0,,true
+390,warm,lessonFirst,3,1,0,48825,48825,1,384,384,0,107.8,true
+390,warm,quiz,3,1,0,21110,21110,1,384,384,0,88.9,true
+390,warm,search,3,1,0,318236,318236,1,384,384,0,14.2,true
+1366,cold,home,3,3,510910,510010,1601267,0,1188,1188,0,,true
+1366,cold,lessonFirst,3,2,0,69695,69695,2,1188,1188,0,364,true
+1366,cold,quiz,3,1,0,21110,21110,1,1188,1188,0,65.3,true
+1366,cold,search,3,1,0,318236,318236,1,1188,1188,0,315.6,true
+1366,warm,home,3,3,0,1601267,1601267,3,388,388,0,,true
+1366,warm,lessonFirst,3,2,0,69695,69695,2,388,388,0,139.1,true
+1366,warm,quiz,3,1,0,21110,21110,1,388,388,0,94.2,true
+1366,warm,search,3,1,0,318236,318236,1,388,388,0,7.6,true

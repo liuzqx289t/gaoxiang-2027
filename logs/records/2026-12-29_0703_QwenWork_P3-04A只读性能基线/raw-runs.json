@@ -1,0 +1,2824 @@
+{
+  "environment": {
+    "timestampIso": "2026-12-28T22:58:46.134Z",
+    "nodeVersion": "v24.22.0",
+    "platform": "win32",
+    "osRelease": "10.0.26100",
+    "cpuModel": "Intel(R) Core(TM) i5-14400F",
+    "cpuCores": 16,
+    "totalMemGB": 31.69,
+    "browserVersion": "159.0.4402.78",
+    "headless": true,
+    "cacheName": "gaoxiang-2027-v75",
+    "distMainAssets": {
+      "assets/index-mkICtFuw.css": {
+        "rawBytes": 62795,
+        "gzipBytes": 10614,
+        "sha256": "8f110ac4df447c1075acbe9550f0a055d89674967011644d3aeb53a49e3f0880"
+      },
+      "assets/index-SIE6ClN2.js": {
+        "rawBytes": 1537372,
+        "gzipBytes": 497895,
+        "sha256": "780f1540c233d879983a9ced8d7fefc5cef4c0fc04050e7f1a58c6b10d0a0af0"
+      },
+      "index.html": {
+        "rawBytes": 1045,
+        "gzipBytes": 575,
+        "sha256": "f980613bf591272b714833b8384c075395ec8606d7f916ff366b1cb8d45177c5"
+      },
+      "manifest.webmanifest": {
+        "rawBytes": 530,
+        "gzipBytes": 380,
+        "sha256": "474da1e13faded7111e985288bb32ab06c5b6d6ca2f9c3f6733d7155dad8f471"
+      },
+      "sw.js": {
+        "rawBytes": 2367,
+        "gzipBytes": 898,
+        "sha256": "3b0bfb6b868e58f5d4efba852fb7aacda879fe7bd26f9adfe6728515bbf50f06"
+      }
+    },
+    "serverSimulation": "HTTP/1.1, gzip level 6 for text (js/css/html/json/svg/webmanifest), identity for webp; Cache-Control public max-age=600; ETag with 304 support; base path /gaoxiang-2027/",
+    "externalRequestsPolicy": "all non-local origins aborted via context.route",
+    "metricNote": "networkTransferBytes 为服务器真实网络发送字节（含 SW 后台请求，压缩后）；networkRawBodyBytes 为对应原始解压字节；actionLatencyMs 为目标 DOM 刚就绪时的页内时间戳差（实验室交互延迟，非真实用户 CrUX INP）；stageWindowWallMs 为含稳定等待的阶段窗口总时长。"
+  },
+  "runs": [
+    {
+      "viewport": 390,
+      "mode": "cold",
+      "round": 1,
+      "stages": {
+        "home": {
+          "networkRequests": 10,
+          "status200Count": 10,
+          "status304Count": 0,
+          "networkTransferBytes": 1020502,
+          "networkRawBodyBytes": 3207521,
+          "imageCount200": 2,
+          "imageTransferBytes": 1056,
+          "courseJsonCount200": 0,
+          "courseJsonTransferBytes": 0,
+          "courseJsonRawBytes": 0,
+          "jsCssCount200": 5,
+          "jsCssTransferBytes": 1017916,
+          "jsCssRawBytes": 3202701,
+          "topFilesByTransfer": [
+            {
+              "rel": "assets/index-SIE6ClN2.js",
+              "count": 2,
+              "transferBytes": 995790,
+              "rawBytes": 1537372
+            },
+            {
+              "rel": "assets/index-mkICtFuw.css",
+              "count": 2,
+              "transferBytes": 21228,
+              "rawBytes": 62795
+            },
+            {
+              "rel": "index.html",
+              "count": 2,
+              "transferBytes": 1150,
+              "rawBytes": 1045
+            },
+            {
+              "rel": "icon.svg",
+              "count": 2,
+              "transferBytes": 1056,
+              "rawBytes": 1100
+            },
+            {
+              "rel": "sw.js",
+              "count": 1,
+              "transferBytes": 898,
+              "rawBytes": 2367
+            },
+            {
+              "rel": "manifest.webmanifest",
+              "count": 1,
+              "transferBytes": 380,
+              "rawBytes": 530
+            }
+          ],
+          "stageWindowWallMs": 1868,
+          "cdp": {
+            "responses": 4,
+            "fromServiceWorker": 0,
+            "fromDiskCache": 0,
+            "encodedDataLengthSum": 510835
+          },
+          "perf": {
+            "lcp": 440,
+            "fcp": 440,
+            "cls": 0,
+            "longtasks": 0,
+            "navTtfb": 11.5,
+            "navResponseEnd": 12.199999988079071,
+            "navDomContentLoaded": 86.5,
+            "navLoadEventEnd": 87.59999999403954,
+            "eventTimingCount": 0,
+            "eventTimingMaxDuration": 0,
+            "cacheEntryCount": 5,
+            "cacheEntryBytes": 1602842,
+            "swControlled": true,
+            "storageUsage": 3530681,
+            "storageQuota": 10740948921
+          }
+        },
+        "lessonFirst": {
+          "networkRequests": 1,
+          "status200Count": 1,
+          "status304Count": 0,
+          "networkTransferBytes": 14199,
+          "networkRawBodyBytes": 48825,
+          "imageCount200": 0,
+          "imageTransferBytes": 0,
+          "courseJsonCount200": 1,
+          "courseJsonTransferBytes": 14199,
+          "courseJsonRawBytes": 48825,
+          "jsCssCount200": 0,
+          "jsCssTransferBytes": 0,
+          "jsCssRawBytes": 0,
+          "topFilesByTransfer": [
+            {
+              "rel": "generated-course/1-6dca94970254baa9.json",
+              "count": 1,
+              "transferBytes": 14199,
+              "rawBytes": 48825
+            }
+          ],
+          "actionLatencyMs": 69.5,
+          "stageWindowWallMs": 1005,
+          "lessonJsonFile": "1-6dca94970254baa9.json",
+          "textPreview": "章节学习（24章）\n49过程矩阵 · 八大绩效域 · 12原则\n目录\n第1章 信息化发展\n› 第 1.1 节\n★★★\n常考基础\n专项复习\n☆ 收藏\n章末速背与测试\n1.1 信息与信息化\n考频参考 · 选择常考：信息特征、质量7属性、国家信息化六要素\n约 5 分钟 · 本节 11 ",
+          "cdp": {
+            "responses": 1,
+            "fromServiceWorker": 1,
+            "fromDiskCache": 0,
+            "encodedDataLengthSum": 0
+          },
+          "perf": {
+            "lcp": 440,
+            "fcp": 440,
+            "cls": 0,
+            "longtasks": 0,
+            "navTtfb": 11.5,
+            "navResponseEnd": 12.199999988079071,
+            "navDomContentLoaded": 86.5,
+            "navLoadEventEnd": 87.59999999403954,
+            "eventTimingCount": 15,
+            "eventTimingMaxDuration": 16,
+            "cacheEntryCount": 6,
+            "cacheEntryBytes": 1651667,
+            "swControlled": true,
+            "storageUsage": 3580399,
+            "storageQuota": 10740998639
+          }
+        },
+        "quiz": {
+          "networkRequests": 1,
+          "status200Count": 1,
+          "status304Count": 0,
+          "networkTransferBytes": 21110,
+          "networkRawBodyBytes": 21110,
+          "imageCount200": 1,
+          "imageTransferBytes": 21110,
+          "courseJsonCount200": 0,
+          "courseJsonTransferBytes": 0,
+          "courseJsonRawBytes": 0,
+          "jsCssCount200": 0,
+          "jsCssTransferBytes": 0,
+          "jsCssRawBytes": 0,
+          "topFilesByTransfer": [
+            {
+              "rel": "practice/w1.webp",
+              "count": 1,
+              "transferBytes": 21110,
+              "rawBytes": 21110
+            }
+          ],
+          "actionLatencyMs": 63.8,
+          "stageWindowWallMs": 1000,
+          "textPreview": "刷题 / 模考\n高频记忆闪卡\n智能高效推题 (25题)\n考期练习 (907)\n按章节刷题\n按板块刷题 (2705)\n每日20题随机测\n75题全真模拟考\n错题本 (0)\n收藏夹 (0)\n⚡ 答对自动秒切下一题（键盘 1-4 / A-D / Enter）\n智能推题推荐说明（最多 25",
+          "imgElementsVisible": 1,
+          "cdp": {
+            "responses": 1,
+            "fromServiceWorker": 1,
+            "fromDiskCache": 0,
+            "encodedDataLengthSum": 0
+          },
+          "perf": {
+            "lcp": 440,
+            "fcp": 440,
+            "cls": 0,
+            "longtasks": 0,
+            "navTtfb": 11.5,
+            "navResponseEnd": 12.199999988079071,
+            "navDomContentLoaded": 86.5,
+            "navLoadEventEnd": 87.59999999403954,
+            "eventTimingCount": 28,
+            "eventTimingMaxDuration": 96,
+            "cacheEntryCount": 7,
+            "cacheEntryBytes": 1672777,
+            "swControlled": true,
+            "storageUsage": 3602372,
+            "storageQuota": 10741020612
+          }
+        },
+        "search": {
+          "networkRequests": 1,
+          "status200Count": 1,
+          "status304Count": 0,
+          "networkTransferBytes": 104730,
+          "networkRawBodyBytes": 318236,
+          "imageCount200": 0,
+          "imageTransferBytes": 0,
+          "courseJsonCount200": 1,
+          "courseJsonTransferBytes": 104730,
+          "courseJsonRawBytes": 318236,
+          "jsCssCount200": 0,
+          "jsCssTransferBytes": 0,
+          "jsCssRawBytes": 0,
+          "topFilesByTransfer": [
+            {
+              "rel": "generated-course/search-89e40e15491d1548.json",
+              "count": 1,
+              "transferBytes": 104730,
+              "rawBytes": 318236
+            }
+          ],
+          "actionLatencyMs": 8.2,
+          "stageWindowWallMs": 881,
+          "resultSummaryText": "376 条结果",
+          "cdp": {
+            "responses": 1,
+            "fromServiceWorker": 1,
+            "fromDiskCache": 0,
+            "encodedDataLengthSum": 0
+          },
+          "perf": {
+            "lcp": 440,
+            "fcp": 440,
+            "cls": 0,
+            "longtasks": 0,
+            "navTtfb": 11.5,
+            "navResponseEnd": 12.199999988079071,
+            "navDomContentLoaded": 86.5,
+            "navLoadEventEnd": 87.59999999403954,
+            "eventTimingCount": 62,
+            "eventTimingMaxDuration": 96,
+            "cacheEntryCount": 8,
+            "cacheEntryBytes": 1991013,
+            "swControlled": true,
+            "storageUsage": 3921513,
+            "storageQuota": 10741339753
+          }
+        }
+      },
+      "externalBlockedCount": 0
+    },
+    {
+      "viewport": 390,
+      "mode": "cold",
+      "round": 2,
+      "stages": {
+        "home": {
+          "networkRequests": 10,
+          "status200Count": 10,
+          "status304Count": 0,
+          "networkTransferBytes": 1020502,
+          "networkRawBodyBytes": 3207521,
+          "imageCount200": 2,
+          "imageTransferBytes": 1056,
+          "courseJsonCount200": 0,
+          "courseJsonTransferBytes": 0,
+          "courseJsonRawBytes": 0,
+          "jsCssCount200": 5,
+          "jsCssTransferBytes": 1017916,
+          "jsCssRawBytes": 3202701,
+          "topFilesByTransfer": [
+            {
+              "rel": "assets/index-SIE6ClN2.js",
+              "count": 2,
+              "transferBytes": 995790,
+              "rawBytes": 1537372
+            },
+            {
+              "rel": "assets/index-mkICtFuw.css",
+              "count": 2,
+              "transferBytes": 21228,
+              "rawBytes": 62795
+            },
+            {
+              "rel": "index.html",
+              "count": 2,
+              "transferBytes": 1150,
+              "rawBytes": 1045
+            },
+            {
+              "rel": "icon.svg",
+              "count": 2,
+              "transferBytes": 1056,
+              "rawBytes": 1100
+            },
+            {
+              "rel": "sw.js",
+              "count": 1,
+              "transferBytes": 898,
+              "rawBytes": 2367
+            },
+            {
+              "rel": "manifest.webmanifest",
+              "count": 1,
+              "transferBytes": 380,
+              "rawBytes": 530
+            }
+          ],
+          "stageWindowWallMs": 1854,
+          "cdp": {
+            "responses": 4,
+            "fromServiceWorker": 0,
+            "fromDiskCache": 0,
+            "encodedDataLengthSum": 510835
+          },
+          "perf": {
+            "lcp": 128,
+            "fcp": 128,
+            "cls": 0,
+            "longtasks": 0,
+            "navTtfb": 7.9000000059604645,
+            "navResponseEnd": 8.400000005960464,
+            "navDomContentLoaded": 70.40000000596046,
+            "navLoadEventEnd": 70.59999999403954,
+            "eventTimingCount": 0,
+            "eventTimingMaxDuration": 0,
+            "cacheEntryCount": 5,
+            "cacheEntryBytes": 1602842,
+            "swControlled": true,
+            "storageUsage": 3530681,
+            "storageQuota": 10740948921
+          }
+        },
+        "lessonFirst": {
+          "networkRequests": 1,
+          "status200Count": 1,
+          "status304Count": 0,
+          "networkTransferBytes": 14199,
+          "networkRawBodyBytes": 48825,
+          "imageCount200": 0,
+          "imageTransferBytes": 0,
+          "courseJsonCount200": 1,
+          "courseJsonTransferBytes": 14199,
+          "courseJsonRawBytes": 48825,
+          "jsCssCount200": 0,
+          "jsCssTransferBytes": 0,
+          "jsCssRawBytes": 0,
+          "topFilesByTransfer": [
+            {
+              "rel": "generated-course/1-6dca94970254baa9.json",
+              "count": 1,
+              "transferBytes": 14199,
+              "rawBytes": 48825
+            }
+          ],
+          "actionLatencyMs": 72.9,
+          "stageWindowWallMs": 1010,
+          "lessonJsonFile": "1-6dca94970254baa9.json",
+          "textPreview": "章节学习（24章）\n49过程矩阵 · 八大绩效域 · 12原则\n目录\n第1章 信息化发展\n› 第 1.1 节\n★★★\n常考基础\n专项复习\n☆ 收藏\n章末速背与测试\n1.1 信息与信息化\n考频参考 · 选择常考：信息特征、质量7属性、国家信息化六要素\n约 5 分钟 · 本节 11 ",
+          "cdp": {
+            "responses": 1,
+            "fromServiceWorker": 1,
+            "fromDiskCache": 0,
+            "encodedDataLengthSum": 0
+          },
+          "perf": {
+            "lcp": 128,
+            "fcp": 128,
+            "cls": 0,
+            "longtasks": 0,
+            "navTtfb": 7.9000000059604645,
+            "navResponseEnd": 8.400000005960464,
+            "navDomContentLoaded": 70.40000000596046,
+            "navLoadEventEnd": 70.59999999403954,
+            "eventTimingCount": 15,
+            "eventTimingMaxDuration": 16,
+            "cacheEntryCount": 6,
+            "cacheEntryBytes": 1651667,
+            "swControlled": true,
+            "storageUsage": 3580399,
+            "storageQuota": 10740998639
+          }
+        },
+        "quiz": {
+          "networkRequests": 1,
+          "status200Count": 1,
+          "status304Count": 0,
+          "networkTransferBytes": 21110,
+          "networkRawBodyBytes": 21110,
+          "imageCount200": 1,
+          "imageTransferBytes": 21110,
+          "courseJsonCount200": 0,
+          "courseJsonTransferBytes": 0,
+          "courseJsonRawBytes": 0,
+          "jsCssCount200": 0,
+          "jsCssTransferBytes": 0,
+          "jsCssRawBytes": 0,
+          "topFilesByTransfer": [
+            {
+              "rel": "practice/w1.webp",
+              "count": 1,
+              "transferBytes": 21110,
+              "rawBytes": 21110
+            }
+          ],
+          "actionLatencyMs": 63.9,
+          "stageWindowWallMs": 1001,
+          "textPreview": "刷题 / 模考\n高频记忆闪卡\n智能高效推题 (25题)\n考期练习 (907)\n按章节刷题\n按板块刷题 (2705)\n每日20题随机测\n75题全真模拟考\n错题本 (0)\n收藏夹 (0)\n⚡ 答对自动秒切下一题（键盘 1-4 / A-D / Enter）\n智能推题推荐说明（最多 25",
+          "imgElementsVisible": 1,
+          "cdp": {
+            "responses": 1,
+            "fromServiceWorker": 1,
+            "fromDiskCache": 0,
+            "encodedDataLengthSum": 0
+          },
+          "perf": {
+            "lcp": 128,
+            "fcp": 128,
+            "cls": 0,
+            "longtasks": 0,
+            "navTtfb": 7.9000000059604645,
+            "navResponseEnd": 8.400000005960464,
+            "navDomContentLoaded": 70.40000000596046,
+            "navLoadEventEnd": 70.59999999403954,
+            "eventTimingCount": 28,
+            "eventTimingMaxDuration": 64,
+            "cacheEntryCount": 7,
+            "cacheEntryBytes": 1672777,
+            "swControlled": true,
+            "storageUsage": 3602372,
+            "storageQuota": 10741020612
+          }
+        },
+        "search": {
+          "networkRequests": 1,
+          "status200Count": 1,
+          "status304Count": 0,
+          "networkTransferBytes": 104730,
+          "networkRawBodyBytes": 318236,
+          "imageCount200": 0,
+          "imageTransferBytes": 0,
+          "courseJsonCount200": 1,
+          "courseJsonTransferBytes": 104730,
+          "courseJsonRawBytes": 318236,
+          "jsCssCount200": 0,
+          "jsCssTransferBytes": 0,
+          "jsCssRawBytes": 0,
+          "topFilesByTransfer": [
+            {
+              "rel": "generated-course/search-89e40e15491d1548.json",
+              "count": 1,
+              "transferBytes": 104730,
+              "rawBytes": 318236
+            }
+          ],
+          "actionLatencyMs": 9.9,
+          "stageWindowWallMs": 899,
+          "resultSummaryText": "376 条结果",
+          "cdp": {
+            "responses": 1,
+            "fromServiceWorker": 1,
+            "fromDiskCache": 0,
+            "encodedDataLengthSum": 0
+          },
+          "perf": {
+            "lcp": 128,
+            "fcp": 128,
+            "cls": 0,
+            "longtasks": 0,
+            "navTtfb": 7.9000000059604645,
+            "navResponseEnd": 8.400000005960464,
+            "navDomContentLoaded": 70.40000000596046,
+            "navLoadEventEnd": 70.59999999403954,
+            "eventTimingCount": 59,
+            "eventTimingMaxDuration": 64,
+            "cacheEntryCount": 8,
+            "cacheEntryBytes": 1991013,
+            "swControlled": true,
+            "storageUsage": 3921513,
+            "storageQuota": 10741339753
+          }
+        }
+      },
+      "externalBlockedCount": 0
+    },
+    {
+      "viewport": 390,
+      "mode": "cold",
+      "round": 3,
+      "stages": {
+        "home": {
+          "networkRequests": 10,
+          "status200Count": 10,
+          "status304Count": 0,
+          "networkTransferBytes": 1020502,
+          "networkRawBodyBytes": 3207521,
+          "imageCount200": 2,
+          "imageTransferBytes": 1056,
+          "courseJsonCount200": 0,
+          "courseJsonTransferBytes": 0,
+          "courseJsonRawBytes": 0,
+          "jsCssCount200": 5,
+          "jsCssTransferBytes": 1017916,
+          "jsCssRawBytes": 3202701,
+          "topFilesByTransfer": [
+            {
+              "rel": "assets/index-SIE6ClN2.js",
+              "count": 2,
+              "transferBytes": 995790,
+              "rawBytes": 1537372
+            },
+            {
+              "rel": "assets/index-mkICtFuw.css",
+              "count": 2,
+              "transferBytes": 21228,
+              "rawBytes": 62795
+            },
+            {
+              "rel": "index.html",
+              "count": 2,
+              "transferBytes": 1150,
+              "rawBytes": 1045
+            },
+            {
+              "rel": "icon.svg",
+              "count": 2,
+              "transferBytes": 1056,
+              "rawBytes": 1100
+            },
+            {
+              "rel": "sw.js",
+              "count": 1,
+              "transferBytes": 898,
+              "rawBytes": 2367
+            },
+            {
+              "rel": "manifest.webmanifest",
+              "count": 1,
+              "transferBytes": 380,
+              "rawBytes": 530
+            }
+          ],
+          "stageWindowWallMs": 1847,
+          "cdp": {
+            "responses": 4,
+            "fromServiceWorker": 0,
+            "fromDiskCache": 0,
+            "encodedDataLengthSum": 510835
+          },
+          "perf": {
+            "lcp": 132,
+            "fcp": 132,
+            "cls": 0,
+            "longtasks": 0,
+            "navTtfb": 5.200000002980232,
+            "navResponseEnd": 6,
+            "navDomContentLoaded": 69.79999999701977,
+            "navLoadEventEnd": 70.09999999403954,
+            "eventTimingCount": 0,
+            "eventTimingMaxDuration": 0,
+            "cacheEntryCount": 5,
+            "cacheEntryBytes": 1602842,
+            "swControlled": true,
+            "storageUsage": 3530681,
+            "storageQuota": 10740948921
+          }
+        },
+        "lessonFirst": {
+          "networkRequests": 1,
+          "status200Count": 1,
+          "status304Count": 0,
+          "networkTransferBytes": 14199,
+          "networkRawBodyBytes": 48825,
+          "imageCount200": 0,
+          "imageTransferBytes": 0,
+          "courseJsonCount200": 1,
+          "courseJsonTransferBytes": 14199,
+          "courseJsonRawBytes": 48825,
+          "jsCssCount200": 0,
+          "jsCssTransferBytes": 0,
+          "jsCssRawBytes": 0,
+          "topFilesByTransfer": [
+            {
+              "rel": "generated-course/1-6dca94970254baa9.json",
+              "count": 1,
+              "transferBytes": 14199,
+              "rawBytes": 48825
+            }
+          ],
+          "actionLatencyMs": 75,
+          "stageWindowWallMs": 1020,
+          "lessonJsonFile": "1-6dca94970254baa9.json",
+          "textPreview": "章节学习（24章）\n49过程矩阵 · 八大绩效域 · 12原则\n目录\n第1章 信息化发展\n› 第 1.1 节\n★★★\n常考基础\n专项复习\n☆ 收藏\n章末速背与测试\n1.1 信息与信息化\n考频参考 · 选择常考：信息特征、质量7属性、国家信息化六要素\n约 5 分钟 · 本节 11 ",
+          "cdp": {
+            "responses": 1,
+            "fromServiceWorker": 1,
+            "fromDiskCache": 0,
+            "encodedDataLengthSum": 0
+          },
+          "perf": {
+            "lcp": 132,
+            "fcp": 132,
+            "cls": 0,
+            "longtasks": 0,
+            "navTtfb": 5.200000002980232,
+            "navResponseEnd": 6,
+            "navDomContentLoaded": 69.79999999701977,
+            "navLoadEventEnd": 70.09999999403954,
+            "eventTimingCount": 15,
+            "eventTimingMaxDuration": 16,
+            "cacheEntryCount": 6,
+            "cacheEntryBytes": 1651667,
+            "swControlled": true,
+            "storageUsage": 3580399,
+            "storageQuota": 10740998639
+          }
+        },
+        "quiz": {
+          "networkRequests": 1,
+          "status200Count": 1,
+          "status304Count": 0,
+          "networkTransferBytes": 21110,
+          "networkRawBodyBytes": 21110,
+          "imageCount200": 1,
+          "imageTransferBytes": 21110,
+          "courseJsonCount200": 0,
+          "courseJsonTransferBytes": 0,
+          "courseJsonRawBytes": 0,
+          "jsCssCount200": 0,
+          "jsCssTransferBytes": 0,
+          "jsCssRawBytes": 0,
+          "topFilesByTransfer": [
+            {
+              "rel": "practice/w1.webp",
+              "count": 1,
+              "transferBytes": 21110,
+              "rawBytes": 21110
+            }
+          ],
+          "actionLatencyMs": 66.2,
+          "stageWindowWallMs": 1000,
+          "textPreview": "刷题 / 模考\n高频记忆闪卡\n智能高效推题 (25题)\n考期练习 (907)\n按章节刷题\n按板块刷题 (2705)\n每日20题随机测\n75题全真模拟考\n错题本 (0)\n收藏夹 (0)\n⚡ 答对自动秒切下一题（键盘 1-4 / A-D / Enter）\n智能推题推荐说明（最多 25",
+          "imgElementsVisible": 1,
+          "cdp": {
+            "responses": 1,
+            "fromServiceWorker": 1,
+            "fromDiskCache": 0,
+            "encodedDataLengthSum": 0
+          },
+          "perf": {
+            "lcp": 132,
+            "fcp": 132,
+            "cls": 0,
+            "longtasks": 0,
+            "navTtfb": 5.200000002980232,
+            "navResponseEnd": 6,
+            "navDomContentLoaded": 69.79999999701977,
+            "navLoadEventEnd": 70.09999999403954,
+            "eventTimingCount": 28,
+            "eventTimingMaxDuration": 64,
+            "cacheEntryCount": 7,
+            "cacheEntryBytes": 1672777,
+            "swControlled": true,
+            "storageUsage": 3602372,
+            "storageQuota": 10741020612
+          }
+        },
+        "search": {
+          "networkRequests": 1,
+          "status200Count": 1,
+          "status304Count": 0,
+          "networkTransferBytes": 104730,
+          "networkRawBodyBytes": 318236,
+          "imageCount200": 0,
+          "imageTransferBytes": 0,
+          "courseJsonCount200": 1,
+          "courseJsonTransferBytes": 104730,
+          "courseJsonRawBytes": 318236,
+          "jsCssCount200": 0,
+          "jsCssTransferBytes": 0,
+          "jsCssRawBytes": 0,
+          "topFilesByTransfer": [
+            {
+              "rel": "generated-course/search-89e40e15491d1548.json",
+              "count": 1,
+              "transferBytes": 104730,
+              "rawBytes": 318236
+            }
+          ],
+          "actionLatencyMs": 8.7,
+          "stageWindowWallMs": 902,
+          "resultSummaryText": "376 条结果",
+          "cdp": {
+            "responses": 1,
+            "fromServiceWorker": 1,
+            "fromDiskCache": 0,
+            "encodedDataLengthSum": 0
+          },
+          "perf": {
+            "lcp": 132,
+            "fcp": 132,
+            "cls": 0,
+            "longtasks": 0,
+            "navTtfb": 5.200000002980232,
+            "navResponseEnd": 6,
+            "navDomContentLoaded": 69.79999999701977,
+            "navLoadEventEnd": 70.09999999403954,
+            "eventTimingCount": 59,
+            "eventTimingMaxDuration": 64,
+            "cacheEntryCount": 8,
+            "cacheEntryBytes": 1991013,
+            "swControlled": true,
+            "storageUsage": 3921513,
+            "storageQuota": 10741339753
+          }
+        }
+      },
+      "externalBlockedCount": 0
+    },
+    {
+      "viewport": 390,
+      "mode": "warm",
+      "round": 1,
+      "swControlledBeforeRun": true,
+      "stages": {
+        "home": {
+          "networkRequests": 5,
+          "status200Count": 4,
+          "status304Count": 1,
+          "networkTransferBytes": 509612,
+          "networkRawBodyBytes": 1604679,
+          "imageCount200": 1,
+          "imageTransferBytes": 528,
+          "courseJsonCount200": 0,
+          "courseJsonTransferBytes": 0,
+          "courseJsonRawBytes": 0,
+          "jsCssCount200": 2,
+          "jsCssTransferBytes": 508509,
+          "jsCssRawBytes": 1600167,
+          "topFilesByTransfer": [
+            {
+              "rel": "assets/index-SIE6ClN2.js",
+              "count": 1,
+              "transferBytes": 497895,
+              "rawBytes": 1537372
+            },
+            {
+              "rel": "assets/index-mkICtFuw.css",
+              "count": 1,
+              "transferBytes": 10614,
+              "rawBytes": 62795
+            },
+            {
+              "rel": "index.html",
+              "count": 1,
+              "transferBytes": 575,
+              "rawBytes": 1045
+            },
+            {
+              "rel": "icon.svg",
+              "count": 1,
+              "transferBytes": 528,
+              "rawBytes": 1100
+            }
+          ],
+          "stageWindowWallMs": 1846,
+          "cdp": {
+            "responses": 4,
+            "fromServiceWorker": 4,
+            "fromDiskCache": 3,
+            "encodedDataLengthSum": 0
+          },
+          "perf": {
+            "lcp": 120,
+            "fcp": 120,
+            "cls": 0,
+            "longtasks": 0,
+            "navTtfb": 7.5,
+            "navResponseEnd": 9.099999994039536,
+            "navDomContentLoaded": 64.70000000298023,
+            "navLoadEventEnd": 65.09999999403954,
+            "eventTimingCount": 0,
+            "eventTimingMaxDuration": 0,
+            "cacheEntryCount": 8,
+            "cacheEntryBytes": 1991013,
+            "swControlled": true,
+            "storageUsage": 3604501,
+            "storageQuota": 10741022741
+          }
+        },
+        "lessonFirst": {
+          "networkRequests": 1,
+          "status200Count": 1,
+          "status304Count": 0,
+          "networkTransferBytes": 14199,
+          "networkRawBodyBytes": 48825,
+          "imageCount200": 0,
+          "imageTransferBytes": 0,
+          "courseJsonCount200": 1,
+          "courseJsonTransferBytes": 14199,
+          "courseJsonRawBytes": 48825,
+          "jsCssCount200": 0,
+          "jsCssTransferBytes": 0,
+          "jsCssRawBytes": 0,
+          "topFilesByTransfer": [
+            {
+              "rel": "generated-course/1-6dca94970254baa9.json",
+              "count": 1,
+              "transferBytes": 14199,
+              "rawBytes": 48825
+            }
+          ],
+          "actionLatencyMs": 69,
+          "stageWindowWallMs": 998,
+          "lessonJsonFile": "1-6dca94970254baa9.json",
+          "textPreview": "章节学习（24章）\n49过程矩阵 · 八大绩效域 · 12原则\n目录\n第1章 信息化发展\n› 第 1.1 节\n★★★\n常考基础\n专项复习\n☆ 收藏\n章末速背与测试\n1.1 信息与信息化\n考频参考 · 选择常考：信息特征、质量7属性、国家信息化六要素\n约 5 分钟 · 本节 11 ",
+          "cdp": {
+            "responses": 1,
+            "fromServiceWorker": 1,
+            "fromDiskCache": 1,
+            "encodedDataLengthSum": 0
+          },
+          "perf": {
+            "lcp": 120,
+            "fcp": 120,
+            "cls": 0,
+            "longtasks": 0,
+            "navTtfb": 7.5,
+            "navResponseEnd": 9.099999994039536,
+            "navDomContentLoaded": 64.70000000298023,
+            "navLoadEventEnd": 65.09999999403954,
+            "eventTimingCount": 15,
+            "eventTimingMaxDuration": 16,
+            "cacheEntryCount": 8,
+            "cacheEntryBytes": 1991013,
+            "swControlled": true,
+            "storageUsage": 3654219,
+            "storageQuota": 10741072459
+          }
+        },
+        "quiz": {
+          "networkRequests": 1,
+          "status200Count": 1,
+          "status304Count": 0,
+          "networkTransferBytes": 21110,
+          "networkRawBodyBytes": 21110,
+          "imageCount200": 1,
+          "imageTransferBytes": 21110,
+          "courseJsonCount200": 0,
+          "courseJsonTransferBytes": 0,
+          "courseJsonRawBytes": 0,
+          "jsCssCount200": 0,
+          "jsCssTransferBytes": 0,
+          "jsCssRawBytes": 0,
+          "topFilesByTransfer": [
+            {
+              "rel": "practice/w1.webp",
+              "count": 1,
+              "transferBytes": 21110,
+              "rawBytes": 21110
+            }
+          ],
+          "actionLatencyMs": 116.9,
+          "stageWindowWallMs": 1055,
+          "textPreview": "刷题 / 模考\n高频记忆闪卡\n智能高效推题 (25题)\n考期练习 (907)\n按章节刷题\n按板块刷题 (2705)\n每日20题随机测\n75题全真模拟考\n错题本 (0)\n收藏夹 (0)\n⚡ 答对自动秒切下一题（键盘 1-4 / A-D / Enter）\n智能推题推荐说明（最多 25",
+          "imgElementsVisible": 1,
+          "cdp": {
+            "responses": 1,
+            "fromServiceWorker": 1,
+            "fromDiskCache": 1,
+            "encodedDataLengthSum": 0
+          },
+          "perf": {
+            "lcp": 120,
+            "fcp": 120,
+            "cls": 0,
+            "longtasks": 1,
+            "navTtfb": 7.5,
+            "navResponseEnd": 9.099999994039536,
+            "navDomContentLoaded": 64.70000000298023,
+            "navLoadEventEnd": 65.09999999403954,
+            "eventTimingCount": 20,
+            "eventTimingMaxDuration": 112,
+            "cacheEntryCount": 8,
+            "cacheEntryBytes": 1991013,
+            "swControlled": true,
+            "storageUsage": 3676192,
+            "storageQuota": 10741094432
+          }
+        },
+        "search": {
+          "networkRequests": 1,
+          "status200Count": 1,
+          "status304Count": 0,
+          "networkTransferBytes": 104730,
+          "networkRawBodyBytes": 318236,
+          "imageCount200": 0,
+          "imageTransferBytes": 0,
+          "courseJsonCount200": 1,
+          "courseJsonTransferBytes": 104730,
+          "courseJsonRawBytes": 318236,
+          "jsCssCount200": 0,
+          "jsCssTransferBytes": 0,
+          "jsCssRawBytes": 0,
+          "topFilesByTransfer": [
+            {
+              "rel": "generated-course/search-89e40e15491d1548.json",
+              "count": 1,
+              "transferBytes": 104730,
+              "rawBytes": 318236
+            }
+          ],
+          "actionLatencyMs": 15.4,
+          "stageWindowWallMs": 896,
+          "resultSummaryText": "376 条结果",
+          "cdp": {
+            "responses": 1,
+            "fromServiceWorker": 1,
+            "fromDiskCache": 1,
+            "encodedDataLengthSum": 0
+          },
+          "perf": {
+            "lcp": 120,
+            "fcp": 120,
+            "cls": 0,
+            "longtasks": 1,
+            "navTtfb": 7.5,
+            "navResponseEnd": 9.099999994039536,
+            "navDomContentLoaded": 64.70000000298023,
+            "navLoadEventEnd": 65.09999999403954,
+            "eventTimingCount": 56,
+            "eventTimingMaxDuration": 112,
+            "cacheEntryCount": 8,
+            "cacheEntryBytes": 1991013,
+            "swControlled": true,
+            "storageUsage": 3995333,
+            "storageQuota": 10741413573
+          }
+        }
+      },
+      "externalBlockedCount": 0
+    },
+    {
+      "viewport": 390,
+      "mode": "warm",
+      "round": 2,
+      "swControlledBeforeRun": true,
+      "stages": {
+        "home": {
+          "networkRequests": 5,
+          "status200Count": 4,
+          "status304Count": 1,
+          "networkTransferBytes": 509612,
+          "networkRawBodyBytes": 1604679,
+          "imageCount200": 1,
+          "imageTransferBytes": 528,
+          "courseJsonCount200": 0,
+          "courseJsonTransferBytes": 0,
+          "courseJsonRawBytes": 0,
+          "jsCssCount200": 2,
+          "jsCssTransferBytes": 508509,
+          "jsCssRawBytes": 1600167,
+          "topFilesByTransfer": [
+            {
+              "rel": "assets/index-SIE6ClN2.js",
+              "count": 1,
+              "transferBytes": 497895,
+              "rawBytes": 1537372
+            },
+            {
+              "rel": "assets/index-mkICtFuw.css",
+              "count": 1,
+              "transferBytes": 10614,
+              "rawBytes": 62795
+            },
+            {
+              "rel": "index.html",
+              "count": 1,
+              "transferBytes": 575,
+              "rawBytes": 1045
+            },
+            {
+              "rel": "icon.svg",
+              "count": 1,
+              "transferBytes": 528,
+              "rawBytes": 1100
+            }
+          ],
+          "stageWindowWallMs": 1847,
+          "cdp": {
+            "responses": 4,
+            "fromServiceWorker": 4,
+            "fromDiskCache": 3,
+            "encodedDataLengthSum": 0
+          },
+          "perf": {
+            "lcp": 132,
+            "fcp": 132,
+            "cls": 0,
+            "longtasks": 0,
+            "navTtfb": 9.299999997019768,
+            "navResponseEnd": 11,
+            "navDomContentLoaded": 62.900000005960464,
+            "navLoadEventEnd": 63.099999994039536,
+            "eventTimingCount": 0,
+            "eventTimingMaxDuration": 0,
+            "cacheEntryCount": 8,
+            "cacheEntryBytes": 1991013,
+            "swControlled": true,
+            "storageUsage": 3995333,
+            "storageQuota": 10741413573
+          }
+        },
+        "lessonFirst": {
+          "networkRequests": 1,
+          "status200Count": 1,
+          "status304Count": 0,
+          "networkTransferBytes": 14199,
+          "networkRawBodyBytes": 48825,
+          "imageCount200": 0,
+          "imageTransferBytes": 0,
+          "courseJsonCount200": 1,
+          "courseJsonTransferBytes": 14199,
+          "courseJsonRawBytes": 48825,
+          "jsCssCount200": 0,
+          "jsCssTransferBytes": 0,
+          "jsCssRawBytes": 0,
+          "topFilesByTransfer": [
+            {
+              "rel": "generated-course/1-6dca94970254baa9.json",
+              "count": 1,
+              "transferBytes": 14199,
+              "rawBytes": 48825
+            }
+          ],
+          "actionLatencyMs": 69.8,
+          "stageWindowWallMs": 1005,
+          "lessonJsonFile": "1-6dca94970254baa9.json",
+          "textPreview": "章节学习（24章）\n49过程矩阵 · 八大绩效域 · 12原则\n目录\n第1章 信息化发展\n› 第 1.1 节\n★★★\n常考基础\n专项复习\n☆ 收藏\n章末速背与测试\n1.1 信息与信息化\n考频参考 · 选择常考：信息特征、质量7属性、国家信息化六要素\n约 5 分钟 · 本节 11 ",
+          "cdp": {
+            "responses": 1,
+            "fromServiceWorker": 1,
+            "fromDiskCache": 1,
+            "encodedDataLengthSum": 0
+          },
+          "perf": {
+            "lcp": 132,
+            "fcp": 132,
+            "cls": 0,
+            "longtasks": 0,
+            "navTtfb": 9.299999997019768,
+            "navResponseEnd": 11,
+            "navDomContentLoaded": 62.900000005960464,
+            "navLoadEventEnd": 63.099999994039536,
+            "eventTimingCount": 15,
+            "eventTimingMaxDuration": 16,
+            "cacheEntryCount": 8,
+            "cacheEntryBytes": 1991013,
+            "swControlled": true,
+            "storageUsage": 4045051,
+            "storageQuota": 10741463291
+          }
+        },
+        "quiz": {
+          "networkRequests": 1,
+          "status200Count": 1,
+          "status304Count": 0,
+          "networkTransferBytes": 21110,
+          "networkRawBodyBytes": 21110,
+          "imageCount200": 1,
+          "imageTransferBytes": 21110,
+          "courseJsonCount200": 0,
+          "courseJsonTransferBytes": 0,
+          "courseJsonRawBytes": 0,
+          "jsCssCount200": 0,
+          "jsCssTransferBytes": 0,
+          "jsCssRawBytes": 0,
+          "topFilesByTransfer": [
+            {
+              "rel": "practice/w1.webp",
+              "count": 1,
+              "transferBytes": 21110,
+              "rawBytes": 21110
+            }
+          ],
+          "actionLatencyMs": 128.2,
+          "stageWindowWallMs": 1056,
+          "textPreview": "刷题 / 模考\n高频记忆闪卡\n智能高效推题 (25题)\n考期练习 (907)\n按章节刷题\n按板块刷题 (2705)\n每日20题随机测\n75题全真模拟考\n错题本 (0)\n收藏夹 (0)\n⚡ 答对自动秒切下一题（键盘 1-4 / A-D / Enter）\n智能推题推荐说明（最多 25",
+          "imgElementsVisible": 1,
+          "cdp": {
+            "responses": 1,
+            "fromServiceWorker": 1,
+            "fromDiskCache": 1,
+            "encodedDataLengthSum": 0
+          },
+          "perf": {
+            "lcp": 132,
+            "fcp": 132,
+            "cls": 0,
+            "longtasks": 1,
+            "navTtfb": 9.299999997019768,
+            "navResponseEnd": 11,
+            "navDomContentLoaded": 62.900000005960464,
+            "navLoadEventEnd": 63.099999994039536,
+            "eventTimingCount": 28,
+            "eventTimingMaxDuration": 120,
+            "cacheEntryCount": 8,
+            "cacheEntryBytes": 1991013,
+            "swControlled": true,
+            "storageUsage": 4067024,
+            "storageQuota": 10741485264
+          }
+        },
+        "search": {
+          "networkRequests": 1,
+          "status200Count": 1,
+          "status304Count": 0,
+          "networkTransferBytes": 104730,
+          "networkRawBodyBytes": 318236,
+          "imageCount200": 0,
+          "imageTransferBytes": 0,
+          "courseJsonCount200": 1,
+          "courseJsonTransferBytes": 104730,
+          "courseJsonRawBytes": 318236,
+          "jsCssCount200": 0,
+          "jsCssTransferBytes": 0,
+          "jsCssRawBytes": 0,
+          "topFilesByTransfer": [
+            {
+              "rel": "generated-course/search-89e40e15491d1548.json",
+              "count": 1,
+              "transferBytes": 104730,
+              "rawBytes": 318236
+            }
+          ],
+          "actionLatencyMs": 14.1,
+          "stageWindowWallMs": 915,
+          "resultSummaryText": "376 条结果",
+          "cdp": {
+            "responses": 1,
+            "fromServiceWorker": 1,
+            "fromDiskCache": 1,
+            "encodedDataLengthSum": 0
+          },
+          "perf": {
+            "lcp": 132,
+            "fcp": 132,
+            "cls": 0,
+            "longtasks": 1,
+            "navTtfb": 9.299999997019768,
+            "navResponseEnd": 11,
+            "navDomContentLoaded": 62.900000005960464,
+            "navLoadEventEnd": 63.099999994039536,
+            "eventTimingCount": 65,
+            "eventTimingMaxDuration": 120,
+            "cacheEntryCount": 8,
+            "cacheEntryBytes": 1991013,
+            "swControlled": true,
+            "storageUsage": 4386165,
+            "storageQuota": 10741804405
+          }
+        }
+      },
+      "externalBlockedCount": 0
+    },
+    {
+      "viewport": 390,
+      "mode": "warm",
+      "round": 3,
+      "swControlledBeforeRun": true,
+      "stages": {
+        "home": {
+          "networkRequests": 5,
+          "status200Count": 4,
+          "status304Count": 1,
+          "networkTransferBytes": 509612,
+          "networkRawBodyBytes": 1604679,
+          "imageCount200": 1,
+          "imageTransferBytes": 528,
+          "courseJsonCount200": 0,
+          "courseJsonTransferBytes": 0,
+          "courseJsonRawBytes": 0,
+          "jsCssCount200": 2,
+          "jsCssTransferBytes": 508509,
+          "jsCssRawBytes": 1600167,
+          "topFilesByTransfer": [
+            {
+              "rel": "assets/index-SIE6ClN2.js",
+              "count": 1,
+              "transferBytes": 497895,
+              "rawBytes": 1537372
+            },
+            {
+              "rel": "assets/index-mkICtFuw.css",
+              "count": 1,
+              "transferBytes": 10614,
+              "rawBytes": 62795
+            },
+            {
+              "rel": "index.html",
+              "count": 1,
+              "transferBytes": 575,
+              "rawBytes": 1045
+            },
+            {
+              "rel": "icon.svg",
+              "count": 1,
+              "transferBytes": 528,
+              "rawBytes": 1100
+            }
+          ],
+          "stageWindowWallMs": 1853,
+          "cdp": {
+            "responses": 4,
+            "fromServiceWorker": 4,
+            "fromDiskCache": 3,
+            "encodedDataLengthSum": 0
+          },
+          "perf": {
+            "lcp": 128,
+            "fcp": 128,
+            "cls": 0,
+            "longtasks": 0,
+            "navTtfb": 7.100000008940697,
+            "navResponseEnd": 8.800000011920929,
+            "navDomContentLoaded": 61.400000005960464,
+            "navLoadEventEnd": 61.70000000298023,
+            "eventTimingCount": 0,
+            "eventTimingMaxDuration": 0,
+            "cacheEntryCount": 8,
+            "cacheEntryBytes": 1991013,
+            "swControlled": true,
+            "storageUsage": 3995333,
+            "storageQuota": 10741413573
+          }
+        },
+        "lessonFirst": {
+          "networkRequests": 1,
+          "status200Count": 1,
+          "status304Count": 0,
+          "networkTransferBytes": 14199,
+          "networkRawBodyBytes": 48825,
+          "imageCount200": 0,
+          "imageTransferBytes": 0,
+          "courseJsonCount200": 1,
+          "courseJsonTransferBytes": 14199,
+          "courseJsonRawBytes": 48825,
+          "jsCssCount200": 0,
+          "jsCssTransferBytes": 0,
+          "jsCssRawBytes": 0,
+          "topFilesByTransfer": [
+            {
+              "rel": "generated-course/1-6dca94970254baa9.json",
+              "count": 1,
+              "transferBytes": 14199,
+              "rawBytes": 48825
+            }
+          ],
+          "actionLatencyMs": 76.9,
+          "stageWindowWallMs": 1005,
+          "lessonJsonFile": "1-6dca94970254baa9.json",
+          "textPreview": "章节学习（24章）\n49过程矩阵 · 八大绩效域 · 12原则\n目录\n第1章 信息化发展\n› 第 1.1 节\n★★★\n常考基础\n专项复习\n☆ 收藏\n章末速背与测试\n1.1 信息与信息化\n考频参考 · 选择常考：信息特征、质量7属性、国家信息化六要素\n约 5 分钟 · 本节 11 ",
+          "cdp": {
+            "responses": 1,
+            "fromServiceWorker": 1,
+            "fromDiskCache": 1,
+            "encodedDataLengthSum": 0
+          },
+          "perf": {
+            "lcp": 128,
+            "fcp": 128,
+            "cls": 0,
+            "longtasks": 0,
+            "navTtfb": 7.100000008940697,
+            "navResponseEnd": 8.800000011920929,
+            "navDomContentLoaded": 61.400000005960464,
+            "navLoadEventEnd": 61.70000000298023,
+            "eventTimingCount": 15,
+            "eventTimingMaxDuration": 16,
+            "cacheEntryCount": 8,
+            "cacheEntryBytes": 1991013,
+            "swControlled": true,
+            "storageUsage": 4045051,
+            "storageQuota": 10741463291
+          }
+        },
+        "quiz": {
+          "networkRequests": 1,
+          "status200Count": 1,
+          "status304Count": 0,
+          "networkTransferBytes": 21110,
+          "networkRawBodyBytes": 21110,
+          "imageCount200": 1,
+          "imageTransferBytes": 21110,
+          "courseJsonCount200": 0,
+          "courseJsonTransferBytes": 0,
+          "courseJsonRawBytes": 0,
+          "jsCssCount200": 0,
+          "jsCssTransferBytes": 0,
+          "jsCssRawBytes": 0,
+          "topFilesByTransfer": [
+            {
+              "rel": "practice/w1.webp",
+              "count": 1,
+              "transferBytes": 21110,
+              "rawBytes": 21110
+            }
+          ],
+          "actionLatencyMs": 123.8,
+          "stageWindowWallMs": 1057,
+          "textPreview": "刷题 / 模考\n高频记忆闪卡\n智能高效推题 (25题)\n考期练习 (907)\n按章节刷题\n按板块刷题 (2705)\n每日20题随机测\n75题全真模拟考\n错题本 (0)\n收藏夹 (0)\n⚡ 答对自动秒切下一题（键盘 1-4 / A-D / Enter）\n智能推题推荐说明（最多 25",
+          "imgElementsVisible": 1,
+          "cdp": {
+            "responses": 1,
+            "fromServiceWorker": 1,
+            "fromDiskCache": 1,
+            "encodedDataLengthSum": 0
+          },
+          "perf": {
+            "lcp": 128,
+            "fcp": 128,
+            "cls": 0,
+            "longtasks": 1,
+            "navTtfb": 7.100000008940697,
+            "navResponseEnd": 8.800000011920929,
+            "navDomContentLoaded": 61.400000005960464,
+            "navLoadEventEnd": 61.70000000298023,
+            "eventTimingCount": 20,
+            "eventTimingMaxDuration": 112,
+            "cacheEntryCount": 8,
+            "cacheEntryBytes": 1991013,
+            "swControlled": true,
+            "storageUsage": 4067024,
+            "storageQuota": 10741485264
+          }
+        },
+        "search": {
+          "networkRequests": 1,
+          "status200Count": 1,
+          "status304Count": 0,
+          "networkTransferBytes": 104730,
+          "networkRawBodyBytes": 318236,
+          "imageCount200": 0,
+          "imageTransferBytes": 0,
+          "courseJsonCount200": 1,
+          "courseJsonTransferBytes": 104730,
+          "courseJsonRawBytes": 318236,
+          "jsCssCount200": 0,
+          "jsCssTransferBytes": 0,
+          "jsCssRawBytes": 0,
+          "topFilesByTransfer": [
+            {
+              "rel": "generated-course/search-89e40e15491d1548.json",
+              "count": 1,
+              "transferBytes": 104730,
+              "rawBytes": 318236
+            }
+          ],
+          "actionLatencyMs": 13.5,
+          "stageWindowWallMs": 914,
+          "resultSummaryText": "376 条结果",
+          "cdp": {
+            "responses": 1,
+            "fromServiceWorker": 1,
+            "fromDiskCache": 1,
+            "encodedDataLengthSum": 0
+          },
+          "perf": {
+            "lcp": 128,
+            "fcp": 128,
+            "cls": 0,
+            "longtasks": 1,
+            "navTtfb": 7.100000008940697,
+            "navResponseEnd": 8.800000011920929,
+            "navDomContentLoaded": 61.400000005960464,
+            "navLoadEventEnd": 61.70000000298023,
+            "eventTimingCount": 49,
+            "eventTimingMaxDuration": 112,
+            "cacheEntryCount": 8,
+            "cacheEntryBytes": 1991013,
+            "swControlled": true,
+            "storageUsage": 4386165,
+            "storageQuota": 10741804405
+          }
+        }
+      },
+      "externalBlockedCount": 0
+    },
+    {
+      "viewport": 1366,
+      "mode": "cold",
+      "round": 1,
+      "stages": {
+        "home": {
+          "networkRequests": 10,
+          "status200Count": 10,
+          "status304Count": 0,
+          "networkTransferBytes": 1020502,
+          "networkRawBodyBytes": 3207521,
+          "imageCount200": 2,
+          "imageTransferBytes": 1056,
+          "courseJsonCount200": 0,
+          "courseJsonTransferBytes": 0,
+          "courseJsonRawBytes": 0,
+          "jsCssCount200": 5,
+          "jsCssTransferBytes": 1017916,
+          "jsCssRawBytes": 3202701,
+          "topFilesByTransfer": [
+            {
+              "rel": "assets/index-SIE6ClN2.js",
+              "count": 2,
+              "transferBytes": 995790,
+              "rawBytes": 1537372
+            },
+            {
+              "rel": "assets/index-mkICtFuw.css",
+              "count": 2,
+              "transferBytes": 21228,
+              "rawBytes": 62795
+            },
+            {
+              "rel": "index.html",
+              "count": 2,
+              "transferBytes": 1150,
+              "rawBytes": 1045
+            },
+            {
+              "rel": "icon.svg",
+              "count": 2,
+              "transferBytes": 1056,
+              "rawBytes": 1100
+            },
+            {
+              "rel": "sw.js",
+              "count": 1,
+              "transferBytes": 898,
+              "rawBytes": 2367
+            },
+            {
+              "rel": "manifest.webmanifest",
+              "count": 1,
+              "transferBytes": 380,
+              "rawBytes": 530
+            }
+          ],
+          "stageWindowWallMs": 1850,
+          "cdp": {
+            "responses": 4,
+            "fromServiceWorker": 0,
+            "fromDiskCache": 0,
+            "encodedDataLengthSum": 510835
+          },
+          "perf": {
+            "lcp": 132,
+            "fcp": 132,
+            "cls": 0,
+            "longtasks": 0,
+            "navTtfb": 6.0999999940395355,
+            "navResponseEnd": 6.700000002980232,
+            "navDomContentLoaded": 68.70000000298023,
+            "navLoadEventEnd": 68.90000000596046,
+            "eventTimingCount": 0,
+            "eventTimingMaxDuration": 0,
+            "cacheEntryCount": 5,
+            "cacheEntryBytes": 1602842,
+            "swControlled": true,
+            "storageUsage": 3530681,
+            "storageQuota": 10740948921
+          }
+        },
+        "lessonFirst": {
+          "networkRequests": 2,
+          "status200Count": 2,
+          "status304Count": 0,
+          "networkTransferBytes": 35069,
+          "networkRawBodyBytes": 69695,
+          "imageCount200": 1,
+          "imageTransferBytes": 20870,
+          "courseJsonCount200": 1,
+          "courseJsonTransferBytes": 14199,
+          "courseJsonRawBytes": 48825,
+          "jsCssCount200": 0,
+          "jsCssTransferBytes": 0,
+          "jsCssRawBytes": 0,
+          "topFilesByTransfer": [
+            {
+              "rel": "textbook/3-0.webp",
+              "count": 1,
+              "transferBytes": 20870,
+              "rawBytes": 20870
+            },
+            {
+              "rel": "generated-course/1-6dca94970254baa9.json",
+              "count": 1,
+              "transferBytes": 14199,
+              "rawBytes": 48825
+            }
+          ],
+          "actionLatencyMs": 100.5,
+          "stageWindowWallMs": 1039,
+          "lessonJsonFile": "1-6dca94970254baa9.json",
+          "textPreview": "章节学习（24章）\n49过程矩阵 · 八大绩效域 · 12原则\n已学 0/120 节\n全24章\n仅核心P0\n第1章 信息化发展\n★★★\n0/5\n1.1\n信息与信息化\n★★★\n常考基础\n1.2\n现代化基础设施\n★★★★\n高频常考\n1.3\n现代化创新发展\n★★\n了解即可\n1.4\n数字",
+          "cdp": {
+            "responses": 2,
+            "fromServiceWorker": 2,
+            "fromDiskCache": 0,
+            "encodedDataLengthSum": 0
+          },
+          "perf": {
+            "lcp": 132,
+            "fcp": 132,
+            "cls": 0,
+            "longtasks": 0,
+            "navTtfb": 6.0999999940395355,
+            "navResponseEnd": 6.700000002980232,
+            "navDomContentLoaded": 68.70000000298023,
+            "navLoadEventEnd": 68.90000000596046,
+            "eventTimingCount": 17,
+            "eventTimingMaxDuration": 16,
+            "cacheEntryCount": 7,
+            "cacheEntryBytes": 1672537,
+            "swControlled": true,
+            "storageUsage": 3602124,
+            "storageQuota": 10741020364
+          }
+        },
+        "quiz": {
+          "networkRequests": 1,
+          "status200Count": 1,
+          "status304Count": 0,
+          "networkTransferBytes": 21110,
+          "networkRawBodyBytes": 21110,
+          "imageCount200": 1,
+          "imageTransferBytes": 21110,
+          "courseJsonCount200": 0,
+          "courseJsonTransferBytes": 0,
+          "courseJsonRawBytes": 0,
+          "jsCssCount200": 0,
+          "jsCssTransferBytes": 0,
+          "jsCssRawBytes": 0,
+          "topFilesByTransfer": [
+            {
+              "rel": "practice/w1.webp",
+              "count": 1,
+              "transferBytes": 21110,
+              "rawBytes": 21110
+            }
+          ],
+          "actionLatencyMs": 63.9,
+          "stageWindowWallMs": 998,
+          "textPreview": "刷题 / 模考\n高频记忆闪卡\n智能高效推题 (25题)\n考期练习 (907)\n按章节刷题\n按板块刷题 (2705)\n每日20题随机测\n75题全真模拟考\n错题本 (0)\n收藏夹 (0)\n⚡ 答对自动秒切下一题（键盘 1-4 / A-D / Enter）\n智能推题推荐说明（最多 25",
+          "imgElementsVisible": 1,
+          "cdp": {
+            "responses": 1,
+            "fromServiceWorker": 1,
+            "fromDiskCache": 0,
+            "encodedDataLengthSum": 0
+          },
+          "perf": {
+            "lcp": 132,
+            "fcp": 132,
+            "cls": 0,
+            "longtasks": 0,
+            "navTtfb": 6.0999999940395355,
+            "navResponseEnd": 6.700000002980232,
+            "navDomContentLoaded": 68.70000000298023,
+            "navLoadEventEnd": 68.90000000596046,
+            "eventTimingCount": 30,
+            "eventTimingMaxDuration": 64,
+            "cacheEntryCount": 8,
+            "cacheEntryBytes": 1693647,
+            "swControlled": true,
+            "storageUsage": 3624097,
+            "storageQuota": 10741042337
+          }
+        },
+        "search": {
+          "networkRequests": 1,
+          "status200Count": 1,
+          "status304Count": 0,
+          "networkTransferBytes": 104730,
+          "networkRawBodyBytes": 318236,
+          "imageCount200": 0,
+          "imageTransferBytes": 0,
+          "courseJsonCount200": 1,
+          "courseJsonTransferBytes": 104730,
+          "courseJsonRawBytes": 318236,
+          "jsCssCount200": 0,
+          "jsCssTransferBytes": 0,
+          "jsCssRawBytes": 0,
+          "topFilesByTransfer": [
+            {
+              "rel": "generated-course/search-89e40e15491d1548.json",
+              "count": 1,
+              "transferBytes": 104730,
+              "rawBytes": 318236
+            }
+          ],
+          "actionLatencyMs": 7.1,
+          "stageWindowWallMs": 875,
+          "resultSummaryText": "376 条结果",
+          "cdp": {
+            "responses": 1,
+            "fromServiceWorker": 1,
+            "fromDiskCache": 0,
+            "encodedDataLengthSum": 0
+          },
+          "perf": {
+            "lcp": 132,
+            "fcp": 132,
+            "cls": 0,
+            "longtasks": 0,
+            "navTtfb": 6.0999999940395355,
+            "navResponseEnd": 6.700000002980232,
+            "navDomContentLoaded": 68.70000000298023,
+            "navLoadEventEnd": 68.90000000596046,
+            "eventTimingCount": 65,
+            "eventTimingMaxDuration": 64,
+            "cacheEntryCount": 9,
+            "cacheEntryBytes": 2011883,
+            "swControlled": true,
+            "storageUsage": 3943238,
+            "storageQuota": 10741361478
+          }
+        }
+      },
+      "externalBlockedCount": 0
+    },
+    {
+      "viewport": 1366,
+      "mode": "cold",
+      "round": 2,
+      "stages": {
+        "home": {
+          "networkRequests": 10,
+          "status200Count": 10,
+          "status304Count": 0,
+          "networkTransferBytes": 1020502,
+          "networkRawBodyBytes": 3207521,
+          "imageCount200": 2,
+          "imageTransferBytes": 1056,
+          "courseJsonCount200": 0,
+          "courseJsonTransferBytes": 0,
+          "courseJsonRawBytes": 0,
+          "jsCssCount200": 5,
+          "jsCssTransferBytes": 1017916,
+          "jsCssRawBytes": 3202701,
+          "topFilesByTransfer": [
+            {
+              "rel": "assets/index-SIE6ClN2.js",
+              "count": 2,
+              "transferBytes": 995790,
+              "rawBytes": 1537372
+            },
+            {
+              "rel": "assets/index-mkICtFuw.css",
+              "count": 2,
+              "transferBytes": 21228,
+              "rawBytes": 62795
+            },
+            {
+              "rel": "index.html",
+              "count": 2,
+              "transferBytes": 1150,
+              "rawBytes": 1045
+            },
+            {
+              "rel": "icon.svg",
+              "count": 2,
+              "transferBytes": 1056,
+              "rawBytes": 1100
+            },
+            {
+              "rel": "sw.js",
+              "count": 1,
+              "transferBytes": 898,
+              "rawBytes": 2367
+            },
+            {
+              "rel": "manifest.webmanifest",
+              "count": 1,
+              "transferBytes": 380,
+              "rawBytes": 530
+            }
+          ],
+          "stageWindowWallMs": 1856,
+          "cdp": {
+            "responses": 4,
+            "fromServiceWorker": 0,
+            "fromDiskCache": 0,
+            "encodedDataLengthSum": 510835
+          },
+          "perf": {
+            "lcp": 132,
+            "fcp": 132,
+            "cls": 0,
+            "longtasks": 0,
+            "navTtfb": 3.7000000029802322,
+            "navResponseEnd": 4.300000011920929,
+            "navDomContentLoaded": 71,
+            "navLoadEventEnd": 71.30000001192093,
+            "eventTimingCount": 0,
+            "eventTimingMaxDuration": 0,
+            "cacheEntryCount": 5,
+            "cacheEntryBytes": 1602842,
+            "swControlled": true,
+            "storageUsage": 3530681,
+            "storageQuota": 10740948921
+          }
+        },
+        "lessonFirst": {
+          "networkRequests": 2,
+          "status200Count": 2,
+          "status304Count": 0,
+          "networkTransferBytes": 35069,
+          "networkRawBodyBytes": 69695,
+          "imageCount200": 1,
+          "imageTransferBytes": 20870,
+          "courseJsonCount200": 1,
+          "courseJsonTransferBytes": 14199,
+          "courseJsonRawBytes": 48825,
+          "jsCssCount200": 0,
+          "jsCssTransferBytes": 0,
+          "jsCssRawBytes": 0,
+          "topFilesByTransfer": [
+            {
+              "rel": "textbook/3-0.webp",
+              "count": 1,
+              "transferBytes": 20870,
+              "rawBytes": 20870
+            },
+            {
+              "rel": "generated-course/1-6dca94970254baa9.json",
+              "count": 1,
+              "transferBytes": 14199,
+              "rawBytes": 48825
+            }
+          ],
+          "actionLatencyMs": 106.6,
+          "stageWindowWallMs": 1030,
+          "lessonJsonFile": "1-6dca94970254baa9.json",
+          "textPreview": "章节学习（24章）\n49过程矩阵 · 八大绩效域 · 12原则\n已学 0/120 节\n全24章\n仅核心P0\n第1章 信息化发展\n★★★\n0/5\n1.1\n信息与信息化\n★★★\n常考基础\n1.2\n现代化基础设施\n★★★★\n高频常考\n1.3\n现代化创新发展\n★★\n了解即可\n1.4\n数字",
+          "cdp": {
+            "responses": 2,
+            "fromServiceWorker": 2,
+            "fromDiskCache": 0,
+            "encodedDataLengthSum": 0
+          },
+          "perf": {
+            "lcp": 132,
+            "fcp": 132,
+            "cls": 0,
+            "longtasks": 0,
+            "navTtfb": 3.7000000029802322,
+            "navResponseEnd": 4.300000011920929,
+            "navDomContentLoaded": 71,
+            "navLoadEventEnd": 71.30000001192093,
+            "eventTimingCount": 17,
+            "eventTimingMaxDuration": 16,
+            "cacheEntryCount": 7,
+            "cacheEntryBytes": 1672537,
+            "swControlled": true,
+            "storageUsage": 3602124,
+            "storageQuota": 10741020364
+          }
+        },
+        "quiz": {
+          "networkRequests": 1,
+          "status200Count": 1,
+          "status304Count": 0,
+          "networkTransferBytes": 21110,
+          "networkRawBodyBytes": 21110,
+          "imageCount200": 1,
+          "imageTransferBytes": 21110,
+          "courseJsonCount200": 0,
+          "courseJsonTransferBytes": 0,
+          "courseJsonRawBytes": 0,
+          "jsCssCount200": 0,
+          "jsCssTransferBytes": 0,
+          "jsCssRawBytes": 0,
+          "topFilesByTransfer": [
+            {
+              "rel": "practice/w1.webp",
+              "count": 1,
+              "transferBytes": 21110,
+              "rawBytes": 21110
+            }
+          ],
+          "actionLatencyMs": 65.9,
+          "stageWindowWallMs": 996,
+          "textPreview": "刷题 / 模考\n高频记忆闪卡\n智能高效推题 (25题)\n考期练习 (907)\n按章节刷题\n按板块刷题 (2705)\n每日20题随机测\n75题全真模拟考\n错题本 (0)\n收藏夹 (0)\n⚡ 答对自动秒切下一题（键盘 1-4 / A-D / Enter）\n智能推题推荐说明（最多 25",
+          "imgElementsVisible": 1,
+          "cdp": {
+            "responses": 1,
+            "fromServiceWorker": 1,
+            "fromDiskCache": 0,
+            "encodedDataLengthSum": 0
+          },
+          "perf": {
+            "lcp": 132,
+            "fcp": 132,
+            "cls": 0,
+            "longtasks": 0,
+            "navTtfb": 3.7000000029802322,
+            "navResponseEnd": 4.300000011920929,
+            "navDomContentLoaded": 71,
+            "navLoadEventEnd": 71.30000001192093,
+            "eventTimingCount": 30,
+            "eventTimingMaxDuration": 64,
+            "cacheEntryCount": 8,
+            "cacheEntryBytes": 1693647,
+            "swControlled": true,
+            "storageUsage": 3624097,
+            "storageQuota": 10741042337
+          }
+        },
+        "search": {
+          "networkRequests": 1,
+          "status200Count": 1,
+          "status304Count": 0,
+          "networkTransferBytes": 104730,
+          "networkRawBodyBytes": 318236,
+          "imageCount200": 0,
+          "imageTransferBytes": 0,
+          "courseJsonCount200": 1,
+          "courseJsonTransferBytes": 104730,
+          "courseJsonRawBytes": 318236,
+          "jsCssCount200": 0,
+          "jsCssTransferBytes": 0,
+          "jsCssRawBytes": 0,
+          "topFilesByTransfer": [
+            {
+              "rel": "generated-course/search-89e40e15491d1548.json",
+              "count": 1,
+              "transferBytes": 104730,
+              "rawBytes": 318236
+            }
+          ],
+          "actionLatencyMs": 6.9,
+          "stageWindowWallMs": 863,
+          "resultSummaryText": "376 条结果",
+          "cdp": {
+            "responses": 1,
+            "fromServiceWorker": 1,
+            "fromDiskCache": 0,
+            "encodedDataLengthSum": 0
+          },
+          "perf": {
+            "lcp": 132,
+            "fcp": 132,
+            "cls": 0,
+            "longtasks": 0,
+            "navTtfb": 3.7000000029802322,
+            "navResponseEnd": 4.300000011920929,
+            "navDomContentLoaded": 71,
+            "navLoadEventEnd": 71.30000001192093,
+            "eventTimingCount": 69,
+            "eventTimingMaxDuration": 64,
+            "cacheEntryCount": 9,
+            "cacheEntryBytes": 2011883,
+            "swControlled": true,
+            "storageUsage": 3943238,
+            "storageQuota": 10741361478
+          }
+        }
+      },
+      "externalBlockedCount": 0
+    },
+    {
+      "viewport": 1366,
+      "mode": "cold",
+      "round": 3,
+      "stages": {
+        "home": {
+          "networkRequests": 10,
+          "status200Count": 10,
+          "status304Count": 0,
+          "networkTransferBytes": 1020502,
+          "networkRawBodyBytes": 3207521,
+          "imageCount200": 2,
+          "imageTransferBytes": 1056,
+          "courseJsonCount200": 0,
+          "courseJsonTransferBytes": 0,
+          "courseJsonRawBytes": 0,
+          "jsCssCount200": 5,
+          "jsCssTransferBytes": 1017916,
+          "jsCssRawBytes": 3202701,
+          "topFilesByTransfer": [
+            {
+              "rel": "assets/index-SIE6ClN2.js",
+              "count": 2,
+              "transferBytes": 995790,
+              "rawBytes": 1537372
+            },
+            {
+              "rel": "assets/index-mkICtFuw.css",
+              "count": 2,
+              "transferBytes": 21228,
+              "rawBytes": 62795
+            },
+            {
+              "rel": "index.html",
+              "count": 2,
+              "transferBytes": 1150,
+              "rawBytes": 1045
+            },
+            {
+              "rel": "icon.svg",
+              "count": 2,
+              "transferBytes": 1056,
+              "rawBytes": 1100
+            },
+            {
+              "rel": "sw.js",
+              "count": 1,
+              "transferBytes": 898,
+              "rawBytes": 2367
+            },
+            {
+              "rel": "manifest.webmanifest",
+              "count": 1,
+              "transferBytes": 380,
+              "rawBytes": 530
+            }
+          ],
+          "stageWindowWallMs": 1862,
+          "cdp": {
+            "responses": 4,
+            "fromServiceWorker": 0,
+            "fromDiskCache": 0,
+            "encodedDataLengthSum": 510835
+          },
+          "perf": {
+            "lcp": 132,
+            "fcp": 132,
+            "cls": 0,
+            "longtasks": 0,
+            "navTtfb": 4.399999991059303,
+            "navResponseEnd": 4.700000002980232,
+            "navDomContentLoaded": 70.59999999403954,
+            "navLoadEventEnd": 70.79999999701977,
+            "eventTimingCount": 0,
+            "eventTimingMaxDuration": 0,
+            "cacheEntryCount": 5,
+            "cacheEntryBytes": 1602842,
+            "swControlled": true,
+            "storageUsage": 3530681,
+            "storageQuota": 10740948921
+          }
+        },
+        "lessonFirst": {
+          "networkRequests": 2,
+          "status200Count": 2,
+          "status304Count": 0,
+          "networkTransferBytes": 35069,
+          "networkRawBodyBytes": 69695,
+          "imageCount200": 1,
+          "imageTransferBytes": 20870,
+          "courseJsonCount200": 1,
+          "courseJsonTransferBytes": 14199,
+          "courseJsonRawBytes": 48825,
+          "jsCssCount200": 0,
+          "jsCssTransferBytes": 0,
+          "jsCssRawBytes": 0,
+          "topFilesByTransfer": [
+            {
+              "rel": "textbook/3-0.webp",
+              "count": 1,
+              "transferBytes": 20870,
+              "rawBytes": 20870
+            },
+            {
+              "rel": "generated-course/1-6dca94970254baa9.json",
+              "count": 1,
+              "transferBytes": 14199,
+              "rawBytes": 48825
+            }
+          ],
+          "actionLatencyMs": 100,
+          "stageWindowWallMs": 1033,
+          "lessonJsonFile": "1-6dca94970254baa9.json",
+          "textPreview": "章节学习（24章）\n49过程矩阵 · 八大绩效域 · 12原则\n已学 0/120 节\n全24章\n仅核心P0\n第1章 信息化发展\n★★★\n0/5\n1.1\n信息与信息化\n★★★\n常考基础\n1.2\n现代化基础设施\n★★★★\n高频常考\n1.3\n现代化创新发展\n★★\n了解即可\n1.4\n数字",
+          "cdp": {
+            "responses": 2,
+            "fromServiceWorker": 2,
+            "fromDiskCache": 0,
+            "encodedDataLengthSum": 0
+          },
+          "perf": {
+            "lcp": 132,
+            "fcp": 132,
+            "cls": 0,
+            "longtasks": 0,
+            "navTtfb": 4.399999991059303,
+            "navResponseEnd": 4.700000002980232,
+            "navDomContentLoaded": 70.59999999403954,
+            "navLoadEventEnd": 70.79999999701977,
+            "eventTimingCount": 17,
+            "eventTimingMaxDuration": 16,
+            "cacheEntryCount": 7,
+            "cacheEntryBytes": 1672537,
+            "swControlled": true,
+            "storageUsage": 3602124,
+            "storageQuota": 10741020364
+          }
+        },
+        "quiz": {
+          "networkRequests": 1,
+          "status200Count": 1,
+          "status304Count": 0,
+          "networkTransferBytes": 21110,
+          "networkRawBodyBytes": 21110,
+          "imageCount200": 1,
+          "imageTransferBytes": 21110,
+          "courseJsonCount200": 0,
+          "courseJsonTransferBytes": 0,
+          "courseJsonRawBytes": 0,
+          "jsCssCount200": 0,
+          "jsCssTransferBytes": 0,
+          "jsCssRawBytes": 0,
+          "topFilesByTransfer": [
+            {
+              "rel": "practice/w1.webp",
+              "count": 1,
+              "transferBytes": 21110,
+              "rawBytes": 21110
+            }
+          ],
+          "actionLatencyMs": 64.7,
+          "stageWindowWallMs": 1004,
+          "textPreview": "刷题 / 模考\n高频记忆闪卡\n智能高效推题 (25题)\n考期练习 (907)\n按章节刷题\n按板块刷题 (2705)\n每日20题随机测\n75题全真模拟考\n错题本 (0)\n收藏夹 (0)\n⚡ 答对自动秒切下一题（键盘 1-4 / A-D / Enter）\n智能推题推荐说明（最多 25",
+          "imgElementsVisible": 1,
+          "cdp": {
+            "responses": 1,
+            "fromServiceWorker": 1,
+            "fromDiskCache": 0,
+            "encodedDataLengthSum": 0
+          },
+          "perf": {
+            "lcp": 132,
+            "fcp": 132,
+            "cls": 0,
+            "longtasks": 0,
+            "navTtfb": 4.399999991059303,
+            "navResponseEnd": 4.700000002980232,
+            "navDomContentLoaded": 70.59999999403954,
+            "navLoadEventEnd": 70.79999999701977,
+            "eventTimingCount": 30,
+            "eventTimingMaxDuration": 64,
+            "cacheEntryCount": 8,
+            "cacheEntryBytes": 1693647,
+            "swControlled": true,
+            "storageUsage": 3624097,
+            "storageQuota": 10741042337
+          }
+        },
+        "search": {
+          "networkRequests": 1,
+          "status200Count": 1,
+          "status304Count": 0,
+          "networkTransferBytes": 104730,
+          "networkRawBodyBytes": 318236,
+          "imageCount200": 0,
+          "imageTransferBytes": 0,
+          "courseJsonCount200": 1,
+          "courseJsonTransferBytes": 104730,
+          "courseJsonRawBytes": 318236,
+          "jsCssCount200": 0,
+          "jsCssTransferBytes": 0,
+          "jsCssRawBytes": 0,
+          "topFilesByTransfer": [
+            {
+              "rel": "generated-course/search-89e40e15491d1548.json",
+              "count": 1,
+              "transferBytes": 104730,
+              "rawBytes": 318236
+            }
+          ],
+          "actionLatencyMs": 7.4,
+          "stageWindowWallMs": 889,
+          "resultSummaryText": "376 条结果",
+          "cdp": {
+            "responses": 1,
+            "fromServiceWorker": 1,
+            "fromDiskCache": 0,
+            "encodedDataLengthSum": 0
+          },
+          "perf": {
+            "lcp": 132,
+            "fcp": 132,
+            "cls": 0,
+            "longtasks": 0,
+            "navTtfb": 4.399999991059303,
+            "navResponseEnd": 4.700000002980232,
+            "navDomContentLoaded": 70.59999999403954,
+            "navLoadEventEnd": 70.79999999701977,
+            "eventTimingCount": 64,
+            "eventTimingMaxDuration": 64,
+            "cacheEntryCount": 9,
+            "cacheEntryBytes": 2011883,
+            "swControlled": true,
+            "storageUsage": 3943238,
+            "storageQuota": 10741361478
+          }
+        }
+      },
+      "externalBlockedCount": 0
+    },
+    {
+      "viewport": 1366,
+      "mode": "warm",
+      "round": 1,
+      "swControlledBeforeRun": true,
+      "stages": {
+        "home": {
+          "networkRequests": 4,
+          "status200Count": 4,
+          "status304Count": 0,
+          "networkTransferBytes": 509612,
+          "networkRawBodyBytes": 1602312,
+          "imageCount200": 1,
+          "imageTransferBytes": 528,
+          "courseJsonCount200": 0,
+          "courseJsonTransferBytes": 0,
+          "courseJsonRawBytes": 0,
+          "jsCssCount200": 2,
+          "jsCssTransferBytes": 508509,
+          "jsCssRawBytes": 1600167,
+          "topFilesByTransfer": [
+            {
+              "rel": "assets/index-SIE6ClN2.js",
+              "count": 1,
+              "transferBytes": 497895,
+              "rawBytes": 1537372
+            },
+            {
+              "rel": "assets/index-mkICtFuw.css",
+              "count": 1,
+              "transferBytes": 10614,
+              "rawBytes": 62795
+            },
+            {
+              "rel": "index.html",
+              "count": 1,
+              "transferBytes": 575,
+              "rawBytes": 1045
+            },
+            {
+              "rel": "icon.svg",
+              "count": 1,
+              "transferBytes": 528,
+              "rawBytes": 1100
+            }
+          ],
+          "stageWindowWallMs": 1857,
+          "cdp": {
+            "responses": 4,
+            "fromServiceWorker": 4,
+            "fromDiskCache": 3,
+            "encodedDataLengthSum": 0
+          },
+          "perf": {
+            "lcp": 124,
+            "fcp": 124,
+            "cls": 0,
+            "longtasks": 0,
+            "navTtfb": 10.800000011920929,
+            "navResponseEnd": 14.5,
+            "navDomContentLoaded": 68.1000000089407,
+            "navLoadEventEnd": 68.30000001192093,
+            "eventTimingCount": 0,
+            "eventTimingMaxDuration": 0,
+            "cacheEntryCount": 9,
+            "cacheEntryBytes": 2011883,
+            "swControlled": true,
+            "storageUsage": 3626226,
+            "storageQuota": 10741044466
+          }
+        },
+        "lessonFirst": {
+          "networkRequests": 3,
+          "status200Count": 2,
+          "status304Count": 1,
+          "networkTransferBytes": 35069,
+          "networkRawBodyBytes": 72062,
+          "imageCount200": 1,
+          "imageTransferBytes": 20870,
+          "courseJsonCount200": 1,
+          "courseJsonTransferBytes": 14199,
+          "courseJsonRawBytes": 48825,
+          "jsCssCount200": 0,
+          "jsCssTransferBytes": 0,
+          "jsCssRawBytes": 0,
+          "topFilesByTransfer": [
+            {
+              "rel": "textbook/3-0.webp",
+              "count": 1,
+              "transferBytes": 20870,
+              "rawBytes": 20870
+            },
+            {
+              "rel": "generated-course/1-6dca94970254baa9.json",
+              "count": 1,
+              "transferBytes": 14199,
+              "rawBytes": 48825
+            }
+          ],
+          "actionLatencyMs": 98.8,
+          "stageWindowWallMs": 1023,
+          "lessonJsonFile": "1-6dca94970254baa9.json",
+          "textPreview": "章节学习（24章）\n49过程矩阵 · 八大绩效域 · 12原则\n已学 0/120 节\n全24章\n仅核心P0\n第1章 信息化发展\n★★★\n0/5\n1.1\n信息与信息化\n★★★\n常考基础\n1.2\n现代化基础设施\n★★★★\n高频常考\n1.3\n现代化创新发展\n★★\n了解即可\n1.4\n数字",
+          "cdp": {
+            "responses": 2,
+            "fromServiceWorker": 2,
+            "fromDiskCache": 2,
+            "encodedDataLengthSum": 0
+          },
+          "perf": {
+            "lcp": 124,
+            "fcp": 124,
+            "cls": 0,
+            "longtasks": 0,
+            "navTtfb": 10.800000011920929,
+            "navResponseEnd": 14.5,
+            "navDomContentLoaded": 68.1000000089407,
+            "navLoadEventEnd": 68.30000001192093,
+            "eventTimingCount": 17,
+            "eventTimingMaxDuration": 16,
+            "cacheEntryCount": 9,
+            "cacheEntryBytes": 2011883,
+            "swControlled": true,
+            "storageUsage": 3697669,
+            "storageQuota": 10741115909
+          }
+        },
+        "quiz": {
+          "networkRequests": 1,
+          "status200Count": 1,
+          "status304Count": 0,
+          "networkTransferBytes": 21110,
+          "networkRawBodyBytes": 21110,
+          "imageCount200": 1,
+          "imageTransferBytes": 21110,
+          "courseJsonCount200": 0,
+          "courseJsonTransferBytes": 0,
+          "courseJsonRawBytes": 0,
+          "jsCssCount200": 0,
+          "jsCssTransferBytes": 0,
+          "jsCssRawBytes": 0,
+          "topFilesByTransfer": [
+            {
+              "rel": "practice/w1.webp",
+              "count": 1,
+              "transferBytes": 21110,
+              "rawBytes": 21110
+            }
+          ],
+          "actionLatencyMs": 94.8,
+          "stageWindowWallMs": 1038,
+          "textPreview": "刷题 / 模考\n高频记忆闪卡\n智能高效推题 (25题)\n考期练习 (907)\n按章节刷题\n按板块刷题 (2705)\n每日20题随机测\n75题全真模拟考\n错题本 (0)\n收藏夹 (0)\n⚡ 答对自动秒切下一题（键盘 1-4 / A-D / Enter）\n智能推题推荐说明（最多 25",
+          "imgElementsVisible": 1,
+          "cdp": {
+            "responses": 1,
+            "fromServiceWorker": 1,
+            "fromDiskCache": 1,
+            "encodedDataLengthSum": 0
+          },
+          "perf": {
+            "lcp": 124,
+            "fcp": 124,
+            "cls": 0,
+            "longtasks": 1,
+            "navTtfb": 10.800000011920929,
+            "navResponseEnd": 14.5,
+            "navDomContentLoaded": 68.1000000089407,
+            "navLoadEventEnd": 68.30000001192093,
+            "eventTimingCount": 30,
+            "eventTimingMaxDuration": 88,
+            "cacheEntryCount": 9,
+            "cacheEntryBytes": 2011883,
+            "swControlled": true,
+            "storageUsage": 3719642,
+            "storageQuota": 10741137882
+          }
+        },
+        "search": {
+          "networkRequests": 1,
+          "status200Count": 1,
+          "status304Count": 0,
+          "networkTransferBytes": 104730,
+          "networkRawBodyBytes": 318236,
+          "imageCount200": 0,
+          "imageTransferBytes": 0,
+          "courseJsonCount200": 1,
+          "courseJsonTransferBytes": 104730,
+          "courseJsonRawBytes": 318236,
+          "jsCssCount200": 0,
+          "jsCssTransferBytes": 0,
+          "jsCssRawBytes": 0,
+          "topFilesByTransfer": [
+            {
+              "rel": "generated-course/search-89e40e15491d1548.json",
+              "count": 1,
+              "transferBytes": 104730,
+              "rawBytes": 318236
+            }
+          ],
+          "actionLatencyMs": 6.6,
+          "stageWindowWallMs": 890,
+          "resultSummaryText": "376 条结果",
+          "cdp": {
+            "responses": 1,
+            "fromServiceWorker": 1,
+            "fromDiskCache": 1,
+            "encodedDataLengthSum": 0
+          },
+          "perf": {
+            "lcp": 124,
+            "fcp": 124,
+            "cls": 0,
+            "longtasks": 1,
+            "navTtfb": 10.800000011920929,
+            "navResponseEnd": 14.5,
+            "navDomContentLoaded": 68.1000000089407,
+            "navLoadEventEnd": 68.30000001192093,
+            "eventTimingCount": 67,
+            "eventTimingMaxDuration": 88,
+            "cacheEntryCount": 9,
+            "cacheEntryBytes": 2011883,
+            "swControlled": true,
+            "storageUsage": 4038783,
+            "storageQuota": 10741457023
+          }
+        }
+      },
+      "externalBlockedCount": 0
+    },
+    {
+      "viewport": 1366,
+      "mode": "warm",
+      "round": 2,
+      "swControlledBeforeRun": true,
+      "stages": {
+        "home": {
+          "networkRequests": 4,
+          "status200Count": 4,
+          "status304Count": 0,
+          "networkTransferBytes": 509612,
+          "networkRawBodyBytes": 1602312,
+          "imageCount200": 1,
+          "imageTransferBytes": 528,
+          "courseJsonCount200": 0,
+          "courseJsonTransferBytes": 0,
+          "courseJsonRawBytes": 0,
+          "jsCssCount200": 2,
+          "jsCssTransferBytes": 508509,
+          "jsCssRawBytes": 1600167,
+          "topFilesByTransfer": [
+            {
+              "rel": "assets/index-SIE6ClN2.js",
+              "count": 1,
+              "transferBytes": 497895,
+              "rawBytes": 1537372
+            },
+            {
+              "rel": "assets/index-mkICtFuw.css",
+              "count": 1,
+              "transferBytes": 10614,
+              "rawBytes": 62795
+            },
+            {
+              "rel": "index.html",
+              "count": 1,
+              "transferBytes": 575,
+              "rawBytes": 1045
+            },
+            {
+              "rel": "icon.svg",
+              "count": 1,
+              "transferBytes": 528,
+              "rawBytes": 1100
+            }
+          ],
+          "stageWindowWallMs": 1845,
+          "cdp": {
+            "responses": 4,
+            "fromServiceWorker": 4,
+            "fromDiskCache": 3,
+            "encodedDataLengthSum": 0
+          },
+          "perf": {
+            "lcp": 128,
+            "fcp": 128,
+            "cls": 0,
+            "longtasks": 0,
+            "navTtfb": 15,
+            "navResponseEnd": 16.799999997019768,
+            "navDomContentLoaded": 71.20000000298023,
+            "navLoadEventEnd": 71.40000000596046,
+            "eventTimingCount": 0,
+            "eventTimingMaxDuration": 0,
+            "cacheEntryCount": 9,
+            "cacheEntryBytes": 2011883,
+            "swControlled": true,
+            "storageUsage": 4038783,
+            "storageQuota": 10741457023
+          }
+        },
+        "lessonFirst": {
+          "networkRequests": 3,
+          "status200Count": 2,
+          "status304Count": 1,
+          "networkTransferBytes": 35069,
+          "networkRawBodyBytes": 72062,
+          "imageCount200": 1,
+          "imageTransferBytes": 20870,
+          "courseJsonCount200": 1,
+          "courseJsonTransferBytes": 14199,
+          "courseJsonRawBytes": 48825,
+          "jsCssCount200": 0,
+          "jsCssTransferBytes": 0,
+          "jsCssRawBytes": 0,
+          "topFilesByTransfer": [
+            {
+              "rel": "textbook/3-0.webp",
+              "count": 1,
+              "transferBytes": 20870,
+              "rawBytes": 20870
+            },
+            {
+              "rel": "generated-course/1-6dca94970254baa9.json",
+              "count": 1,
+              "transferBytes": 14199,
+              "rawBytes": 48825
+            }
+          ],
+          "actionLatencyMs": 100.4,
+          "stageWindowWallMs": 1026,
+          "lessonJsonFile": "1-6dca94970254baa9.json",
+          "textPreview": "章节学习（24章）\n49过程矩阵 · 八大绩效域 · 12原则\n已学 0/120 节\n全24章\n仅核心P0\n第1章 信息化发展\n★★★\n0/5\n1.1\n信息与信息化\n★★★\n常考基础\n1.2\n现代化基础设施\n★★★★\n高频常考\n1.3\n现代化创新发展\n★★\n了解即可\n1.4\n数字",
+          "cdp": {
+            "responses": 2,
+            "fromServiceWorker": 2,
+            "fromDiskCache": 2,
+            "encodedDataLengthSum": 0
+          },
+          "perf": {
+            "lcp": 128,
+            "fcp": 128,
+            "cls": 0,
+            "longtasks": 1,
+            "navTtfb": 15,
+            "navResponseEnd": 16.799999997019768,
+            "navDomContentLoaded": 71.20000000298023,
+            "navLoadEventEnd": 71.40000000596046,
+            "eventTimingCount": 17,
+            "eventTimingMaxDuration": 16,
+            "cacheEntryCount": 9,
+            "cacheEntryBytes": 2011883,
+            "swControlled": true,
+            "storageUsage": 4110226,
+            "storageQuota": 10741528466
+          }
+        },
+        "quiz": {
+          "networkRequests": 1,
+          "status200Count": 1,
+          "status304Count": 0,
+          "networkTransferBytes": 21110,
+          "networkRawBodyBytes": 21110,
+          "imageCount200": 1,
+          "imageTransferBytes": 21110,
+          "courseJsonCount200": 0,
+          "courseJsonTransferBytes": 0,
+          "courseJsonRawBytes": 0,
+          "jsCssCount200": 0,
+          "jsCssTransferBytes": 0,
+          "jsCssRawBytes": 0,
+          "topFilesByTransfer": [
+            {
+              "rel": "practice/w1.webp",
+              "count": 1,
+              "transferBytes": 21110,
+              "rawBytes": 21110
+            }
+          ],
+          "actionLatencyMs": 111.8,
+          "stageWindowWallMs": 1051,
+          "textPreview": "刷题 / 模考\n高频记忆闪卡\n智能高效推题 (25题)\n考期练习 (907)\n按章节刷题\n按板块刷题 (2705)\n每日20题随机测\n75题全真模拟考\n错题本 (0)\n收藏夹 (0)\n⚡ 答对自动秒切下一题（键盘 1-4 / A-D / Enter）\n智能推题推荐说明（最多 25",
+          "imgElementsVisible": 1,
+          "cdp": {
+            "responses": 1,
+            "fromServiceWorker": 1,
+            "fromDiskCache": 1,
+            "encodedDataLengthSum": 0
+          },
+          "perf": {
+            "lcp": 128,
+            "fcp": 128,
+            "cls": 0,
+            "longtasks": 2,
+            "navTtfb": 15,
+            "navResponseEnd": 16.799999997019768,
+            "navDomContentLoaded": 71.20000000298023,
+            "navLoadEventEnd": 71.40000000596046,
+            "eventTimingCount": 30,
+            "eventTimingMaxDuration": 104,
+            "cacheEntryCount": 9,
+            "cacheEntryBytes": 2011883,
+            "swControlled": true,
+            "storageUsage": 4132199,
+            "storageQuota": 10741550439
+          }
+        },
+        "search": {
+          "networkRequests": 1,
+          "status200Count": 1,
+          "status304Count": 0,
+          "networkTransferBytes": 104730,
+          "networkRawBodyBytes": 318236,
+          "imageCount200": 0,
+          "imageTransferBytes": 0,
+          "courseJsonCount200": 1,
+          "courseJsonTransferBytes": 104730,
+          "courseJsonRawBytes": 318236,
+          "jsCssCount200": 0,
+          "jsCssTransferBytes": 0,
+          "jsCssRawBytes": 0,
+          "topFilesByTransfer": [
+            {
+              "rel": "generated-course/search-89e40e15491d1548.json",
+              "count": 1,
+              "transferBytes": 104730,
+              "rawBytes": 318236
+            }
+          ],
+          "actionLatencyMs": 12,
+          "stageWindowWallMs": 906,
+          "resultSummaryText": "376 条结果",
+          "cdp": {
+            "responses": 1,
+            "fromServiceWorker": 1,
+            "fromDiskCache": 1,
+            "encodedDataLengthSum": 0
+          },
+          "perf": {
+            "lcp": 128,
+            "fcp": 128,
+            "cls": 0,
+            "longtasks": 2,
+            "navTtfb": 15,
+            "navResponseEnd": 16.799999997019768,
+            "navDomContentLoaded": 71.20000000298023,
+            "navLoadEventEnd": 71.40000000596046,
+            "eventTimingCount": 69,
+            "eventTimingMaxDuration": 104,
+            "cacheEntryCount": 9,
+            "cacheEntryBytes": 2011883,
+            "swControlled": true,
+            "storageUsage": 4451340,
+            "storageQuota": 10741869580
+          }
+        }
+      },
+      "externalBlockedCount": 0
+    },
+    {
+      "viewport": 1366,
+      "mode": "warm",
+      "round": 3,
+      "swControlledBeforeRun": true,
+      "stages": {
+        "home": {
+          "networkRequests": 4,
+          "status200Count": 4,
+          "status304Count": 0,
+          "networkTransferBytes": 509612,
+          "networkRawBodyBytes": 1602312,
+          "imageCount200": 1,
+          "imageTransferBytes": 528,
+          "courseJsonCount200": 0,
+          "courseJsonTransferBytes": 0,
+          "courseJsonRawBytes": 0,
+          "jsCssCount200": 2,
+          "jsCssTransferBytes": 508509,
+          "jsCssRawBytes": 1600167,
+          "topFilesByTransfer": [
+            {
+              "rel": "assets/index-SIE6ClN2.js",
+              "count": 1,
+              "transferBytes": 497895,
+              "rawBytes": 1537372
+            },
+            {
+              "rel": "assets/index-mkICtFuw.css",
+              "count": 1,
+              "transferBytes": 10614,
+              "rawBytes": 62795
+            },
+            {
+              "rel": "index.html",
+              "count": 1,
+              "transferBytes": 575,
+              "rawBytes": 1045
+            },
+            {
+              "rel": "icon.svg",
+              "count": 1,
+              "transferBytes": 528,
+              "rawBytes": 1100
+            }
+          ],
+          "stageWindowWallMs": 1845,
+          "cdp": {
+            "responses": 4,
+            "fromServiceWorker": 4,
+            "fromDiskCache": 3,
+            "encodedDataLengthSum": 0
+          },
+          "perf": {
+            "lcp": 136,
+            "fcp": 136,
+            "cls": 0,
+            "longtasks": 0,
+            "navTtfb": 10.599999994039536,
+            "navResponseEnd": 14.099999994039536,
+            "navDomContentLoaded": 68,
+            "navLoadEventEnd": 68.20000000298023,
+            "eventTimingCount": 0,
+            "eventTimingMaxDuration": 0,
+            "cacheEntryCount": 9,
+            "cacheEntryBytes": 2011883,
+            "swControlled": true,
+            "storageUsage": 4038783,
+            "storageQuota": 10741457023
+          }
+        },
+        "lessonFirst": {
+          "networkRequests": 3,
+          "status200Count": 2,
+          "status304Count": 1,
+          "networkTransferBytes": 35069,
+          "networkRawBodyBytes": 72062,
+          "imageCount200": 1,
+          "imageTransferBytes": 20870,
+          "courseJsonCount200": 1,
+          "courseJsonTransferBytes": 14199,
+          "courseJsonRawBytes": 48825,
+          "jsCssCount200": 0,
+          "jsCssTransferBytes": 0,
+          "jsCssRawBytes": 0,
+          "topFilesByTransfer": [
+            {
+              "rel": "textbook/3-0.webp",
+              "count": 1,
+              "transferBytes": 20870,
+              "rawBytes": 20870
+            },
+            {
+              "rel": "generated-course/1-6dca94970254baa9.json",
+              "count": 1,
+              "transferBytes": 14199,
+              "rawBytes": 48825
+            }
+          ],
+          "actionLatencyMs": 96.2,
+          "stageWindowWallMs": 1033,
+          "lessonJsonFile": "1-6dca94970254baa9.json",
+          "textPreview": "章节学习（24章）\n49过程矩阵 · 八大绩效域 · 12原则\n已学 0/120 节\n全24章\n仅核心P0\n第1章 信息化发展\n★★★\n0/5\n1.1\n信息与信息化\n★★★\n常考基础\n1.2\n现代化基础设施\n★★★★\n高频常考\n1.3\n现代化创新发展\n★★\n了解即可\n1.4\n数字",
+          "cdp": {
+            "responses": 2,
+            "fromServiceWorker": 2,
+            "fromDiskCache": 2,
+            "encodedDataLengthSum": 0
+          },
+          "perf": {
+            "lcp": 136,
+            "fcp": 136,
+            "cls": 0,
+            "longtasks": 0,
+            "navTtfb": 10.599999994039536,
+            "navResponseEnd": 14.099999994039536,
+            "navDomContentLoaded": 68,
+            "navLoadEventEnd": 68.20000000298023,
+            "eventTimingCount": 17,
+            "eventTimingMaxDuration": 16,
+            "cacheEntryCount": 9,
+            "cacheEntryBytes": 2011883,
+            "swControlled": true,
+            "storageUsage": 4110226,
+            "storageQuota": 10741528466
+          }
+        },
+        "quiz": {
+          "networkRequests": 1,
+          "status200Count": 1,
+          "status304Count": 0,
+          "networkTransferBytes": 21110,
+          "networkRawBodyBytes": 21110,
+          "imageCount200": 1,
+          "imageTransferBytes": 21110,
+          "courseJsonCount200": 0,
+          "courseJsonTransferBytes": 0,
+          "courseJsonRawBytes": 0,
+          "jsCssCount200": 0,
+          "jsCssTransferBytes": 0,
+          "jsCssRawBytes": 0,
+          "topFilesByTransfer": [
+            {
+              "rel": "practice/w1.webp",
+              "count": 1,
+              "transferBytes": 21110,
+              "rawBytes": 21110
+            }
+          ],
+          "actionLatencyMs": 86.6,
+          "stageWindowWallMs": 1027,
+          "textPreview": "刷题 / 模考\n高频记忆闪卡\n智能高效推题 (25题)\n考期练习 (907)\n按章节刷题\n按板块刷题 (2705)\n每日20题随机测\n75题全真模拟考\n错题本 (0)\n收藏夹 (0)\n⚡ 答对自动秒切下一题（键盘 1-4 / A-D / Enter）\n智能推题推荐说明（最多 25",
+          "imgElementsVisible": 1,
+          "cdp": {
+            "responses": 1,
+            "fromServiceWorker": 1,
+            "fromDiskCache": 1,
+            "encodedDataLengthSum": 0
+          },
+          "perf": {
+            "lcp": 136,
+            "fcp": 136,
+            "cls": 0,
+            "longtasks": 1,
+            "navTtfb": 10.599999994039536,
+            "navResponseEnd": 14.099999994039536,
+            "navDomContentLoaded": 68,
+            "navLoadEventEnd": 68.20000000298023,
+            "eventTimingCount": 30,
+            "eventTimingMaxDuration": 80,
+            "cacheEntryCount": 9,
+            "cacheEntryBytes": 2011883,
+            "swControlled": true,
+            "storageUsage": 4132199,
+            "storageQuota": 10741550439
+          }
+        },
+        "search": {
+          "networkRequests": 1,
+          "status200Count": 1,
+          "status304Count": 0,
+          "networkTransferBytes": 104730,
+          "networkRawBodyBytes": 318236,
+          "imageCount200": 0,
+          "imageTransferBytes": 0,
+          "courseJsonCount200": 1,
+          "courseJsonTransferBytes": 104730,
+          "courseJsonRawBytes": 318236,
+          "jsCssCount200": 0,
+          "jsCssTransferBytes": 0,
+          "jsCssRawBytes": 0,
+          "topFilesByTransfer": [
+            {
+              "rel": "generated-course/search-89e40e15491d1548.json",
+              "count": 1,
+              "transferBytes": 104730,
+              "rawBytes": 318236
+            }
+          ],
+          "actionLatencyMs": 9.9,
+          "stageWindowWallMs": 888,
+          "resultSummaryText": "376 条结果",
+          "cdp": {
+            "responses": 1,
+            "fromServiceWorker": 1,
+            "fromDiskCache": 1,
+            "encodedDataLengthSum": 0
+          },
+          "perf": {
+            "lcp": 136,
+            "fcp": 136,
+            "cls": 0,
+            "longtasks": 1,
+            "navTtfb": 10.599999994039536,
+            "navResponseEnd": 14.099999994039536,
+            "navDomContentLoaded": 68,
+            "navLoadEventEnd": 68.20000000298023,
+            "eventTimingCount": 65,
+            "eventTimingMaxDuration": 80,
+            "cacheEntryCount": 9,
+            "cacheEntryBytes": 2011883,
+            "swControlled": true,
+            "storageUsage": 4451340,
+            "storageQuota": 10741869580
+          }
+        }
+      },
+      "externalBlockedCount": 0
+    }
+  ]
+}
