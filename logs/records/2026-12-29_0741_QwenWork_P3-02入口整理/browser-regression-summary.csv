@@ -1,0 +1,11 @@
+﻿env,suite,pass,total,fail,sourceJsonCopiedAs
+本地dist(v76),P3-02专用(106项),106,106,0,local-p3-02-raw-*.json
+本地dist(v76),K10全面回归(52场景),52,52,0,local-k10-raw-*.json
+本地dist(v76),K05错题回归(16项),16,16,0,local-k05-raw-*.json
+本地dist(v76),K04智能推题回归(14项),14,14,0,local-k04-raw-*.json
+本地dist(v76),K08截图题回归(14项),14,14,0,local-k08-raw-*.json
+线上站点(v76),P3-02专用(106项),106,106,0,live-p3-02-raw-*.json
+线上站点(v76),K10全面回归(52场景),52,52,0,live-k10-raw-*.json
+线上站点(v76),K05错题回归(16项),16,16,0,live-k05-raw-*.json
+线上站点(v76),K04智能推题回归(14项),14,14,0,live-k04-raw-*.json
+线上站点(v76),K08截图题回归(14项),14,14,0,live-k08-raw-*.json

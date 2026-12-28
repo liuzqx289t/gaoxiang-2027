@@ -1,0 +1,22 @@
+{
+  "total": 483,
+  "uniqueIds": 483,
+  "idPositionFormulaVerified": true,
+  "minutesRuleVerified": true,
+  "materialPendingCount": 175,
+  "pendingPathMatchesBaselineCount": 175,
+  "actionDistribution": {
+    "navigate": 468,
+    "check-only": 14,
+    "export": 1
+  },
+  "navigateTargets": {
+    "chapters": 230,
+    "quiz": 125,
+    "memory": 112,
+    "mine": 1
+  },
+  "zeroSelfJump": true,
+  "offlineCheckOnlyCount": 14,
+  "unchangedTitlesAmong19": 17
+}

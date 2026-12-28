@@ -1,0 +1,42 @@
+{
+  "npmRunCheck": "12/12 passed（原11项 + 新增 check-plan-entries.mjs，本地 prebuild 亦重复通过）",
+  "npmRunBuild": "tsc -b && vite build 零错误通过（仅原有 >500kB chunk 提示）",
+  "localCheckLogExcerpt": [
+    "Checked 2705 responses and 2704 question/solution pairs",
+    "Checked 1479 fixed IDs, question and card statistics",
+    "Checked K08 question reading, answerNotes priority, ?v=53, keyboard guard and mock answer hiding",
+    "Checked K04 smart practice allocation, caps, edge cases, dual blanks, dedupe, no-highfreq and mock isolation",
+    "Checked K05 wrong review grouping, cross-day migration, intervals untouched, English guard, return path and empty state",
+    "Checked K09 released-file layout rules, dark contrast classes, text typography red lines and prior modules",
+    "Daily plan passed: 483 resume points, time allocation, backlog, pending materials, rollover and weak sections",
+    "Checked K09 shell contrast handoff, deduplicated touch-target classes, K06/K07 timer and plan contracts and typography red lines",
+    "Progress storage passed: startup, migration, corruption, explicit recovery, stale tab, quota, blocked access",
+    "Plan entries passed: 483 IDs/minutes preserved, 175 chapter redirects & single pending notice verified, 19 dashboard items resolved (1 export, 4 review, 14 check-only), 468 navigations with 0 self-jumps"
+  ],
+  "claimCommitSha": "7cdad74ecf744f5ffcc0c0e84d1cbcd2bab93ed3",
+  "codeCommitSha": "482c10b9ca34f3278d75f054afe2d215cf90c68d",
+  "baseAppCommit": "1df3bf9b7acb16769065553aa5726a3b80a7b25b",
+  "baseAppTreeSha": "b92a4c36b57dc465fffd548aa09ccab39a8ed11c",
+  "deployVerify": {
+    "task": "P3-02 Commit A 代码部署核验（更正版：以线上实际入口主JS字节SHA-256与本地构建比对）",
+    "codeCommitSha": "482c10b9ca34f3278d75f054afe2d215cf90c68d",
+    "claimCommitSha": "7cdad74ecf744f5ffcc0c0e84d1cbcd2bab93ed3",
+    "cacheName": "gaoxiang-2027-v76",
+    "expectedCacheName": "gaoxiang-2027-v76",
+    "swMatchesExpected": true,
+    "actionsRunId": 52408385218,
+    "actionsConclusion": "success",
+    "ciCheckMarkerFound": true,
+    "htmlLastModified": "Mon, 28 Dec 2026 23:28:35 GMT",
+    "liveMainJsPathInHtml": "./assets/index-C33cBKiW.js",
+    "localMainJsFile": "index-EyZH5G-n.js",
+    "noteOnFilename": "CI(Linux/Node22)与本地(Windows/Node24) Rollup 生成的 chunk 哈希文件名不同，但主 JS 内容字节 SHA-256 完全一致（1,539,429 B），且线上 JS 含全部新功能标识字符串",
+    "localMainJsBytes": 1539429,
+    "liveMainJsBytes": 1539429,
+    "localMainJsSha256": "f8f7167e94b60c10eba587a4f60d07557438ce0fd796340db6591ee1c4d70a96",
+    "liveMainJsSha256": "f8f7167e94b60c10eba587a4f60d07557438ce0fd796340db6591ee1c4d70a96",
+    "liveMainJsShaMatch": true,
+    "liveJsContainsNewStrings": true,
+    "allVerified": true
+  }
+}

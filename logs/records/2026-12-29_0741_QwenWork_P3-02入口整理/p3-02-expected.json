@@ -1,0 +1,581 @@
+{
+  "sourceNote": "由新 studyPlan.ts 的 planBlockAction 与 Codex 计划任务入口.json 基准生成；含原 19 条 dashboard 完整预期、175 条中等距抽取 25 条、普通任务抽 6 条",
+  "totalPlanBlocks": 483,
+  "dashboard19": [
+    {
+      "id": "w7-d7-b2",
+      "week": 7,
+      "dayOffset": 7,
+      "title": "查官网确认2027考试官方日期",
+      "detail": "关注 ruankao.org.cn 2027年考试计划通知",
+      "minutes": 45,
+      "targetTab": "dashboard",
+      "targetFilter": "",
+      "materialPending": false,
+      "action": {
+        "kind": "check-only"
+      },
+      "originalTitle": "查官网确认2027考试官方日期"
+    },
+    {
+      "id": "w10-d6-b3",
+      "week": 10,
+      "dayOffset": 6,
+      "title": "记录模考成绩并制定下周补强点",
+      "detail": "前往刷题页模考入口查看“历史模考成绩曲线”（完成模考后自动记录成绩），并结合错题制定下周补强点",
+      "minutes": 25,
+      "targetTab": "quiz",
+      "targetFilter": "mock",
+      "materialPending": false,
+      "action": {
+        "kind": "navigate",
+        "tab": "quiz",
+        "filter": "mock",
+        "label": "查看模考成绩"
+      },
+      "originalTitle": "记录模考成绩并制定下周补强点"
+    },
+    {
+      "id": "w12-d7-b1",
+      "week": 12,
+      "dayOffset": 7,
+      "title": "回顾阶段二成绩变化与错题趋势",
+      "detail": "前往错题本按到期、仍答错、待巩固分组回顾近期错题（计算与案例专项题库暂未开放）",
+      "minutes": 50,
+      "targetTab": "quiz",
+      "targetFilter": "wrong",
+      "materialPending": false,
+      "action": {
+        "kind": "navigate",
+        "tab": "quiz",
+        "filter": "wrong",
+        "label": "回顾错题本"
+      },
+      "originalTitle": "回顾阶段二成绩变化与错题趋势"
+    },
+    {
+      "id": "w13-d7-b2",
+      "week": 13,
+      "dayOffset": 7,
+      "title": "核查本省软考办官网报名最新动态",
+      "detail": "提前准备好照片电子版与属地证明材料",
+      "minutes": 45,
+      "targetTab": "dashboard",
+      "targetFilter": "",
+      "materialPending": false,
+      "action": {
+        "kind": "check-only"
+      },
+      "originalTitle": "核查本省软考办官网报名最新动态"
+    },
+    {
+      "id": "w14-d7-b1",
+      "week": 14,
+      "dayOffset": 7,
+      "title": "核对本省报名时间并设好手机日历提醒",
+      "detail": "千万不能错过短短十几天的报名窗口",
+      "minutes": 50,
+      "targetTab": "dashboard",
+      "targetFilter": "",
+      "materialPending": false,
+      "action": {
+        "kind": "check-only"
+      },
+      "originalTitle": "核对本省报名时间并设好手机日历提醒"
+    },
+    {
+      "id": "w16-d7-b1",
+      "week": 16,
+      "dayOffset": 7,
+      "title": "登录官网确认报名缴费状态为“报名成功”",
+      "detail": "截屏留存报名回执",
+      "minutes": 50,
+      "targetTab": "dashboard",
+      "targetFilter": "",
+      "materialPending": false,
+      "action": {
+        "kind": "check-only"
+      },
+      "originalTitle": "登录官网确认报名缴费状态为“报名成功”"
+    },
+    {
+      "id": "w16-d7-b2",
+      "week": 16,
+      "dayOffset": 7,
+      "title": "回顾阶段三进度（自我复盘）",
+      "detail": "案例与论文专项资料暂未开放，本条仅作线下阶段进度自我复盘提醒，完成后勾选即可",
+      "minutes": 45,
+      "targetTab": "dashboard",
+      "targetFilter": "",
+      "materialPending": false,
+      "action": {
+        "kind": "check-only"
+      },
+      "originalTitle": "回顾阶段三进度：10大案例二刷 + 9篇论文库就绪"
+    },
+    {
+      "id": "w18-d6-b2",
+      "week": 18,
+      "dayOffset": 6,
+      "title": "登录中国计算机技术职业资格网官方模拟机考系统体验界面",
+      "detail": "熟悉考场输入法、计算器、标记按钮与画图/表格工具",
+      "minutes": 45,
+      "targetTab": "dashboard",
+      "targetFilter": "",
+      "materialPending": false,
+      "action": {
+        "kind": "check-only"
+      },
+      "originalTitle": "登录中国计算机技术职业资格网官方模拟机考系统体验界面"
+    },
+    {
+      "id": "w19-d7-b1",
+      "week": 19,
+      "dayOffset": 7,
+      "title": "复核个人成绩曲线（模考成绩记录）",
+      "detail": "前往刷题页模考入口查看已有的历史模考成绩记录（每日小节与作答统计也可在「我的」页查看）",
+      "minutes": 50,
+      "targetTab": "quiz",
+      "targetFilter": "mock",
+      "materialPending": false,
+      "action": {
+        "kind": "navigate",
+        "tab": "quiz",
+        "filter": "mock",
+        "label": "查看成绩曲线"
+      },
+      "originalTitle": "复核个人成绩曲线（Dashboard数据面板）"
+    },
+    {
+      "id": "w20-d6-b3",
+      "week": 20,
+      "dayOffset": 6,
+      "title": "导出一次学习进度JSON备份",
+      "detail": "养成定期备份数据的好习惯",
+      "minutes": 25,
+      "targetTab": "dashboard",
+      "targetFilter": "export-backup",
+      "materialPending": false,
+      "action": {
+        "kind": "export",
+        "label": "导出进度备份"
+      },
+      "originalTitle": "导出一次学习进度JSON备份"
+    },
+    {
+      "id": "w20-d7-b1",
+      "week": 20,
+      "dayOffset": 7,
+      "title": "梳理五一假期冲刺安排",
+      "detail": "五一长假是考前最后一次黄金整块提分期",
+      "minutes": 50,
+      "targetTab": "dashboard",
+      "targetFilter": "",
+      "materialPending": false,
+      "action": {
+        "kind": "check-only"
+      },
+      "originalTitle": "梳理五一假期冲刺安排"
+    },
+    {
+      "id": "w21-d7-b1",
+      "week": 21,
+      "dayOffset": 7,
+      "title": "回看自己的全部备考打卡统计",
+      "detail": "前往「我的」页查看完成小节、作答进度、最近答对占比等已有学习统计",
+      "minutes": 50,
+      "targetTab": "dashboard",
+      "targetFilter": "mine-stats",
+      "materialPending": false,
+      "action": {
+        "kind": "navigate",
+        "tab": "mine",
+        "label": "查看学习统计"
+      },
+      "originalTitle": "回看自己的全部备考打卡统计"
+    },
+    {
+      "id": "w22-d6-b1",
+      "week": 22,
+      "dayOffset": 6,
+      "title": "关注本省准考证打印开放时间（一般考前5-7天）",
+      "detail": "及时下载PDF并打印2份备用",
+      "minutes": 50,
+      "targetTab": "dashboard",
+      "targetFilter": "",
+      "materialPending": false,
+      "action": {
+        "kind": "check-only"
+      },
+      "originalTitle": "关注本省准考证打印开放时间（一般考前5-7天）"
+    },
+    {
+      "id": "w22-d7-b3",
+      "week": 22,
+      "dayOffset": 7,
+      "title": "适当运动放松，调整作息早睡早起",
+      "detail": "保证上午8:30头脑最清醒",
+      "minutes": 25,
+      "targetTab": "dashboard",
+      "targetFilter": "",
+      "materialPending": false,
+      "action": {
+        "kind": "check-only"
+      },
+      "originalTitle": "适当运动放松，调整作息早睡早起"
+    },
+    {
+      "id": "w23-d1-b1",
+      "week": 23,
+      "dayOffset": 1,
+      "title": "打印准考证（建议打2份+手机存PDF），查好考场地址与交通路线",
+      "detail": "确认自己所在批次（周六还是周日）与入场时间",
+      "minutes": 50,
+      "targetTab": "dashboard",
+      "targetFilter": "",
+      "materialPending": false,
+      "action": {
+        "kind": "check-only"
+      },
+      "originalTitle": "打印准考证（建议打2份+手机存PDF），查好考场地址与交通路线"
+    },
+    {
+      "id": "w23-d5-b3",
+      "week": 23,
+      "dayOffset": 5,
+      "title": "核对考试物品清单：身份证原件、纸质准考证、黑色签字笔",
+      "detail": "提前装进透明文件袋",
+      "minutes": 25,
+      "targetTab": "dashboard",
+      "targetFilter": "",
+      "materialPending": false,
+      "action": {
+        "kind": "check-only"
+      },
+      "originalTitle": "核对考试物品清单：身份证原件、纸质准考证、黑色签字笔"
+    },
+    {
+      "id": "w23-d6-b2",
+      "week": 23,
+      "dayOffset": 6,
+      "title": "熟悉考场周边路线（如需提前订酒店早作安顿）",
+      "detail": "确认明天早餐与出行方案",
+      "minutes": 45,
+      "targetTab": "dashboard",
+      "targetFilter": "",
+      "materialPending": false,
+      "action": {
+        "kind": "check-only"
+      },
+      "originalTitle": "熟悉考场周边路线（如需提前订酒店早作安顿）"
+    },
+    {
+      "id": "w23-d6-b3",
+      "week": 23,
+      "dayOffset": 6,
+      "title": "晚上10点半前入睡",
+      "detail": "好睡眠比熬夜多背10个知识点值钱100倍！",
+      "minutes": 25,
+      "targetTab": "dashboard",
+      "targetFilter": "",
+      "materialPending": false,
+      "action": {
+        "kind": "check-only"
+      },
+      "originalTitle": "晚上10点半前入睡"
+    },
+    {
+      "id": "w23-d7-b3",
+      "week": 23,
+      "dayOffset": 7,
+      "title": "考完彻底放松！你已经完成了最棒的备考马拉松",
+      "detail": "静候6月底佳音，高级证书稳稳到手！",
+      "minutes": 25,
+      "targetTab": "dashboard",
+      "targetFilter": "",
+      "materialPending": false,
+      "action": {
+        "kind": "check-only"
+      },
+      "originalTitle": "考完彻底放松！你已经完成了最棒的备考马拉松"
+    }
+  ],
+  "pendingSampleCount": 25,
+  "pending25": [
+    {
+      "id": "w2-d5-b2",
+      "week": 2,
+      "dayOffset": 5,
+      "title": "练1道整合与变更控制案例找错题",
+      "detail": "先自己找茬，再对照“三段式模板”和踩分点复盘",
+      "targetFilter": "8:7",
+      "chapterNum": 8
+    },
+    {
+      "id": "w3-d6-b1",
+      "week": 3,
+      "dayOffset": 6,
+      "title": "阅读论文《进度管理》与《范围管理》提纲",
+      "detail": "看看如何把WBS、甘特图、赶工写进真实项目案例里",
+      "targetFilter": "10:6",
+      "chapterNum": 10
+    },
+    {
+      "id": "w5-d4-b2",
+      "week": 5,
+      "dayOffset": 4,
+      "title": "练1道干系人与沟通冲突案例题",
+      "detail": "掌握干系人漏识别、需求抵触、沟通不畅的标准解题套路",
+      "targetFilter": "17:4",
+      "chapterNum": 17
+    },
+    {
+      "id": "w7-d3-b2",
+      "week": 7,
+      "dayOffset": 3,
+      "title": "研读2025真题论文《论交付绩效域》提纲",
+      "detail": "搞懂“五大过程组 × 绩效域协同 + 测量指标”的最新考法",
+      "targetFilter": "18:5",
+      "chapterNum": 18
+    },
+    {
+      "id": "w8-d3-b2",
+      "week": 8,
+      "dayOffset": 3,
+      "title": "完成计算特训营运筹学与经济评估题目",
+      "detail": "掌握动态/静态投资回收期、NPV净现值计算",
+      "targetFilter": "21:1",
+      "chapterNum": 21
+    },
+    {
+      "id": "w9-d7-b3",
+      "week": 9,
+      "dayOffset": 7,
+      "title": "阅读1篇高分论文提纲",
+      "detail": "提前为节后论文训练预热",
+      "targetFilter": "7:1",
+      "chapterNum": 7
+    },
+    {
+      "id": "w11-d3-b1",
+      "week": 11,
+      "dayOffset": 3,
+      "title": "在EVM实验室演练4种项目状态组合",
+      "detail": "超前节约/超前超支/落后节约/落后超支各自应对措施",
+      "targetFilter": "11:5",
+      "chapterNum": 11
+    },
+    {
+      "id": "w11-d6-b2",
+      "week": 11,
+      "dayOffset": 6,
+      "title": "限时刷完题库全部“计算与运筹学”题",
+      "detail": "目标准确率 ≥ 85%",
+      "targetFilter": "21:1",
+      "chapterNum": 21
+    },
+    {
+      "id": "w12-d5-b2",
+      "week": 12,
+      "dayOffset": 5,
+      "title": "精练案例7（干系人沟通）+ 案例8（采购合同）",
+      "detail": "强化找错定位精准度",
+      "targetFilter": "17:4",
+      "chapterNum": 17
+    },
+    {
+      "id": "w13-d2-b3",
+      "week": 13,
+      "dayOffset": 2,
+      "title": "练1道案例找错题（整合变更）",
+      "detail": "案例与论文联动，互为素材！",
+      "targetFilter": "8:7",
+      "chapterNum": 8
+    },
+    {
+      "id": "w13-d5-b2",
+      "week": 13,
+      "dayOffset": 5,
+      "title": "做1道挣值/关键路径计算题防手生",
+      "detail": "每周保持至少2道计算题演练",
+      "targetFilter": "11:5",
+      "chapterNum": 11
+    },
+    {
+      "id": "w14-d2-b2",
+      "week": 14,
+      "dayOffset": 2,
+      "title": "精读《成本管理》提纲并写出前半篇（1200字）",
+      "detail": "在论文里巧妙写入真实的PV/EV/AC/CPI/SPI挣值监控数据！",
+      "targetFilter": "11:5",
+      "chapterNum": 11
+    },
+    {
+      "id": "w14-d5-b1",
+      "week": 14,
+      "dayOffset": 5,
+      "title": "完成《质量管理》后半篇至2500字并自检",
+      "detail": "核对是否写出了量化质量提升成果（如上线缺陷率降至0.2‰）",
+      "targetFilter": "12:3",
+      "chapterNum": 12
+    },
+    {
+      "id": "w15-d3-b1",
+      "week": 15,
+      "dayOffset": 3,
+      "title": "自检润色《AI安全与风险管理》完稿",
+      "detail": "对照8大红线核查政策合规与风险过程是否齐全",
+      "targetFilter": "15:6",
+      "chapterNum": 15
+    },
+    {
+      "id": "w15-d5-b2",
+      "week": 15,
+      "dayOffset": 5,
+      "title": "在工作台写出《不确定性绩效域》核心主体与完整框架（2500字）",
+      "detail": "结合项目B技术选型模糊与政策变化展开实战论述",
+      "targetFilter": "18:7",
+      "chapterNum": 18
+    },
+    {
+      "id": "w16-d2-b1",
+      "week": 16,
+      "dayOffset": 2,
+      "title": "限时60分钟完成1道复合计算大题 + 进度延误案例",
+      "detail": "模拟上午案例真实得分结构（计算25分+问答25分）",
+      "targetFilter": "11:5",
+      "chapterNum": 11
+    },
+    {
+      "id": "w16-d5-b1",
+      "week": 16,
+      "dayOffset": 5,
+      "title": "限时60分钟盲写配置收尾案例 + 绩效域综合案例",
+      "detail": "熟悉版本号、配置库权限、功能/物理配置审计",
+      "targetFilter": "19:0",
+      "chapterNum": 19
+    },
+    {
+      "id": "w17-d5-b1",
+      "week": 17,
+      "dayOffset": 5,
+      "title": "在论文工作台进行45分钟高强度纯打字训练",
+      "detail": "默打自己熟悉的背景段+变更控制段+结尾段，监测速度≥40字/分",
+      "targetFilter": "7:1",
+      "chapterNum": 7
+    },
+    {
+      "id": "w18-d3-b1",
+      "week": 18,
+      "dayOffset": 3,
+      "title": "开启120分钟倒计时，盲打《论信息系统项目的交付绩效域》",
+      "detail": "不看任何资料，独立完成2500字并回应全部子问题",
+      "targetFilter": "18:5",
+      "chapterNum": 18
+    },
+    {
+      "id": "w19-d2-b2",
+      "week": 19,
+      "dayOffset": 2,
+      "title": "对照8大红线自批改稿",
+      "detail": "重点核对是否紧扣“不确定性”而非写成了纯传统风险管理",
+      "targetFilter": "15:6",
+      "chapterNum": 15
+    },
+    {
+      "id": "w19-d6-b1",
+      "week": 19,
+      "dayOffset": 6,
+      "title": "从自己已写的论文里提炼出“黄金开头/黄金结尾/变更实例/绩效协同表”",
+      "detail": "考前只需要背熟这套高度浓缩的黄金组件即可应对一切考题",
+      "targetFilter": "7:1",
+      "chapterNum": 7
+    },
+    {
+      "id": "w20-d5-b1",
+      "week": 20,
+      "dayOffset": 5,
+      "title": "挑选剩余全部论文提纲，逐一演练“审题→抓3个子问题→设计3个一级小标题”",
+      "detail": "保证无论考场题目怎么问，小标题100%紧贴题目字眼",
+      "targetFilter": "7:1",
+      "chapterNum": 7
+    },
+    {
+      "id": "w21-d3-b2",
+      "week": 21,
+      "dayOffset": 3,
+      "title": "核对成绩与错题，复盘上午4小时精力分配",
+      "detail": "提前演练带水、草稿纸使用等细节",
+      "targetFilter": "18:4",
+      "chapterNum": 18
+    },
+    {
+      "id": "w22-d3-b3",
+      "week": 22,
+      "dayOffset": 3,
+      "title": "练1道EVM+CPM经典计算题",
+      "detail": "计算题最后一次手算保温",
+      "targetFilter": "11:5",
+      "chapterNum": 11
+    },
+    {
+      "id": "w23-d3-b3",
+      "week": 23,
+      "dayOffset": 3,
+      "title": "默念2个论文项目核心数据",
+      "detail": "背景烂熟于胸",
+      "targetFilter": "7:1",
+      "chapterNum": 7
+    }
+  ],
+  "normal6": [
+    {
+      "id": "w1-d1-b1",
+      "week": 1,
+      "dayOffset": 1,
+      "title": "精读第1章：信息基础、新基建与数字中国“2522”",
+      "targetTab": "chapters",
+      "targetFilter": "1"
+    },
+    {
+      "id": "w6-d1-b1",
+      "week": 6,
+      "dayOffset": 1,
+      "title": "精读第15章前半部分：风险分类与分析",
+      "targetTab": "chapters",
+      "targetFilter": "15"
+    },
+    {
+      "id": "w1-d1-b2",
+      "week": 1,
+      "dayOffset": 1,
+      "title": "刷第1章配套真题与高频题",
+      "targetTab": "quiz",
+      "targetFilter": "chapter:1"
+    },
+    {
+      "id": "w12-d3-b3",
+      "week": 12,
+      "dayOffset": 3,
+      "title": "复习错题本",
+      "targetTab": "quiz",
+      "targetFilter": "wrong"
+    },
+    {
+      "id": "w1-d1-b3",
+      "week": 1,
+      "dayOffset": 1,
+      "title": "背诵第1章高频记忆闪卡",
+      "targetTab": "memory",
+      "targetFilter": "flashcards"
+    },
+    {
+      "id": "w9-d2-b3",
+      "week": 9,
+      "dayOffset": 2,
+      "title": "英语闪卡10张",
+      "targetTab": "memory",
+      "targetFilter": "flashcards"
+    }
+  ]
+}
