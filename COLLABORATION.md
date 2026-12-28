@@ -50,7 +50,7 @@ Codex 在看板给出输入、范围、优先级和验收标准。QwenWork 自�
 
 | 认领方 | 任务主题 | 涉及文件范围 | 开始时间（北京时间） | 状态 |
 |---|---|---|---|---|
-| Codex | P3-01、P3-03 首批进度保护与派单 | 看板、日志、索引、明细，gaoxiang-app 下 src/{App.tsx,hooks/useStudyProgress.ts,progressStorage.ts,study.ts,components/StudyTools.tsx}、public/sw.js、scripts/check-progress-storage.mjs、package.json | 2026-12-28 16:40 | 进行中 |
+| Codex | P3-01、P3-03 首批进度保护与派单 | 看板、日志、索引、明细，gaoxiang-app 下 src/{App.tsx,hooks/useStudyProgress.ts,progressStorage.ts,study.ts,components/StudyTools.tsx}、public/sw.js、scripts/check-progress-storage.mjs、package.json | 2026-12-28 16:40 | P3-01、P3-03A 已完成，文件已释放。83cf9ae，[日志](logs/2026-12-28_1640_Codex_入口审查与本机进度保护.md) |
 | Codex | K09验收与K10终验、OBS-01 | 根看板、日志与明细、gaoxiang-app/src/components/TodayView.tsx、public/sw.js | 2026-12-27 17:47 | 已完成，文件已释放。[终验日志](logs/2026-12-27_1747_Codex_第二阶段终验.md) |
 | QwenWork | P2-K10 全面回归 | 仅本轮 logs/ 日志、同名 logs/records/ 明细（含可复跑只读测试脚本与种子/期望数据 JSON）与 logs/INDEX.md 末尾追加行、看板本任务认领行；只读回归线上生产站点（当前 v73，gaoxiang-app 代码提交 fbb7968）与本地已同步源码纯函数检查；不修改 gaoxiang-app 下任何文件（不改 src、package.json、public/sw.js、判分/题库/进度逻辑，sw.js 保持 gaoxiang-2027-v73 不递增），不转录截图；发现缺陷登记交原开发方另轮修复，Codex 独立复核关键路径后结项，状态标待Codex终验 | 2026-12-27 17:20 | Codex 终验通过，v73 线上 52/52，OBS-01 已修，NT-02 已补测，详见本轮终验日志 |
 | QwenWork | P2-K09 剩余壳层与触屏体验复核 | 基于最新 main 实测去重定位小触控目标并只修影响操作项，修改已释放/已交接文件：gaoxiang-app/src/App.tsx（顶/底栏及二级子标签触控样式）、src/components/TodayView.tsx（抽屉日期框 aria 与导出导入/重置热区样式，不改 K06/K07 逻辑）、src/components/StudyTools.tsx（我的自评跳转按钮与折叠标题热区）、src/components/ReviewHub.tsx（link 跳转按钮热区）、src/components/ChaptersView.tsx（筛选与工具栏热区）、src/components/MemoryView.tsx（矩阵过程按钮/翻页/分类与跳转热区，不动筛选逻辑）、src/components/QuizView.tsx（错题回看移出/模考标记交卷收藏/章节按钮热区，不动判分模考逻辑）、src/components/LessonPractice.tsx（放大阅读辅助按钮热区）、src/components/WrongReviewPanel.tsx（刷新分组按钮热区）、src/index.css（touch-action 通用规则，不写 text-indent）；src/components/GuidePoints.tsx 评估保留不改（避免撑大 1479 考点正文行距）；新增 scripts/check-shell-touch.mjs 及 package.json 仅追加该脚本到 check（保留全部既有检查脚本），public/sw.js 仅递增 CACHE_NAME；不动题库/错题规则/自评映射，不转录截图，保留正文排版规则；本轮日志、logs/records/ 明细、索引与本认领行 | 2026-12-27 16:19 | Codex 验收通过，7/7、104 状态、24/24 tap，保留 29 项例外，文件已释放 |
@@ -88,6 +88,10 @@ Codex 在看板给出输入、范围、优先级和验收标准。QwenWork 自�
 | 1.2 | P3-12 多设备同步、15 终验 | P3-13 安装与离线、14 稳定性 |
 
 **QwenWork 当前最高优先级 P3-04A，待接手，只读性能基线。** 先登记认领。只写本单日志、同名 records 目录、索引及看板本行与认领行。基于最新 main 生产构建，记录提交、缓存版本和测试环境。390 与 1366 各测冷启动和热启动至少三轮，记录首页、首次打开章节、刷题和搜索的请求数、传输量、耗时、主包与图片占用，区分压缩与原始大小、SW 与 HTTP 缓存。记录 LCP、CLS 和交互延迟，实验室数据不冒充真实用户 INP。提交逐次 JSON、汇总中位数、复跑脚本、按收益排序的瓶颈及回归风险。禁止改应用或触发真实同步。交付标待 Codex 验收。P3-04B 实施待基线裁定，P3-02 等入口审查与文件释放，二者勿并发抢改。
+
+**P3-02 待 QwenWork 接手，排在 P3-04A 交付后。** Codex 已释放入口文件。见[逐条清单](logs/records/2026-12-28_1640_Codex_入口审查与本机进度保护/计划任务入口.json)。先登记，主改 gaoxiang-app/src/components/TodayView.tsx、src/data/studyPlan.ts，必要时 App.tsx、对应检查与 sw.js。保留五个导航和可用素材表单，不新增计算、案例、论文内容。19 个 dashboard 自跳转逐条处理，线下提醒只保留完成勾选，导出和数据回顾直达已有功能，未开放目标不承诺可用。175 个替代任务保留章节目的地和资料未开放说明，避免重复三次提示。保留全部任务 ID、分钟、勾选和预览逻辑。核查 483 项不再出现原地跳转，提交明细、390/1366 实测及回归结果，部署按规则递增缓存。
+
+**Codex 后续** P3-03B 审查书签、自评、项目素材等独立键的异常读取及导入中断保护。P3-04A 结论与 02 完成后安排优化及 05 发布检查。
 
 
 ### H-01 【紧交接 · Codex 第 51 轮末尾两处已查明但未提交的修订】
