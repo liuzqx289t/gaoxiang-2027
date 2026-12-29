@@ -1,6 +1,28 @@
 import {answerNotes} from '../data/reviewedAnswers';
-import {useState} from 'react';
+import {useState, useLayoutEffect, useRef} from 'react';
 import type {QuizQuestion} from '../types';
+
+// Scroll only after a user action, never on opening a lesson or changing filters.
+export function useQuestionNavigation(id?:string) {
+  const stem = useRef<HTMLDivElement>(null);
+  const result = useRef<HTMLDivElement>(null);
+  const request = useRef<'stem'|'result'|null>(null);
+  useLayoutEffect(()=>{
+    const action = request.current;
+    request.current = null;
+    if(action==='stem') stem.current?.scrollIntoView({behavior:'instant'});
+    if(action==='result' && result.current) {
+      const {top,bottom} = result.current.getBoundingClientRect();
+      const visible = innerHeight - (innerWidth<768 ? 88 : 16);
+      if(top<72 || Math.min(bottom,top+240)>visible) {
+        window.scrollBy({top:top-Math.max(80,visible*0.34),behavior:'instant'});
+      }
+    }
+  });
+  const timer = useRef<number | undefined>(undefined);
+  useLayoutEffect(()=>()=>clearTimeout(timer.current),[id]);
+  return {stem,result,request,timer};
+}
 
 // Measure only blank edge columns. Never rewrite or resample the displayed image.
 function fitQuestion(img:HTMLImageElement) {
@@ -55,23 +77,21 @@ export function QuestionImage({q,solution=false}:{q:QuizQuestion;solution?:boole
   const url='./practice/'+q.image+(solution?'a':'')+'.webp?v=53';
   const widePx=Math.max(naturalW||0,860);
   return (
-    <div className="my-3 space-y-2" data-question-image={solution?'solution':'stem'}>
+    <div className="mb-2" data-question-image={solution?'solution':'stem'}>
       {q.blank && !solution && (
         <div className="flex flex-wrap items-center gap-2 text-xs">
           <span className="rounded-md bg-indigo-600 px-2 py-1 font-bold text-white">请作答第 {q.blank} 空</span>
           <span className="text-slate-600 dark:text-slate-300">双空题共用题干材料，两空分别作答、分别判分</span>
         </div>
       )}
-      <div className="flex items-center justify-between gap-2 text-xs text-slate-600 dark:text-slate-300">
-        <b className="sm:hidden">{solution?'解析图':'题图'}</b>
+      <div className="image-tools flex items-center justify-end gap-1 text-xs font-medium text-indigo-700 dark:text-indigo-200">
         <button type="button" aria-pressed={medium} onClick={()=>{zoom(false);setMedium(v=>!v)}}
-          className="sm:hidden ml-auto min-h-10 rounded-lg px-3 font-semibold bg-slate-100 dark:bg-slate-700 aria-pressed:bg-indigo-700 aria-pressed:text-white">
+          className="sm:hidden rounded-md px-2 aria-pressed:bg-indigo-50 dark:aria-pressed:bg-indigo-950">
           {medium?'适应宽度':'1.5×'}
         </button>
-        <span className="hidden sm:inline">{solution?'解析图（白底展示，可放大核对推导细节）':'题图（点击图或右侧按钮可放大阅读宽图与表格）'}</span>
         <button type="button" aria-label={large?'恢复大小':'放大阅读'} onClick={()=>{setMedium(false);zoom(v=>!v)}}
-          className="shrink-0 cursor-pointer rounded-lg border border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-700 px-2.5 py-1 min-h-8 font-semibold text-indigo-700 dark:text-indigo-200 hover:bg-indigo-50 dark:hover:bg-slate-600">
-          {large?'恢复适应宽度':'放大阅读'}
+          className="px-2.5 py-1 min-h-8 font-semibold text-indigo-700 dark:text-indigo-200 rounded-md hover:bg-indigo-50 dark:hover:bg-slate-700">
+          {large?'还原':'放大'}
         </button>
       </div>
       {error===url?(
@@ -91,15 +111,17 @@ export function QuestionImage({q,solution=false}:{q:QuizQuestion;solution?:boole
         </div>
       )}
       {medium && <p className="sm:hidden text-xs">左右滑动查看，点「适应宽度」还原。</p>}
-      {large && <p className="text-[11px] text-slate-600 dark:text-slate-300">已放大显示：可在图框内左右滑动查看全图，点击“恢复适应宽度”或图片本身即可还原。</p>}
+      {large && <p className="text-[11px] text-slate-600 dark:text-slate-300">左右滑动查看，点图片还原。</p>}
     </div>
   );
 }
 
 export function LessonPractice({items,record,chapter,open}:{items:QuizQuestion[];record:(id:string,i:number,ok:boolean)=>void;chapter:number;open?:()=>void}){
-  const [index,jump]=useState(0);
+  const [index,setIndex]=useState(0);
   const [answers,save]=useState<Record<string,number>>({});
   const q=items[index];
+  const nav=useQuestionNavigation(q?.id);
+  const jump=(next:number)=>{nav.request.current='stem';setIndex(next)};
   if(!q)return <div className="my-4 rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-600 dark:border-slate-700 dark:bg-slate-800/50 dark:text-slate-300">{chapter===21?'本章暂无配套题。':open?<button className="cursor-pointer font-semibold text-indigo-600 dark:text-indigo-300 hover:underline" onClick={open}>本节未单独设题，进入本章练习 →</button>:'暂无配套题'}</div>;
   const choice=answers[q.id];
   const done=choice!==undefined;
@@ -116,7 +138,7 @@ export function LessonPractice({items,record,chapter,open}:{items:QuizQuestion[]
         </select>
       </div>
 
-      <QuestionImage key={q.id} q={q}/>
+      <div ref={nav.stem}><QuestionImage key={q.id} q={q}/></div>
 
       <div className="answer-options" role="group" aria-label="选项作答区">
         {q.options.map((option,i)=>{
@@ -125,7 +147,7 @@ export function LessonPractice({items,record,chapter,open}:{items:QuizQuestion[]
           return (
             <button key={option} type="button" disabled={done} aria-pressed={isChoice}
               data-result={done ? isRight ? 'right' : isChoice ? 'wrong' : undefined : undefined}
-              onClick={()=>{save({...answers,[q.id]:i});record(q.id,i,i===q.answer)}}>
+              onClick={()=>{nav.request.current="result";save({...answers,[q.id]:i});record(q.id,i,i===q.answer)}}>
               <span>{option}</span>
             </button>
           );
@@ -133,12 +155,12 @@ export function LessonPractice({items,record,chapter,open}:{items:QuizQuestion[]
       </div>
 
       {done&&(
-        <div className={`rounded-xl border p-2 sm:p-4 space-y-2 ${choice===q.answer?'border-emerald-200 bg-emerald-50 dark:border-emerald-800 dark:bg-emerald-950/40':'border-rose-200 bg-rose-50 dark:border-rose-800 dark:bg-rose-950/40'}`}>
+        <div ref={nav.result} className={`rounded-xl border p-2 sm:p-4 space-y-2 ${choice===q.answer?'border-emerald-200 bg-emerald-50 dark:border-emerald-800 dark:bg-emerald-950/40':'border-rose-200 bg-rose-50 dark:border-rose-800 dark:bg-rose-950/40'}`}>
           <div role="status" aria-live="polite" className="flex flex-wrap items-center justify-between gap-2">
             <b className={choice===q.answer?'text-emerald-700 dark:text-emerald-300':'text-rose-700 dark:text-rose-300'}>{choice===q.answer?'答对了 · 正确答案':'答错了 · 正确答案'} {q.options[q.answer]}</b>
           </div>
           <details key={q.id} open className="rounded-lg">
-            <summary className="cursor-pointer select-none text-xs font-semibold text-indigo-700 dark:text-indigo-300 py-1">解析详情（点击折叠 / 展开）</summary>
+            <summary className="cursor-pointer select-none text-xs font-semibold text-indigo-700 dark:text-indigo-300 py-1">解析详情</summary>
             <QuestionImage solution q={q}/>
           </details>
         </div>

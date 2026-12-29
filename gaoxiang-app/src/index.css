@@ -84,9 +84,7 @@
     width: calc(100vw - 1.25rem);
     margin-inline: calc(50% - 50vw + .625rem);
   }
-  main [data-question-image] > div > button:not(.question-frame) {
-    min-height: 44px;
-  }
+
   .question-frame[data-size="fit"] { overflow: hidden; }
 
   .question-frame[data-size="medium"] { overflow: hidden; width: 150%; }
@@ -144,3 +142,18 @@ main :focus-visible { outline: 2px solid var(--color-indigo-400); outline-offset
 @media (hover: hover) {
   .answer-options button:enabled:not([data-result]):hover span { @apply border-indigo-400; }
 }
+
+#lesson-body .reading-select {
+  @apply min-h-9 rounded-lg bg-slate-50 px-1 text-sm text-slate-700 dark:bg-slate-800 dark:text-slate-200;
+}
+#lesson-body [data-paragraph] { scroll-margin-top: 2.75rem; }
+#lesson-body[data-size="小"] { --reading-size: .875rem; }
+#lesson-body[data-size="大"] { --reading-size: 1.1875rem; }
+#lesson-body:not([data-size="标准"])[data-size] :is(p:not(aside p),ul,table,h4) {
+  font-size: var(--reading-size);
+  line-height: 1.85;
+}
+#lesson-body[data-size="大"] h3 { font-size: 1.25rem; }
+
+.image-tools button { min-height: 2.25rem; min-width: 2.75rem; }
+[data-question-image] .image-tools { margin-top: -.5rem; }

@@ -1,4 +1,4 @@
-import {QuestionImage} from "./LessonPractice";
+import {QuestionImage,useQuestionNavigation} from "./LessonPractice";
 import { pickSmartPractice } from '../smartPractice';
 import type { SmartPracticePlan } from '../smartPractice';
 import {
@@ -310,6 +310,7 @@ export const QuizView: React.FC<QuizViewProps> = ({
   };
 
   const currentQ = activeList[index];
+  const nav = useQuestionNavigation(currentQ?.id);
   const dk = progress.darkMode;
 
   const handleSelectOption = (optIdx: number) => {
@@ -325,14 +326,20 @@ export const QuizView: React.FC<QuizViewProps> = ({
     onRecordAnswer(currentQ.id, optIdx, isCorrect);
     // Speed efficiency: auto-advance smoothly on correct answer so 100% attention stays on mistakes!
     if (isCorrect && autoAdvance && index < activeList.length - 1) {
-      setTimeout(() => {
+      nav.timer.current = window.setTimeout(() => {
+        nav.request.current = 'stem';
         setIndex((curr) => (curr < activeList.length - 1 ? curr + 1 : curr));
       }, 550);
+    } else {
+      nav.request.current = 'result';
     }
   };
 
   const goQuestion = (nextIdx: number) => {
     if (nextIdx < 0 || nextIdx >= activeList.length) return;
+    if (nextIdx === index) return;
+    clearTimeout(nav.timer.current);
+    nav.request.current = 'stem';
     setIndex(nextIdx);
   };
 
@@ -808,7 +815,7 @@ export const QuizView: React.FC<QuizViewProps> = ({
               </div>
             </div>
 
-            <div className="text-base sm:text-lg font-semibold leading-relaxed"><QuestionImage key={currentQ.id} q={currentQ}/></div>
+            <div ref={nav.stem}><QuestionImage key={currentQ.id} q={currentQ}/></div>
 
             {/* Options */}
             <div className="answer-options" role="group" aria-label="选项作答区">
@@ -842,7 +849,7 @@ export const QuizView: React.FC<QuizViewProps> = ({
 
             {/* Detailed Explanation */}
             {((mode !== 'mock' && roundChoices[currentQ.id] !== undefined) || (mode === 'mock' && mockSubmitted)) && (
-              <div className={`rounded-xl p-2 sm:p-4 border space-y-2 ${dk ? 'bg-slate-900 border-slate-700' : 'bg-indigo-50/60 border-indigo-200'}`}>
+              <div ref={nav.result} className={`rounded-xl p-2 sm:p-4 border space-y-2 ${dk ? 'bg-slate-900 border-slate-700' : 'bg-indigo-50/60 border-indigo-200'}`}>
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="font-bold text-sm text-indigo-700 dark:text-indigo-300">
                     正确答案 {OPTION_LETTERS[currentQ.answer]} · 解析
@@ -857,7 +864,7 @@ export const QuizView: React.FC<QuizViewProps> = ({
                     </button>
                   )}
                 </div>
-                <QuestionImage q={currentQ} solution/>
+                <QuestionImage key={currentQ.id} q={currentQ} solution/>
                 {progress.answeredQuestions[currentQ.id]?.due && <p className="text-xs mt-2">下次复习 {new Date(progress.answeredQuestions[currentQ.id].due!).toLocaleDateString('zh-CN')}</p>}
                 {currentQ.memoryHook && (
                   <div className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-800 dark:text-amber-300 bg-amber-100/80 dark:bg-amber-950/60 px-3 py-1.5 rounded-lg">

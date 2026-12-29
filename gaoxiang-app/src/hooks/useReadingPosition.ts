@@ -15,7 +15,7 @@ export function useReadingPosition(section: string, ready: boolean, resume: bool
     const points = Array.from(body.querySelectorAll<HTMLElement>('[id], [data-paragraph]'))
       .filter(el => el.id || !el.querySelector('[id]'));
     const name = (el: HTMLElement) => el.id || el.dataset.paragraph!;
-    const line = 80;
+    const line = 112; // Header and sticky reading controls
     if (resume && !entered.current) {
       const saved = read<Position | null>(key, null);
       const point = saved && points.find(el => name(el) === saved.point);

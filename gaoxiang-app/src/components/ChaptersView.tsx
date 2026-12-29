@@ -1,3 +1,4 @@
+import { ReadingTools } from "./ReadingTools";
 import {useReadingPosition} from '../hooks/useReadingPosition';
 import {read} from '../study';
 import {loadCourse} from '../course';
@@ -560,7 +561,7 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
               </details>
             </section>
             <section id="lesson-body" className="scroll-mt-24 space-y-6 border-t border-slate-200 pt-5">
-              <h2 className="font-bold text-lg text-indigo-700 dark:text-indigo-300">正文精讲</h2>
+              <ReadingTools headings={activeLesson.paragraphs.map(p => p.heading)} />
               {activeLesson.introduction && <GuidePoints points={activeLesson.introduction} />}
               {activeLesson.paragraphs.map((para, i) => {
                 const location = ref + '.' + (i + 1);
