@@ -50,6 +50,7 @@ Codex 在看板给出输入、范围、优先级和验收标准。QwenWork 自�
 
 | 认领方 | 任务主题 | 涉及文件范围 | 开始时间（北京时间） | 状态 |
 |---|---|---|---|---|
+| Codex | 暂隐藏素材 | App.tsx、check-plan-entries.mjs、public/sw.js、看板及日志 | 2026-12-29 15:12 | 进行中 |
 | Codex | 公式释义对齐 | GuidePoints.tsx、public/sw.js、看板及日志 | 2026-12-29 15:06 | 已完成，1dd0193，文件释放。[日志](logs/2026-12-29_1506_Codex_公式释义对齐.md) |
 | Codex | P3-04C 独立复核与 1.0 总验 | 根看板、日志、索引、明细与 RELEASE.md，应用只读 | 2026-12-29 14:40 | 已完成，认领 3dffe36，验收 f757541 通过，文件释放。[总验记录](logs/2026-12-29_1440_Codex_P3-04C独立验收与网页版1.0.md) |
 | QwenWork | P3-04C 首屏减量生产实施 | 按第5节P3-04C范围：gaoxiang-app 下 src/App.tsx、src/study.ts、src/learningStats.ts、src/hooks/useStudyProgress.ts、src/components/{StudyTools,TodayView,QuizView,ChaptersView,LessonPractice}.tsx、src/data/questions.ts（仅索引接口）、相关类型与加载模块（src/course.ts、src/data/questionIndex.ts生成接口）、scripts/course.mjs、scripts/gen-question-index.mjs及检查脚本（新增本单检查追加进package.json check保留全部既有项）、package.json、.gitignore、public/sw.js 仅递增版本号（发布时基于最新main+1），另含看板与本轮日志（第17轮）、logs/records/ 明细、logs/INDEX.md 追加行；保留P3-03B/P3-05保护与RELEASE.md规则、全部既有检查与任务入口；不改题库源记录practice.ts、判分、教材正文、同步、图片与SW策略；不上传构建产物；遇阻先交缺陷记录不推阻断版进main | 2026-12-29 10:11 | Codex 验收通过，已释放（代码 f757541，线上 v79；[日志](logs/2026-12-29_1203_QwenWork_P3-04C生产首屏减量与搜索修复.md)） |
