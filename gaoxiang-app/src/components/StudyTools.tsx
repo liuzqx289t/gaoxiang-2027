@@ -93,7 +93,7 @@ export function Profile({progress:p,navigate,backup,restore}:Props & {backup:()=
  <section className={box}><Sync/><h3 className="font-bold">备份与换机</h3>
  <p className="my-3 text-xs leading-6">数据仅保存在当前浏览器。换机前导出文件，在新设备导入。文件含论文和项目素材，请妥善保管。</p>
  <div className="flex flex-wrap gap-2"><button className={action} onClick={backup}>导出学习备份</button>
- <label className={action+' cursor-pointer'}>导入备份<input className="sr-only" type="file" accept=".json" onChange={async e=>{const f=e.target.files?.[0];e.target.value='';if(f)recover(await f.text())}}/></label>
+ <label className={action+' cursor-pointer'}>导入备份<input className="sr-only" type="file" accept=".json" onChange={async e=>{const f=e.target.files?.[0];e.target.value='';if(f)try{recover(await f.text())}catch{set('文件读取失败，学习记录未更改')}}}/></label>
  {previous&&<button className={action} onClick={()=>recover(previous)}>恢复上次导入前的数据</button>}</div><p role="status">{msg}</p></section></>
 }
 export function Project(){

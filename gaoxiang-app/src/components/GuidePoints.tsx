@@ -24,7 +24,7 @@ export function GuidePoints({ points, location }: { points: GuidePoint[]; locati
                   {i - groupStart + 1}.
                 </span>
                 {p.title}
-                {id && <select aria-label={p.title+" 自评"} className="ml-2 rounded border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-1 py-0.5 text-xs font-normal text-slate-700 dark:text-slate-200" key={id} defaultValue={read<Record<string,string>>("gx-mastery",{})[id]||""} onChange={e=>{const next=read<Record<string,string>>("gx-mastery",{});if(e.target.value)next[id]=e.target.value;else delete next[id];try{localStorage.setItem("gx-mastery",JSON.stringify(next))}catch{alert("未能保存考点评价")}}}><option value="">自评</option><option value="review">待复习</option><option value="known">已掌握</option></select>}
+                {id && <select aria-label={p.title+" 自评"} className="ml-2 rounded border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-1 py-0.5 text-xs font-normal text-slate-700 dark:text-slate-200" key={id} defaultValue={read<Record<string,string>>("gx-mastery",{})[id]||""} onChange={e=>{const next=read<Record<string,string>>("gx-mastery",{});if(e.target.value)next[id]=e.target.value;else delete next[id];try{localStorage.setItem("gx-mastery",JSON.stringify(next))}catch{e.target.value=read<Record<string,string>>("gx-mastery",{})[id]||"";alert("未能保存考点评价")}}}><option value="">自评</option><option value="review">待复习</option><option value="known">已掌握</option></select>}
                 {p.stars && <span className="ml-2 text-xs text-amber-700 dark:text-amber-300">{renderStars(p.stars)}</span>}
               </p>
               {p.text.split(/\n+/).map((line, n) => (

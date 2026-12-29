@@ -1,4 +1,4 @@
-const CACHE_NAME = 'gaoxiang-2027-v76';
+const CACHE_NAME = 'gaoxiang-2027-v77';
 const PRECACHE_URLS = ['./manifest.webmanifest', './icon.svg'];
 
 self.addEventListener('install', (event) => {

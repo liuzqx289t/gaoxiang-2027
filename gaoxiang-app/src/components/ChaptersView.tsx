@@ -1,3 +1,4 @@
+import {read} from '../study';
 import {loadCourse} from '../course';
 import { GuidePoints } from './GuidePoints';
 import { ReviewHub } from './ReviewHub';
@@ -112,7 +113,10 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
   const safeSectionIdx = Math.min(sectionIdx, Math.max(0, chapterLessons.length - 1));
   const activeLesson = chapterLessons[safeSectionIdx];
   useEffect(()=>{
-    if(ready && activeLesson) localStorage.setItem('gx-path',JSON.stringify(activeChapter.id+':'+safeSectionIdx));
+    if(ready && activeLesson) {
+      try { localStorage.setItem('gx-path',JSON.stringify(activeChapter.id+':'+safeSectionIdx)); }
+      catch { alert('阅读位置未保存，请检查存储空间。'); }
+    }
   },[activeLesson,activeChapter.id,safeSectionIdx]);
   useEffect(()=>{
     const id=initialFilter?.split('#')[1];
@@ -167,14 +171,14 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
   };
 
   const ref = activeChapter.id + '.' + activeLesson.sectionNo;
-  const [saved, setSaved] = useState<string[]>(() => JSON.parse(localStorage.getItem('gx-bookmarks') || '[]'));
+  const [saved, setSaved] = useState<string[]>(() => read<string[]>('gx-bookmarks',[]));
   if(!ready)return <div className="p-6">{failed?<><button onClick={()=>setRetry(n=>n+1)}>本章未加载，联网后重试</button> · <button onClick={()=>setSelectedId(1)}>返回第一章</button></>:'正在加载第 '+activeChapter.id+' 章…'}</div>;
   function bookmark() {
     const next = saved.includes(activeLesson.id)
       ? saved.filter((id) => id !== activeLesson.id)
       : [...saved, activeLesson.id];
-    localStorage.setItem('gx-bookmarks', JSON.stringify(next));
-    setSaved(next);
+    try { localStorage.setItem('gx-bookmarks', JSON.stringify(next)); setSaved(next); }
+    catch { alert('收藏未保存，请检查存储空间。'); }
   }
   const renderRichText = (line: string, id: string) =>
     line.split(/【([^】]+)】/g).map((v, i) => (i % 2 ? <strong key={id + i}>{v}</strong> : v));

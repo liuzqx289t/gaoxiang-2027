@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {build} from 'esbuild';
 const result = await build({
-  stdin:{contents:`export * from './src/progressStorage';
+  stdin:{contents:`export * from './src/progressStorage'; export * from './src/storageSafety';
     export {DEFAULT_PROGRESS} from './src/hooks/useStudyProgress';`,resolveDir:process.cwd()},
   // The course catalog is generated after npm run check on a clean checkout.
   // Storage tests use the real validation and defaults, never lesson navigation.
@@ -71,3 +71,42 @@ assert.equal(boot().kind,'recover');
 globalThis.localStorage.getItem=()=>{throw Error('blocked')};
 assert.equal(boot().kind,'blocked');
 console.log('Progress storage passed: startup, migration, corruption, explicit recovery, stale tab, quota, blocked access');
+
+const {commitImport,rollbackImport,journal,damagedFields,isolate}=mod.exports;
+globalThis.localStorage.getItem=k=>db.get(k)??null;
+globalThis.localStorage.removeItem=k=>db.delete(k);
+db.set('gx-project','{"topic":"ok"}');
+db.set('gx-bookmarks','[');
+db.set('gx-mastery','{"1":12}');
+db.set('gx-daily-budget','999');
+const bad=damagedFields();
+assert.deepEqual(bad.map(b=>b.key),['gx-bookmarks','gx-mastery','gx-daily-budget']);
+isolate(bad);
+assert.deepEqual(damagedFields(),[]);
+assert.equal(db.get('gx-project'),'{"topic":"ok"}');
+db.set(key,JSON.stringify(p));
+const original=new Map(db);
+assert.throws(()=>commitImport(()=>{
+  localStorage.setItem(key+'_previous','new backup');
+  localStorage.setItem('gx-project','{"new":"project"}');
+  localStorage.setItem('gx-bookmarks','[]');
+  reject=key;
+  localStorage.setItem(key,'new');
+}));
+reject='';
+assert.deepEqual(db,original);
+let log;
+commitImport(()=>{
+  log=db.get(journal);
+  db.set(key,'partial');
+  db.delete('gx-project');
+});
+assert.equal(db.has(journal),false);
+db.set(journal,log);
+assert.equal(rollbackImport(),true);
+assert.deepEqual(db,original);
+assert.equal(rollbackImport(),false);
+db.set(journal,'broken');
+assert.throws(rollbackImport);
+assert.equal(db.get(journal),'broken');
+console.log('Import journal, failed writes, interrupted restore and damaged extras passed');

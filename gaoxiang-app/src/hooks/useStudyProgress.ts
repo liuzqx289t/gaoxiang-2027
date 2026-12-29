@@ -2,6 +2,7 @@ import { useState, useEffect, useCallback } from 'react';
 import type { StudyProgressState, MockExamRecord } from '../types';
 import { STORAGE_KEY, persist, migrateCards } from "../progressStorage";
 
+import {commitImport} from '../storageSafety';
 import {snapshot,validate,keys,validExtra} from '../study';
 import {QUIZ_QUESTIONS} from '../data/questions';
 const live=new Set(QUIZ_QUESTIONS.map(q=>q.id));
@@ -262,16 +263,21 @@ export function useStudyProgress(initial: StudyProgressState) {
       const parsed = migrateCards(JSON.parse(jsonText));
       if (!validate(parsed) || (parsed.version!==undefined && parsed.version!==2)) return false;
       const {extras,version,...rest}=parsed;
-      if(version===2 && (!extras || !keys.every(k=>validExtra(k,extras[k])))) return false;
+      if(version===2 && (!extras || !keys.every(k=>Object.hasOwn(extras,k) && validExtra(k,extras[k])))) return false;
       if(!window.confirm('将覆盖本机学习记录。恢复前会保留一份本机快照，是否继续？'))return false;
       const before=snapshot(progress);
-      localStorage.setItem(STORAGE_KEY+'_previous',JSON.stringify(before));
-      const apply=(data:typeof before.extras)=>keys.forEach(k=>data[k]==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(data[k])));
-      try{
-        if(version===2)apply(extras);
-        localStorage.setItem(STORAGE_KEY,JSON.stringify(rest));
-      }catch{apply(before.extras);return false}
-      setProgress(currentBank(rest));
+      const next=currentBank(rest);
+      const raw=JSON.stringify(next);
+      commitImport(()=>{
+        localStorage.setItem(STORAGE_KEY+'_previous',JSON.stringify(before));
+        if(version===2) for(const key of keys) {
+          if(extras[key]===null) localStorage.removeItem(key);
+          else localStorage.setItem(key,JSON.stringify(extras[key]));
+        }
+        localStorage.setItem(STORAGE_KEY,raw);
+        localStorage.setItem(STORAGE_KEY+'_mirror',raw);
+      });
+      setProgress(next);
       return true;
     } catch {
       return false;

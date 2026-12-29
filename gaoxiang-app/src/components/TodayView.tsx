@@ -104,6 +104,7 @@ export const TodayView: React.FC<TodayViewProps> = ({
       setImportMsg(ok ? '进度已恢复' : '未恢复，请检查文件或确认操作');
       setTimeout(() => setImportMsg(''), 3000);
     };
+    reader.onerror=()=>setImportMsg('文件读取失败，学习记录未更改');
     reader.readAsText(file);
     e.target.value = '';
   };
