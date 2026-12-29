@@ -140,9 +140,10 @@ for (const keep of ['回到今日安排', '预览下一天任务', 'setPreview(n
 assert.ok(todaySrc.includes('min-h-10') && todaySrc.includes('min-h-11'), 'K09 触控热区样式保留');
 
 assert.ok(appSrc.includes("else if (tab === 'mine')") && appSrc.includes("setSection('mine')"), 'App navigate 支持直达我的学习数据');
-for (const navLabel of ['首页', '学习', '刷题', '素材', '我的']) {
-  assert.ok(new RegExp(`label:\\s*'${navLabel}'`).test(appSrc), `五个主导航保留: ${navLabel}`);
+for (const navLabel of ['首页', '学习', '刷题', '我的']) {
+  assert.ok(new RegExp(`label:\\s*'${navLabel}'`).test(appSrc), `四个主导航保留: ${navLabel}`);
 }
+assert.ok(!appSrc.includes("label: '素材'") && appSrc.includes('grid-cols-4'), '素材入口暂停，手机四列');
 
 const requiredChecks = [
   'check-guide01.mjs', 'check-guides.mjs', 'check-bank.mjs', 'check-learning.mjs', 'check-question-ui.mjs',

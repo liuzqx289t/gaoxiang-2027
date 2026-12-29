@@ -4,7 +4,6 @@ import {
   CalendarCheck,
   BookOpen,
   ListChecks,
-  FileEdit,
   Moon,
   Sun,
   UserRound, GraduationCap
@@ -18,18 +17,17 @@ import { MemoryView } from './components/MemoryView';
 import { FLASHCARDS } from './data/flashcards';
 import type { AppTab } from './types';
 
-import {Start,Profile,Project} from './components/StudyTools';
+import {Start,Profile} from './components/StudyTools';
 
 // 章节页与刷题页按需加载异步 chunk；完整题库不再进入首屏主包。
 const ChaptersView = React.lazy(() => import('./components/ChaptersView').then(m => ({ default: m.ChaptersView })));
 const QuizView = React.lazy(() => import('./components/QuizView').then(m => ({ default: m.QuizView })));
-type PrimarySection = 'mine' | 'today' | 'learn' | 'practice' | 'subjective';
+type PrimarySection = 'mine' | 'today' | 'learn' | 'practice';
 
 const MAIN_NAV: { id: PrimarySection; label: string; icon: React.ComponentType<{ className?: string }> }[] = [
   { id: 'today', label: '首页', icon: CalendarCheck },
   { id: 'learn', label: '学习', icon: BookOpen },
   { id: 'practice', label: '刷题', icon: ListChecks },
-  { id: 'subjective', label: '素材', icon: FileEdit },
   { id:'mine',label:'我的',icon:UserRound }
 ];
 
@@ -119,15 +117,6 @@ function Workspace({initial}:{initial:typeof DEFAULT_PROGRESS}) {
     } else if (tab === 'quiz') {
       setSection('practice');
       setPracticeSub('quiz');
-    } else if (tab === 'calc') {
-      setSection('subjective');
-
-    } else if (tab === 'cases') {
-      setSection('subjective');
-
-    } else if (tab === 'essay') {
-      setSection('subjective');
-
     }
     window.scrollTo(0,0);
   };
@@ -328,15 +317,11 @@ function Workspace({initial}:{initial:typeof DEFAULT_PROGRESS}) {
           </div>
         )}
 
-        {section === 'subjective' && <div className="max-w-3xl mx-auto"><Project/>
-          {Object.values(progress.essayDrafts).map(d=><details className="my-4" key={d.topicId}>
-            <summary>{d.title || '我的草稿'}</summary><p className="whitespace-pre-wrap">{d.content}</p></details>)}
-        </div>}
       </main>
 
       {/* Clean Mobile Bottom Bar (Exact same 4 tabs!) */}
       <nav
-        className={`md:hidden fixed bottom-0 inset-x-0 z-30 border-t px-2 py-1.5 grid grid-cols-5 backdrop-blur ${
+        className={`md:hidden fixed bottom-0 inset-x-0 z-30 border-t px-2 py-1.5 grid grid-cols-4 backdrop-blur ${
           dk ? 'bg-slate-900/95 border-slate-800' : 'bg-white/95 border-slate-200'
         }`}
       >
