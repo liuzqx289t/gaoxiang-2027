@@ -38,11 +38,11 @@ export function GuidePoints({ points, location }: { points: GuidePoint[]; locati
                     <p key={line} className="text-center text-base font-semibold text-indigo-900 dark:text-indigo-100">{line}</p>
                   ))}
                   {terms && (
-                    <dl className="space-y-1">
+                    <dl className="grid grid-cols-[fit-content(35%)_minmax(0,1fr)] items-baseline gap-x-3 gap-y-1">
                       {Object.entries(terms).map(([symbol, meaning]) => (
-                        <div key={symbol}>
-                          <dt className="mr-2 inline font-bold text-indigo-700 dark:text-indigo-300">{symbol}</dt>
-                          <dd className="inline">{meaning}</dd>
+                        <div key={symbol} className="contents">
+                          <dt className="font-bold text-indigo-700 dark:text-indigo-300">{symbol}</dt>
+                          <dd>{meaning}</dd>
                         </div>
                       ))}
                     </dl>
