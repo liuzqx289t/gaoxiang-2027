@@ -1,0 +1,57 @@
+{
+  "verifiedDigests": 53,
+  "local": {
+    "p3-02": 106,
+    "k10": 52,
+    "k04": 14,
+    "k05": 16,
+    "k08": 14
+  },
+  "online": {
+    "p3-02": 106,
+    "k10": 52,
+    "k04": 14,
+    "k05": 16,
+    "k08": 14
+  },
+  "sameCases": true,
+  "round1": [
+    {
+      "suite": "p3-02",
+      "pass": 106,
+      "total": 106
+    },
+    {
+      "suite": "k10",
+      "pass": 49,
+      "total": 52
+    },
+    {
+      "suite": "k05",
+      "pass": 16,
+      "total": 16
+    },
+    {
+      "suite": "k04",
+      "pass": 14,
+      "total": 14
+    },
+    {
+      "suite": "k08",
+      "pass": 14,
+      "total": 14
+    }
+  ],
+  "gaoxiang-2027-v78": {
+    "runs": 72,
+    "homeGzip": [
+      297661
+    ]
+  },
+  "gaoxiang-2027-v77": {
+    "runs": 72,
+    "homeGzip": [
+      500593
+    ]
+  }
+}

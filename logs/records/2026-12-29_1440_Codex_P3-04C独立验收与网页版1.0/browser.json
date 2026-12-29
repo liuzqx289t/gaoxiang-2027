@@ -1,0 +1,436 @@
+{
+  "k79": [
+    {
+      "用例ID": "K10-U01",
+      "测试端": "手机触屏390×844",
+      "结果": "PASS",
+      "耗时ms": 3122,
+      "pageErrors": 0
+    },
+    {
+      "用例ID": "K10-U02",
+      "测试端": "手机触屏390×844",
+      "结果": "PASS",
+      "耗时ms": 2485,
+      "pageErrors": 0
+    },
+    {
+      "用例ID": "K10-U03",
+      "测试端": "手机触屏390×844",
+      "结果": "PASS",
+      "耗时ms": 3876,
+      "pageErrors": 0
+    },
+    {
+      "用例ID": "K10-U04",
+      "测试端": "手机触屏390×844",
+      "结果": "PASS",
+      "耗时ms": 4038,
+      "pageErrors": 0
+    },
+    {
+      "用例ID": "K10-U05",
+      "测试端": "手机触屏390×844",
+      "结果": "PASS",
+      "耗时ms": 3529,
+      "pageErrors": 0
+    },
+    {
+      "用例ID": "K10-U06",
+      "测试端": "手机触屏390×844",
+      "结果": "PASS",
+      "耗时ms": 6499,
+      "pageErrors": 0
+    },
+    {
+      "用例ID": "K10-U07",
+      "测试端": "手机触屏390×844",
+      "结果": "PASS",
+      "耗时ms": 7412,
+      "pageErrors": 0
+    },
+    {
+      "用例ID": "K10-U08",
+      "测试端": "手机触屏390×844",
+      "结果": "PASS",
+      "耗时ms": 6360,
+      "pageErrors": 0
+    },
+    {
+      "用例ID": "K10-U09",
+      "测试端": "手机触屏390×844",
+      "结果": "PASS",
+      "耗时ms": 3961,
+      "pageErrors": 0
+    },
+    {
+      "用例ID": "K10-U10",
+      "测试端": "手机触屏390×844",
+      "结果": "PASS",
+      "耗时ms": 5042,
+      "pageErrors": 0
+    },
+    {
+      "用例ID": "K10-U11",
+      "测试端": "手机触屏390×844",
+      "结果": "PASS",
+      "耗时ms": 2912,
+      "pageErrors": 0
+    },
+    {
+      "用例ID": "K10-U12",
+      "测试端": "手机触屏390×844",
+      "结果": "PASS",
+      "耗时ms": 10305,
+      "pageErrors": 0
+    },
+    {
+      "用例ID": "K10-U13",
+      "测试端": "手机触屏390×844",
+      "结果": "PASS",
+      "耗时ms": 5793,
+      "pageErrors": 0
+    },
+    {
+      "用例ID": "K10-U14",
+      "测试端": "手机触屏390×844",
+      "结果": "PASS",
+      "耗时ms": 4804,
+      "pageErrors": 0
+    },
+    {
+      "用例ID": "K10-U15",
+      "测试端": "手机触屏390×844",
+      "结果": "PASS",
+      "耗时ms": 5676,
+      "pageErrors": 0
+    },
+    {
+      "用例ID": "K10-U16",
+      "测试端": "手机触屏390×844",
+      "结果": "PASS",
+      "耗时ms": 10105,
+      "pageErrors": 0
+    },
+    {
+      "用例ID": "K10-U17",
+      "测试端": "手机触屏390×844",
+      "结果": "PASS",
+      "耗时ms": 35807,
+      "pageErrors": 0
+    },
+    {
+      "用例ID": "K10-U18",
+      "测试端": "手机触屏390×844",
+      "结果": "PASS",
+      "耗时ms": 25821,
+      "pageErrors": 0
+    },
+    {
+      "用例ID": "K10-U19",
+      "测试端": "手机触屏390×844",
+      "结果": "PASS",
+      "耗时ms": 15168,
+      "pageErrors": 0
+    },
+    {
+      "用例ID": "K10-U20",
+      "测试端": "手机触屏390×844",
+      "结果": "PASS",
+      "耗时ms": 7869,
+      "pageErrors": 0
+    },
+    {
+      "用例ID": "K10-U21",
+      "测试端": "手机触屏390×844",
+      "结果": "PASS",
+      "耗时ms": 4456,
+      "pageErrors": 0
+    },
+    {
+      "用例ID": "K10-U22",
+      "测试端": "手机触屏390×844",
+      "结果": "PASS",
+      "耗时ms": 5374,
+      "pageErrors": 0
+    },
+    {
+      "用例ID": "K10-U23",
+      "测试端": "手机触屏390×844",
+      "结果": "PASS",
+      "耗时ms": 2321,
+      "pageErrors": 0
+    },
+    {
+      "用例ID": "K10-U24",
+      "测试端": "手机触屏390×844",
+      "结果": "PASS",
+      "耗时ms": 5840,
+      "pageErrors": 0
+    },
+    {
+      "用例ID": "K10-U25",
+      "测试端": "手机触屏390×844",
+      "结果": "PASS",
+      "耗时ms": 5938,
+      "pageErrors": 0
+    },
+    {
+      "用例ID": "K10-U26",
+      "测试端": "手机触屏390×844",
+      "结果": "PASS",
+      "耗时ms": 12543,
+      "pageErrors": 0
+    },
+    {
+      "用例ID": "K10-U01",
+      "测试端": "桌面1366×900",
+      "结果": "PASS",
+      "耗时ms": 6364,
+      "pageErrors": 0
+    },
+    {
+      "用例ID": "K10-U02",
+      "测试端": "桌面1366×900",
+      "结果": "PASS",
+      "耗时ms": 6823,
+      "pageErrors": 0
+    },
+    {
+      "用例ID": "K10-U03",
+      "测试端": "桌面1366×900",
+      "结果": "PASS",
+      "耗时ms": 9891,
+      "pageErrors": 0
+    },
+    {
+      "用例ID": "K10-U04",
+      "测试端": "桌面1366×900",
+      "结果": "PASS",
+      "耗时ms": 10324,
+      "pageErrors": 0
+    },
+    {
+      "用例ID": "K10-U05",
+      "测试端": "桌面1366×900",
+      "结果": "PASS",
+      "耗时ms": 5077,
+      "pageErrors": 0
+    },
+    {
+      "用例ID": "K10-U06",
+      "测试端": "桌面1366×900",
+      "结果": "PASS",
+      "耗时ms": 8041,
+      "pageErrors": 0
+    },
+    {
+      "用例ID": "K10-U07",
+      "测试端": "桌面1366×900",
+      "结果": "PASS",
+      "耗时ms": 12527,
+      "pageErrors": 0
+    },
+    {
+      "用例ID": "K10-U08",
+      "测试端": "桌面1366×900",
+      "结果": "PASS",
+      "耗时ms": 9310,
+      "pageErrors": 0
+    },
+    {
+      "用例ID": "K10-U09",
+      "测试端": "桌面1366×900",
+      "结果": "PASS",
+      "耗时ms": 8939,
+      "pageErrors": 0
+    },
+    {
+      "用例ID": "K10-U10",
+      "测试端": "桌面1366×900",
+      "结果": "FAIL",
+      "耗时ms": 5180,
+      "pageErrors": 0
+    },
+    {
+      "用例ID": "K10-U11",
+      "测试端": "桌面1366×900",
+      "结果": "PASS",
+      "耗时ms": 7892,
+      "pageErrors": 0
+    },
+    {
+      "用例ID": "K10-U12",
+      "测试端": "桌面1366×900",
+      "结果": "PASS",
+      "耗时ms": 12591,
+      "pageErrors": 0
+    },
+    {
+      "用例ID": "K10-U13",
+      "测试端": "桌面1366×900",
+      "结果": "PASS",
+      "耗时ms": 7501,
+      "pageErrors": 0
+    },
+    {
+      "用例ID": "K10-U14",
+      "测试端": "桌面1366×900",
+      "结果": "PASS",
+      "耗时ms": 6710,
+      "pageErrors": 0
+    },
+    {
+      "用例ID": "K10-U15",
+      "测试端": "桌面1366×900",
+      "结果": "PASS",
+      "耗时ms": 4705,
+      "pageErrors": 0
+    },
+    {
+      "用例ID": "K10-U16",
+      "测试端": "桌面1366×900",
+      "结果": "PASS",
+      "耗时ms": 5990,
+      "pageErrors": 0
+    },
+    {
+      "用例ID": "K10-U17",
+      "测试端": "桌面1366×900",
+      "结果": "PASS",
+      "耗时ms": 8888,
+      "pageErrors": 0
+    },
+    {
+      "用例ID": "K10-U18",
+      "测试端": "桌面1366×900",
+      "结果": "PASS",
+      "耗时ms": 6356,
+      "pageErrors": 0
+    },
+    {
+      "用例ID": "K10-U19",
+      "测试端": "桌面1366×900",
+      "结果": "PASS",
+      "耗时ms": 7366,
+      "pageErrors": 0
+    },
+    {
+      "用例ID": "K10-U20",
+      "测试端": "桌面1366×900",
+      "结果": "PASS",
+      "耗时ms": 6294,
+      "pageErrors": 0
+    },
+    {
+      "用例ID": "K10-U21",
+      "测试端": "桌面1366×900",
+      "结果": "PASS",
+      "耗时ms": 3279,
+      "pageErrors": 0
+    },
+    {
+      "用例ID": "K10-U22",
+      "测试端": "桌面1366×900",
+      "结果": "PASS",
+      "耗时ms": 6795,
+      "pageErrors": 0
+    },
+    {
+      "用例ID": "K10-U23",
+      "测试端": "桌面1366×900",
+      "结果": "PASS",
+      "耗时ms": 4117,
+      "pageErrors": 0
+    },
+    {
+      "用例ID": "K10-U24",
+      "测试端": "桌面1366×900",
+      "结果": "PASS",
+      "耗时ms": 8686,
+      "pageErrors": 0
+    },
+    {
+      "用例ID": "K10-U25",
+      "测试端": "桌面1366×900",
+      "结果": "PASS",
+      "耗时ms": 5398,
+      "pageErrors": 0
+    },
+    {
+      "用例ID": "K10-U26",
+      "测试端": "桌面1366×900",
+      "结果": "PASS",
+      "耗时ms": 5993,
+      "pageErrors": 0
+    }
+  ],
+  "re79": [
+    {
+      "用例ID": "K10-U10",
+      "测试端": "桌面1366×900",
+      "结果": "PASS",
+      "耗时ms": 6117,
+      "pageErrors": 0
+    }
+  ],
+  "storage": {
+    "releaseCheck77": [
+      "390 PASS same-origin GET only for home, materials, profile. Sync off.",
+      "390 PASS storage blocked",
+      "1366 PASS same-origin GET only for home, materials, profile. Sync off.",
+      "1366 PASS storage blocked"
+    ],
+    "safety77": [
+      "390 PASS tab handoff",
+      "390 PASS startup rollback",
+      "390 PASS cancel and isolate 5 fields, retain project and progress",
+      "390 PASS mid-import write failure, bytewise rollback and retry",
+      "1366 PASS tab handoff",
+      "1366 PASS startup rollback",
+      "1366 PASS cancel and isolate 5 fields, retain project and progress",
+      "1366 PASS mid-import write failure, bytewise rollback and retry"
+    ],
+    "retry77": [
+      "PASS interrupted rollback blocked writes, retained journal, refresh restored project"
+    ]
+  },
+  "upgrade": {
+    "390": [
+      "79 PASS activation, cache cleanup, build ID, retained records, offline shell",
+      "80 PASS activation, cache cleanup, build ID, retained records, offline shell"
+    ],
+    "1366": [
+      "79 PASS activation, cache cleanup, build ID, retained records, offline shell",
+      "80 PASS activation, cache cleanup, build ID, retained records, offline shell"
+    ]
+  },
+  "delay1800ms": [
+    {
+      "before": false,
+      "loading": true,
+      "readyMs": 2744
+    },
+    {
+      "before": false,
+      "loading": true,
+      "readyMs": 3620
+    }
+  ],
+  "delayResult": {
+    "环境": "慢速题库",
+    "目标URL": "http://127.0.0.1:4479/",
+    "总场景定义": 1,
+    "总运行次数": 2,
+    "PASS": 2,
+    "FAIL": 0,
+    "分组统计": {
+      "跨日复习与计时": {
+        "总数": 2,
+        "PASS": 2,
+        "FAIL": 0
+      }
+    },
+    "失败用例": []
+  }
+}

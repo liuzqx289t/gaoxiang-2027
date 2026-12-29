@@ -1,0 +1,44 @@
+[
+  {
+    "entry": "学习",
+    "home": [
+      "index-B0JDgiNR.js"
+    ],
+    "files": [
+      "1-6dca94970254baa9.json",
+      "ChaptersView-BJqzwtBk.js",
+      "index-B0JDgiNR.js"
+    ],
+    "bank": false
+  },
+  {
+    "entry": "开始学习",
+    "home": [
+      "index-B0JDgiNR.js"
+    ],
+    "files": [
+      "1-6dca94970254baa9.json",
+      "ChaptersView-BJqzwtBk.js",
+      "LessonPractice-JpHYQcfb.js",
+      "index-B0JDgiNR.js",
+      "questions-DOMScBlG.js"
+    ],
+    "bank": true
+  },
+  {
+    "entry": "搜索",
+    "home": [
+      "index-B0JDgiNR.js"
+    ],
+    "files": [
+      "1-6dca94970254baa9.json",
+      "ChaptersView-BJqzwtBk.js",
+      "LessonPractice-JpHYQcfb.js",
+      "index-B0JDgiNR.js",
+      "questions-DOMScBlG.js",
+      "quiz-search-29cbdfe937f01afc.json",
+      "search-89e40e15491d1548.json"
+    ],
+    "bank": true
+  }
+]

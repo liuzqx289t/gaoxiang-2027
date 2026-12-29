@@ -1,0 +1,85 @@
+{
+  "rows": 2704,
+  "tuples": 2705,
+  "tuplesDigest": "b0bf0e113c43b611013f685f76c8d074288598bd2544af9844f98a312856bdd6",
+  "deepLinks": [
+    [
+      390,
+      "第73空",
+      "专业英语 · 第82题 · 第73空 题干与选项"
+    ],
+    [
+      390,
+      "第74空",
+      "专业英语 · 第82题 · 第74空 题干与选项"
+    ],
+    [
+      1366,
+      "第73空",
+      "专业英语 · 第82题 · 第73空 题干与选项"
+    ],
+    [
+      1366,
+      "第74空",
+      "专业英语 · 第82题 · 第74空 题干与选项"
+    ]
+  ],
+  "rapid": [
+    {
+      "width": 390,
+      "word": "进度管理",
+      "count": 67,
+      "sameOrderAndMultiplicity": true,
+      "sha": "98e2272cc115a400ea613146f3ae7de9e63eacf4eddefcf896e8b918577d9f65"
+    },
+    {
+      "width": 390,
+      "word": "练习 · 1.1",
+      "count": 11,
+      "sameOrderAndMultiplicity": true,
+      "sha": "266fe2b10ddf08f0ee836497f62e90e708897cd7ae799f2a4bea360419fe300e"
+    },
+    {
+      "width": 390,
+      "word": "Qualitymanagementensuresthatanorganization",
+      "count": 2,
+      "sameOrderAndMultiplicity": true,
+      "sha": "cf63da722dbb93da109d3172a3d1ab68083dc102db800699300145e3cbbac3b8"
+    },
+    {
+      "width": 390,
+      "word": "干系人",
+      "count": 376,
+      "sameOrderAndMultiplicity": true,
+      "sha": "49022adb4616a2a7b931b1ff00e7d61efe012294cd87f5abe7164f686da4d25d"
+    },
+    {
+      "width": 1366,
+      "word": "进度管理",
+      "count": 67,
+      "sameOrderAndMultiplicity": true,
+      "sha": "98e2272cc115a400ea613146f3ae7de9e63eacf4eddefcf896e8b918577d9f65"
+    },
+    {
+      "width": 1366,
+      "word": "练习 · 1.1",
+      "count": 11,
+      "sameOrderAndMultiplicity": true,
+      "sha": "266fe2b10ddf08f0ee836497f62e90e708897cd7ae799f2a4bea360419fe300e"
+    },
+    {
+      "width": 1366,
+      "word": "Qualitymanagementensuresthatanorganization",
+      "count": 2,
+      "sameOrderAndMultiplicity": true,
+      "sha": "cf63da722dbb93da109d3172a3d1ab68083dc102db800699300145e3cbbac3b8"
+    },
+    {
+      "width": 1366,
+      "word": "干系人",
+      "count": 376,
+      "sameOrderAndMultiplicity": true,
+      "sha": "49022adb4616a2a7b931b1ff00e7d61efe012294cd87f5abe7164f686da4d25d"
+    }
+  ]
+}
