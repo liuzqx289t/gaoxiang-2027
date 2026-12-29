@@ -510,7 +510,7 @@ export const QuizView: React.FC<QuizViewProps> = ({
               onChange={(e) => setAutoAdvance(e.target.checked)}
               className="accent-indigo-600 w-3.5 h-3.5"
             />
-            <span>⚡ 答对自动秒切下一题（键盘 1-4 / A-D / Enter）</span>
+            <span>⚡ 答对自动秒切下一题<span className="hidden sm:inline">（键盘 1-4 / A-D / Enter）</span></span>
           </label>
         )}
 
@@ -726,7 +726,7 @@ export const QuizView: React.FC<QuizViewProps> = ({
       {/* Main Question Workspace */}
       {!(mode === 'mock' && !mockStarted) && currentQ && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
-          <div className={`lg:col-span-8 rounded-2xl border p-5 sm:p-6 space-y-5 ${dk ? 'bg-slate-800 border-slate-700' : 'bg-white border-slate-200'}`}>
+          <div className={`lg:col-span-8 rounded-2xl border p-3 sm:p-6 space-y-3 sm:space-y-5 ${dk ? 'bg-slate-800 border-slate-700' : 'bg-white border-slate-200'}`}>
             {/* Question header */}
             <div className="flex items-center justify-between gap-2 flex-wrap">
               <div className="flex items-center gap-2 flex-wrap">
@@ -864,7 +864,8 @@ export const QuizView: React.FC<QuizViewProps> = ({
                 );
               })}
             </div>
-            <p className="text-xs text-slate-600 dark:text-slate-300 leading-5 -mt-2">
+            {mode === "mock" && !mockSubmitted && <p className="sm:hidden text-sm">交卷后统一显示答案与解析。</p>}
+            <p className="hidden sm:block text-xs text-slate-600 dark:text-slate-300 leading-5 -mt-2">
               {mode === 'mock' && !mockSubmitted
                 ? '模考进行中：答案与解析已隐藏，交卷后统一显示。键盘 1–4 或 A–D 选答，←/→ 或 Enter 切题。'
                 : mode !== 'mock' && roundChoices[currentQ.id] !== undefined
@@ -874,7 +875,7 @@ export const QuizView: React.FC<QuizViewProps> = ({
 
             {/* Detailed Explanation */}
             {((mode !== 'mock' && roundChoices[currentQ.id] !== undefined) || (mode === 'mock' && mockSubmitted)) && (
-              <div className={`rounded-xl p-4 border space-y-2 ${dk ? 'bg-slate-900 border-slate-700' : 'bg-indigo-50/60 border-indigo-200'}`}>
+              <div className={`rounded-xl p-2 sm:p-4 border space-y-2 ${dk ? 'bg-slate-900 border-slate-700' : 'bg-indigo-50/60 border-indigo-200'}`}>
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="font-bold text-sm text-indigo-700 dark:text-indigo-300">
                     正确答案 {OPTION_LETTERS[currentQ.answer]} · 解析

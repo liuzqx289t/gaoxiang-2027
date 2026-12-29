@@ -2,8 +2,38 @@ import {answerNotes} from '../data/reviewedAnswers';
 import {useState} from 'react';
 import type {QuizQuestion} from '../types';
 
+// Measure only blank trailing columns. Never rewrite or resample the displayed image.
+function fitQuestion(img:HTMLImageElement) {
+  if (!window.matchMedia('(max-width: 639px)').matches) return;
+  const w=img.naturalWidth, h=img.naturalHeight;
+  if(!w || !h || w*h>4000000) return;
+  const canvas=document.createElement('canvas');
+  canvas.width=w; canvas.height=h;
+  const ctx=canvas.getContext('2d');
+  if(!ctx) return;
+  try {
+    ctx.drawImage(img,0,0);
+    const pixels=ctx.getImageData(0,0,w,h).data;
+    let end=Math.ceil(w*0.6);
+    for(let y=0;y<h;y++){
+      for(let x=w-1;x>=end;x--){
+        const i=(y*w+x)*4;
+        if(Math.min(pixels[i],pixels[i+1],pixels[i+2])<248){
+          end=x+1;
+          break;
+        }
+      }
+      if(end>=w*0.9) return;
+    }
+    img.style.setProperty('--fit-width',100*w/(end+16)+'%');
+  } catch {
+    // Fall back to the full frame if browser privacy settings block canvas reads.
+  }
+}
+
 export function QuestionImage({q,solution=false}:{q:QuizQuestion;solution?:boolean}){
   const [large,zoom]=useState(false);
+  const [medium,setMedium]=useState(false);
   const [error,setError]=useState('');
   const [naturalW,setNaturalW]=useState(0);
 
@@ -28,8 +58,13 @@ export function QuestionImage({q,solution=false}:{q:QuizQuestion;solution?:boole
         </div>
       )}
       <div className="flex items-center justify-between gap-2 text-xs text-slate-600 dark:text-slate-300">
-        <span>{solution?'解析图（白底展示，可放大核对推导细节）':'题图（点击图或右侧按钮可放大阅读宽图与表格）'}</span>
-        <button type="button" aria-label={large?'恢复大小':'放大阅读'} onClick={()=>zoom(v=>!v)}
+        <b className="sm:hidden">{solution?'解析图':'题图'}</b>
+        <button type="button" aria-pressed={medium} onClick={()=>{zoom(false);setMedium(v=>!v)}}
+          className="sm:hidden ml-auto min-h-10 rounded-lg px-3 font-semibold bg-slate-100 dark:bg-slate-700 aria-pressed:bg-indigo-700 aria-pressed:text-white">
+          {medium?'适应宽度':'1.5×'}
+        </button>
+        <span className="hidden sm:inline">{solution?'解析图（白底展示，可放大核对推导细节）':'题图（点击图或右侧按钮可放大阅读宽图与表格）'}</span>
+        <button type="button" aria-label={large?'恢复大小':'放大阅读'} onClick={()=>{setMedium(false);zoom(v=>!v)}}
           className="shrink-0 cursor-pointer rounded-lg border border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-700 px-2.5 py-1 min-h-8 font-semibold text-indigo-700 dark:text-indigo-200 hover:bg-indigo-50 dark:hover:bg-slate-600">
           {large?'恢复适应宽度':'放大阅读'}
         </button>
@@ -41,15 +76,16 @@ export function QuestionImage({q,solution=false}:{q:QuizQuestion;solution?:boole
         </div>
       ):(
         <div className={`overflow-x-auto rounded-xl border border-slate-200 bg-white ${large?'ring-2 ring-indigo-200':''}`}>
-          <button type="button" aria-label={large?'点击大图恢复适应宽度':'点击题图放大细节'} onClick={()=>zoom(v=>!v)}
-            className="block w-full text-left cursor-zoom-in">
+          <button type="button" aria-label={large?'点击大图恢复适应宽度':'点击题图放大细节'} onClick={()=>{setMedium(false);zoom(v=>!v)}}
+            className="question-frame block w-full text-left cursor-zoom-in" data-size={large?'original':medium?'medium':'fit'}>
             <img key={url} src={url} alt={q.stem+(solution?' 解析':' 题干与选项')} loading="lazy" decoding="async"
-              onLoad={e=>setNaturalW(e.currentTarget.naturalWidth||0)} onError={()=>setError(url)}
+              onLoad={e=>{setNaturalW(e.currentTarget.naturalWidth||0);fitQuestion(e.currentTarget)}} onError={()=>setError(url)}
               className={large?'block h-auto max-w-none':'block h-auto w-full max-w-full'}
               style={large?{width:`${widePx}px`}:undefined}/>
           </button>
         </div>
       )}
+      {medium && <p className="sm:hidden text-xs">左右滑动查看，点「适应宽度」还原。</p>}
       {large && <p className="text-[11px] text-slate-600 dark:text-slate-300">已放大显示：可在图框内左右滑动查看全图，点击“恢复适应宽度”或图片本身即可还原。</p>}
     </div>
   );
@@ -65,7 +101,7 @@ export function LessonPractice({items,record,chapter,open}:{items:QuizQuestion[]
   const correct=items.filter(v=>answers[v.id]===v.answer).length;
   const answeredCount=items.filter(v=>answers[v.id]!==undefined).length;
   return (
-    <section className="my-6 rounded-2xl border border-slate-200 bg-white text-slate-800 dark:bg-slate-800 dark:border-slate-700 dark:text-slate-100 p-4 sm:p-5 text-sm shadow-xs space-y-4" aria-label={open?'本节习题':'本章习题'}>
+    <section className="my-6 rounded-2xl border border-slate-200 bg-white text-slate-800 dark:bg-slate-800 dark:border-slate-700 dark:text-slate-100 p-2.5 sm:p-5 text-sm shadow-xs space-y-4" aria-label={open?'本节习题':'本章习题'}>
       <div className="flex flex-wrap items-center gap-2 sm:gap-3">
         <b className="text-base text-slate-800 dark:text-slate-100">{open?'本节习题':'本章习题'} · {index+1}/{items.length}</b>
         {q.source&&<span className="rounded-md bg-emerald-50 dark:bg-emerald-950 px-2 py-0.5 text-xs font-semibold text-emerald-700 dark:text-emerald-300">{q.source}</span>}
@@ -97,7 +133,7 @@ export function LessonPractice({items,record,chapter,open}:{items:QuizQuestion[]
       </div>
 
       {done&&(
-        <div className={`rounded-xl border p-3 sm:p-4 space-y-2 ${choice===q.answer?'border-emerald-200 bg-emerald-50 dark:border-emerald-800 dark:bg-emerald-950/40':'border-rose-200 bg-rose-50 dark:border-rose-800 dark:bg-rose-950/40'}`}>
+        <div className={`rounded-xl border p-2 sm:p-4 space-y-2 ${choice===q.answer?'border-emerald-200 bg-emerald-50 dark:border-emerald-800 dark:bg-emerald-950/40':'border-rose-200 bg-rose-50 dark:border-rose-800 dark:bg-rose-950/40'}`}>
           <div role="status" aria-live="polite" className="flex flex-wrap items-center justify-between gap-2">
             <b className={choice===q.answer?'text-emerald-700 dark:text-emerald-300':'text-rose-700 dark:text-rose-300'}>{choice===q.answer?'答对了 · 正确答案':'答错了 · 正确答案'} {q.options[q.answer]}</b>
           </div>

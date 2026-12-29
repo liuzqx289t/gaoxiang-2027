@@ -527,7 +527,7 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
         {!cramMode && activeLesson ? (
           <div
             key={ref}
-            className={`rounded-2xl border p-5 sm:p-7 space-y-6 [overflow-wrap:anywhere] ${dk ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200 shadow-xs'}`}
+            className={`rounded-2xl border p-3 sm:p-7 space-y-6 [overflow-wrap:anywhere] ${dk ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200 shadow-xs'}`}
           >
             <section className="space-y-2">
               <h2 className="font-bold text-lg text-indigo-700 dark:text-indigo-300">本节核心</h2>
@@ -650,7 +650,7 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
         ) : (
           <section
             key={activeChapter.id}
-            className="space-y-6 [overflow-wrap:anywhere] rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5"
+            className="space-y-6 [overflow-wrap:anywhere] rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-3 sm:p-5"
           >
             <h2 id="lesson-body" className="scroll-mt-24 text-xl font-bold">
               本章知识总结

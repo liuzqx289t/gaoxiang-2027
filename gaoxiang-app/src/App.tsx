@@ -200,7 +200,7 @@ function Workspace({initial}:{initial:typeof DEFAULT_PROGRESS}) {
       </header>
 
       {/* Main Content Area with generous breathing room */}
-      <main className="max-w-6xl mx-auto px-4 sm:px-6 py-5 sm:py-7 pb-24 md:pb-12">
+      <main className="max-w-6xl mx-auto px-2 sm:px-6 pt-3 sm:pt-7 pb-24 md:pb-12">
         {saveStatus !== 'saved' && <div role="alert" className="mb-4 p-3 rounded-lg bg-amber-100 text-amber-950">
           {saveStatus==='partial' ? '进度已保存，本机副本未更新。' :
             saveStatus==='invalid' ? '进度格式异常，已暂停保存。' : '最新进度未保存，请检查存储空间。'}
@@ -331,7 +331,7 @@ function Workspace({initial}:{initial:typeof DEFAULT_PROGRESS}) {
                 setSection(item.id); window.scrollTo(0,0);
                 setDeepFilter(undefined);
               }}
-              className={`relative flex flex-col items-center justify-center py-1 rounded-xl text-[11px] font-bold cursor-pointer ${
+              className={`relative flex flex-col items-center justify-center py-1 rounded-xl text-[13px] font-bold cursor-pointer ${
                 active ? 'text-indigo-600 dark:text-indigo-300' : 'text-slate-600 dark:text-slate-300'
               }`}
             >

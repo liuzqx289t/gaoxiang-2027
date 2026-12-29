@@ -54,3 +54,51 @@
 .flashcard-back {
   transform: rotateY(180deg);
 }
+
+/* Phone reading scale. Keep the desktop and tablet type ramp unchanged. */
+@media (max-width: 639px) {
+  :root {
+    --text-xs: .875rem;
+    --text-xs--line-height: 1.45;
+    --text-sm: .9375rem;
+    --text-sm--line-height: 1.55;
+  }
+
+  main :is(input[type="search"], textarea, select) { font-size: 1rem; }
+  main input[type="search"] { min-height: 46px; }
+  main [data-task-id] h3 { font-size: 1.0625rem; line-height: 1.55; }
+  #lesson-body :is(.text-\[15px\], .indent-\[2em\], ul) {
+    font-size: 1.0625rem;
+    line-height: 1.85;
+  }
+  #lesson-body h3 { font-size: 1.125rem; }
+  #lesson-body :is(table, aside) { font-size: .9375rem; line-height: 1.65; }
+  main nav button, main [data-task-id] button { min-height: 44px; }
+
+  /* Both practice surfaces use centered cards. Recover the nested padding for images. */
+  main :is([aria-label="本节习题"], [aria-label="本章习题"]) {
+    margin-inline: -.8125rem;
+  }
+  main [data-question-image] {
+    width: calc(100vw - 1.25rem);
+    margin-inline: calc(50% - 50vw + .625rem);
+  }
+  main [data-question-image] > div > button:not(.question-frame) {
+    min-height: 40px;
+  }
+  .question-frame[data-size="fit"] { overflow: hidden; }
+  .question-frame[data-size="fit"] img {
+    width: var(--fit-width,100%);
+    max-width: none;
+  }
+  .question-frame[data-size="medium"] { overflow: hidden; width: 150%; }
+  .question-frame[data-size="medium"] img {
+    width: var(--fit-width,100%);
+    max-width: none;
+  }
+  main [aria-label="选项作答区"] button { min-height: 54px; }
+  main [aria-label="选项作答区"] button span { font-size: 1.125rem; }
+  main [aria-label="跳至习题"] { min-height: 40px; }
+  main [data-answer-source="notes"] { font-size: 1rem; }
+  main [data-question-image] .overflow-x-auto { overscroll-behavior-x: contain; }
+}
