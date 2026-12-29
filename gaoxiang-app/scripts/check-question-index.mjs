@@ -54,7 +54,8 @@ for (let round = 0; round < 40; round++) {
   const answeredQuestions = {};
   for (let j = 0; j < 120; j++) {
     const q = QUIZ_QUESTIONS[Math.floor(rand() * QUIZ_QUESTIONS.length)];
-    answeredQuestions[q.id] = { selected: 0, correct: rand() > 0.4, due: rand() > 0.3 ? now - 10000 + Math.floor(rand() * 20000) : undefined, attempts: 1 };
+    // due 样本固定在距当前时间 ≥1 小时的过去或未来区间，避免随机值恰好落在两次 Date.now() 的毫秒间隔上造成跨期抖动
+    answeredQuestions[q.id] = { selected: 0, correct: rand() > 0.4, due: rand() > 0.3 ? (rand() > 0.5 ? now - 3600000 - Math.floor(rand() * 3600000) : now + 3600000 + Math.floor(rand() * 3600000)) : undefined, attempts: 1 };
   }
   if (round === 0) answeredQuestions['w-removed-orphan'] = { selected: 0, correct: false, due: now - 5000, attempts: 1 };
   const wrongQuestionIds = Array.from({ length: 60 }, () => QUIZ_QUESTIONS[Math.floor(rand() * QUIZ_QUESTIONS.length)].id);
