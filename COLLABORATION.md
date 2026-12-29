@@ -50,7 +50,7 @@ Codex 在看板给出输入、范围、优先级和验收标准。QwenWork 自�
 
 | 认领方 | 任务主题 | 涉及文件范围 | 开始时间（北京时间） | 状态 |
 |---|---|---|---|---|
-| Codex | 目录沉浸性能与主屏浅色 | src/{App.tsx,index.css,hooks/useStudyProgress.ts,components/{ReadingTools,ChaptersView,LessonPractice}.tsx,data/practiceLayout.ts}、index.html、public/{manifest.webmanifest,sw.js,PNG图标}、scripts/{题图布局,check-shell-touch.mjs}、日志看板 | 2026-12-30 06:19 | 进行中 |
+| Codex | 目录沉浸性能与主屏浅色 | src/{App.tsx,index.css,hooks/useStudyProgress.ts,components/{ReadingTools,ChaptersView,LessonPractice}.tsx,data/practiceLayout.ts}、index.html、public/{manifest.webmanifest,sw.js,PNG图标}、scripts/{题图布局,check-shell-touch.mjs}、日志看板 | 2026-12-30 06:19 | 已完成，8a57a85，已释放。[日志](logs/2026-12-30_0619_Codex_目录沉浸性能与主屏浅色.md) |
 | Codex | 轻量阅读与答题导航 | src/components/{ChaptersView,ReadingTools,LessonPractice,QuizView}.tsx、src/hooks/useReadingPosition.ts、src/index.css、public/sw.js、日志看板 | 2026-12-29 23:48 | 已完成，9f772b3，已释放。[日志](logs/2026-12-29_2348_Codex_轻量阅读与答题导航.md) |
 | Codex | 精简答题选项 | src/index.css、components/{LessonPractice,QuizView}.tsx、public/sw.js、日志看板 | 2026-12-29 23:24 | 已完成，4d5f21a，已释放。[日志](logs/2026-12-29_2324_Codex_精简答题选项.md) |
 | Codex | 轻量优化与阅读续接 | src/index.css、components/{ChaptersView,StudyTools,TodayView,GuidePoints,LessonPractice,QuizView}.tsx、阅读位置 hook、public/sw.js、日志看板 | 2026-12-29 23:13 | 已完成，3bad76f，已释放。[日志](logs/2026-12-29_2313_Codex_轻量优化与阅读续接.md) |
