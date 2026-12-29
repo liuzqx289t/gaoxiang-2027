@@ -1,0 +1,58 @@
+{
+  "assets": [
+    "index.html",
+    "sw.js",
+    "assets/index-YX8gdxyr.css",
+    "assets/index-BX8wfGnO.js",
+    "assets/ChaptersView-CEkYU7UG.js",
+    "generated-course/1-6dca94970254baa9.json",
+    "practice/w2799.webp",
+    "textbook/138-0.webp"
+  ],
+  "local": [
+    {
+      "width": 320,
+      "first": true,
+      "n": 6,
+      "groups": 36,
+      "failures": []
+    },
+    {
+      "width": 390,
+      "first": true,
+      "n": 6,
+      "groups": 36,
+      "failures": []
+    },
+    {
+      "width": 1366,
+      "first": true,
+      "n": 6,
+      "groups": 36,
+      "failures": []
+    }
+  ],
+  "live": [
+    {
+      "width": 320,
+      "first": true,
+      "n": 6,
+      "groups": 36,
+      "failures": []
+    },
+    {
+      "width": 390,
+      "first": true,
+      "n": 6,
+      "groups": 36,
+      "failures": []
+    },
+    {
+      "width": 1366,
+      "first": true,
+      "n": 6,
+      "groups": 36,
+      "failures": []
+    }
+  ]
+}
