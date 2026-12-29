@@ -1,8 +1,31 @@
 import type { DailyTaskBlock, StudyProgressState } from './types';
 import { STUDY_PLAN_WEEKS } from './data/studyPlan';
 
-export const days = STUDY_PLAN_WEEKS.flatMap(w =>
-  w.dailyTemplate.map(day => ({...day, week:w.week, phase:w.phaseName})));
+// Keep the original task IDs and order for backups. The calendar is independent of the source week numbers.
+export const planStart='2027-01-01';
+export const estimatedExamStart='2027-05-23';
+const source = STUDY_PLAN_WEEKS.flatMap(w=>w.dailyTemplate.flatMap(d=>
+  d.blocks.map(block=>({block,focus:d.focus}))));
+function schedule(){
+  let cursor=0;
+  // 19 weeks × 24 tasks, then nine lighter days × 3 tasks.
+  return Array.from({length:142},(_,i)=>{
+    const count=i<133 && [3,4,5].includes(i%7)?4:3;
+    const group=source.slice(cursor,cursor+count);
+    cursor+=count;
+    const date=new Date(Date.parse(planStart)+i*86400000);
+    const iso=date.toISOString().slice(0,10);
+    const focus=[...new Set(group.map(t=>t.focus))].join(' · ');
+    return {week:Math.floor(i/7)+1,dayOffset:i%7+1,iso,
+      label:(date.getUTCMonth()+1)+'月'+date.getUTCDate()+'日',
+      dayName:'周'+'日一二三四五六'[date.getUTCDay()],focus,
+      blocks:group.map(t=>t.block)};
+  });
+}
+export const days=schedule();
+export const calendarWeeks=days.filter(d=>d.dayOffset===1).map(d=>({
+  week:d.week,dailyTemplate:days.filter(day=>day.week===d.week)
+}));
 
 export function localDate(d:Date) {
   return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');

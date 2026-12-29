@@ -9,10 +9,10 @@ import {
   Upload,
   Calendar
 } from 'lucide-react';
-import { STUDY_PLAN_WEEKS, planBlockAction } from '../data/studyPlan';
+import { planBlockAction } from '../data/studyPlan';
 import { CHAPTER_GUIDES } from '../data/chapters';
 import { TOTAL_LESSON_COUNT } from '../catalog';
-import { resumeDay, days } from "../dailyPlan";
+import { resumeDay, days, calendarWeeks } from "../dailyPlan";
 import { dueIds } from '../study';
 import { FLASHCARDS } from '../data/flashcards';
 
@@ -46,7 +46,7 @@ export const TodayView: React.FC<TodayViewProps> = ({
   const dayObj=days[active];
   const selectedWeek=dayObj.week;
   const selectedDay=dayObj.dayOffset;
-  const weekObj=STUDY_PLAN_WEEKS[selectedWeek-1];
+  const weekObj=calendarWeeks[selectedWeek-1];
   const completedLessons=progress.completedLessonIds;
   useEffect(()=>{
     const tick=()=>setClock(Date.now());
@@ -91,10 +91,10 @@ export const TodayView: React.FC<TodayViewProps> = ({
           {dueCards>0&&<button className={link} onClick={()=>onNavigate('memory','due-cards')}>到期闪卡 {dueCards}</button>}
         </div>}
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="text-sm font-bold text-indigo-800 dark:text-indigo-200">{recommended?'接续计划':'查看计划'} · 第 {selectedWeek} 周 · 第 {selectedDay} 天</span>
+          <span className="text-sm font-bold text-indigo-800 dark:text-indigo-200">{recommended?'接续计划':'查看计划'} · 第 {selectedWeek} 周 · {dayObj.label} {dayObj.dayName}</span>
           {!recommended&&<button className={link} onClick={()=>setPreview(null)}>回到今日安排</button>}
         </div>
-        <h1 className="font-bold text-lg">{recommended&&index<0?'23 周计划已完成':dayObj.focus}</h1>
+        <h1 className="font-bold text-lg">{recommended&&index<0?'备考计划已完成':dayObj.focus}</h1>
         {dayObj.blocks.map(block=>{
           const done=progress.completedTaskIds.includes(block.id);
           const primary=recommended&&pending[0]?.id===block.id;
@@ -129,7 +129,7 @@ export const TodayView: React.FC<TodayViewProps> = ({
         })}
         {!pending.length&&active<days.length-1&&<button className={link} onClick={()=>setPreview(active+1)}>预览下一天任务</button>}
       </section>
-      {/* 3. Subtle Collapsible Drawer for Full 23-Week Plan & Settings (Hidden by default!) */}
+      {/* 3. Subtle Collapsible Drawer for Study Plan & Settings (Hidden by default!) */}
       <div className={`rounded-2xl border overflow-hidden ${cardCls}`}>
         <button
           onClick={() => setShowDrawer((v) => !v)}
@@ -137,21 +137,21 @@ export const TodayView: React.FC<TodayViewProps> = ({
         >
           <span className="flex items-center gap-2">
             <Calendar className="w-4 h-4" />
-            查看 23 周总计划 · 进度备份
+            查看备考总计划 · 进度备份
           </span>
           {showDrawer ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
         </button>
 
         {showDrawer && (
           <div className="px-5 pb-5 pt-2 space-y-4 border-t border-slate-100 dark:border-slate-800">
-            {/* Week & Day Switcher */}
+            <p className={quiet}>备考计划 · 2027 年 1 月 1 日至 5 月 22 日<br/>预计考试窗口为 5 月 23 日至 25 日，具体日期以官方通知和准考证为准。</p>
             <div className="space-y-2">
               <div className="flex items-center justify-between text-xs text-slate-600 dark:text-slate-300">
-                <span>选择周次（共 23 周，W9 为春节轻学周）</span>
+                <span>20 周 + 2 天</span>
                 <span>课程进度 {completedLessons.length}/{TOTAL_LESSON_COUNT} 节 · {progress.completedChapterIds.length}/{CHAPTER_GUIDES.length} 章</span>
               </div>
               <div className="flex gap-1.5 overflow-x-auto pb-1">
-                {STUDY_PLAN_WEEKS.map((w) => (
+                {calendarWeeks.map((w) => (
                   <button
                     key={w.week}
                     onClick={() => {
@@ -165,7 +165,7 @@ export const TodayView: React.FC<TodayViewProps> = ({
                         : 'bg-slate-50 border-slate-200 text-slate-600'
                     }`}
                   >
-                    W{w.week}{w.isHoliday ? '春节' : ''}
+                    第{w.week}周
                   </button>
                 ))}
               </div>
@@ -182,7 +182,7 @@ export const TodayView: React.FC<TodayViewProps> = ({
                         : 'bg-white border-slate-200 text-slate-600'
                     }`}
                   >
-                    第{d.dayOffset}天
+                    {d.label}<br/>{d.dayName}
                   </button>
                 ))}
               </div>

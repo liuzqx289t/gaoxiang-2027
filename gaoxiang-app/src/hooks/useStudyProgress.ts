@@ -1,3 +1,4 @@
+import {planStart,estimatedExamStart} from '../dailyPlan';
 import { useState, useEffect, useCallback } from 'react';
 import type { StudyProgressState, MockExamRecord } from '../types';
 import { STORAGE_KEY, persist, migrateCards } from "../progressStorage";
@@ -21,8 +22,8 @@ const getTodayStr = () => {
 };
 
 export const DEFAULT_PROGRESS: StudyProgressState = {
-  startDate: '2026-12-09',
-  examDate: '2027-05-22',
+  startDate: planStart,
+  examDate: estimatedExamStart,
   completedTaskIds: [],
   completedChapterIds: [],
   completedLessonIds: [],

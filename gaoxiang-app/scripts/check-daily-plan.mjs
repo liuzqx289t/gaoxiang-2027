@@ -6,7 +6,14 @@ const today='2027-01-01';
 const p={completedTaskIds:[],studyMinutesLog:{},startDate:'2026-12-09',examDate:'2027-05-22'};
 const run=(minutes=120,q=0,c=0)=>dailyPlan(p,today,minutes,q,c);
 const blocks=days.flatMap(d=>d.blocks);
-assert.equal(days.length,161);
+assert.equal(days.length,142);
+days.forEach((day,i)=>{
+  assert.equal(day.iso,new Date(Date.UTC(2027,0,i+1)).toISOString().slice(0,10));
+  assert.equal(day.dayName,'周'+'五六日一二三四'[i%7]);
+  assert.equal(day.blocks.length,i<133 && [3,4,5].includes(i%7)?4:3);
+});
+assert.equal(days.at(-1).iso,'2027-05-22');
+assert.equal(blocks.length,483);
 assert.equal(new Set(blocks.map(b=>b.id)).size,483);
 assert.deepEqual(run().tasks.map(t=>t.minutes),[50,45,25]);
 assert.equal(run().backlog,23);

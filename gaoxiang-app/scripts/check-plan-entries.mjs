@@ -90,8 +90,10 @@ assert.deepEqual(
   '关键数据回顾任务直达目标精确'
 );
 
-// Unchanged titles for the 17 reminders not requiring de-misleading edits
-const changedTitleIds = new Set(['w19-d7-b1', 'w16-d7-b2']);
+// Calendar-specific reminders no longer assume a holiday or a confirmed exam day.
+assert.equal(byId.get('w20-d7-b1').title,'梳理最后阶段冲刺安排');
+assert.equal(byId.get('w23-d7-b3').title,'核对准考证、身份证和出行安排');
+const changedTitleIds = new Set(['w20-d7-b1','w23-d7-b3','w19-d7-b1', 'w16-d7-b2']);
 for (const r of manifest.reminders) {
   const b = byId.get(r.id);
   if (!changedTitleIds.has(r.id)) assert.equal(b.title, r.title, `无需改标题的提醒标题保持原文: ${r.id}`);
