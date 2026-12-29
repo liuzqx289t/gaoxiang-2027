@@ -118,20 +118,15 @@ export function LessonPractice({items,record,chapter,open}:{items:QuizQuestion[]
 
       <QuestionImage key={q.id} q={q}/>
 
-      <div className="grid grid-cols-4 gap-2 sm:gap-3" role="group" aria-label="选项作答区">
+      <div className="answer-options" role="group" aria-label="选项作答区">
         {q.options.map((option,i)=>{
           const isRight=i===q.answer;
           const isChoice=choice===i;
-          const cls=done
-            ? isRight?'border-emerald-700 bg-emerald-700 text-white'
-              : isChoice?'border-rose-700 bg-rose-700 text-white'
-              :'border-slate-200 bg-slate-50 text-slate-500'
-            :'border-slate-300 bg-slate-50 text-slate-800 hover:border-indigo-400 hover:bg-indigo-50 cursor-pointer';
           return (
             <button key={option} type="button" disabled={done} aria-pressed={isChoice}
-              className={`flex min-h-12 items-center justify-center rounded-xl border-2 py-2.5 transition ${cls} ${done?'disabled:cursor-default':''}`}
+              data-result={done ? isRight ? 'right' : isChoice ? 'wrong' : undefined : undefined}
               onClick={()=>{save({...answers,[q.id]:i});record(q.id,i,i===q.answer)}}>
-              <span className={`flex h-8 w-8 items-center justify-center rounded-full text-sm font-bold ${!done ? 'bg-white text-slate-800 border border-slate-300' : (isRight || isChoice ? 'bg-transparent text-white' : '')}`}>{option}</span>
+              <span>{option}</span>
             </button>
           );
         })}

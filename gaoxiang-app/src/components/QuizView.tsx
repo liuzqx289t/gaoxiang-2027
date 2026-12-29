@@ -15,8 +15,6 @@ import type { WrongGroupKey, WrongGroups } from '../wrongReview';
 import { WrongReviewPanel } from './WrongReviewPanel';
 import React, { useState, useEffect, useMemo } from 'react';
 import {
-  CheckCircle2,
-  XCircle,
   Bookmark,
   Clock,
   Flag,
@@ -813,26 +811,12 @@ export const QuizView: React.FC<QuizViewProps> = ({
             <div className="text-base sm:text-lg font-semibold leading-relaxed"><QuestionImage key={currentQ.id} q={currentQ}/></div>
 
             {/* Options */}
-            <div className="grid grid-cols-4 gap-2 sm:gap-3" role="group" aria-label="选项作答区">
+            <div className="answer-options" role="group" aria-label="选项作答区">
               {currentQ.options.map((_, idx) => {
                 const chosen = mode === 'mock' ? mockAnswers[currentQ.id] : (roundChoices[currentQ.id] ?? null);
                 const showResult = mode === 'mock' ? mockSubmitted : chosen !== null;
                 const isSelected = chosen === idx;
                 const isRight = idx === currentQ.answer;
-
-                let cls = dk
-                  ? 'bg-slate-900/60 border-slate-700 hover:border-indigo-500'
-                  : 'bg-slate-50 border-slate-200 hover:border-indigo-400 hover:bg-indigo-50/40';
-
-                if (showResult) {
-                  if (isRight) {
-                    cls = 'bg-emerald-50 dark:bg-emerald-950/50 border-emerald-500 text-emerald-900 dark:text-emerald-100';
-                  } else if (isSelected && !isRight) {
-                    cls = 'bg-rose-50 dark:bg-rose-950/50 border-rose-500 text-rose-900 dark:text-rose-100';
-                  }
-                } else if (isSelected) {
-                  cls = 'bg-indigo-600 text-white border-indigo-600 shadow-xs';
-                }
 
                 return (
                   <button
@@ -840,26 +824,9 @@ export const QuizView: React.FC<QuizViewProps> = ({
                     type="button"
                     onClick={() => handleSelectOption(idx)}
                     aria-pressed={isSelected}
-                    className={`w-full justify-center min-h-12 sm:min-h-14 py-3 px-2 rounded-xl border-2 transition flex items-center justify-center gap-1.5 cursor-pointer ${cls}`}
+                    data-result={showResult ? isRight ? 'right' : isSelected ? 'wrong' : undefined : undefined}
                   >
-                    <span
-                      className={`shrink-0 w-8 h-8 rounded-full text-sm font-bold flex items-center justify-center ${
-                        showResult && isRight
-                          ? 'bg-emerald-700 text-white'
-                          : showResult && isSelected && !isRight
-                          ? 'bg-rose-700 text-white'
-                          : isSelected
-                          ? 'bg-white text-indigo-700'
-                          : dk
-                          ? 'bg-slate-800 text-slate-300'
-                          : 'bg-white text-slate-700 border border-slate-300'
-                      }`}
-                    >
-                      {OPTION_LETTERS[idx]}
-                    </span>
-
-                    {showResult && isRight && <CheckCircle2 aria-hidden className="w-5 h-5 text-emerald-600 shrink-0 hidden sm:block" />}
-                    {showResult && isSelected && !isRight && <XCircle aria-hidden className="w-5 h-5 text-rose-600 shrink-0 hidden sm:block" />}
+                    <span>{OPTION_LETTERS[idx]}</span>
                   </button>
                 );
               })}

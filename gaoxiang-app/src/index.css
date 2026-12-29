@@ -95,8 +95,6 @@
     width: var(--fit-width,100%);
     max-width: none;
   }
-  main [aria-label="选项作答区"] button { min-height: 54px; }
-  main [aria-label="选项作答区"] button span { font-size: 1.125rem; }
   main [aria-label="跳至习题"] { min-height: 40px; }
   main [data-answer-source="notes"] { font-size: 1rem; }
   main [data-question-image] .overflow-x-auto { overscroll-behavior-x: contain; }
@@ -119,6 +117,30 @@ main :focus-visible { outline: 2px solid var(--color-indigo-400); outline-offset
   .question-pager { gap: .25rem; }
   .question-pager button { padding-inline: .625rem; }
   .question-pager span { margin-inline: auto; }
-  main [aria-label="选项作答区"] button { border-radius: .75rem; }
   #lesson-body select { max-width: 100%; }
+}
+
+/* Keep the whole cell tappable while drawing only a single small label. */
+.answer-options {
+  @apply mx-auto grid w-full max-w-72 grid-cols-4 gap-2;
+}
+.answer-options button {
+  @apply flex min-h-11 items-center justify-center rounded-lg enabled:cursor-pointer;
+}
+.answer-options span {
+  @apply flex min-h-8 w-full items-center justify-center rounded-lg border border-slate-300 text-[0.875rem] font-medium text-slate-700 dark:border-slate-600 dark:text-slate-200;
+}
+.answer-options button[aria-pressed="true"]:not([data-result]) span {
+  @apply border-indigo-600 bg-indigo-600 text-white;
+}
+.answer-options [data-result="right"] span {
+  @apply border-emerald-600 bg-emerald-50 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200;
+  &::after { content: '✓'; margin-inline-start: .25rem; }
+}
+.answer-options [data-result="wrong"] span {
+  @apply border-rose-500 bg-rose-50 text-rose-800 dark:bg-rose-950 dark:text-rose-200;
+  &::after { content: '×'; margin-inline-start: .25rem; }
+}
+@media (hover: hover) {
+  .answer-options button:enabled:not([data-result]):hover span { @apply border-indigo-400; }
 }
