@@ -1,0 +1,56 @@
+{
+  "local": [
+    {
+      "width": 390,
+      "nav": [
+        "首页",
+        "学习",
+        "刷题",
+        "我的"
+      ],
+      "backup": true
+    },
+    {
+      "width": 1366,
+      "nav": [
+        "首页",
+        "学习",
+        "刷题",
+        "我的"
+      ],
+      "backup": true
+    }
+  ],
+  "live": [
+    {
+      "width": 390,
+      "nav": [
+        "首页",
+        "学习",
+        "刷题",
+        "我的"
+      ],
+      "backup": true
+    },
+    {
+      "width": 1366,
+      "nav": [
+        "首页",
+        "学习",
+        "刷题",
+        "我的"
+      ],
+      "backup": true
+    }
+  ],
+  "assets": [
+    "index.html",
+    "sw.js",
+    "assets/index-BKVRLGbV.css",
+    "assets/index-Bq9JTFBn.js",
+    "assets/ChaptersView-CoCL1FIg.js",
+    "generated-course/1-6dca94970254baa9.json",
+    "practice/w2799.webp",
+    "textbook/138-0.webp"
+  ]
+}
