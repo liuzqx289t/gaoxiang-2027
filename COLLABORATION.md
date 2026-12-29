@@ -50,7 +50,7 @@ Codex 在看板给出输入、范围、优先级和验收标准。QwenWork 自�
 
 | 认领方 | 任务主题 | 涉及文件范围 | 开始时间（北京时间） | 状态 |
 |---|---|---|---|---|
-| Codex | P3-03B 与 P3-05 数据安全、网页发布与回滚 | 根看板、日志与索引、RELEASE.md，gaoxiang-app/src 下 main.tsx、App.tsx、study.ts、progressStorage.ts、storageSafety.ts、hooks/useStudyProgress.ts、components/{GuidePoints,ChaptersView,StudyTools,Sync,TodayView}.tsx，public/sw.js、scripts/check-progress-storage.mjs | 2026-12-29 08:59 | 进行中 |
+| Codex | P3-03B 与 P3-05 数据安全、网页发布与回滚 | 根看板、日志与索引、RELEASE.md，gaoxiang-app/src 下 main.tsx、App.tsx、study.ts、progressStorage.ts、storageSafety.ts、hooks/useStudyProgress.ts、components/{GuidePoints,ChaptersView,StudyTools,Sync,TodayView}.tsx，public/sw.js、scripts/check-progress-storage.mjs | 2026-12-29 08:59 | 已完成，5e103d2，文件已释放。[日志](logs/2026-12-29_0859_Codex_数据保护与发布演练.md) |
 | Codex | P3-04A、P3-02 验收及 P3-04B 裁定 | 仅 COLLABORATION.md、logs/INDEX.md、本轮日志及同名 records，应用只读 | 2026-12-29 08:48 | 已完成，认领 e1f0bdc，已释放。[验收日志](logs/2026-12-29_0848_Codex_入口验收与缓存基线裁定.md) |
 | QwenWork | P3-02 入口整理 | 主改 gaoxiang-app/src/components/TodayView.tsx、src/data/studyPlan.ts，必要时 src/App.tsx（仅 navigate 增加 mine 映射，不改五导航与路由其余分支）、新增 scripts/check-plan-entries.mjs 及 package.json 仅追加该脚本到 check（保留全部既有 11 项检查）、public/sw.js 仅发布时短时独占按最新远端递增 CACHE_NAME；不改 types.ts/dailyPlan.ts/useStudyProgress.ts/study.ts/题库/正文/判分，不碰 Codex P3-03B 数据安全与 P3-05 发布回滚文件；保留五个导航、可用素材表单、全部 483 任务 ID/分钟/勾选/预览逻辑，不新增计算案例论文内容，不转录截图；本轮日志（第15轮）、logs/records/ 明细、logs/INDEX.md 末尾追加行、看板第5节 P3-02 状态与本认领行 | 2026-12-29 07:09 | Codex 验收通过，线上 v76 复测 106/106，文件已释放 |
 | QwenWork | P3-04A 性能基线（只读） | 仅本轮 logs/ 日志（第14轮）、同名 logs/records/ 明细（逐次 JSON、中位数汇总、资产与主包构成、瓶颈与回归风险、可复跑脚本）、logs/INDEX.md 末尾追加行、看板第5节 P3-04A 派单行状态与本认领行；只读测量最新 main 生产构建（本地 dist 静态服务器模拟线上 gzip 与 max-age=600，并以线上实测校准）及线上产物一致性核对，不改 gaoxiang-app 任何文件（sw.js 保持 gaoxiang-2027-v75 不递增），不触发真实同步，不转录题图；P3-04B 优化实施待 Codex 基线裁定 | 2026-12-29 06:43 | Codex 限定条件验收通过。禁用 HTTP 缓存组单列，P3-04B 见第 5 节 |
@@ -101,7 +101,7 @@ Codex 在看板给出输入、范围、优先级和验收标准。QwenWork 自�
 3. 在相同生产构建条件下对照。主测禁止 context.route、page.route、CDP 禁用缓存或强制刷新，隔离本地环境，使用无同步配置的全新 profile。390/1366 各冷、热至少 3 次，分清页面、SW、HTTP 与服务器日志，分别报 200/304、压缩响应正文、解压大小、LCP、CLS、首次进入章节/复习/刷题/搜索耗时和增量；实验室指标不替代 INP。需对照时另列禁缓存组。
 4. 交付可复跑脚本、逐次 JSON、汇总与回归风险。目标首屏实际请求脚本 gzip 合计降低至少 10%，不得通过推迟必要功能或提前后台预取虚报节省。记录首次使用代价、离线回访、加载失败与重试，复跑 check、build 及受影响浏览器用例。收益不足或风险过大可交付否决证据。待 Codex 复核后决定是否开生产实施单。B1/B2 保留安装预缓存及导航更新机制，无新证据不动 SW。
 
-**Codex 后续** P3-03B 附属记录及导入中断保护，P3-05 发布与回滚。任何应用改动都先取最新 main 再递增缓存，当前 v76。
+**Codex 已交付 P3-03B 与 P3-05 发布准备**，线上 v77，见 [发布清单](RELEASE.md)。千问保持 P3-04B 隔离范围，记录原型实际基线，勿覆盖新保护功能。待性能结论复核后再做 1.0 总验收。P3-13 跟踪未缓存图片的离线提示。
 
 
 

@@ -1,0 +1,65 @@
+{
+  "sa77": [
+    "390 PASS tab handoff",
+    "390 PASS startup rollback",
+    "390 PASS cancel and isolate 5 fields, retain project and progress",
+    "390 PASS mid-import write failure, bytewise rollback and retry",
+    "1366 PASS tab handoff",
+    "1366 PASS startup rollback",
+    "1366 PASS cancel and isolate 5 fields, retain project and progress",
+    "1366 PASS mid-import write failure, bytewise rollback and retry"
+  ],
+  "sa77live": [
+    "390 PASS tab handoff",
+    "390 PASS startup rollback",
+    "390 PASS cancel and isolate 5 fields, retain project and progress",
+    "390 PASS mid-import write failure, bytewise rollback and retry",
+    "1366 PASS tab handoff",
+    "1366 PASS startup rollback",
+    "1366 PASS cancel and isolate 5 fields, retain project and progress",
+    "1366 PASS mid-import write failure, bytewise rollback and retry"
+  ],
+  "sec77": [
+    "390 PASS same-origin GET only for home, materials, profile. Sync off.",
+    "390 PASS storage blocked",
+    "1366 PASS same-origin GET only for home, materials, profile. Sync off.",
+    "1366 PASS storage blocked"
+  ],
+  "sec77live": [
+    "390 PASS same-origin GET only for home, materials, profile. Sync off.",
+    "390 PASS storage blocked",
+    "1366 PASS same-origin GET only for home, materials, profile. Sync off.",
+    "1366 PASS storage blocked"
+  ],
+  "p3alive77": [
+    "390 PASS mirror, damaged record, cancel, download, restore, quota, retry",
+    "1366 PASS mirror, damaged record, cancel, download, restore, quota, retry"
+  ],
+  "up77": [
+    "77 PASS activation, cache cleanup, build ID, retained records, offline shell",
+    "78 PASS activation, cache cleanup, build ID, retained records, offline shell"
+  ],
+  "retry77log": [
+    "PASS interrupted rollback blocked writes, retained journal, refresh restored project"
+  ],
+  "fresh77": [
+    "test profile initial pages 1",
+    "active ['activated', ['gaoxiang-2027-v77'], 'https://liuzqx289t.github.io/gaoxiang-2027/assets/index-y1DPUUGx.js']",
+    "failed: https://liuzqx289t.github.io/gaoxiang-2027/textbook/34-0.webp",
+    "Failed to load resource: net::ERR_FAILED",
+    "PASS offline reload, search, chapter 1"
+  ],
+  "warmed77": [
+    "test profile initial pages 10",
+    "active ['activated', ['gaoxiang-2027-v77'], 'https://liuzqx289t.github.io/gaoxiang-2027/assets/index-y1DPUUGx.js']",
+    "failed: https://liuzqx289t.github.io/gaoxiang-2027/textbook/34-0.webp",
+    "Failed to load resource: net::ERR_FAILED",
+    "PASS offline reload, search, chapter 1"
+  ],
+  "img77": [
+    "test profile initial pages 1",
+    "active ['activated', ['gaoxiang-2027-v77'], 'https://liuzqx289t.github.io/gaoxiang-2027/assets/index-y1DPUUGx.js']",
+    "PASS explicit warm and offline decode of textbook/34-0.webp",
+    "PASS offline reload, search, chapter 1"
+  ]
+}
