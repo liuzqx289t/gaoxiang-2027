@@ -10,6 +10,7 @@ import {
   UserRound, GraduationCap
 } from 'lucide-react';
 import { startup, recover } from "./progressStorage";
+import { loadCourse } from './course';
 import { DEFAULT_PROGRESS, useStudyProgress } from './hooks/useStudyProgress';
 import { TodayView } from './components/TodayView';
 import { MemoryView } from './components/MemoryView';
@@ -89,6 +90,13 @@ function Workspace({initial}:{initial:typeof DEFAULT_PROGRESS}) {
   const [learnSub, setLearnSub] = useState<'chapters' | 'memory-core'>('chapters');
   const [practiceSub, setPracticeSub] = useState<'quiz' | 'flashcards'>('quiz');
   const [deepFilter, setDeepFilter] = useState<string | undefined>(undefined);
+
+  // 明确导航进入章节学习时，与懒加载 ChaptersView chunk 并行拉取本章讲义 JSON（course.ts 模块缓存 Promise 自动去重；不在首页预取）。
+  useEffect(() => {
+    if (section !== 'learn' || learnSub !== 'chapters') return;
+    const chapterId = Number(deepFilter?.split(':')[0]) || 1;
+    if (chapterId >= 1 && chapterId <= 24) loadCourse(chapterId).catch(() => {});
+  }, [section, learnSub, deepFilter]);
 
   // Unified router that keeps all 161-day study plan deep links working seamlessly!
   const navigate = (tab: AppTab | PrimarySection, filter?: string) => {

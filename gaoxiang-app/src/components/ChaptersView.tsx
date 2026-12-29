@@ -133,7 +133,8 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
   const safeSectionIdx = Math.min(sectionIdx, Math.max(0, chapterLessons.length - 1));
   const activeLesson = chapterLessons[safeSectionIdx];
   useEffect(()=>{
-    if(ready && activeLesson) {
+    // 落点 gx-path 即时随选中章节/小节更新（CHAPTER_LESSONS 内嵌骨架已含准确小节 ID），无需等待完整正文 JSON 下载完成。
+    if(activeLesson) {
       try { localStorage.setItem('gx-path',JSON.stringify(activeChapter.id+':'+safeSectionIdx)); }
       catch { alert('阅读位置未保存，请检查存储空间。'); }
     }
