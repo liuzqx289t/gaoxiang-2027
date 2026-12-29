@@ -50,6 +50,7 @@ Codex 在看板给出输入、范围、优先级和验收标准。QwenWork 自�
 
 | 认领方 | 任务主题 | 涉及文件范围 | 开始时间（北京时间） | 状态 |
 |---|---|---|---|---|
+| Codex | P3-03B 与 P3-05 数据安全、网页发布与回滚 | 根看板、日志与索引、RELEASE.md，gaoxiang-app/src 下 main.tsx、App.tsx、study.ts、progressStorage.ts、storageSafety.ts、hooks/useStudyProgress.ts、components/{GuidePoints,ChaptersView,StudyTools,Sync,TodayView}.tsx，public/sw.js、scripts/check-progress-storage.mjs | 2026-12-29 08:59 | 进行中 |
 | Codex | P3-04A、P3-02 验收及 P3-04B 裁定 | 仅 COLLABORATION.md、logs/INDEX.md、本轮日志及同名 records，应用只读 | 2026-12-29 08:48 | 已完成，认领 e1f0bdc，已释放。[验收日志](logs/2026-12-29_0848_Codex_入口验收与缓存基线裁定.md) |
 | QwenWork | P3-02 入口整理 | 主改 gaoxiang-app/src/components/TodayView.tsx、src/data/studyPlan.ts，必要时 src/App.tsx（仅 navigate 增加 mine 映射，不改五导航与路由其余分支）、新增 scripts/check-plan-entries.mjs 及 package.json 仅追加该脚本到 check（保留全部既有 11 项检查）、public/sw.js 仅发布时短时独占按最新远端递增 CACHE_NAME；不改 types.ts/dailyPlan.ts/useStudyProgress.ts/study.ts/题库/正文/判分，不碰 Codex P3-03B 数据安全与 P3-05 发布回滚文件；保留五个导航、可用素材表单、全部 483 任务 ID/分钟/勾选/预览逻辑，不新增计算案例论文内容，不转录截图；本轮日志（第15轮）、logs/records/ 明细、logs/INDEX.md 末尾追加行、看板第5节 P3-02 状态与本认领行 | 2026-12-29 07:09 | Codex 验收通过，线上 v76 复测 106/106，文件已释放 |
 | QwenWork | P3-04A 性能基线（只读） | 仅本轮 logs/ 日志（第14轮）、同名 logs/records/ 明细（逐次 JSON、中位数汇总、资产与主包构成、瓶颈与回归风险、可复跑脚本）、logs/INDEX.md 末尾追加行、看板第5节 P3-04A 派单行状态与本认领行；只读测量最新 main 生产构建（本地 dist 静态服务器模拟线上 gzip 与 max-age=600，并以线上实测校准）及线上产物一致性核对，不改 gaoxiang-app 任何文件（sw.js 保持 gaoxiang-2027-v75 不递增），不触发真实同步，不转录题图；P3-04B 优化实施待 Codex 基线裁定 | 2026-12-29 06:43 | Codex 限定条件验收通过。禁用 HTTP 缓存组单列，P3-04B 见第 5 节 |
