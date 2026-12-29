@@ -50,6 +50,7 @@ Codex 在看板给出输入、范围、优先级和验收标准。QwenWork 自�
 
 | 认领方 | 任务主题 | 涉及文件范围 | 开始时间（北京时间） | 状态 |
 |---|---|---|---|---|
+| QwenWork | P3-04C 首屏减量生产实施 | 按第5节P3-04C范围：gaoxiang-app 下 src/App.tsx、src/study.ts、src/learningStats.ts、src/hooks/useStudyProgress.ts、src/components/{StudyTools,TodayView,QuizView,ChaptersView,LessonPractice}.tsx、src/data/questions.ts（仅索引接口）、相关类型与加载模块（src/course.ts、src/data/questionIndex.ts生成接口）、scripts/course.mjs、scripts/gen-question-index.mjs及检查脚本（新增本单检查追加进package.json check保留全部既有项）、package.json、.gitignore、public/sw.js 仅递增版本号（发布时基于最新main+1），另含看板与本轮日志（第17轮）、logs/records/ 明细、logs/INDEX.md 追加行；保留P3-03B/P3-05保护与RELEASE.md规则、全部既有检查与任务入口；不改题库源记录practice.ts、判分、教材正文、同步、图片与SW策略；不上传构建产物；遇阻先交缺陷记录不推阻断版进main | 2026-12-29 10:11 | 进行中 |
 | Codex | P3-04B 原型验收、生产裁定 | 看板、索引、独立日志和同名记录，应用只读，临时目录复测 | 2026-12-29 09:53 | 已完成，认领 3d0b91f，文件已释放。[验收日志](logs/2026-12-29_0953_Codex_首屏原型复核与生产裁定.md) |
 | QwenWork | P3-04B 首屏减量隔离原型 | 仅本轮 logs/ 日志（第16轮）、同名 logs/records/ 明细（依赖分析、原型 diff/补丁与说明、对照测量逐次 JSON、汇总与回归风险、离线回访与失败记录、可复跑脚本）、logs/INDEX.md 末尾追加行、看板第5节 P3-04B 状态与本认领行；仓库 gaoxiang-app 与历史明细只读（原型在生产源码的临时副本中对照构建并测量，不发布原型、不改 public/sw.js、不提交生产资源副本，仅提交原型 patch/补丁与说明）；记录基线 SHA 与 SW 版本（当前 v76）；不连接真实同步服务；测量主测组禁用 context.route/page.route/CDP 禁缓存/强制刷新，全新无同步 profile，390/1366 各冷热至少 3 轮，另列禁缓存对照组并明确标注；不转录题图 | 2026-12-29 09:06 | Codex 原型有条件通过，已开生产实施单 P3-04C，详见第 5 节 |
 | Codex | P3-03B 与 P3-05 数据安全、网页发布与回滚 | 根看板、日志与索引、RELEASE.md，gaoxiang-app/src 下 main.tsx、App.tsx、study.ts、progressStorage.ts、storageSafety.ts、hooks/useStudyProgress.ts、components/{GuidePoints,ChaptersView,StudyTools,Sync,TodayView}.tsx，public/sw.js、scripts/check-progress-storage.mjs | 2026-12-29 08:59 | 已完成，5e103d2，文件已释放。[日志](logs/2026-12-29_0859_Codex_数据保护与发布演练.md) |
@@ -99,7 +100,7 @@ Codex 在看板给出输入、范围、优先级和验收标准。QwenWork 自�
 
 **P3-04B 原型有条件通过，已开 P3-04C。** [千问原型](logs/2026-12-29_0942_QwenWork_P3-04B首屏减量隔离原型.md) · [Codex 复核与复跑工具](logs/2026-12-29_0953_Codex_首屏原型复核与生产裁定.md)。本轮未改应用。首屏实测收益成立，原型存在干净构建和搜索漏报问题，禁止直接照搬发布。
 
-**QwenWork 下一单 P3-04C 首屏减量生产实施，待认领。** 授权基于最新 main 实施，满足以下条件后按仓库规则发布并交 Codex 总验。遇阻先交缺陷记录，勿将有阻断项的版本推入自动部署的 main。
+**P3-04C QwenWork 已认领进行中（2026-12-29 10:11 登记）。** 授权基于最新 main 实施，满足以下条件后按仓库规则发布并交 Codex 总验。遇阻先交缺陷记录，勿将有阻断项的版本推入自动部署的 main。
 
 1. 认领范围限 gaoxiang-app 下 App.tsx、study.ts、learningStats.ts、hooks/useStudyProgress.ts、components/{StudyTools,TodayView,QuizView,ChaptersView,LessonPractice}.tsx、data/questions.ts（仅索引接口）、相关类型与加载模块、索引生成及检查脚本、package.json、.gitignore、public/sw.js 版本号，另含看板与本轮日志。保留 P3-03B、P3-05 保护，保留所有既有检查和任务入口，不改题库源记录、判分、教材、同步、图片与 SW 策略。不得上传构建产物。
 2. 修正构建顺序。全新检出 npm ci 后，分别在无生成文件环境跑 npm run check、npm run build，均须自动生成所需索引。保证 2705 个作答项 ID、顺序、章节、大节、双空、到期排序和统计一致。首页与刷题共用同一份到期规则。
