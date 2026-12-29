@@ -1,3 +1,4 @@
+import {useReadingPosition} from '../hooks/useReadingPosition';
 import {read} from '../study';
 import {loadCourse} from '../course';
 import { GuidePoints } from './GuidePoints';
@@ -75,9 +76,16 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
   onRecordAnswer, onToggleLesson,
   onNavigate,
 }) => {
-  const [selectedId, setSelectedId] = useState<number>(()=>Number(initialFilter?.split(":")[0])||1);
-  const [sectionIdx, setSectionIdx] = useState<number>(0);
-  const [expandedChapters, setExpandedChapters] = useState<number[]>([1]);
+  const [entry] = useState(() => {
+    const stored = read<string>('gx-path', '');
+    const path = initialFilter || (typeof stored === 'string' ? stored : '');
+    const [chapter, section] = path.split('#')[0].split(':').map(Number);
+    const id = CHAPTER_GUIDES.some(c => c.id === chapter) ? chapter : 1;
+    return {id, index: Number.isInteger(section) && CHAPTER_LESSONS[id]?.[section] ? section : 0};
+  });
+  const [selectedId, setSelectedId] = useState(entry.id);
+  const [sectionIdx, setSectionIdx] = useState(entry.index);
+  const [expandedChapters, setExpandedChapters] = useState<number[]>([entry.id]);
   // Clean on-demand toggles
   const [showReview, setShowReview] = useState(false);
   const [showCatalog, setShowCatalog] = useState(() => window.innerWidth >= 1024);
@@ -145,6 +153,8 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
     const frame=requestAnimationFrame(()=>document.getElementById(id)?.scrollIntoView());
     return ()=>cancelAnimationFrame(frame);
   },[ready,initialFilter,activeChapter.id,safeSectionIdx]);
+  useReadingPosition(activeChapter.id+':'+safeSectionIdx, ready && !cramMode && !!activeLesson,
+    !initialFilter || initialFilter.endsWith('#resume'));
   const activeImportance = activeLesson ? SECTION_IMPORTANCE[activeLesson.id] : undefined;
 
   const isChapterDone = progress.completedChapterIds.includes(activeChapter.id);
@@ -555,7 +565,7 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
               {activeLesson.paragraphs.map((para, i) => {
                 const location = ref + '.' + (i + 1);
                 return (
-                  <section key={para.heading} className="space-y-3">
+                  <section key={para.heading} data-paragraph={location} className="space-y-3">
                     <h3 className="font-bold text-base">
                       {para.heading}
                       <PointPriority location={location} fallback={activeImportance?.stars ?? 3} />

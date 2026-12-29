@@ -94,7 +94,10 @@ export const TodayView: React.FC<TodayViewProps> = ({
           <span className="text-sm font-bold text-indigo-800 dark:text-indigo-200">{recommended?'接续计划':'查看计划'} · 第 {selectedWeek} 周 · {dayObj.label} {dayObj.dayName}</span>
           {!recommended&&<button className={link} onClick={()=>setPreview(null)}>回到今日安排</button>}
         </div>
+        <div className="flex items-baseline justify-between gap-2">
         <h1 className="font-bold text-lg">{recommended&&index<0?'备考计划已完成':dayObj.focus}</h1>
+        <span className="shrink-0 text-sm tabular-nums text-slate-600 dark:text-slate-300">已完成 {dayObj.blocks.length-pending.length}/{dayObj.blocks.length}</span>
+        </div>
         {dayObj.blocks.map(block=>{
           const done=progress.completedTaskIds.includes(block.id);
           const primary=recommended&&pending[0]?.id===block.id;
@@ -105,7 +108,7 @@ export const TodayView: React.FC<TodayViewProps> = ({
               {done?<CheckCircle2/>:<Circle/>}
             </button>
             <div className="flex-1 min-w-0 space-y-1.5">
-              {done&&<div className={quiet}>已完成</div>}
+
               <h3 className={done?'line-through text-slate-600 dark:text-slate-300':'font-semibold'}>{block.title}</h3>
               {!done&&<p className={quiet}>{block.detail}</p>}
               {block.materialPending&&<p className="text-xs text-amber-800 dark:text-amber-300">专项资料未开放 · 暂以对应精讲替代</p>}

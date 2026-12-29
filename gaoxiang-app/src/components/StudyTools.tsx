@@ -60,7 +60,8 @@ export function Start({progress:p,navigate}:Props){
          :"当前 "+hits.length+" 条结果（仅含配套练习，课程正文"+(courseErr?'加载失败':'加载中')+"，非全量）";
  const weak=weakestSection(learningStats(p).sections);
  const target=weak&&lessons.find(x=>x.lesson.id===weak[0]);
- const last=lessons.find(x=>x.path===read('gx-path',''));
+ const path=read('gx-path','');
+ const last=lessons.find(x=>x.path===path);
  const next=last&&!p.completedLessonIds.includes(last.lesson.id)?last:
    lessons.find(x=>!p.completedLessonIds.includes(x.lesson.id))??last??lessons[0];
  return <section className={box+" max-w-3xl mx-auto"}>
@@ -73,11 +74,11 @@ export function Start({progress:p,navigate}:Props){
  </div>}
  {hits.map(x=><button className="block text-left w-full truncate py-2 hover:text-indigo-700 dark:hover:text-indigo-300" key={x.tab+x.path+x.title} onClick={()=>navigate(x.tab,x.path)}>{x.title}</button>)}
  </div>:<div className="flex gap-2 flex-wrap items-center mt-3">
- <button className={action+' mr-auto'} onClick={()=>navigate('chapters',next.path)}>{last?'继续':'开始'}学习 · {next.chapter}.{next.lesson.sectionNo} {next.lesson.title}</button>
+ <button className={action+' mr-auto text-left min-h-11'} onClick={()=>navigate('chapters',next===last ? next.path+'#resume' : next.path)}>{last?'继续':'开始'}学习 · {next.chapter}.{next.lesson.sectionNo} {next.lesson.title}</button>
  {target&&weak&&<button className={action+' text-left'} onClick={()=>navigate('chapters',target.path)}>
    薄弱节 {target.chapter}.{target.lesson.sectionNo} · 最近答对 {weak[1].correct}/{weak[1].answered} 项
  </button>}
- <button className={action} onClick={()=>navigate('quiz','wrong')}>错题 {p.wrongQuestionIds.length}</button></div>}
+ {p.wrongQuestionIds.length>0 && <button className={action} onClick={()=>navigate('quiz','wrong')}>错题 {p.wrongQuestionIds.length}</button>}</div>}
  </section>
 }
 export function Profile({progress:p,navigate,backup,restore}:Props & {backup:()=>void;restore:(s:string)=>boolean}){

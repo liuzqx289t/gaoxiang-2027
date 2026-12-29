@@ -2,7 +2,7 @@ import {answerNotes} from '../data/reviewedAnswers';
 import {useState} from 'react';
 import type {QuizQuestion} from '../types';
 
-// Measure only blank trailing columns. Never rewrite or resample the displayed image.
+// Measure only blank edge columns. Never rewrite or resample the displayed image.
 function fitQuestion(img:HTMLImageElement) {
   if (!window.matchMedia('(max-width: 639px)').matches) return;
   const w=img.naturalWidth, h=img.naturalHeight;
@@ -14,18 +14,23 @@ function fitQuestion(img:HTMLImageElement) {
   try {
     ctx.drawImage(img,0,0);
     const pixels=ctx.getImageData(0,0,w,h).data;
-    let end=Math.ceil(w*0.6);
+    let left=w, right=0;
     for(let y=0;y<h;y++){
-      for(let x=w-1;x>=end;x--){
+      const ink=(x:number)=>{
         const i=(y*w+x)*4;
-        if(Math.min(pixels[i],pixels[i+1],pixels[i+2])<248){
-          end=x+1;
-          break;
-        }
-      }
-      if(end>=w*0.9) return;
+        return Math.min(pixels[i],pixels[i+1],pixels[i+2])<248;
+      };
+      for(let x=0;x<left;x++) if(ink(x)){ left=x; break; }
+      for(let x=w-1;x>=right;x--) if(ink(x)){ right=x+1; break; }
+      if(right-left>=w*0.95) return;
     }
-    img.style.setProperty('--fit-width',100*w/(end+16)+'%');
+    if(right<=left) return;
+    // Leave a safety margin, centering short material within the capped zoom.
+    const start=Math.max(0,left-16), end=Math.min(w,right+16);
+    const visible=Math.max(w*0.6,end-start);
+    const offset=Math.max(0,Math.min(w-visible,(start+end-visible)/2));
+    img.style.setProperty('--fit-width',100*w/visible+'%');
+    img.style.setProperty('--fit-left',-100*offset/visible+'%');
   } catch {
     // Fall back to the full frame if browser privacy settings block canvas reads.
   }
@@ -144,7 +149,7 @@ export function LessonPractice({items,record,chapter,open}:{items:QuizQuestion[]
         </div>
       )}
 
-      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 dark:border-slate-700 pt-3">
+      <div className="question-pager flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 dark:border-slate-700 pt-3">
         <button type="button" disabled={!index} className="cursor-pointer rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 px-3.5 py-2 font-semibold text-slate-700 dark:text-slate-100 disabled:cursor-default disabled:opacity-60" onClick={()=>jump(index-1)}>上一题</button>
         <span className="text-xs font-semibold text-slate-600 dark:text-slate-300">答对 {correct} / 已答 {answeredCount}</span>
         {index<items.length-1

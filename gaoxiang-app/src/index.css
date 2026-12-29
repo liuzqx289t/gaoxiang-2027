@@ -4,7 +4,8 @@
 @layer base {
   html {
     font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
-    scroll-behavior: smooth;
+    /* Page changes reset instantly so they cannot race reading restoration. */
+    scroll-behavior: auto;
     /* K09：锚点/scrollIntoView 定位时预留吸顶栏高度（56px + 余量），不修改正文缩进与字号 */
     scroll-padding-top: 4.5rem;
     -webkit-text-size-adjust: 100%;
@@ -84,15 +85,13 @@
     margin-inline: calc(50% - 50vw + .625rem);
   }
   main [data-question-image] > div > button:not(.question-frame) {
-    min-height: 40px;
+    min-height: 44px;
   }
   .question-frame[data-size="fit"] { overflow: hidden; }
-  .question-frame[data-size="fit"] img {
-    width: var(--fit-width,100%);
-    max-width: none;
-  }
+
   .question-frame[data-size="medium"] { overflow: hidden; width: 150%; }
-  .question-frame[data-size="medium"] img {
+  .question-frame:is([data-size="medium"], [data-size="fit"]) img {
+    margin-left: var(--fit-left,0%);
     width: var(--fit-width,100%);
     max-width: none;
   }
@@ -101,4 +100,25 @@
   main [aria-label="跳至习题"] { min-height: 40px; }
   main [data-answer-source="notes"] { font-size: 1rem; }
   main [data-question-image] .overflow-x-auto { overscroll-behavior-x: contain; }
+}
+
+#lesson-body { overflow-wrap: anywhere; }
+#lesson-body h3 {
+  border-inline-start: 3px solid var(--color-indigo-400);
+  padding-inline-start: .625rem;
+  line-height: 1.65;
+}
+#lesson-body :is(th,td) { line-height: 1.7; }
+#lesson-body table:not(.table-fixed) :is(th,td) { min-width: 7em; }
+#lesson-body table:not(.table-fixed) td:last-child { min-width: 12em; }
+main :focus-visible { outline: 2px solid var(--color-indigo-400); outline-offset: 2px; }
+@media (max-width: 639px) {
+  main [data-task-id] { padding-top: .75rem; }
+  main [data-task-id] h3 { text-wrap: pretty; }
+  .question-pager button { min-height: 44px; }
+  .question-pager { gap: .25rem; }
+  .question-pager button { padding-inline: .625rem; }
+  .question-pager span { margin-inline: auto; }
+  main [aria-label="选项作答区"] button { border-radius: .75rem; }
+  #lesson-body select { max-width: 100%; }
 }
