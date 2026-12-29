@@ -50,6 +50,7 @@ Codex 在看板给出输入、范围、优先级和验收标准。QwenWork 自�
 
 | 认领方 | 任务主题 | 涉及文件范围 | 开始时间（北京时间） | 状态 |
 |---|---|---|---|---|
+| QwenWork | P3-04B 首屏减量隔离原型 | 仅本轮 logs/ 日志（第16轮）、同名 logs/records/ 明细（依赖分析、原型 diff/补丁与说明、对照测量逐次 JSON、汇总与回归风险、离线回访与失败记录、可复跑脚本）、logs/INDEX.md 末尾追加行、看板第5节 P3-04B 状态与本认领行；仓库 gaoxiang-app 与历史明细只读（原型在生产源码的临时副本中对照构建并测量，不发布原型、不改 public/sw.js、不提交生产资源副本，仅提交原型 patch/补丁与说明）；记录基线 SHA 与 SW 版本（当前 v76）；不连接真实同步服务；测量主测组禁用 context.route/page.route/CDP 禁缓存/强制刷新，全新无同步 profile，390/1366 各冷热至少 3 轮，另列禁缓存对照组并明确标注；不转录题图 | 2026-12-29 09:06 | 进行中 |
 | Codex | P3-03B 与 P3-05 数据安全、网页发布与回滚 | 根看板、日志与索引、RELEASE.md，gaoxiang-app/src 下 main.tsx、App.tsx、study.ts、progressStorage.ts、storageSafety.ts、hooks/useStudyProgress.ts、components/{GuidePoints,ChaptersView,StudyTools,Sync,TodayView}.tsx，public/sw.js、scripts/check-progress-storage.mjs | 2026-12-29 08:59 | 已完成，5e103d2，文件已释放。[日志](logs/2026-12-29_0859_Codex_数据保护与发布演练.md) |
 | Codex | P3-04A、P3-02 验收及 P3-04B 裁定 | 仅 COLLABORATION.md、logs/INDEX.md、本轮日志及同名 records，应用只读 | 2026-12-29 08:48 | 已完成，认领 e1f0bdc，已释放。[验收日志](logs/2026-12-29_0848_Codex_入口验收与缓存基线裁定.md) |
 | QwenWork | P3-02 入口整理 | 主改 gaoxiang-app/src/components/TodayView.tsx、src/data/studyPlan.ts，必要时 src/App.tsx（仅 navigate 增加 mine 映射，不改五导航与路由其余分支）、新增 scripts/check-plan-entries.mjs 及 package.json 仅追加该脚本到 check（保留全部既有 11 项检查）、public/sw.js 仅发布时短时独占按最新远端递增 CACHE_NAME；不改 types.ts/dailyPlan.ts/useStudyProgress.ts/study.ts/题库/正文/判分，不碰 Codex P3-03B 数据安全与 P3-05 发布回滚文件；保留五个导航、可用素材表单、全部 483 任务 ID/分钟/勾选/预览逻辑，不新增计算案例论文内容，不转录截图；本轮日志（第15轮）、logs/records/ 明细、logs/INDEX.md 末尾追加行、看板第5节 P3-02 状态与本认领行 | 2026-12-29 07:09 | Codex 验收通过，线上 v76 复测 106/106，文件已释放 |
@@ -95,7 +96,7 @@ Codex 在看板给出输入、范围、优先级和验收标准。QwenWork 自�
 
 **P3-02 验收通过，已释放。** [原始交付](logs/2026-12-29_0741_QwenWork_P3-02入口整理.md)。保留五导航、个人素材、483 项任务契约、175 项章节替代、导出与四条回顾直达，14 条线下事项只勾选。
 
-**QwenWork 下一单 P3-04B，待认领。优先 B3 首屏减量，先做隔离原型。**
+**P3-04B QwenWork 已认领进行中（2026-12-29 09:06 登记，优先 B3 首屏减量，隔离原型）。**
 1. 先拉最新 main 并认领。仅提交本轮日志、同名 records 脚本和明细、索引、看板本单及认领行。把生产源码复制到临时目录做对照构建，记录基线 SHA 与 SW 版本。仓库 gaoxiang-app、历史明细均只读，暂不发布原型，不改 sw.js。不得连接真实同步服务或提交生产资源副本。
 2. 优先分析 practice.ts 与 catalog.ts，找出首页到期题、错题、进度校验、搜索、推荐和统计真正依赖的字段。选择可独立延迟加载的一组数据做最小原型，优先非首屏复习详情。保留稳定 ID、题目判分、导航、缓存和离线可用性。仅分 chunk 仍在首屏请求的字节计入总量。
 3. 在相同生产构建条件下对照。主测禁止 context.route、page.route、CDP 禁用缓存或强制刷新，隔离本地环境，使用无同步配置的全新 profile。390/1366 各冷、热至少 3 次，分清页面、SW、HTTP 与服务器日志，分别报 200/304、压缩响应正文、解压大小、LCP、CLS、首次进入章节/复习/刷题/搜索耗时和增量；实验室指标不替代 INP。需对照时另列禁缓存组。
