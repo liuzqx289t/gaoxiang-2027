@@ -75,9 +75,7 @@ function Workspace({initial}:{initial:typeof DEFAULT_PROGRESS}) {
     toggleCaseDone,
     saveEssayDraft,
     addMockRecord,
-    addStudyMinutes,
     toggleDarkMode,
-    setExamDate,
     exportBackup,
     importBackup
   } = useStudyProgress(initial);
@@ -217,8 +215,6 @@ function Workspace({initial}:{initial:typeof DEFAULT_PROGRESS}) {
             progress={progress}
             onToggleTask={toggleTask}
             onNavigate={navigate}
-            onAddStudyMinutes={addStudyMinutes}
-            onSetExamDate={setExamDate}
             onExportBackup={exportBackup}
             onImportBackup={importBackup}
           />

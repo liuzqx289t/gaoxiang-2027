@@ -13,12 +13,17 @@ export function daysUntil(date:string,today:string) {
   return Math.round((Date.parse(date)-Date.parse(today))/86400000);
 }
 
+export function resumeDay(ids: readonly string[]) {
+  const done=new Set(ids);
+  return days.findIndex(day=>day.blocks.some(b=>!done.has(b.id)));
+}
+
 export function dailyPlan(
   p:Pick<StudyProgressState,'completedTaskIds'|'studyMinutesLog'|'startDate'|'examDate'>,
   today:string, budget:number, questions:number, cards:number
 ) {
   const done=new Set(p.completedTaskIds);
-  const index=days.findIndex(day=>day.blocks.some(b=>!done.has(b.id)));
+  const index=resumeDay(p.completedTaskIds);
   const remaining=Math.max(0,budget-(p.studyMinutesLog[today]||0));
   const exam=daysUntil(p.examDate,today);
   const plannedDay=Math.min(days.length-1,Math.max(0,daysUntil(today,p.startDate)));

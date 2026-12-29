@@ -29,9 +29,7 @@ const read = (p) => readFileSync(p, 'utf8');
   assert.ok(app.includes('min-h-10 min-w-10 inline-flex items-center justify-center rounded-xl border transition cursor-pointer'), '主题切换按钮 min-h-10 min-w-10 热区保持');
 
   const today = read('src/components/TodayView.tsx');
-  assert.ok(today.includes('aria-label="目标考期"') && today.includes('min-h-10 rounded-lg border text-xs'), '抽屉目标考期 date 输入框有 aria-label 与 min-h-10 热区');
   assert.ok(today.includes('px-3 py-1.5 min-h-10 rounded-lg border font-semibold'), '抽屉导出/导入按钮 min-h-10 热区保持');
-  assert.ok(today.includes('p-3 min-h-11 min-w-11 inline-flex items-center justify-center'), '专注钟重置按钮 min-h-11 min-w-11 热区保持');
 
   const tools = read('src/components/StudyTools.tsx');
   assert.ok(tools.includes('text-indigo-700 dark:text-indigo-300 hover:underline py-2 min-h-9'), '我的-自评小节跳转按钮 min-h-9 热区保持');
@@ -69,9 +67,8 @@ const read = (p) => readFileSync(p, 'utf8');
 {
   const today = read('src/components/TodayView.tsx');
   assert.ok(today.includes('onToggleTask(block.id,0)'), '勾选任务仍传 0 分钟（不累加预估时间）');
-  assert.ok(today.includes('onAddStudyMinutes(25)'), '专注满 25 分钟入账逻辑保持');
-  assert.ok(today.includes("useSaved('gx-daily-budget',120)"), '每日目标仍为本机 useSaved 设置（不随备份同步）');
-  assert.ok(today.includes('dailyPlan(progress,today,budget,dueCount,dueCards)'), '首页仍调用 K06 dailyPlan');
+  assert.ok(today.includes("resumeDay(progress.completedTaskIds)"));
+  assert.doesNotMatch(today,/gx-daily-budget|gx-focus|onAddStudyMinutes|目标考期|每日目标|全程约/);
   assert.ok(today.includes("onNavigate('memory','due-cards')"), '到期闪卡入口导航保持');
   assert.ok(today.includes("onNavigate('quiz','due')"), '到期复习入口导航保持');
 
@@ -105,4 +102,4 @@ const read = (p) => readFileSync(p, 'utf8');
   assert.ok(qv.includes('p-1.5 min-h-8 min-w-8 inline-flex items-center justify-center rounded-lg border cursor-pointer'), '收藏本题图标按钮 min-h-8 min-w-8 保持');
 }
 
-console.log('Checked K09 shell contrast handoff, deduplicated touch-target classes, K06/K07 timer and plan contracts and typography red lines');
+console.log('Checked K09 shell contrast handoff, deduplicated touch-target classes, K06/K07 plan contracts and typography red lines');

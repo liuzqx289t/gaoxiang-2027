@@ -1,7 +1,7 @@
 import {build} from 'esbuild';
 import assert from 'node:assert/strict';
 const result=await build({entryPoints:['src/dailyPlan.ts'],bundle:true,write:false,platform:'node',format:'esm'});
-const {dailyPlan,days,weakestSection}=await import('data:text/javascript;base64,'+Buffer.from(result.outputFiles[0].contents).toString('base64'));
+const {resumeDay,dailyPlan,days,weakestSection}=await import('data:text/javascript;base64,'+Buffer.from(result.outputFiles[0].contents).toString('base64'));
 const today='2027-01-01';
 const p={completedTaskIds:[],studyMinutesLog:{},startDate:'2026-12-09',examDate:'2027-05-22'};
 const run=(minutes=120,q=0,c=0)=>dailyPlan(p,today,minutes,q,c);
@@ -13,6 +13,7 @@ assert.equal(run().backlog,23);
 assert.equal(run(30).tasks[0].minutes,30);
 for(const day of days){
   for(const b of day.blocks){
+    assert.equal(days[resumeDay(p.completedTaskIds)].blocks.find(x=>!p.completedTaskIds.includes(x.id)).id,b.id);
     assert.equal(run().tasks[0].block.id,b.id);
     if(b.materialPending) assert.equal(b.targetTab,'chapters');
     for(const budget of [1,30,60,90,120,180]){

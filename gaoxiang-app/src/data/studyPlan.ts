@@ -323,7 +323,7 @@ const WEEK_BLUEPRINTS: WeekBlueprint[] = [
         focus: '第1章：信息化发展与数字中国',
         b1: ['精读第1章：信息基础、新基建与数字中国“2522”', '先看每节置顶核心与速查表，重点掌握信息质量7属性、信融创、数字经济四化', 'chapters', '1'],
         b2: ['刷第1章配套真题与高频题', '边看解析边记清“龙头/核心任务/根本保障”等高频题眼', 'quiz', 'chapter:1'],
-        b3: ['背诵第1章高频记忆闪卡', '自动锁定已学章节，3分钟记牢数字中国2522与新基建口诀', 'memory', 'flashcards']
+        b3: ['背诵第1章高频记忆闪卡', '自动锁定已学章节，记牢数字中国2522与新基建口诀', 'memory', 'flashcards']
       },
       {
         focus: '第2章：信息技术发展（网络/IoT/云/大数据/AI）',
@@ -359,7 +359,7 @@ const WEEK_BLUEPRINTS: WeekBlueprint[] = [
         focus: '周复盘与轻量休整',
         b1: ['回顾第1-5章置顶重点与速查表', '重点巩固带 ★★★★★ 与 ★★★★ 的高频小节', 'chapters', '4'],
         b2: ['复盘第1-5章剩余错题', '确保基础概念不留尾巴，准备下周进入项目管理主干', 'quiz', 'wrong'],
-        b3: ['刷已学章节高频记忆闪卡', '保持手感，10分钟轻松巩固第1-5章', 'memory', 'flashcards']
+        b3: ['刷已学章节高频记忆闪卡', '保持手感，巩固第1-5章', 'memory', 'flashcards']
       }
     ]
   },
@@ -387,7 +387,7 @@ const WEEK_BLUEPRINTS: WeekBlueprint[] = [
         focus: '第7章：项目立项管理',
         b1: ['精读第7章：项目立项与可行性研究', '掌握项目建议书、初步/详细可行性研究、项目评估与立项审批流程', 'chapters', '7'],
         b2: ['复习第6-7章错题并补刷10题', '区分承建方立项与建设方立项的核心差异', 'quiz', '项目管理基础与整合'],
-        b3: ['闪卡复习15分钟', '巩固本周已学概念与专业英语词汇', 'memory', 'flashcards']
+        b3: ['闪卡复习', '巩固本周已学概念与专业英语词汇', 'memory', 'flashcards']
       },
       {
         focus: '第8章：项目整合管理（上）',
@@ -567,7 +567,7 @@ const WEEK_BLUEPRINTS: WeekBlueprint[] = [
         focus: '周复盘与错题整理',
         b1: ['回顾第13、14、17章核心口诀', '勾选章节已掌握', 'chapters', '13'],
         b2: ['清空错题本', '重点复盘冲突策略与沟通渠道计算', 'quiz', 'wrong'],
-        b3: ['轻量闪卡记忆', '保持每天2小时轻松惯性', 'memory', 'flashcards']
+        b3: ['轻量闪卡记忆', '巩固已学章节', 'memory', 'flashcards']
       }
     ]
   },
@@ -724,7 +724,7 @@ const WEEK_BLUEPRINTS: WeekBlueprint[] = [
         focus: '节前轻松收尾',
         b1: ['检查第20-23章打卡状态', '全书24章已完成23章！', 'chapters', '23'],
         b2: ['49过程矩阵轻松默测', '保持对十大管理过程的肌肉记忆', 'memory', 'matrix'],
-        b3: ['闪卡复习15分钟', '开心迎接2027年新春佳节', 'memory', 'flashcards']
+        b3: ['闪卡复习', '开心迎接2027年新春佳节', 'memory', 'flashcards']
       }
     ]
   },
@@ -734,7 +734,7 @@ const WEEK_BLUEPRINTS: WeekBlueprint[] = [
     phaseName: '阶段二：广度+计算',
     dateRange: '2027.02.03 - 02.09',
     title: '春节轻学习缓冲周（除夕2.5 — 初三2.8）',
-    goal: '劳逸结合，每天仅需30–60分钟碎片学习保手感：刷错题、翻闪卡、记口诀，不掉队不焦虑！',
+    goal: '劳逸结合，利用碎片时间学习保手感：刷错题、翻闪卡、记口诀，不掉队不焦虑！',
     isHoliday: true,
     isMilestone: '春节假期（2.5-2.13）弹性轻节奏模式',
     days: [
@@ -752,14 +752,14 @@ const WEEK_BLUEPRINTS: WeekBlueprint[] = [
       },
       {
         focus: '除夕（2月5日）：极简打卡',
-        b1: ['翻看12项项目管理原则', '5分钟浏览一遍保持印象', 'memory', 'principles'],
+        b1: ['翻看12项项目管理原则', '浏览一遍保持印象', 'memory', 'principles'],
         b2: ['随机刷5道选择题', '过年也要保住连续学习手感！', 'quiz', 'random'],
         b3: ['49过程口诀快速念一遍', '祝新春快乐，2027逢考必过！', 'memory', 'flashcards']
       },
       {
         focus: '大年初一（2月6日）：极简打卡',
         b1: ['翻看1篇自己选定的论文项目背景', '在脑海里过一遍项目投资额、工期和模块', 'essay', 'projects'],
-        b2: ['随机刷5道选择题', '5分钟搞定打卡', 'quiz', 'random'],
+        b2: ['随机刷5道选择题', '答完后查看解析', 'quiz', 'random'],
         b3: ['英语闪卡5张', '轻松保持记忆曲线', 'memory', 'flashcards']
       },
       {
@@ -770,7 +770,7 @@ const WEEK_BLUEPRINTS: WeekBlueprint[] = [
       },
       {
         focus: '大年初三（2月8日）：计算保鲜',
-        b1: ['打开EVM计算器核对全部8个公式', '花10分钟在心里默背一遍公式', 'calc', 'evm'],
+        b1: ['打开EVM计算器核对全部8个公式', '在心里默背一遍公式', 'calc', 'evm'],
         b2: ['随机刷10道选择题', '保持题感', 'quiz', 'random'],
         b3: ['英语闪卡10张', '消灭生僻缩写', 'memory', 'flashcards']
       },
@@ -788,7 +788,7 @@ const WEEK_BLUEPRINTS: WeekBlueprint[] = [
     phaseName: '阶段二：广度+计算',
     dateRange: '2027.02.10 - 02.16',
     title: '节后收心：第24章法律法规全通关 + 全书24章一轮收官',
-    goal: '假期后半段轻量过渡，2月14日返工起恢复每天2小时节奏，拿下第24章法规标准，完成全书24章一轮通学！',
+    goal: '假期后半段轻量过渡，2月14日返工起恢复学习节奏，拿下第24章法规标准，完成全书24章一轮通学！',
     isMilestone: '全书24章一轮全部学完！',
     days: [
       {
@@ -816,7 +816,7 @@ const WEEK_BLUEPRINTS: WeekBlueprint[] = [
         b3: ['复盘错题本', '清理春节期间积累的错题', 'quiz', 'wrong']
       },
       {
-        focus: '返工恢复2小时：专业英语专项突破',
+        focus: '返工后：专业英语专项突破',
         b1: ['系统背诵闪卡库全部50+专业英语词', '将不认识的词标为“不会”，集中攻克', 'memory', 'flashcards'],
         b2: ['集中刷完题库全部“专业英语”真题', '学会通过关键词与PMBOK常识秒杀5分英语题', 'quiz', '专业英语'],
         b3: ['复盘英文题解题规律', '总结高频缩写对照表', 'memory', 'flashcards']
@@ -1041,7 +1041,7 @@ const WEEK_BLUEPRINTS: WeekBlueprint[] = [
         focus: '周复盘与轻松巩固',
         b1: ['核对本省报名时间并设好手机日历提醒', '千万不能错过短短十几天的报名窗口', 'dashboard', ''],
         b2: ['复习模考错题', '消灭高频易错概念', 'quiz', 'wrong'],
-        b3: ['闪卡复习15分钟', '下周主攻第4版王牌：八大绩效域 + AI安全风险论文！', 'memory', 'flashcards']
+        b3: ['闪卡复习', '下周主攻第4版王牌：八大绩效域 + AI安全风险论文！', 'memory', 'flashcards']
       }
     ]
   },
@@ -1146,7 +1146,7 @@ const WEEK_BLUEPRINTS: WeekBlueprint[] = [
         focus: '阶段三验收与报名状态确认',
         b1: ['登录官网确认报名缴费状态为“报名成功”', '截屏留存报名回执', 'dashboard', ''],
         b2: ['回顾阶段三进度：10大案例二刷 + 9篇论文库就绪', '建立强大的通关信心！', 'dashboard', ''],
-        b3: ['闪卡轻松复习20分钟', '下周起进入高频综合打磨与全真机考模拟期', 'memory', 'flashcards']
+        b3: ['闪卡轻松复习', '下周起进入高频综合打磨与全真机考模拟期', 'memory', 'flashcards']
       }
     ]
   },
@@ -1250,7 +1250,7 @@ const WEEK_BLUEPRINTS: WeekBlueprint[] = [
         focus: '周复盘与能量恢复',
         b1: ['梳理本周2篇盲打论文的亮点与不足', '持续微调提升文字精炼度', 'essay', 'workspace'],
         b2: ['清空错题本', '保持0积压', 'quiz', 'wrong'],
-        b3: ['闪卡复习15分钟', '好好休息，保持可持续状态', 'memory', 'flashcards']
+        b3: ['闪卡复习', '好好休息，保持可持续状态', 'memory', 'flashcards']
       }
     ]
   },
@@ -1354,7 +1354,7 @@ const WEEK_BLUEPRINTS: WeekBlueprint[] = [
         focus: '五一前收官复盘',
         b1: ['梳理五一假期冲刺安排', '五一长假是考前最后一次黄金整块提分期', 'dashboard', ''],
         b2: ['通读自己的2套核心项目背景与关键数据', '做到倒背如流', 'essay', 'projects'],
-        b3: ['轻翻闪卡15分钟', '稳步迈向最后3周冲刺！', 'memory', 'flashcards']
+        b3: ['轻翻闪卡', '稳步迈向最后3周冲刺！', 'memory', 'flashcards']
       }
     ]
   },
@@ -1382,7 +1382,7 @@ const WEEK_BLUEPRINTS: WeekBlueprint[] = [
         focus: '五一冲刺（5月1日）：全真上午连考演练',
         b1: ['8:30起模拟完整上午连考：75题综合（120分钟内）+ 3道案例大题', '完全按真实考试时段训练大脑生物钟', 'quiz', 'mock'],
         b2: ['核对成绩与错题，复盘上午4小时精力分配', '提前演练带水、草稿纸使用等细节', 'cases', 'case-domain'],
-        b3: ['下午休整，轻看15分钟英语闪卡', '张弛有度', 'memory', 'flashcards']
+        b3: ['下午休整，轻看英语闪卡', '张弛有度', 'memory', 'flashcards']
       },
       {
         focus: '五一冲刺（5月2日）：全真下午论文演练',
@@ -1452,7 +1452,7 @@ const WEEK_BLUEPRINTS: WeekBlueprint[] = [
         focus: '周末：准考证提醒 + 全科轻量过关',
         b1: ['关注本省准考证打印开放时间（一般考前5-7天）', '及时下载PDF并打印2份备用', 'dashboard', ''],
         b2: ['速览12篇论文提纲核心小标题', '只记框架和案例要点，不死背全文', 'essay', 'topics'],
-        b3: ['闪卡总刷20分钟', '全库掌握率冲刺95%+', 'memory', 'flashcards']
+        b3: ['闪卡总复习', '全库掌握率冲刺95%+', 'memory', 'flashcards']
       },
       {
         focus: '周复盘与减压',
