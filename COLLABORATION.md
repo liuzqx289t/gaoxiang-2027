@@ -50,7 +50,7 @@ Codex 在看板给出输入、范围、优先级和验收标准。QwenWork 自�
 
 | 认领方 | 任务主题 | 涉及文件范围 | 开始时间（北京时间） | 状态 |
 |---|---|---|---|---|
-| Codex | 手机阅读与练习适配 | index.html、src/index.css、App.tsx、components/{LessonPractice,ChaptersView,QuizView,GuidePoints}.tsx、sw.js、日志看板 | 2026-12-29 22:21 | 进行中 |
+| Codex | 手机阅读与练习适配 | index.html、src/index.css、App.tsx、components/{LessonPractice,ChaptersView,QuizView,GuidePoints}.tsx、sw.js、日志看板 | 2026-12-29 22:21 | 已完成，4074aed，已释放。[日志](logs/2026-12-29_2221_Codex_手机阅读与练习适配.md) |
 | Codex | 元旦计划校准 | studyPlan.ts、TodayView.tsx、useStudyProgress.ts、dailyPlan.ts、计划检查、sw.js、日志看板 | 2026-12-29 15:27 | 已完成，11ed441，已释放。[日志](logs/2026-12-29_1527_Codex_元旦备考排期.md) |
 | Codex | 首页取消时长目标 | App.tsx、TodayView.tsx、dailyPlan.ts、data/studyPlan.ts、计划与触控检查、sw.js、日志看板 | 2026-12-29 15:17 | 已完成，0cbe35c，已释放。[日志](logs/2026-12-29_1517_Codex_首页取消时长目标.md) |
 | Codex | 暂隐藏素材 | App.tsx、check-plan-entries.mjs、public/sw.js、看板及日志 | 2026-12-29 15:12 | 已完成，0d6c77b，已释放。[日志](logs/2026-12-29_1512_Codex_暂隐藏素材入口.md) |
