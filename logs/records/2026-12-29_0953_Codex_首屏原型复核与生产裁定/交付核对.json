@@ -1,0 +1,16 @@
+{
+  "verifiedHashes": 30,
+  "recordsIncludingManifest": 31,
+  "regressionRecords": {
+    "reg-k04-01-K04_______.json": 14,
+    "reg-k05-01-K05_______.json": 16,
+    "reg-k08-01-K08_______.json": 14,
+    "reg-k10-01-K10_________.json": 52,
+    "reg-p3-02-01-p3-02-browser-results.json": 106
+  },
+  "appTree": "5c815656d9bffcb23923413cd8436d4aa40cbb5e",
+  "cleanCheck": "Could not resolve ./data/questionIndex",
+  "manuallyGeneratedCheck": "PASS",
+  "build": "PASS",
+  "performanceScriptIncluded": false
+}

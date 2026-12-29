@@ -1,0 +1,634 @@
+{
+  "qwenBaseline": [
+    {
+      "viewport": 390,
+      "mode": "cold",
+      "round": 1,
+      "homeBody": 514333,
+      "homeRequests": 7,
+      "home304": 0,
+      "otherBody": {
+        "lessonFirst": 14199,
+        "quiz": 21110,
+        "search": 104730
+      }
+    },
+    {
+      "viewport": 390,
+      "mode": "cold",
+      "round": 2,
+      "homeBody": 514333,
+      "homeRequests": 7,
+      "home304": 0,
+      "otherBody": {
+        "lessonFirst": 14199,
+        "quiz": 21110,
+        "search": 104730
+      }
+    },
+    {
+      "viewport": 390,
+      "mode": "cold",
+      "round": 3,
+      "homeBody": 514333,
+      "homeRequests": 7,
+      "home304": 0,
+      "otherBody": {
+        "lessonFirst": 14199,
+        "quiz": 21110,
+        "search": 104730
+      }
+    },
+    {
+      "viewport": 390,
+      "mode": "warm",
+      "round": 1,
+      "homeBody": 0,
+      "homeRequests": 1,
+      "home304": 1,
+      "otherBody": {
+        "lessonFirst": 0,
+        "quiz": 0,
+        "search": 0
+      }
+    },
+    {
+      "viewport": 390,
+      "mode": "warm",
+      "round": 2,
+      "homeBody": 0,
+      "homeRequests": 1,
+      "home304": 1,
+      "otherBody": {
+        "lessonFirst": 0,
+        "quiz": 0,
+        "search": 0
+      }
+    },
+    {
+      "viewport": 390,
+      "mode": "warm",
+      "round": 3,
+      "homeBody": 0,
+      "homeRequests": 1,
+      "home304": 1,
+      "otherBody": {
+        "lessonFirst": 0,
+        "quiz": 0,
+        "search": 0
+      }
+    },
+    {
+      "viewport": 1366,
+      "mode": "cold",
+      "round": 1,
+      "homeBody": 514333,
+      "homeRequests": 7,
+      "home304": 0,
+      "otherBody": {
+        "lessonFirst": 35069,
+        "quiz": 21110,
+        "search": 104730
+      }
+    },
+    {
+      "viewport": 1366,
+      "mode": "cold",
+      "round": 2,
+      "homeBody": 514333,
+      "homeRequests": 7,
+      "home304": 0,
+      "otherBody": {
+        "lessonFirst": 35069,
+        "quiz": 21110,
+        "search": 104730
+      }
+    },
+    {
+      "viewport": 1366,
+      "mode": "cold",
+      "round": 3,
+      "homeBody": 514333,
+      "homeRequests": 7,
+      "home304": 0,
+      "otherBody": {
+        "lessonFirst": 35069,
+        "quiz": 21110,
+        "search": 104730
+      }
+    },
+    {
+      "viewport": 1366,
+      "mode": "warm",
+      "round": 1,
+      "homeBody": 0,
+      "homeRequests": 0,
+      "home304": 0,
+      "otherBody": {
+        "lessonFirst": 0,
+        "quiz": 0,
+        "search": 0
+      }
+    },
+    {
+      "viewport": 1366,
+      "mode": "warm",
+      "round": 2,
+      "homeBody": 0,
+      "homeRequests": 0,
+      "home304": 0,
+      "otherBody": {
+        "lessonFirst": 0,
+        "quiz": 0,
+        "search": 0
+      }
+    },
+    {
+      "viewport": 1366,
+      "mode": "warm",
+      "round": 3,
+      "homeBody": 0,
+      "homeRequests": 0,
+      "home304": 0,
+      "otherBody": {
+        "lessonFirst": 0,
+        "quiz": 0,
+        "search": 0
+      }
+    }
+  ],
+  "qwenProto": [
+    {
+      "viewport": 390,
+      "mode": "cold",
+      "round": 1,
+      "homeBody": 309838,
+      "homeRequests": 7,
+      "home304": 0,
+      "otherBody": {
+        "lessonFirst": 223229,
+        "quiz": 32480,
+        "search": 104730
+      }
+    },
+    {
+      "viewport": 390,
+      "mode": "cold",
+      "round": 2,
+      "homeBody": 309838,
+      "homeRequests": 7,
+      "home304": 0,
+      "otherBody": {
+        "lessonFirst": 223229,
+        "quiz": 32480,
+        "search": 104730
+      }
+    },
+    {
+      "viewport": 390,
+      "mode": "cold",
+      "round": 3,
+      "homeBody": 309838,
+      "homeRequests": 7,
+      "home304": 0,
+      "otherBody": {
+        "lessonFirst": 223229,
+        "quiz": 32480,
+        "search": 104730
+      }
+    },
+    {
+      "viewport": 390,
+      "mode": "warm",
+      "round": 1,
+      "homeBody": 0,
+      "homeRequests": 1,
+      "home304": 1,
+      "otherBody": {
+        "lessonFirst": 0,
+        "quiz": 0,
+        "search": 0
+      }
+    },
+    {
+      "viewport": 390,
+      "mode": "warm",
+      "round": 2,
+      "homeBody": 0,
+      "homeRequests": 1,
+      "home304": 1,
+      "otherBody": {
+        "lessonFirst": 0,
+        "quiz": 0,
+        "search": 0
+      }
+    },
+    {
+      "viewport": 390,
+      "mode": "warm",
+      "round": 3,
+      "homeBody": 0,
+      "homeRequests": 1,
+      "home304": 1,
+      "otherBody": {
+        "lessonFirst": 0,
+        "quiz": 0,
+        "search": 0
+      }
+    },
+    {
+      "viewport": 1366,
+      "mode": "cold",
+      "round": 1,
+      "homeBody": 309838,
+      "homeRequests": 7,
+      "home304": 0,
+      "otherBody": {
+        "lessonFirst": 244099,
+        "quiz": 32480,
+        "search": 104730
+      }
+    },
+    {
+      "viewport": 1366,
+      "mode": "cold",
+      "round": 2,
+      "homeBody": 309838,
+      "homeRequests": 7,
+      "home304": 0,
+      "otherBody": {
+        "lessonFirst": 244099,
+        "quiz": 32480,
+        "search": 104730
+      }
+    },
+    {
+      "viewport": 1366,
+      "mode": "cold",
+      "round": 3,
+      "homeBody": 309838,
+      "homeRequests": 7,
+      "home304": 0,
+      "otherBody": {
+        "lessonFirst": 244099,
+        "quiz": 32480,
+        "search": 104730
+      }
+    },
+    {
+      "viewport": 1366,
+      "mode": "warm",
+      "round": 1,
+      "homeBody": 0,
+      "homeRequests": 0,
+      "home304": 0,
+      "otherBody": {
+        "lessonFirst": 0,
+        "quiz": 0,
+        "search": 0
+      }
+    },
+    {
+      "viewport": 1366,
+      "mode": "warm",
+      "round": 2,
+      "homeBody": 0,
+      "homeRequests": 0,
+      "home304": 0,
+      "otherBody": {
+        "lessonFirst": 0,
+        "quiz": 0,
+        "search": 0
+      }
+    },
+    {
+      "viewport": 1366,
+      "mode": "warm",
+      "round": 3,
+      "homeBody": 0,
+      "homeRequests": 0,
+      "home304": 0,
+      "otherBody": {
+        "lessonFirst": 0,
+        "quiz": 0,
+        "search": 0
+      }
+    }
+  ],
+  "codexBaseline": [
+    {
+      "viewport": 390,
+      "mode": "cold",
+      "round": 1,
+      "homeBody": 514194,
+      "homeRequests": 7,
+      "home304": 0,
+      "otherBody": {
+        "lessonFirst": 14199,
+        "quiz": 21110,
+        "search": 104730
+      }
+    },
+    {
+      "viewport": 390,
+      "mode": "cold",
+      "round": 2,
+      "homeBody": 514194,
+      "homeRequests": 7,
+      "home304": 0,
+      "otherBody": {
+        "lessonFirst": 14199,
+        "quiz": 21110,
+        "search": 104730
+      }
+    },
+    {
+      "viewport": 390,
+      "mode": "cold",
+      "round": 3,
+      "homeBody": 514194,
+      "homeRequests": 7,
+      "home304": 0,
+      "otherBody": {
+        "lessonFirst": 14199,
+        "quiz": 21110,
+        "search": 104730
+      }
+    },
+    {
+      "viewport": 390,
+      "mode": "warm",
+      "round": 1,
+      "homeBody": 0,
+      "homeRequests": 0,
+      "home304": 0,
+      "otherBody": {
+        "lessonFirst": 0,
+        "quiz": 0,
+        "search": 0
+      }
+    },
+    {
+      "viewport": 390,
+      "mode": "warm",
+      "round": 2,
+      "homeBody": 0,
+      "homeRequests": 0,
+      "home304": 0,
+      "otherBody": {
+        "lessonFirst": 0,
+        "quiz": 0,
+        "search": 0
+      }
+    },
+    {
+      "viewport": 390,
+      "mode": "warm",
+      "round": 3,
+      "homeBody": 0,
+      "homeRequests": 0,
+      "home304": 0,
+      "otherBody": {
+        "lessonFirst": 0,
+        "quiz": 0,
+        "search": 0
+      }
+    },
+    {
+      "viewport": 1366,
+      "mode": "cold",
+      "round": 1,
+      "homeBody": 514194,
+      "homeRequests": 7,
+      "home304": 0,
+      "otherBody": {
+        "lessonFirst": 35069,
+        "quiz": 21110,
+        "search": 104730
+      }
+    },
+    {
+      "viewport": 1366,
+      "mode": "cold",
+      "round": 2,
+      "homeBody": 514194,
+      "homeRequests": 7,
+      "home304": 0,
+      "otherBody": {
+        "lessonFirst": 35069,
+        "quiz": 21110,
+        "search": 104730
+      }
+    },
+    {
+      "viewport": 1366,
+      "mode": "cold",
+      "round": 3,
+      "homeBody": 514194,
+      "homeRequests": 7,
+      "home304": 0,
+      "otherBody": {
+        "lessonFirst": 35069,
+        "quiz": 21110,
+        "search": 104730
+      }
+    },
+    {
+      "viewport": 1366,
+      "mode": "warm",
+      "round": 1,
+      "homeBody": 0,
+      "homeRequests": 0,
+      "home304": 0,
+      "otherBody": {
+        "lessonFirst": 0,
+        "quiz": 0,
+        "search": 0
+      }
+    },
+    {
+      "viewport": 1366,
+      "mode": "warm",
+      "round": 2,
+      "homeBody": 0,
+      "homeRequests": 0,
+      "home304": 0,
+      "otherBody": {
+        "lessonFirst": 0,
+        "quiz": 0,
+        "search": 0
+      }
+    },
+    {
+      "viewport": 1366,
+      "mode": "warm",
+      "round": 3,
+      "homeBody": 0,
+      "homeRequests": 0,
+      "home304": 0,
+      "otherBody": {
+        "lessonFirst": 0,
+        "quiz": 0,
+        "search": 0
+      }
+    }
+  ],
+  "codexProto": [
+    {
+      "viewport": 390,
+      "mode": "cold",
+      "round": 1,
+      "homeBody": 309686,
+      "homeRequests": 7,
+      "home304": 0,
+      "otherBody": {
+        "lessonFirst": 223231,
+        "quiz": 32481,
+        "search": 104730
+      }
+    },
+    {
+      "viewport": 390,
+      "mode": "cold",
+      "round": 2,
+      "homeBody": 309686,
+      "homeRequests": 7,
+      "home304": 0,
+      "otherBody": {
+        "lessonFirst": 223231,
+        "quiz": 32481,
+        "search": 104730
+      }
+    },
+    {
+      "viewport": 390,
+      "mode": "cold",
+      "round": 3,
+      "homeBody": 309686,
+      "homeRequests": 7,
+      "home304": 0,
+      "otherBody": {
+        "lessonFirst": 223231,
+        "quiz": 32481,
+        "search": 104730
+      }
+    },
+    {
+      "viewport": 390,
+      "mode": "warm",
+      "round": 1,
+      "homeBody": 0,
+      "homeRequests": 0,
+      "home304": 0,
+      "otherBody": {
+        "lessonFirst": 0,
+        "quiz": 0,
+        "search": 0
+      }
+    },
+    {
+      "viewport": 390,
+      "mode": "warm",
+      "round": 2,
+      "homeBody": 0,
+      "homeRequests": 0,
+      "home304": 0,
+      "otherBody": {
+        "lessonFirst": 0,
+        "quiz": 0,
+        "search": 0
+      }
+    },
+    {
+      "viewport": 390,
+      "mode": "warm",
+      "round": 3,
+      "homeBody": 0,
+      "homeRequests": 0,
+      "home304": 0,
+      "otherBody": {
+        "lessonFirst": 0,
+        "quiz": 0,
+        "search": 0
+      }
+    },
+    {
+      "viewport": 1366,
+      "mode": "cold",
+      "round": 1,
+      "homeBody": 309686,
+      "homeRequests": 7,
+      "home304": 0,
+      "otherBody": {
+        "lessonFirst": 244101,
+        "quiz": 32481,
+        "search": 104730
+      }
+    },
+    {
+      "viewport": 1366,
+      "mode": "cold",
+      "round": 2,
+      "homeBody": 309686,
+      "homeRequests": 7,
+      "home304": 0,
+      "otherBody": {
+        "lessonFirst": 244101,
+        "quiz": 32481,
+        "search": 104730
+      }
+    },
+    {
+      "viewport": 1366,
+      "mode": "cold",
+      "round": 3,
+      "homeBody": 309686,
+      "homeRequests": 7,
+      "home304": 0,
+      "otherBody": {
+        "lessonFirst": 244101,
+        "quiz": 32481,
+        "search": 104730
+      }
+    },
+    {
+      "viewport": 1366,
+      "mode": "warm",
+      "round": 1,
+      "homeBody": 0,
+      "homeRequests": 0,
+      "home304": 0,
+      "otherBody": {
+        "lessonFirst": 0,
+        "quiz": 0,
+        "search": 0
+      }
+    },
+    {
+      "viewport": 1366,
+      "mode": "warm",
+      "round": 2,
+      "homeBody": 0,
+      "homeRequests": 0,
+      "home304": 0,
+      "otherBody": {
+        "lessonFirst": 0,
+        "quiz": 0,
+        "search": 0
+      }
+    },
+    {
+      "viewport": 1366,
+      "mode": "warm",
+      "round": 3,
+      "homeBody": 0,
+      "homeRequests": 0,
+      "home304": 0,
+      "otherBody": {
+        "lessonFirst": 0,
+        "quiz": 0,
+        "search": 0
+      }
+    }
+  ]
+}

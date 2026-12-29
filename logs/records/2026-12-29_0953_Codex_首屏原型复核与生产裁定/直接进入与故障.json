@@ -1,0 +1,68 @@
+[
+  {
+    "label": "base",
+    "case": "search",
+    "count": "11 条结果 · 点击进入所在节或题目",
+    "extra": {
+      "generated-course/search-89e40e15491d1548.json": 104730
+    }
+  },
+  {
+    "label": "base",
+    "case": "practice",
+    "extra": {}
+  },
+  {
+    "label": "base",
+    "case": "chapter",
+    "extra": {
+      "generated-course/1-6dca94970254baa9.json": 14199
+    }
+  },
+  {
+    "label": "proto",
+    "case": "search",
+    "count": "11 条结果 · 点击进入所在节或题目",
+    "extra": {
+      "generated-course/search-89e40e15491d1548.json": 104730,
+      "assets/questions-Dyu9ZJWT.js": 134539
+    }
+  },
+  {
+    "label": "proto",
+    "case": "practice",
+    "extra": {
+      "assets/LessonPractice-BMLUZzki.js": 10196,
+      "assets/questions-Dyu9ZJWT.js": 134539,
+      "assets/QuizView-cNg-MlB3.js": 11371
+    }
+  },
+  {
+    "label": "proto",
+    "case": "chapter",
+    "extra": {
+      "assets/LessonPractice-BMLUZzki.js": 10196,
+      "generated-course/1-6dca94970254baa9.json": 14199,
+      "assets/questions-Dyu9ZJWT.js": 134539,
+      "assets/ChaptersView-DcrejOiI.js": 64297
+    }
+  },
+  {
+    "label": "proto",
+    "case": "fault",
+    "onError": "0 条结果 · 点击进入所在节或题目",
+    "retry": "0 条结果 · 点击进入所在节或题目"
+  },
+  {
+    "label": "proto",
+    "case": "warm",
+    "offlineDOM": true,
+    "extra": {
+      "assets/ChaptersView-DcrejOiI.js": 64297,
+      "assets/QuizView-cNg-MlB3.js": 11371,
+      "assets/questions-Dyu9ZJWT.js": 134539,
+      "assets/LessonPractice-BMLUZzki.js": 10196,
+      "generated-course/1-6dca94970254baa9.json": 14199
+    }
+  }
+]

@@ -1,0 +1,22 @@
+{
+  "ids": 2705,
+  "entries": 2705,
+  "dualBlank": [
+    "w1",
+    "w2799-73"
+  ],
+  "base": {
+    "assets/index-fq7wN-p_.css": 10648,
+    "assets/index-y1DPUUGx.js": 500593,
+    "generated-course/search-89e40e15491d1548.json": 104730
+  },
+  "proto": {
+    "assets/ChaptersView-DcrejOiI.js": 64297,
+    "assets/LessonPractice-BMLUZzki.js": 10196,
+    "assets/QuizView-cNg-MlB3.js": 11371,
+    "assets/index-DEoDfLUY.css": 10655,
+    "assets/index-DpxH0yBF.js": 296078,
+    "assets/questions-Dyu9ZJWT.js": 134539,
+    "generated-course/search-89e40e15491d1548.json": 104730
+  }
+}
