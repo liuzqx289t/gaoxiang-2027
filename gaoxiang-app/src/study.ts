@@ -1,6 +1,6 @@
 import {useEffect,useState} from 'react';
 import type {StudyProgressState} from './types';
-import {QUIZ_QUESTIONS} from './data/questions';
+import {QUESTION_INDEX} from './data/questionIndex';
 import {CHAPTER_LESSONS} from './catalog';
 
 
@@ -16,16 +16,18 @@ export const points=lessons.flatMap(({lesson:l,chapter,path})=>{
     }))
   );
 });
-export const searchIndex=(bodies:Record<string,string>)=>[
+export type SearchItem={title:string;body:string;tab:'chapters'|'quiz';path:string};
+// 课程正文条目；配套练习条目由构建期静态 quiz-search JSON 提供并在 Start 合并，首屏不再引入完整题库。
+export const searchIndex=(bodies:Record<string,string>):SearchItem[]=>[
   ...points.map(v=>({title:v.ref+' · '+v.title,body:bodies[v.id]||"",tab:'chapters' as const,path:v.path+'#'+v.id})),
   ...lessons.map(x=>({title:x.chapter+'.'+x.lesson.sectionNo+' · '+x.lesson.title,body:bodies[x.lesson.id]||"",tab:'chapters' as const,path:x.path})),
-  ...QUIZ_QUESTIONS.map(q=>({title:'练习 · '+q.stem,body:q.explanation,tab:'quiz' as const,path:'item:'+q.id})),
 ];
-export function due(p:StudyProgressState){
-  return QUIZ_QUESTIONS.filter(q=>{
+// 首页、个人与刷题共用的唯一到期规则（口径与原 due() 完全一致：有 due 看 due<=now，无 due 看错题本；排序键 due||0）。
+export function dueIds(p:StudyProgressState){
+  return QUESTION_INDEX.filter(q=>{
     const a=p.answeredQuestions[q.id];
     return a?.due ? a.due<=Date.now() : p.wrongQuestionIds.includes(q.id);
-  }).sort((a,b)=>(p.answeredQuestions[a.id]?.due||0)-(p.answeredQuestions[b.id]?.due||0));
+  }).map(q=>q.id).sort((a,b)=>(p.answeredQuestions[a]?.due||0)-(p.answeredQuestions[b]?.due||0));
 }
 export const keys=['gx-bookmarks','gx-path','gx-project','gx-cases','gx-checks','gx-mastery'] as const;
 export function read<T>(key:string,fallback:T):T{

@@ -15,7 +15,7 @@ import { STUDY_PLAN_WEEKS, planBlockAction } from '../data/studyPlan';
 import { CHAPTER_GUIDES } from '../data/chapters';
 import { TOTAL_LESSON_COUNT } from '../catalog';
 import { dailyPlan, days, localDate } from '../dailyPlan';
-import { due, useSaved } from '../study';
+import { dueIds, useSaved } from '../study';
 import { FLASHCARDS } from '../data/flashcards';
 
 import type { AppTab, StudyProgressState } from '../types';
@@ -49,7 +49,7 @@ export const TodayView: React.FC<TodayViewProps> = ({
   const [manual,setManual]=useState('');
   const today=localDate(new Date(clock));
   const spent=progress.studyMinutesLog[today]||0;
-  const dueCount=due(progress).length;
+  const dueCount=dueIds(progress).length;
   const dueCards=FLASHCARDS.filter(c=>progress.flashcardSrs[c.id]?.nextReviewAt<=clock).length;
   const plan=dailyPlan(progress,today,budget,dueCount,dueCards);
   const active=preview??(plan.index<0?days.length-1:plan.index);

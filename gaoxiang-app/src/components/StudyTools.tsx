@@ -2,23 +2,62 @@ import {weakestSection} from '../dailyPlan';
 import {learningStats,practiceLabel} from '../learningStats';
 import {Sync} from "./Sync";
 import {loadCourse} from '../course';
-import { useEffect,useState } from 'react';
-import {due, points, lessons, read, searchIndex,useSaved} from '../study';
+import { useEffect,useMemo,useRef,useState } from 'react';
+import {dueIds, points, lessons, read, searchIndex,useSaved} from '../study';
+import type {SearchItem} from '../study';
 import type {StudyProgressState,AppTab} from '../types';
 
 type Props={progress:StudyProgressState;navigate:(tab:AppTab,path?:string)=>void};
 const box='mb-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 text-sm';
 const action='px-3 py-2 rounded-xl bg-indigo-50 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-200 font-semibold hover:underline';
 const field='w-full p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700';
+type SourceState={status:'idle'|'loading'|'ok'|'error';items:SearchItem[]};
 export function Start({progress:p,navigate}:Props){
  const [text,set]=useState('');
  const term=text.trim().toLowerCase();
- const [index,setIndex]=useState<ReturnType<typeof searchIndex>>();
- const [failed,setFailed]=useState(false);
+ const hasTerm=term.length>0;
+ // 课程与题库搜索状态相互独立；数据存 ref 保证只按需加载一次，失败允许原词重试或改词自动重试。
+ const courseCache=useRef<SearchItem[]|null>(null), quizCache=useRef<SearchItem[]|null>(null);
+ const courseBusy=useRef(false), quizBusy=useRef(false);
+ const [courseState,setCourseState]=useState<SourceState>({status:'idle',items:[]});
+ const [quizState,setQuizState]=useState<SourceState>({status:'idle',items:[]});
+ const [courseRetry,setCourseRetry]=useState(0), [quizRetry,setQuizRetry]=useState(0);
  useEffect(()=>{
-   if(term&&!index)loadCourse('search').then(data=>setIndex(searchIndex(data)),()=>setFailed(true));
- },[term,index]);
- const hits=term&&index?index.filter(x=>(x.title+x.body).toLowerCase().includes(term)).sort((a,b)=>Number(b.title.toLowerCase().includes(term))-Number(a.title.toLowerCase().includes(term))):[];
+   if(!hasTerm||courseCache.current||courseBusy.current)return;
+   courseBusy.current=true;
+   setCourseState(s=>({...s,status:'loading'}));
+   loadCourse('search').then(data=>{
+     const items=searchIndex(data);
+     courseCache.current=items; courseBusy.current=false;
+     setCourseState({status:'ok',items});
+   },()=>{courseBusy.current=false;setCourseState({status:'error',items:[]});});
+ },[hasTerm,courseRetry,term]);
+ useEffect(()=>{
+   if(!hasTerm||quizCache.current||quizBusy.current)return;
+   quizBusy.current=true;
+   setQuizState(s=>({...s,status:'loading'}));
+   loadCourse('quiz-search').then(data=>{
+     quizCache.current=data; quizBusy.current=false;
+     setQuizState({status:'ok',items:data});
+   },()=>{quizBusy.current=false;setQuizState({status:'error',items:[]});});
+ },[hasTerm,quizRetry,term]);
+ // 用当前输入词与已就绪数据源同步派生结果：快速输入不漏项、不重复、不串词。
+ const hits=useMemo(()=>{
+   if(!term)return [];
+   const all=[...(courseState.status==='ok'?courseState.items:[]),...(quizState.status==='ok'?quizState.items:[])];
+   return all.filter(x=>(x.title+x.body).toLowerCase().includes(term)).sort((a,b)=>Number(b.title.toLowerCase().includes(term))-Number(a.title.toLowerCase().includes(term)));
+ },[term,courseState,quizState]);
+ const courseOk=courseState.status==='ok', quizOk=quizState.status==='ok', allOk=courseOk&&quizOk;
+ const courseErr=courseState.status==='error', quizErr=quizState.status==='error';
+ const statusText=allOk
+   ?hits.length+" 条结果 · 点击进入所在节或题目"
+   :courseErr&&quizErr
+     ?"索引加载失败 · 当前 "+hits.length+" 条结果（非全量），请重试"
+     :!courseOk&&!quizOk
+       ?"索引加载中 · 当前已匹配 "+hits.length+" 条结果（加载完成前非全量）"
+       :!quizOk
+         ?"当前 "+hits.length+" 条结果（仅含课程正文，配套练习"+(quizErr?'加载失败':'加载中')+"，非全量）"
+         :"当前 "+hits.length+" 条结果（仅含配套练习，课程正文"+(courseErr?'加载失败':'加载中')+"，非全量）";
  const weak=weakestSection(learningStats(p).sections);
  const target=weak&&lessons.find(x=>x.lesson.id===weak[0]);
  const last=lessons.find(x=>x.path===read('gx-path',''));
@@ -27,7 +66,11 @@ export function Start({progress:p,navigate}:Props){
  return <section className={box+" max-w-3xl mx-auto"}>
  <input type="search" className={field} aria-label="全局搜索" placeholder="搜索课程正文和配套练习" value={text} onChange={e=>set(e.target.value)}/>
  {term?<div className="max-h-80 overflow-auto">
- <p className="text-xs my-2">{index?hits.length+" 条结果":failed?"联网后重新输入":"加载中"} · 点击进入所在节或题目</p>
+ <p className="text-xs my-2">{statusText}</p>
+ {(courseErr||quizErr)&&<div className="my-1 flex flex-wrap items-center gap-2 text-xs">
+   {courseErr&&<button type="button" className="px-2.5 py-1 rounded-lg bg-amber-700 text-white font-semibold" onClick={()=>setCourseRetry(n=>n+1)}>重试课程正文索引</button>}
+   {quizErr&&<button type="button" className="px-2.5 py-1 rounded-lg bg-amber-700 text-white font-semibold" onClick={()=>setQuizRetry(n=>n+1)}>重试题库搜索索引</button>}
+ </div>}
  {hits.map(x=><button className="block text-left w-full truncate py-2 hover:text-indigo-700 dark:hover:text-indigo-300" key={x.tab+x.path+x.title} onClick={()=>navigate(x.tab,x.path)}>{x.title}</button>)}
  </div>:<div className="flex gap-2 flex-wrap items-center mt-3">
  <button className={action+' mr-auto'} onClick={()=>navigate('chapters',next.path)}>{last?'继续':'开始'}学习 · {next.chapter}.{next.lesson.sectionNo} {next.lesson.title}</button>
@@ -85,7 +128,7 @@ export function Profile({progress:p,navigate,backup,restore}:Props & {backup:()=
    </details>
  })}</details>
  <p className="my-3 text-xs leading-6">刷题答对后按 1、3、7、14、30 天间隔复习。答错后次日重练，错题可随时回看。</p>
- <div className="flex flex-wrap gap-2">{[['wrong','错题重练'],['fav','收藏题目'],['due','到期复习']].map(([k,t])=><button key={k} className={action} disabled={k==='due'&&!due(p).length} onClick={()=>navigate('quiz',k)}>{t}</button>)}</div>
+  <div className="flex flex-wrap gap-2">{[['wrong','错题重练'],['fav','收藏题目'],['due','到期复习']].map(([k,t])=><button key={k} className={action} disabled={k==='due'&&!dueIds(p).length} onClick={()=>navigate('quiz',k)}>{t}</button>)}</div>
  </section>
  <section className={box}><h3 className="font-bold mb-3">章节收藏 · {saved.length}</h3>
  {!saved.length&&'在章节页收藏后，可从这里继续阅读。'}

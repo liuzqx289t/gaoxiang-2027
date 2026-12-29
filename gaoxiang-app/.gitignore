@@ -1,2 +1,3 @@
 src/catalog.ts
 public/generated-course/
+src/data/questionIndex.ts

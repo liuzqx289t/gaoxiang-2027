@@ -2,13 +2,13 @@ import {read} from '../study';
 import {loadCourse} from '../course';
 import { GuidePoints } from './GuidePoints';
 import { ReviewHub } from './ReviewHub';
-import { ChapterFocus, PointPriority } from './ChapterFocus';
+import { guidePriority } from '../data/reviewStars';
 import { BookFigures } from './BookFigures';
 import { ConceptTable } from './ConceptTable';
 import { MANAGEMENT_PROCESSES, PERFORMANCE_DOMAINS } from '../data/processesAndDomains';
-import { LessonPractice } from './LessonPractice';
+const LazyLessonPractice = React.lazy(() => import('./LessonPractice').then((m) => ({ default: m.LessonPractice })));
 import { exercises } from '../data/pages';
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   CheckCircle2,
   Circle,
@@ -17,7 +17,6 @@ import {
   ChevronLeft,
   ChevronRight,
   ChevronDown,
-  Zap,
   PanelLeftClose,
   PanelLeftOpen,
   Star,
@@ -25,9 +24,11 @@ import {
 import { CHAPTER_GUIDES } from '../data/chapters';
 import { CHAPTER_LESSONS, TOTAL_LESSON_COUNT } from '../catalog';
 import { SECTION_IMPORTANCE, SECTION_STAR_LEGEND, renderStars } from '../data/sectionImportance';
-import { QUIZ_QUESTIONS } from '../data/questions';
+import { QUESTION_INDEX } from '../data/questionIndex';
+import { studyFocus } from '../data/reviewTopics';
+import { loadQuestionBank } from '../questionBank';
 import { ChapterDiagram } from './ChapterDiagram';
-import type { AppTab, StudyProgressState } from '../types';
+import type { AppTab, StudyProgressState, QuizQuestion } from '../types';
 
 interface ChaptersViewProps {
   onRecordAnswer:(id:string,selected:number,correct:boolean)=>void;
@@ -36,6 +37,25 @@ interface ChaptersViewProps {
   onToggleChapter: (chapterId: number) => void;
   onToggleLesson: (lessonId: string) => void;
   onNavigate: (tab: AppTab, filter?: string) => void;
+}
+
+// 与 ChapterFocus.tsx 的 PointPriority 完全一致的本地纯渲染实现，避免引入 ChapterFocus.tsx 顶部的完整题库副作用 import。
+function PointPriority({ location, fallback }: { location: string; fallback: number }) {
+  const ref = location.slice(0, location.lastIndexOf('.'));
+  const own = guidePriority[location];
+  const parent = guidePriority[ref];
+  const stars = own ?? parent ?? fallback;
+  const task =
+    stars === 0 ? '选读' : stars <= 2 ? '了解' : stars === 3 ? '理解' : stars === 4 ? '掌握' : '重点掌握';
+  return (
+    <span
+      data-point={location}
+      className="ml-2 inline-flex gap-1 items-center text-[11px] font-normal whitespace-nowrap"
+    >
+      {stars > 0 && <span className="text-amber-700 dark:text-amber-300">{renderStars(stars)}</span>}
+      <span className="text-slate-600 dark:text-slate-300">{task}</span>
+    </span>
+  );
 }
 
 function getStarBadgeStyle(stars: number): string {
@@ -172,6 +192,34 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
 
   const ref = activeChapter.id + '.' + activeLesson.sectionNo;
   const [saved, setSaved] = useState<string[]>(() => read<string[]>('gx-bookmarks',[]));
+  const [bank, setBank] = useState<QuizQuestion[] | null>(null);
+  const [bankErr, setBankErr] = useState(false);
+  const bankBusyRef = useRef(false);
+  const practiceWrapRef = useRef<HTMLDivElement>(null);
+  function ensureBank() {
+    if (bank || bankBusyRef.current) return;
+    bankBusyRef.current = true;
+    setBankErr(false);
+    loadQuestionBank().then(
+      (qs) => { bankBusyRef.current = false; setBank(qs); },
+      () => { bankBusyRef.current = false; setBankErr(true); }
+    );
+  }
+  useEffect(() => {
+    if (!ready || bank) return;
+    // 深链直达具体小节（搜索/计划明确点击进入）或章末测试：与精讲并行加载本节练习数据；
+    // 普通导航进入章节：先展示精讲正文，接近本节习题（视口 400px 内）时再拉题库，不做定时或闲时预取。
+    if (initialFilter || cramMode) { ensureBank(); return; }
+    const el = practiceWrapRef.current;
+    if (!el) return;
+    if (typeof IntersectionObserver === 'undefined') { ensureBank(); return; }
+    const obs = new IntersectionObserver(
+      (entries) => { if (entries.some((e) => e.isIntersecting)) { obs.disconnect(); ensureBank(); } },
+      { rootMargin: '400px 0px' }
+    );
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, [ready, bank, initialFilter, cramMode, ref]);
   if(!ready)return <div className="p-6">{failed?<><button onClick={()=>setRetry(n=>n+1)}>本章未加载，联网后重试</button> · <button onClick={()=>setSelectedId(1)}>返回第一章</button></>:'正在加载第 '+activeChapter.id+' 章…'}</div>;
   function bookmark() {
     const next = saved.includes(activeLesson.id)
@@ -183,10 +231,36 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
   const renderRichText = (line: string, id: string) =>
     line.split(/【([^】]+)】/g).map((v, i) => (i % 2 ? <strong key={id + i}>{v}</strong> : v));
   const review = () => document.getElementById('lesson-body')?.scrollIntoView({ behavior: 'smooth' });
-  const test = QUIZ_QUESTIONS.filter(q=>q.chapterId===activeChapter.id);
+  const chapterQCount = QUESTION_INDEX.reduce((n, q) => (q.chapterId === activeChapter.id ? n + 1 : n), 0);
+  const chapterRealCount = QUESTION_INDEX.reduce((n, q) => (q.chapterId === activeChapter.id ? n + q.real : n), 0);
+  const sectionCount = QUESTION_INDEX.reduce((n, q) => (q.chapterId === activeChapter.id && q.section === activeLesson.sectionNo ? n + 1 : n), 0);
+  const test = bank ? bank.filter(q=>q.chapterId===activeChapter.id) : [];
   const process = MANAGEMENT_PROCESSES.find((p) => p.name === activeLesson.title.replace(/ /g, ''));
   const domain = PERFORMANCE_DOMAINS.find((p) => p.name === activeLesson.title);
-  const sectionItems = test.filter(q=>q.section===activeLesson.sectionNo);
+  const sectionItems = bank ? test.filter(q=>q.section===activeLesson.sectionNo) : [];
+  const [focusModes, focusPlan] = studyFocus[activeChapter.id] || ['', ''];
+  const renderPractice = (items: QuizQuestion[], keyId: string, withOpen: boolean, count: number) => (
+    <div ref={practiceWrapRef}>
+      {bank ? (
+        <React.Suspense fallback={
+          <section aria-label={withOpen ? '本节习题' : '本章习题'} className={`my-6 rounded-2xl border p-5 text-sm space-y-3 ${dk ? 'bg-slate-800 border-slate-700 text-slate-100' : 'bg-white border-slate-200 text-slate-800'}`}>
+            <b className="text-base">{withOpen ? '本节习题' : '本章习题'} · 共 {count} 题</b>
+            <p className="text-xs">本节练习组件加载中…</p>
+          </section>
+        }>
+          {withOpen
+            ? <LazyLessonPractice key={keyId} items={items} record={onRecordAnswer} chapter={activeChapter.id} open={()=>onNavigate("quiz","chapter:"+activeChapter.id)}/>
+            : <LazyLessonPractice key={keyId} items={items} record={onRecordAnswer} chapter={activeChapter.id} />}
+        </React.Suspense>
+      ) : (
+        <section aria-label={withOpen ? '本节习题' : '本章习题'} className={`my-6 rounded-2xl border p-5 text-sm space-y-3 ${dk ? 'bg-slate-800 border-slate-700 text-slate-100' : 'bg-white border-slate-200 text-slate-800'}`}>
+          <b className="text-base">{withOpen ? '本节习题' : '本章习题'} · 共 {count} 题</b>
+          <p className="text-xs">{bankErr ? '本节练习题库加载失败，精讲正文不受影响，可点击重试或滚动接近时重试。' : '本节练习题库按需加载（滚动接近本节习题自动加载，也可立即手动加载）。'}</p>
+          <button type="button" onClick={ensureBank} className="cursor-pointer rounded-lg bg-indigo-600 px-3.5 py-2 text-white font-semibold hover:bg-indigo-700">{bankErr ? '重试加载本节练习' : '立即加载本节练习'}</button>
+        </section>
+      )}
+    </div>
+  );
   function openSummary(id: number) {
     const lessons = CHAPTER_LESSONS[id];
     selectChapterAndSection(id, lessons.length - 1);
@@ -426,7 +500,7 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
                       : 'border-slate-200 text-slate-600 hover:bg-slate-50'
                 }`}
               >
-                <Zap className="w-3.5 h-3.5" /> {cramMode ? '返回精讲' : '章末速背与测试'}
+                <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z" /></svg> {cramMode ? '返回精讲' : '章末速背与测试'}
               </button>
             </div>
           </div>
@@ -441,7 +515,7 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
                   <span>考频参考 · {activeImportance.freqNote}</span>
 
                   <span>
-                    约 {activeLesson.readMinutes} 分钟 · 本节 {sectionItems.length} 题
+                    约 {activeLesson.readMinutes} 分钟 · 本节 {sectionCount} 题
                   </span>
                 </div>
               )}
@@ -456,7 +530,11 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
           >
             <section className="space-y-2">
               <h2 className="font-bold text-lg text-indigo-700 dark:text-indigo-300">本节核心</h2>
-              <ChapterFocus chapter={activeChapter.id} />
+              <details className="text-sm leading-6">
+                <summary className="cursor-pointer text-indigo-700 dark:text-indigo-300">本章考情与学法 · {focusModes}</summary>
+                <p>{focusPlan}</p>
+                <p>{chapterQCount ? '配套练习 ' + chapterQCount + ' 题，其中标注真题 ' + chapterRealCount + ' 题。' : '本章暂无配套题。'}</p>
+              </details>
               {process && <p className="text-sm font-semibold">{process.group}过程组</p>}
               <p className="leading-7 whitespace-pre-line">{renderRichText(activeLesson.learningGoal, 'goal')}</p>
               {domain && (
@@ -531,7 +609,7 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
                 );
               })}
             </section>
-            <LessonPractice key={ref} items={sectionItems} record={onRecordAnswer} chapter={activeChapter.id} open={()=>onNavigate("quiz","chapter:"+activeChapter.id)}/>
+            {renderPractice(sectionItems, ref, true, sectionCount)}
 
             <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-100 dark:border-slate-800">
               <button
@@ -597,9 +675,9 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
               <p>{activeChapter.analogy}</p>
             </details>
             <ChapterDiagram chapterId={activeChapter.id} darkMode={dk} />
-            <LessonPractice key={activeChapter.id} items={test} record={onRecordAnswer} chapter={activeChapter.id} />
+            {renderPractice(test, String(activeChapter.id), false, chapterQCount)}
             <div className="flex justify-between gap-3 text-sm text-indigo-600 dark:text-indigo-300">
-              {!!test.length && <button onClick={() => onNavigate('quiz', 'chapter:' + activeChapter.id)}>进入章节刷题</button>}
+              {!!chapterQCount && <button onClick={() => onNavigate('quiz', 'chapter:' + activeChapter.id)}>进入章节刷题</button>}
               {activeChapter.id < 24 && (
                 <button onClick={() => selectChapterAndSection(activeChapter.id + 1, 0)}>进入下一章 →</button>
               )}

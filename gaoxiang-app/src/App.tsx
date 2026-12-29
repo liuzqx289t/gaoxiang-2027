@@ -12,14 +12,16 @@ import {
 import { startup, recover } from "./progressStorage";
 import { DEFAULT_PROGRESS, useStudyProgress } from './hooks/useStudyProgress';
 import { TodayView } from './components/TodayView';
-import { ChaptersView } from './components/ChaptersView';
 import { MemoryView } from './components/MemoryView';
-import { QuizView } from './components/QuizView';
 
 import { FLASHCARDS } from './data/flashcards';
 import type { AppTab } from './types';
 
 import {Start,Profile,Project} from './components/StudyTools';
+
+// 章节页与刷题页按需加载异步 chunk；完整题库不再进入首屏主包。
+const ChaptersView = React.lazy(() => import('./components/ChaptersView').then(m => ({ default: m.ChaptersView })));
+const QuizView = React.lazy(() => import('./components/QuizView').then(m => ({ default: m.QuizView })));
 type PrimarySection = 'mine' | 'today' | 'learn' | 'practice' | 'subjective';
 
 const MAIN_NAV: { id: PrimarySection; label: string; icon: React.ComponentType<{ className?: string }> }[] = [
@@ -249,6 +251,7 @@ function Workspace({initial}:{initial:typeof DEFAULT_PROGRESS}) {
             </div>
 
             {learnSub === 'chapters' ? (
+              <React.Suspense fallback={<div className="py-10 text-center text-sm text-slate-500 dark:text-slate-300" role="status">加载中…</div>}>
               <ChaptersView onRecordAnswer={recordAnswer}
                 progress={progress}
                 initialFilter={deepFilter}
@@ -256,6 +259,7 @@ function Workspace({initial}:{initial:typeof DEFAULT_PROGRESS}) {
                 onToggleLesson={toggleLesson}
                 onNavigate={navigate}
               />
+              </React.Suspense>
             ) : (
               <MemoryView
                 progress={progress}
@@ -292,6 +296,7 @@ function Workspace({initial}:{initial:typeof DEFAULT_PROGRESS}) {
             </div>
 
             {practiceSub === 'quiz' && (
+              <React.Suspense fallback={<div className="py-10 text-center text-sm text-slate-500 dark:text-slate-300" role="status">加载中…</div>}>
               <QuizView
                 progress={progress}
                 initialFilter={deepFilter}
@@ -301,6 +306,7 @@ function Workspace({initial}:{initial:typeof DEFAULT_PROGRESS}) {
                 onAddMockRecord={addMockRecord}
                 onNavigate={navigate}
               />
+              </React.Suspense>
             )}
             {practiceSub === 'flashcards' && (
               <MemoryView

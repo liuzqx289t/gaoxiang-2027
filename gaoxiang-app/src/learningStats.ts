@@ -1,5 +1,5 @@
 import type { StudyProgressState } from './types';
-import { QUIZ_QUESTIONS } from './data/questions';
+import { QUESTION_INDEX } from './data/questionIndex';
 import { FLASHCARDS } from './data/flashcards';
 
 // 只使用已核准的单点关联。未列出的作答保留题库原有章节归属。
@@ -29,7 +29,7 @@ export function learningStats(progress:Progress){
   const add=(id:string,value:string)=>{
     if(id) (evidence[id]??=[]).push(value);
   };
-  for(const q of QUIZ_QUESTIONS){
+  for(const q of QUESTION_INDEX){
     const a=progress.answeredQuestions[q.id];
     const groups=[overall,chapters[q.chapterId]??=counts()];
     if(q.chapterId!==25) groups.push(sections['ch'+q.chapterId+'-s'+q.section]??=counts());

@@ -55,7 +55,12 @@ const CATEGORIES = [
   '专业英语'
 ] as const;
 
-import {due} from '../study';
+import {dueIds} from '../study';
+const QUIZ_QUESTION_BY_ID=new Map(QUIZ_QUESTIONS.map(q=>[q.id,q]));
+// 到期完整题对象复用 study.ts dueIds 的同一到期规则与排序，再按题号取回完整题目。
+function dueQuestions(p:StudyProgressState){
+  return dueIds(p).map(id=>QUIZ_QUESTION_BY_ID.get(id)).filter((q):q is QuizQuestion=>!!q);
+}
 const EXAM_SESSIONS = [
  {id:'all-real',label:'全部真题'},
  ...Array.from(new Set(QUIZ_QUESTIONS.map(q=>q.examSession).filter((s):s is string=>!!s))).sort().reverse().map(id=>({id,label:id}))
@@ -98,7 +103,7 @@ export const QuizView: React.FC<QuizViewProps> = ({
     if (!initialFilter) return;
     if(initialFilter==='due'||initialFilter.startsWith('item:')){
       setMode('review');
-      setActiveList(initialFilter==='due'?due(progress):QUIZ_QUESTIONS.filter(q=>q.id===initialFilter.slice(5)));
+      setActiveList(initialFilter==='due'?dueQuestions(progress):QUIZ_QUESTIONS.filter(q=>q.id===initialFilter.slice(5)));
       setIndex(0);setRoundChoices({});
     }else if(initialFilter==='fav')setMode('fav');
     else if (initialFilter.startsWith('chapter:')) {

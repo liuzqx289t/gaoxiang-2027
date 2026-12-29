@@ -4,8 +4,8 @@ import { STORAGE_KEY, persist, migrateCards } from "../progressStorage";
 
 import {commitImport} from '../storageSafety';
 import {snapshot,validate,keys,validExtra} from '../study';
-import {QUIZ_QUESTIONS} from '../data/questions';
-const live=new Set(QUIZ_QUESTIONS.map(q=>q.id));
+import {QUESTION_INDEX} from '../data/questionIndex';
+const live=new Set(QUESTION_INDEX.map(q=>q.id));
 function currentBank(p:StudyProgressState):StudyProgressState{
   return {...p,answeredQuestions:Object.fromEntries(Object.entries(p.answeredQuestions).filter(([id])=>live.has(id))),
     wrongQuestionIds:p.wrongQuestionIds.filter(id=>live.has(id)),favoriteQuestionIds:p.favoriteQuestionIds.filter(id=>live.has(id)),
