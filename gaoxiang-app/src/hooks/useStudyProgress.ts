@@ -1,3 +1,4 @@
+import {store as localStorage} from '../account/store';
 import {planStart,estimatedExamStart} from '../dailyPlan';
 import { useState, useEffect, useCallback } from 'react';
 import type { StudyProgressState, MockExamRecord } from '../types';
@@ -10,7 +11,7 @@ const live=new Set(QUESTION_INDEX.map(q=>q.id));
 function currentBank(p:StudyProgressState):StudyProgressState{
   return {...p,darkMode:false,answeredQuestions:Object.fromEntries(Object.entries(p.answeredQuestions).filter(([id])=>live.has(id))),
     wrongQuestionIds:p.wrongQuestionIds.filter(id=>live.has(id)),favoriteQuestionIds:p.favoriteQuestionIds.filter(id=>live.has(id)),
-    completedCaseIds:[],completedCalcIds:[]};
+    completedCaseIds:p.completedCaseIds,completedCalcIds:p.completedCalcIds};
 }
 
 const getTodayStr = () => {
@@ -46,6 +47,12 @@ export function useStudyProgress(initial: StudyProgressState) {
   const [saveStatus, setSaveStatus] = useState<ReturnType<typeof persist>>('saved');
   const retrySave = useCallback(() => setSaveStatus(persist(progress)), [progress]);
   useEffect(retrySave, [retrySave]);
+
+  useEffect(()=>{
+    const apply=(event:Event)=>setProgress(currentBank((event as CustomEvent).detail));
+    window.addEventListener('gx-account-update',apply);
+    return ()=>window.removeEventListener('gx-account-update',apply);
+  },[]);
 
   const toggleTask = useCallback((taskId: string, minutes = 30) => {
     const today = getTodayStr();

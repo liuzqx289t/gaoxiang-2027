@@ -1,3 +1,4 @@
+import {store as localStorage} from '../account/store';
 import { ReadingTools } from "./ReadingTools";
 import {useReadingPosition} from '../hooks/useReadingPosition';
 import {read} from '../study';

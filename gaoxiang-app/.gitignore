@@ -1,3 +1,11 @@
 src/catalog.ts
 public/generated-course/
 src/data/questionIndex.ts
+
+.env
+.env.*
+!.env.example
+*.sqlite*
+*.gxbackup
+*.key
+nas-dist/

@@ -1,3 +1,4 @@
+import {store as localStorage} from './account/store';
 import {useEffect,useState} from 'react';
 import type {StudyProgressState} from './types';
 import {QUESTION_INDEX} from './data/questionIndex';

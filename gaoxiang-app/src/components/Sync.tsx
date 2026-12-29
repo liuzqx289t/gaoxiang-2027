@@ -1,3 +1,6 @@
+import {lazy,Suspense} from 'react';
+import {nas,account} from '../account/store';
+const Panel=lazy(()=>import('../account/AccountPanel'));
 import {useState,useEffect} from 'react';
 import {read,snapshot,validate,keys,validExtra} from '../study';
 import type {StudyProgressState} from '../types';
@@ -56,6 +59,7 @@ async function sync(mode:'auto'|'push'|'pull'='auto'){
 }
 export function useSync(restore:(data:string)=>boolean){
  useEffect(()=>{
+   if(nas)return;
    const pull=(event:Event)=>{
      const remote=(event as CustomEvent).detail;
      if(restore(remote.data)){
@@ -67,11 +71,21 @@ export function useSync(restore:(data:string)=>boolean){
    return ()=>window.removeEventListener('gx-restore',pull);
  },[restore]);
  useEffect(()=>{
+   if(nas){
+     if(!account)return;
+     let live=true;
+     let cleanup:(()=>void)|undefined;
+     import('../account/sync').then(m=>{if(live)cleanup=m.listen()}).catch(()=>{});
+     return ()=>{live=false;cleanup?.()};
+   }
    const timer=setInterval(()=>{if(!document.hidden)void sync()},20000);
    return ()=>clearInterval(timer);
  },[]);
 }
 export function Sync(){
+ return nas?<Suspense fallback={<p>加载账号…</p>}><Panel/></Suspense>:<LegacySync/>;
+}
+function LegacySync(){
  const [enabled,setEnabled]=useState(!!localStorage.getItem(configKey));
  const [message,setMessage]=useState('');
  useEffect(()=>{

@@ -1,8 +1,9 @@
+import {account,store as localStorage} from './account/store';
 import { keys, validExtra } from './study';
 import { STORAGE_KEY } from './progressStorage';
 
 export const journal = STORAGE_KEY + '_importing';
-const fields = [STORAGE_KEY, STORAGE_KEY+'_mirror', STORAGE_KEY+'_previous', ...keys];
+const fields = [STORAGE_KEY, STORAGE_KEY+'_mirror', STORAGE_KEY+'_previous', ...keys, ...(account?['nas-state','nas-positions']:[])];
 export const watched = [...fields, journal, 'gx-daily-budget'];
 
 // The marker stays until every write succeeds. Replay is safe after another interruption.

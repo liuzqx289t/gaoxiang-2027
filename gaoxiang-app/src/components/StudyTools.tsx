@@ -1,3 +1,4 @@
+import {store as localStorage} from '../account/store';
 import {weakestSection} from '../dailyPlan';
 import {learningStats,practiceLabel} from '../learningStats';
 import {Sync} from "./Sync";

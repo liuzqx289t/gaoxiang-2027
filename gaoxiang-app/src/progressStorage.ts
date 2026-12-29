@@ -1,3 +1,4 @@
+import {account,store as localStorage} from './account/store';
 import type { StudyProgressState } from './types';
 import { validate } from './study';
 
@@ -37,7 +38,11 @@ export function startup(defaults: StudyProgressState): Startup {
     const initial = decode(raw, defaults);
     if (initial) return {kind:'ready', initial};
     const copy = localStorage.getItem(mirror);
-    if (raw === null && copy === null) return {kind:'ready', initial:defaults};
+    if (raw === null && copy === null) {
+      // Never turn a missing local database into a deletion against a known NAS revision.
+      if(account && localStorage.getItem('nas-state'))localStorage.removeItem('nas-state');
+      return {kind:'ready', initial:defaults};
+    }
     return {kind:'recover', raw, copy, candidate:decode(copy, defaults)};
   } catch { return {kind:'blocked'}; }
 }
@@ -51,6 +56,7 @@ export function recover(state: Extract<Startup,{kind:'recover'}>, defaults: Stud
       raw:state.raw, copy:state.candidate ? undefined : state.copy
     }));
   }
+  if(account&&!state.candidate) localStorage.removeItem('nas-state');
   localStorage.setItem(STORAGE_KEY, JSON.stringify(state.candidate ?? defaults));
 }
 

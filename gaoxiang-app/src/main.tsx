@@ -1,3 +1,4 @@
+import {store,account,nas,identityKey,prefix,request,HttpError,switchAccount} from './account/store';
 import { Component, StrictMode, useEffect, useState, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
 import './index.css';
@@ -56,7 +57,7 @@ function Session({rolledBack}:{rolledBack:boolean}) {
 
 function interrupted(){
   let raw:string|null=null;
-  try {raw=localStorage.getItem(journal)} catch { /* access denied */ }
+  try {raw=store.getItem(journal)} catch { /* access denied */ }
   root.render(<Notice title="本机记录暂时无法恢复">
     <p>已暂停写入。请检查浏览器存储权限和剩余空间，保留本站数据后重试。</p>
     {raw!==null&&<button className={button} onClick={()=>download(raw!)}>下载原始恢复记录</button>}
@@ -85,11 +86,26 @@ function start(){
 // Only the writer mounts study effects, timers and sync. Waiting tabs reread disk on takeover.
 let active=false;
 let closed=false;
-function openWriter(){
+async function openWriter(){
+  if(nas){
+    const savedId=JSON.parse(localStorage.getItem(identityKey)||'null')?.id;
+    if(savedId!==account?.id){
+      if(!account&&typeof savedId!=='string')throw Error('invalid account marker');
+      if(!account&&!/^[a-f0-9-]{36}$/.test(savedId))throw Error('invalid account marker');
+      location.reload();return;
+    }
+    if(account){
+      try{await request('session',{})}
+      catch(error){
+        if(error instanceof HttpError && error.status===401){switchAccount(null);return}
+      }
+    }
+    if(closed)return;
+  }
   active=true;
   window.addEventListener('gx-recovery-required',interrupted);
   window.addEventListener('storage',event=>{
-    if(active && event.storageArea===localStorage && (!event.key || watched.includes(event.key))){
+    if(active && event.storageArea===localStorage && (!event.key || watched.some(k=>event.key===prefix+k)||event.key===identityKey)){
       active=false;
       root.render(<Notice title="其他页面已修改学习记录">已暂停本页写入，请刷新获取最新记录。</Notice>);
     }
@@ -107,10 +123,10 @@ if(navigator.locks){
   navigator.locks.request('gaoxiang-2027-study-writer',async()=>{
     clearTimeout(waiting);
     if(closed)return;
-    openWriter();
+    await openWriter();
     await new Promise<void>(resolve=>window.addEventListener('pagehide',()=>resolve(),{once:true}));
   }).catch(()=>{clearTimeout(waiting);if(!closed)interrupted()});
-}else openWriter();
+}else openWriter().catch(interrupted);
 
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
