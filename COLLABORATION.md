@@ -50,6 +50,7 @@ Codex 在看板给出输入、范围、优先级和验收标准。QwenWork 自�
 
 | 认领方 | 任务主题 | 涉及文件范围 | 开始时间（北京时间） | 状态 |
 |---|---|---|---|---|
+| Codex | 轻量阅读与答题导航 | src/components/{ChaptersView,ReadingTools,LessonPractice,QuizView}.tsx、src/index.css、public/sw.js、日志看板 | 2026-12-29 23:48 | 进行中 |
 | Codex | 精简答题选项 | src/index.css、components/{LessonPractice,QuizView}.tsx、public/sw.js、日志看板 | 2026-12-29 23:24 | 已完成，4d5f21a，已释放。[日志](logs/2026-12-29_2324_Codex_精简答题选项.md) |
 | Codex | 轻量优化与阅读续接 | src/index.css、components/{ChaptersView,StudyTools,TodayView,GuidePoints,LessonPractice,QuizView}.tsx、阅读位置 hook、public/sw.js、日志看板 | 2026-12-29 23:13 | 已完成，3bad76f，已释放。[日志](logs/2026-12-29_2313_Codex_轻量优化与阅读续接.md) |
 | Codex | 手机阅读与练习适配 | index.html、src/index.css、App.tsx、components/{LessonPractice,ChaptersView,QuizView,GuidePoints}.tsx、sw.js、日志看板 | 2026-12-29 22:21 | 已完成，4074aed，已释放。[日志](logs/2026-12-29_2221_Codex_手机阅读与练习适配.md) |
