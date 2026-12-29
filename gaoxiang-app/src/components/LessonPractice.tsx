@@ -1,3 +1,4 @@
+import {practiceLayout} from '../data/practiceLayout';
 import {answerNotes} from '../data/reviewedAnswers';
 import {useState, useLayoutEffect, useRef} from 'react';
 import type {QuizQuestion} from '../types';
@@ -24,45 +25,11 @@ export function useQuestionNavigation(id?:string) {
   return {stem,result,request,timer};
 }
 
-// Measure only blank edge columns. Never rewrite or resample the displayed image.
-function fitQuestion(img:HTMLImageElement) {
-  if (!window.matchMedia('(max-width: 639px)').matches) return;
-  const w=img.naturalWidth, h=img.naturalHeight;
-  if(!w || !h || w*h>4000000) return;
-  const canvas=document.createElement('canvas');
-  canvas.width=w; canvas.height=h;
-  const ctx=canvas.getContext('2d');
-  if(!ctx) return;
-  try {
-    ctx.drawImage(img,0,0);
-    const pixels=ctx.getImageData(0,0,w,h).data;
-    let left=w, right=0;
-    for(let y=0;y<h;y++){
-      const ink=(x:number)=>{
-        const i=(y*w+x)*4;
-        return Math.min(pixels[i],pixels[i+1],pixels[i+2])<248;
-      };
-      for(let x=0;x<left;x++) if(ink(x)){ left=x; break; }
-      for(let x=w-1;x>=right;x--) if(ink(x)){ right=x+1; break; }
-      if(right-left>=w*0.95) return;
-    }
-    if(right<=left) return;
-    // Leave a safety margin, centering short material within the capped zoom.
-    const start=Math.max(0,left-16), end=Math.min(w,right+16);
-    const visible=Math.max(w*0.6,end-start);
-    const offset=Math.max(0,Math.min(w-visible,(start+end-visible)/2));
-    img.style.setProperty('--fit-width',100*w/visible+'%');
-    img.style.setProperty('--fit-left',-100*offset/visible+'%');
-  } catch {
-    // Fall back to the full frame if browser privacy settings block canvas reads.
-  }
-}
-
 export function QuestionImage({q,solution=false}:{q:QuizQuestion;solution?:boolean}){
   const [large,zoom]=useState(false);
   const [medium,setMedium]=useState(false);
   const [error,setError]=useState('');
-  const [naturalW,setNaturalW]=useState(0);
+
 
   // 文字纠错优先：已有核准文字解析的题直接展示纠错文本，不再显示原解析截图。
   if(solution && answerNotes[q.id]){
@@ -75,7 +42,13 @@ export function QuestionImage({q,solution=false}:{q:QuizQuestion;solution?:boole
   }
 
   const url='./practice/'+q.image+(solution?'a':'')+'.webp?v=53';
-  const widePx=Math.max(naturalW||0,860);
+  // Reserve final image height and fit blank margins before the WebP arrives.
+  const {width,height,bounds}=practiceLayout(q.image,solution);
+  const start=bounds ? Math.max(0,bounds[0]-16) : 0;
+  const end=bounds ? Math.min(width,bounds[1]+16) : width;
+  const visible=Math.max(width*0.6,end-start);
+  const offset=Math.max(0,Math.min(width-visible,(start+end-visible)/2));
+  const fit={'--fit-width':100*width/visible+'%', '--fit-left':-100*offset/visible+'%'} as React.CSSProperties;
   return (
     <div className="mb-2" data-question-image={solution?'solution':'stem'}>
       {q.blank && !solution && (
@@ -104,9 +77,9 @@ export function QuestionImage({q,solution=false}:{q:QuizQuestion;solution?:boole
           <button type="button" aria-label={large?'点击大图恢复适应宽度':'点击题图放大细节'} onClick={()=>{setMedium(false);zoom(v=>!v)}}
             className="question-frame block w-full text-left cursor-zoom-in" data-size={large?'original':medium?'medium':'fit'}>
             <img key={url} src={url} alt={q.stem+(solution?' 解析':' 题干与选项')} loading="lazy" decoding="async"
-              onLoad={e=>{setNaturalW(e.currentTarget.naturalWidth||0);fitQuestion(e.currentTarget)}} onError={()=>setError(url)}
+              width={width} height={height} onError={()=>setError(url)}
               className={large?'block h-auto max-w-none':'block h-auto w-full max-w-full'}
-              style={large?{width:`${widePx}px`}:undefined}/>
+              style={large?{width}:fit}/>
           </button>
         </div>
       )}

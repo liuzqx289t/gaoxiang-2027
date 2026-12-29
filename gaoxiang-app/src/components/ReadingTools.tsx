@@ -16,9 +16,25 @@ export function ReadingTools({headings}: {headings: string[]}) {
     const body = bar.current!.parentElement!;
     body.dataset.size = size;
     let frame = 0;
+    let lastY = window.scrollY;
+    let direction = 0;
+    let distance = 0;
     function update() {
       frame = 0;
       const {top, height} = body.getBoundingClientRect();
+      const delta = window.scrollY - lastY;
+      lastY = window.scrollY;
+      if (delta) {
+        if (Math.sign(delta) !== direction) distance = 0;
+        direction = Math.sign(delta);
+        distance += Math.abs(delta);
+      }
+      const tools = bar.current!;
+      if (top > -48 || top + height < 110 || (direction < 0 && distance >= 8)) {
+        delete tools.dataset.hidden;
+      } else if (direction > 0 && distance >= 48 && !tools.querySelector(":focus-visible")) {
+        tools.dataset.hidden = 'true';
+      }
       const visible = innerHeight - (innerWidth < 768 ? 76 : 0);
       const fraction = Math.min(1, Math.max(0, (57 - top) / Math.max(1, height - visible + 57)));
       meter.current!.style.transform = 'scaleX(' + fraction + ')';
@@ -39,7 +55,7 @@ export function ReadingTools({headings}: {headings: string[]}) {
     };
   }, [size]);
 
-  return <div ref={bar} className="sticky top-[57px] z-10 flex items-center gap-2 bg-white dark:bg-slate-900 py-1 border-b border-slate-200 dark:border-slate-700">
+  return <div ref={bar} onFocus={e=>{delete e.currentTarget.dataset.hidden}} className="reading-bar sticky top-[57px] z-10 flex items-center gap-2 bg-white dark:bg-slate-900 py-1 border-b border-slate-200 dark:border-slate-700">
     <h2 className="mr-auto font-bold text-indigo-700 dark:text-indigo-300">正文精讲</h2>
     <select className="reading-select w-16" aria-label="本节目录" value="" onChange={e=>{
       const target = bar.current!.parentElement!.querySelectorAll<HTMLElement>('[data-paragraph]')[Number(e.target.value)];

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'gaoxiang-2027-v87';
+const CACHE_NAME = 'gaoxiang-2027-v88';
 const PRECACHE_URLS = ['./manifest.webmanifest', './icon.svg'];
 
 self.addEventListener('install', (event) => {
@@ -48,6 +48,9 @@ self.addEventListener('fetch', (event) => {
   // Cache-first with background refresh for static assets
   event.respondWith(
     caches.match(event.request).then((cached) => {
+      // Versioned quiz images and content-hashed bundles change URL on updates.
+      if (cached && (/\/practice\/w\d+a?\.webp$/.test(reqUrl.pathname) && reqUrl.searchParams.has('v')
+        || /\/(?:assets|generated-course)\/[^/]+-[\w-]{8,}\.(?:js|css|json)$/.test(reqUrl.pathname))) return cached;
       const fetchPromise = fetch(event.request)
         .then((response) => {
           if (response && response.status === 200 && response.type === 'basic') {

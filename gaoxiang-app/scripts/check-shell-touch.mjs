@@ -26,7 +26,7 @@ const read = (p) => readFileSync(p, 'utf8');
 {
   const app = read('src/App.tsx');
   assert.ok(app.includes('px-4 py-1.5 min-h-9 rounded-lg text-xs font-bold'), '顶部桌面导航按钮 min-h-9 热区保持');
-  assert.ok(app.includes('min-h-10 min-w-10 inline-flex items-center justify-center rounded-xl border transition cursor-pointer'), '主题切换按钮 min-h-10 min-w-10 热区保持');
+  assert.ok(!app.includes('toggleDarkMode') && !app.includes('夜间模式') && read('src/hooks/useStudyProgress.ts').includes('...p,darkMode:false'), '仅浅色显示，兼容旧记录');
 
   const today = read('src/components/TodayView.tsx');
   assert.ok(today.includes('px-3 py-1.5 min-h-10 rounded-lg border font-semibold'), '抽屉导出/导入按钮 min-h-10 热区保持');

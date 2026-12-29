@@ -1,18 +1,31 @@
 {
   "name": "高项通关宝 - 2027软考信息系统项目管理师备考App",
   "short_name": "高项通关宝",
-  "description": "零基础每日2小时通关2027软考高级信息系统项目管理师（第4版）全功能学习应用",
+  "description": "2027 年信息系统项目管理师备考、章节学习与配套练习",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#f8fafc",
-  "theme_color": "#4338ca",
-  "orientation": "portrait-primary",
+  "theme_color": "#ffffff",
   "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
     {
       "src": "./icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "purpose": "any"
     }
-  ]
+  ],
+  "id": "./",
+  "scope": "./"
 }

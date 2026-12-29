@@ -81,8 +81,8 @@
     margin-inline: -.8125rem;
   }
   main [data-question-image] {
-    width: calc(100vw - 1.25rem);
-    margin-inline: calc(50% - 50vw + .625rem);
+    width: calc(100vw - 1.25rem - env(safe-area-inset-left) - env(safe-area-inset-right));
+    margin-inline: calc(50% - 50vw + .625rem + (env(safe-area-inset-left) + env(safe-area-inset-right)) / 2);
   }
 
   .question-frame[data-size="fit"] { overflow: hidden; }
@@ -157,3 +157,41 @@ main :focus-visible { outline: 2px solid var(--color-indigo-400); outline-offset
 
 .image-tools button { min-height: 2.25rem; min-width: 2.75rem; }
 [data-question-image] .image-tools { margin-top: -.5rem; }
+
+/* Keep standalone windows clear of notches and the home indicator. */
+:root {
+  color-scheme: only light;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+html { scroll-padding-top: calc(4.5rem + var(--safe-top)); }
+.app-shell > header { padding-top: var(--safe-top); }
+.app-shell > :is(main, nav) {
+  padding-left: max(.5rem, env(safe-area-inset-left));
+  padding-right: max(.5rem, env(safe-area-inset-right));
+}
+.app-shell > nav { padding-bottom: calc(.375rem + var(--safe-bottom)); }
+@media (max-width: 767px) {
+  .app-shell > main { padding-bottom: calc(6rem + var(--safe-bottom)); }
+}
+@media (min-width: 640px) {
+  .app-shell > main {
+    padding-left: max(1.75rem, env(safe-area-inset-left));
+    padding-right: max(1.75rem, env(safe-area-inset-right));
+  }
+}
+@media (display-mode: standalone) {
+  .app-shell { min-height: 100dvh; }
+  html { overscroll-behavior-y: contain; }
+}
+.reading-bar { top: calc(57px + var(--safe-top)); }
+.reading-bar[data-hidden] {
+  transform: translateY(calc(-100% + 2px));
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .reading-bar { transition: transform 150ms ease-out; }
+}
+.app-shell > header {
+  padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
+}

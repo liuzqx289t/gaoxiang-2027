@@ -232,6 +232,19 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
     obs.observe(el);
     return () => obs.disconnect();
   }, [ready, bank, initialFilter, cramMode, ref]);
+  // A saved reading anchor is evidence of a visit, not lesson completion.
+  const reading = React.useMemo(() => {
+    const paths = new Set<string>();
+    if (showCatalog) {
+      for (const [chapter, sections] of Object.entries(CHAPTER_LESSONS)) {
+        sections.forEach((_, i) => {
+          const path = chapter + ':' + i;
+          if (read<{point?:string}|null>('gx-reading:' + path, null)?.point) paths.add(path);
+        });
+      }
+    }
+    return paths;
+  }, [showCatalog, selectedId, safeSectionIdx]);
   if(!ready)return <div className="p-6">{failed?<><button onClick={()=>setRetry(n=>n+1)}>本章未加载，联网后重试</button> · <button onClick={()=>setSelectedId(1)}>返回第一章</button></>:'正在加载第 '+activeChapter.id+' 章…'}</div>;
   function bookmark() {
     const next = saved.includes(activeLesson.id)
@@ -324,6 +337,7 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
               const lessons = CHAPTER_LESSONS[ch.id] || [];
               const lDone = lessons.filter((l) => completedLessons.includes(l.id)).length;
               const allDone = lDone === lessons.length && lessons.length > 0;
+              const started = isActiveCh || lDone > 0 || lessons.some((_,i)=>reading.has(ch.id+':'+i));
               const isExpanded = search.trim() ? true : expandedChapters.includes(ch.id);
 
               return (
@@ -364,7 +378,7 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
                         {renderStars(ch.stars)}
                       </span>
                       <span className={`text-[10px] font-mono ${dk ? 'text-slate-300' : 'text-slate-600'}`}>
-                        {lDone}/{lessons.length}
+                        <span className={allDone?'text-emerald-700':started?'text-indigo-700':''}>{allDone?'已学':started?'学习中':'未学'}</span> {lDone}/{lessons.length}
                       </span>
                     </span>
                   </button>
@@ -374,10 +388,12 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
                       {lessons.map((les, idx) => {
                         const isActiveSec = isActiveCh && idx === safeSectionIdx;
                         const done = completedLessons.includes(les.id);
+                        const inProgress = isActiveSec || reading.has(ch.id+':'+idx);
                         const imp = SECTION_IMPORTANCE[les.id];
                         return (
                           <button
                             key={les.id}
+                            aria-current={isActiveSec?'location':undefined}
                             type="button"
                             onClick={() => selectChapterAndSection(ch.id, idx)}
                             className={`w-full text-left px-2.5 py-2 rounded-lg text-[11px] transition flex flex-col gap-0.5 cursor-pointer ${
@@ -388,15 +404,18 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
                                   : 'text-slate-600 hover:bg-slate-100'
                             }`}
                           >
-                            <div className="flex items-start gap-1.5">
+                            <div className="flex w-full items-start gap-1.5">
                               <span
                                 className={`shrink-0 font-mono font-bold ${isActiveSec ? 'text-white' : dk ? 'text-slate-300' : 'text-slate-600'}`}
                               >
-                                {done ? '✓' : `${ch.id}.${les.sectionNo}`}
+                                {ch.id}.{les.sectionNo}
                               </span>
                               <span className="leading-snug line-clamp-2 flex-1 min-w-0">
                                 {saved.includes(les.id) ? '★ ' : ''}
                                 {les.title}
+                              </span>
+                              <span className={`ml-auto shrink-0 text-xs ${isActiveSec?'text-white':done?'text-emerald-700':inProgress?'text-indigo-700':'text-slate-500'}`}>
+                                {done?'✓ 已学':inProgress?'学习中':'未学'}
                               </span>
                             </div>
                             {imp && (

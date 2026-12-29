@@ -1,11 +1,10 @@
+import {read} from './study';
 import {useSync} from "./components/Sync";
 import React, { useState, useEffect } from 'react';
 import {
   CalendarCheck,
   BookOpen,
   ListChecks,
-  Moon,
-  Sun,
   UserRound, GraduationCap
 } from 'lucide-react';
 import { startup, recover } from "./progressStorage";
@@ -75,7 +74,6 @@ function Workspace({initial}:{initial:typeof DEFAULT_PROGRESS}) {
     toggleCaseDone,
     saveEssayDraft,
     addMockRecord,
-    toggleDarkMode,
     exportBackup,
     importBackup
   } = useStudyProgress(initial);
@@ -90,7 +88,8 @@ function Workspace({initial}:{initial:typeof DEFAULT_PROGRESS}) {
   // 明确导航进入章节学习时，与懒加载 ChaptersView chunk 并行拉取本章讲义 JSON（course.ts 模块缓存 Promise 自动去重；不在首页预取）。
   useEffect(() => {
     if (section !== 'learn' || learnSub !== 'chapters') return;
-    const chapterId = Number(deepFilter?.split(':')[0]) || 1;
+    const path = deepFilter || read<string>('gx-path', '');
+    const chapterId = Number(String(path).split(':')[0]) || 1;
     if (chapterId >= 1 && chapterId <= 24) loadCourse(chapterId).catch(() => {});
   }, [section, learnSub, deepFilter]);
 
@@ -119,14 +118,6 @@ function Workspace({initial}:{initial:typeof DEFAULT_PROGRESS}) {
     window.scrollTo(0,0);
   };
 
-  const dk = progress.darkMode;
-
-  useEffect(() => {
-    document.body.className = dk
-      ? 'bg-slate-950 text-slate-100 antialiased selection:bg-indigo-900 selection:text-indigo-100'
-      : 'bg-slate-50 text-slate-900 antialiased selection:bg-indigo-100 selection:text-indigo-900';
-  }, [dk]);
-
   const dueFlashcardsCount = FLASHCARDS.filter((c) => {
     const rec = (progress.flashcardSrs || {})[c.id];
     return rec && rec.nextReviewAt <= Date.now();
@@ -134,12 +125,10 @@ function Workspace({initial}:{initial:typeof DEFAULT_PROGRESS}) {
   const practiceBadge = progress.wrongQuestionIds.length + dueFlashcardsCount;
 
   return (
-    <div className={dk ? 'dark bg-slate-950 text-slate-100 min-h-screen' : 'bg-slate-50 text-slate-900 min-h-screen'}>
+    <div className="app-shell bg-slate-50 text-slate-900 min-h-screen">
       {/* Clean Single Top Navigation Bar (works identically on Desktop & Mobile!) */}
       <header
-        className={`sticky top-0 z-30 border-b backdrop-blur-md ${
-          dk ? 'bg-slate-900/90 border-slate-800' : 'bg-white/90 border-slate-200/80'
-        }`}
+        className={`sticky top-0 z-30 border-b backdrop-blur-md bg-white/90 border-slate-200/80`}
       >
         <div className="max-w-6xl mx-auto px-4 h-14 flex items-center justify-between gap-4">
           {/* Brand */}
@@ -186,16 +175,6 @@ function Workspace({initial}:{initial:typeof DEFAULT_PROGRESS}) {
             })}
           </nav>
 
-          {/* Quiet Theme Toggle */}
-          <button
-            onClick={toggleDarkMode}
-            className={`p-2 min-h-10 min-w-10 inline-flex items-center justify-center rounded-xl border transition cursor-pointer ${
-              dk ? 'border-slate-700 text-amber-300 hover:bg-slate-800' : 'border-slate-200 text-slate-600 hover:bg-slate-100'
-            }`}
-            title={dk ? '切换浅色模式' : '切换夜间模式'}
-          >
-            {dk ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
-          </button>
         </div>
       </header>
 
@@ -223,7 +202,7 @@ function Workspace({initial}:{initial:typeof DEFAULT_PROGRESS}) {
         {section === 'learn' && (
           <div className="space-y-5">
             <div className="flex items-center justify-center">
-              <div className={`inline-flex p-1 rounded-xl border ${dk ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'}`}>
+              <div className={`inline-flex p-1 rounded-xl border bg-white border-slate-200`}>
                 {[
                   { id: 'chapters', label: '章节学习（24章）' },
                   { id: 'memory-core', label: '49过程矩阵 · 八大绩效域 · 12原则' }
@@ -268,7 +247,7 @@ function Workspace({initial}:{initial:typeof DEFAULT_PROGRESS}) {
         {section === 'practice' && (
           <div className="space-y-5">
             <div className="flex items-center justify-center">
-              <div className={`inline-flex flex-wrap justify-center p-1 rounded-xl border ${dk ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'}`}>
+              <div className={`inline-flex flex-wrap justify-center p-1 rounded-xl border bg-white border-slate-200`}>
                 {[
                   { id: 'quiz', label: `刷题 / 模考${progress.wrongQuestionIds.length > 0 ? ` (错${progress.wrongQuestionIds.length})` : ''}` },
                   { id: 'flashcards', label: '高频记忆闪卡' }
@@ -317,9 +296,7 @@ function Workspace({initial}:{initial:typeof DEFAULT_PROGRESS}) {
 
       {/* Clean Mobile Bottom Bar (Exact same 4 tabs!) */}
       <nav
-        className={`md:hidden fixed bottom-0 inset-x-0 z-30 border-t px-2 py-1.5 grid grid-cols-4 backdrop-blur ${
-          dk ? 'bg-slate-900/95 border-slate-800' : 'bg-white/95 border-slate-200'
-        }`}
+        className={`md:hidden fixed bottom-0 inset-x-0 z-30 border-t px-2 py-1.5 grid grid-cols-4 backdrop-blur bg-white/95 border-slate-200`}
       >
         {MAIN_NAV.map((item) => {
           const Icon = item.icon;

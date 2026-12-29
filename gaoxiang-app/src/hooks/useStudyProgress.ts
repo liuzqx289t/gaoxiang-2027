@@ -8,7 +8,7 @@ import {snapshot,validate,keys,validExtra} from '../study';
 import {QUESTION_INDEX} from '../data/questionIndex';
 const live=new Set(QUESTION_INDEX.map(q=>q.id));
 function currentBank(p:StudyProgressState):StudyProgressState{
-  return {...p,answeredQuestions:Object.fromEntries(Object.entries(p.answeredQuestions).filter(([id])=>live.has(id))),
+  return {...p,darkMode:false,answeredQuestions:Object.fromEntries(Object.entries(p.answeredQuestions).filter(([id])=>live.has(id))),
     wrongQuestionIds:p.wrongQuestionIds.filter(id=>live.has(id)),favoriteQuestionIds:p.favoriteQuestionIds.filter(id=>live.has(id)),
     completedCaseIds:[],completedCalcIds:[]};
 }
@@ -241,10 +241,6 @@ export function useStudyProgress(initial: StudyProgressState) {
     }));
   }, []);
 
-  const toggleDarkMode = useCallback(() => {
-    setProgress((prev) => ({ ...prev, darkMode: !prev.darkMode }));
-  }, []);
-
   const setExamDate = useCallback((examDate: string) => {
     setProgress((prev) => ({ ...prev, examDate }));
   }, []);
@@ -303,7 +299,6 @@ export function useStudyProgress(initial: StudyProgressState) {
     saveEssayDraft,
     addMockRecord,
     addStudyMinutes,
-    toggleDarkMode,
     setExamDate,
     exportBackup,
     importBackup,
