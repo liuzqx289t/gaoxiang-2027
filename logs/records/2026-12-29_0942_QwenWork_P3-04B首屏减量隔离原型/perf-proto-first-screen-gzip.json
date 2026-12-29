@@ -1,0 +1,47 @@
+{
+  "label": "原型v77拆包",
+  "cacheName": "gaoxiang-2027-v77",
+  "firstScreenMainChunkFiles": {
+    "assets/ChaptersView-DznxCaC8.js": {
+      "rawBytes": 168747,
+      "gzipBytes": 64295,
+      "sha256": "ceb1e52ffc0164dac1ab25fed19ef4497eaf9d9266f718cc465c3aacb231d0ff"
+    },
+    "assets/index-CIMSDd3Q.css": {
+      "rawBytes": 63976,
+      "gzipBytes": 10799,
+      "sha256": "20407a0c31536dca24fccc763cfbcbf1e19c74d9995ac5b8ab2c22c6fdfa2cc3"
+    },
+    "assets/index-DeQkjkuS.js": {
+      "rawBytes": 991828,
+      "gzipBytes": 296080,
+      "sha256": "95499b8c1036a490a30013cb672f0550a7b743656a81bcbaad417cb6e8b4eae5"
+    },
+    "assets/LessonPractice-DSAgFGa0.js": {
+      "rawBytes": 21164,
+      "gzipBytes": 10196,
+      "sha256": "19f4ac608876069c68465386410e42ec01f7da5a9ccb645edc63ff2907e0a65d"
+    },
+    "assets/questions-Dyu9ZJWT.js": {
+      "rawBytes": 442691,
+      "gzipBytes": 134539,
+      "sha256": "1577695c551145e1fb0194423a234db5ae98d5f6a685d68e343cf946bb898d26"
+    },
+    "assets/QuizView-B5CxvK0Y.js": {
+      "rawBytes": 34944,
+      "gzipBytes": 11370,
+      "sha256": "10757666495b508ff972e52eff414b548222a8317047613107ca0063dfa4f96b"
+    },
+    "index.html": {
+      "rawBytes": 1045,
+      "gzipBytes": 577,
+      "sha256": "3c1d076404aa711984becf0394beb7c3ce43a4a31d86b739adb536228aa9b490"
+    },
+    "sw.js": {
+      "rawBytes": 2367,
+      "gzipBytes": 897,
+      "sha256": "0666117f4bc7dad35f1911120dbf9e626485146facd210cca3acce5f358ed7c4"
+    }
+  },
+  "firstScreenGzipBytesTotal": 307456
+}

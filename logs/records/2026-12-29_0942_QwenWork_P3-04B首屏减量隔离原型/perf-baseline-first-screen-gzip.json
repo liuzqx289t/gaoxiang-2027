@@ -1,0 +1,27 @@
+{
+  "label": "基线v77单chunk",
+  "cacheName": "gaoxiang-2027-v77",
+  "firstScreenMainChunkFiles": {
+    "assets/index-B2nTwjbx.css": {
+      "rawBytes": 63929,
+      "gzipBytes": 10789,
+      "sha256": "0ffbe5db4ffb48b88ea7e177037d238f9f4ae429639578b36d1ace0e9a4df83f"
+    },
+    "assets/index-B5FPnvNo.js": {
+      "rawBytes": 1545383,
+      "gzipBytes": 500593,
+      "sha256": "9289d0497cb2f2d278a286ebf7caf9fb2a8671c0a8a4c35728efb512a0460efc"
+    },
+    "index.html": {
+      "rawBytes": 1045,
+      "gzipBytes": 573,
+      "sha256": "f468b6d5c94bc96094928b28d1684d4fcf9f75f6de69680c4d5f5fa40dc1fd8a"
+    },
+    "sw.js": {
+      "rawBytes": 2367,
+      "gzipBytes": 897,
+      "sha256": "0666117f4bc7dad35f1911120dbf9e626485146facd210cca3acce5f358ed7c4"
+    }
+  },
+  "firstScreenGzipBytesTotal": 511955
+}

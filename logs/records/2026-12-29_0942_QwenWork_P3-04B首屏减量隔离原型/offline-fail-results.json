@@ -1,0 +1,30 @@
+{
+  "baseUrl": "http://127.0.0.1:50537/gaoxiang-2027/",
+  "testedAtIso": "2026-12-29T01:32:04.874Z",
+  "results": [
+    {
+      "scenario": "A-离线回访（SW已缓存chunk后断网）",
+      "swControlledBeforeOffline": true,
+      "offlineHomeLoaded": true,
+      "offlineLessonLoaded": true,
+      "offlineQuizLoaded": true,
+      "pageErrors": [],
+      "note": "离线回访覆盖：SW 网络优先 HTML 离线回退 + 缓存的异步 chunk 与章节 JSON"
+    },
+    {
+      "scenario": "B-chunk加载失败（SW禁用+断网首点学习）",
+      "bodyTextAfterFail": "页面暂时无法显示 请联网刷新，保留浏览器数据以便恢复。刷新重试",
+      "mainTextLenAfterFail": 31,
+      "pageErrorsDuringFail": [],
+      "recoveredAfterOnline": false,
+      "note": "lazy promise 拒绝后 React 未挂 ErrorBoundary 时的实际表现与恢复在线后的重试结果"
+    },
+    {
+      "scenario": "B2-失败后点“刷新重试”在线恢复",
+      "errorBoundaryUiShown": true,
+      "retryButtonWorked": true,
+      "lessonLoadedAfterRecovery": true,
+      "testedAtIso": "2026-12-29T01:36:02.063Z"
+    }
+  ]
+}

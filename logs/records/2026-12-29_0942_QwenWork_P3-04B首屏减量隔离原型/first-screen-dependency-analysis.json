@@ -1,0 +1,37 @@
+{
+  "question": "首屏对 QUIZ_QUESTIONS（practice.ts 441.7KB minify）的真实依赖字段",
+  "consumers": [
+    {
+      "module": "src/hooks/useStudyProgress.ts",
+      "uses": "q.id（live Set 过滤已删题作答记录）",
+      "prototypeReplacement": "QUESTION_INDEX 的 q.id"
+    },
+    {
+      "module": "src/learningStats.ts",
+      "uses": "q.id / q.chapterId / q.section（统计三元组）",
+      "prototypeReplacement": "QUESTION_INDEX 同名字段，循环零逻辑改动"
+    },
+    {
+      "module": "src/study.ts due()",
+      "uses": "q.id（到期题 id 列表）",
+      "prototypeReplacement": "dueIds() 基于 QUESTION_INDEX；完整题对象版 dueQuestions 移入刷题异步 chunk（QuizView 本地，口径逐字一致）"
+    },
+    {
+      "module": "src/study.ts searchIndex() 题库段",
+      "uses": "q.stem / q.explanation（重数据）",
+      "prototypeReplacement": "抽为 questions.ts quizSearchEntries()，Start 搜索时动态 import 惰性合并（失败降级仅课程结果）"
+    },
+    {
+      "module": "src/components/QuizView.tsx / ChapterFocus.tsx / ChaptersView.tsx（本节习题）",
+      "uses": "完整 QUIZ_QUESTIONS",
+      "prototypeReplacement": "随 QuizView/ChaptersView React.lazy 异步 chunk"
+    },
+    {
+      "module": "src/components/DashboardView.tsx",
+      "uses": "完整 QUIZ_QUESTIONS",
+      "prototypeReplacement": "未被 App 挂载（历史遗留），不参与打包"
+    }
+  ],
+  "catalog": "catalog.ts 为 120 节骨架 JSON（标题/pointId/heading），被首屏 study.ts/TodayView/搜索与自评真实依赖，且无大文本可拆——保持首屏，本轮不动（收益小风险大）",
+  "flashcards": "flashcards.ts（34KB minify）被 TodayView/learningStats/MemoryView 使用——本轮最小原型不拆，留待后续评估"
+}

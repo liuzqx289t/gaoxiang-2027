@@ -1,0 +1,11 @@
+Checked 2705 responses and 2704 question/solution pairs
+Checked 1479 fixed IDs, question and card statistics
+Checked K08 question reading, answerNotes priority, ?v=53, keyboard guard and mock answer hiding
+Checked K04 smart practice allocation, caps, edge cases, dual blanks, dedupe, no-highfreq and mock isolation
+Checked K05 wrong review grouping, cross-day migration, intervals untouched, English guard, return path and empty state
+Checked K09 released-file layout rules, dark contrast classes, text typography red lines and prior modules
+Daily plan passed: 483 resume points, time allocation, backlog, pending materials, rollover and weak sections
+Checked K09 shell contrast handoff, deduplicated touch-target classes, K06/K07 timer and plan contracts and typography red lines
+Progress storage passed: startup, migration, corruption, explicit recovery, stale tab, quota, blocked access
+Import journal, failed writes, interrupted restore and damaged extras passed
+Plan entries passed: 483 IDs/minutes preserved, 175 chapter redirects & single pending notice verified, 19 dashboard items resolved (1 export, 4 review, 14 check-only), 468 navigations with 0 self-jumps

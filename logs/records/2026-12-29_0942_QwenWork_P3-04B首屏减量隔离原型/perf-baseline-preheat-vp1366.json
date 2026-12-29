@@ -1,0 +1,216 @@
+{
+  "viewport": 1366,
+  "preheatStages": {
+    "home": {
+      "networkRequests": 7,
+      "status200Count": 7,
+      "status304Count": 0,
+      "networkTransferBytes": 514333,
+      "networkRawBodyBytes": 1615399,
+      "jsCssCount200": 3,
+      "jsCssTransferBytes": 512279,
+      "htmlTransferBytes": 1146,
+      "chunkRequests": 1,
+      "chunkFiles": [
+        "assets/index-B5FPnvNo.js(500593B)"
+      ],
+      "courseJsonCount200": 0,
+      "imageCount200": 1,
+      "topFilesByTransfer": [
+        {
+          "rel": "assets/index-B5FPnvNo.js",
+          "count": 1,
+          "transferBytes": 500593,
+          "rawBytes": 1545383
+        },
+        {
+          "rel": "assets/index-B2nTwjbx.css",
+          "count": 1,
+          "transferBytes": 10789,
+          "rawBytes": 63929
+        },
+        {
+          "rel": "index.html",
+          "count": 2,
+          "transferBytes": 1146,
+          "rawBytes": 1045
+        },
+        {
+          "rel": "sw.js",
+          "count": 1,
+          "transferBytes": 897,
+          "rawBytes": 2367
+        },
+        {
+          "rel": "icon.svg",
+          "count": 1,
+          "transferBytes": 528,
+          "rawBytes": 1100
+        },
+        {
+          "rel": "manifest.webmanifest",
+          "count": 1,
+          "transferBytes": 380,
+          "rawBytes": 530
+        }
+      ],
+      "stageWindowWallMs": 1818,
+      "cdp": {
+        "responses": 4,
+        "fromServiceWorker": 0,
+        "fromDiskCache": 0,
+        "encodedDataLengthSum": 513578
+      },
+      "perf": {
+        "lcp": 144,
+        "fcp": 144,
+        "cls": 0,
+        "longtasks": 0,
+        "navTtfb": 2.7000000029802322,
+        "navDomContentLoaded": 66.70000000298023,
+        "cacheEntryCount": 5,
+        "cacheEntryBytes": 1611987,
+        "swControlled": true,
+        "storageUsage": 3560442,
+        "storageQuota": 10740978682
+      }
+    },
+    "lessonFirst": {
+      "networkRequests": 2,
+      "status200Count": 2,
+      "status304Count": 0,
+      "networkTransferBytes": 35069,
+      "networkRawBodyBytes": 69695,
+      "jsCssCount200": 0,
+      "jsCssTransferBytes": 0,
+      "htmlTransferBytes": 0,
+      "chunkRequests": 0,
+      "chunkFiles": [],
+      "courseJsonCount200": 1,
+      "imageCount200": 1,
+      "topFilesByTransfer": [
+        {
+          "rel": "textbook/3-0.webp",
+          "count": 1,
+          "transferBytes": 20870,
+          "rawBytes": 20870
+        },
+        {
+          "rel": "generated-course/1-6dca94970254baa9.json",
+          "count": 1,
+          "transferBytes": 14199,
+          "rawBytes": 48825
+        }
+      ],
+      "actionLatencyMs": 102.6,
+      "stageWindowWallMs": 1027,
+      "cdp": {
+        "responses": 2,
+        "fromServiceWorker": 2,
+        "fromDiskCache": 0,
+        "encodedDataLengthSum": 0
+      },
+      "perf": {
+        "lcp": 144,
+        "fcp": 144,
+        "cls": 0,
+        "longtasks": 0,
+        "navTtfb": 2.7000000029802322,
+        "navDomContentLoaded": 66.70000000298023,
+        "cacheEntryCount": 7,
+        "cacheEntryBytes": 1681682,
+        "swControlled": true,
+        "storageUsage": 3631817,
+        "storageQuota": 10741050057
+      }
+    },
+    "quiz": {
+      "networkRequests": 1,
+      "status200Count": 1,
+      "status304Count": 0,
+      "networkTransferBytes": 21110,
+      "networkRawBodyBytes": 21110,
+      "jsCssCount200": 0,
+      "jsCssTransferBytes": 0,
+      "htmlTransferBytes": 0,
+      "chunkRequests": 0,
+      "chunkFiles": [],
+      "courseJsonCount200": 0,
+      "imageCount200": 1,
+      "topFilesByTransfer": [
+        {
+          "rel": "practice/w1.webp",
+          "count": 1,
+          "transferBytes": 21110,
+          "rawBytes": 21110
+        }
+      ],
+      "actionLatencyMs": 69.7,
+      "stageWindowWallMs": 999,
+      "cdp": {
+        "responses": 1,
+        "fromServiceWorker": 1,
+        "fromDiskCache": 0,
+        "encodedDataLengthSum": 0
+      },
+      "perf": {
+        "lcp": 144,
+        "fcp": 144,
+        "cls": 0,
+        "longtasks": 1,
+        "navTtfb": 2.7000000029802322,
+        "navDomContentLoaded": 66.70000000298023,
+        "cacheEntryCount": 8,
+        "cacheEntryBytes": 1702792,
+        "swControlled": true,
+        "storageUsage": 3653756,
+        "storageQuota": 10741071996
+      }
+    },
+    "search": {
+      "networkRequests": 1,
+      "status200Count": 1,
+      "status304Count": 0,
+      "networkTransferBytes": 104730,
+      "networkRawBodyBytes": 318236,
+      "jsCssCount200": 0,
+      "jsCssTransferBytes": 0,
+      "htmlTransferBytes": 0,
+      "chunkRequests": 0,
+      "chunkFiles": [],
+      "courseJsonCount200": 1,
+      "imageCount200": 0,
+      "topFilesByTransfer": [
+        {
+          "rel": "generated-course/search-89e40e15491d1548.json",
+          "count": 1,
+          "transferBytes": 104730,
+          "rawBytes": 318236
+        }
+      ],
+      "actionLatencyMs": 8.3,
+      "stageWindowWallMs": 1081,
+      "resultSummaryText": "376 条结果",
+      "cdp": {
+        "responses": 1,
+        "fromServiceWorker": 1,
+        "fromDiskCache": 0,
+        "encodedDataLengthSum": 0
+      },
+      "perf": {
+        "lcp": 144,
+        "fcp": 144,
+        "cls": 0,
+        "longtasks": 1,
+        "navTtfb": 2.7000000029802322,
+        "navDomContentLoaded": 66.70000000298023,
+        "cacheEntryCount": 9,
+        "cacheEntryBytes": 2021028,
+        "swControlled": true,
+        "storageUsage": 3972863,
+        "storageQuota": 10741391103
+      }
+    }
+  },
+  "swControlled": true
+}

@@ -1,0 +1,65 @@
+{
+  "baseMainHead": "62a817d20562c126fac3e5a44b15381433783065",
+  "files": [
+    {
+      "file": "src/hooks/useStudyProgress.ts",
+      "added": 2,
+      "removed": 2,
+      "unchanged": false
+    },
+    {
+      "file": "src/learningStats.ts",
+      "added": 2,
+      "removed": 2,
+      "unchanged": false
+    },
+    {
+      "file": "src/study.ts",
+      "added": 6,
+      "removed": 5,
+      "unchanged": false
+    },
+    {
+      "file": "src/data/questions.ts",
+      "added": 4,
+      "removed": 0,
+      "unchanged": false
+    },
+    {
+      "file": "src/components/StudyTools.tsx",
+      "added": 8,
+      "removed": 4,
+      "unchanged": false
+    },
+    {
+      "file": "src/components/TodayView.tsx",
+      "added": 2,
+      "removed": 2,
+      "unchanged": false
+    },
+    {
+      "file": "src/components/QuizView.tsx",
+      "added": 9,
+      "removed": 2,
+      "unchanged": false
+    },
+    {
+      "file": "src/App.tsx",
+      "added": 8,
+      "removed": 2,
+      "unchanged": false
+    },
+    {
+      "file": "package.json",
+      "added": 2,
+      "removed": 2,
+      "unchanged": false
+    },
+    {
+      "file": ".gitignore",
+      "added": 1,
+      "removed": 0,
+      "unchanged": false
+    }
+  ]
+}

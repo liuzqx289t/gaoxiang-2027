@@ -1,0 +1,32 @@
+{
+  "env": "原型v77拆包 dist",
+  "rows": [
+    {
+      "suite": "p3-02",
+      "pass": 106,
+      "total": 106
+    },
+    {
+      "suite": "k10",
+      "pass": 52,
+      "total": 52
+    },
+    {
+      "suite": "k05",
+      "pass": 16,
+      "total": 16
+    },
+    {
+      "suite": "k04",
+      "pass": 14,
+      "total": 14
+    },
+    {
+      "suite": "k08",
+      "pass": 14,
+      "total": 14
+    }
+  ],
+  "totalPass": 202,
+  "totalTests": 202
+}

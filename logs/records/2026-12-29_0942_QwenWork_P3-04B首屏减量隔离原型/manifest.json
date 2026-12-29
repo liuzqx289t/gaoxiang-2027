@@ -1,0 +1,130 @@
+{
+  "task": "P3-04B 首屏减量隔离原型",
+  "claimCommit": "62a817d20562c126fac3e5a44b15381433783065",
+  "baseAppSubtree": "main 62a817d2 应用子树（v77，含 Codex P3-03B）",
+  "repoModified": false,
+  "swName": "gaoxiang-2027-v77（未改）",
+  "generatedAtIso": "2026-12-29T01:42:27.638Z",
+  "files": {
+    "build-assets-comparison.json": {
+      "bytes": 2094,
+      "sha256": "5951934903b6affdfb54f2541c34161f5b46d11b4bc174106632ad28e5cd5b1c"
+    },
+    "comparison-baseline-vs-proto.csv": {
+      "bytes": 967,
+      "sha256": "ccfada606f1a200c8376026e2cff893cb6aa9baf79b16aa98f43afc85e19e505"
+    },
+    "comparison-baseline-vs-proto.json": {
+      "bytes": 7796,
+      "sha256": "e92b93b5476eac29d6e95d918dcb9cd21442a7c6110d874432e87a107fca5147"
+    },
+    "first-screen-dependency-analysis.json": {
+      "bytes": 1832,
+      "sha256": "c5553fd7c97e989e99c1c9c4b6845fcf43203d94fe8e4f7f3d0c42796bc583e6"
+    },
+    "gen-question-index.mjs": {
+      "bytes": 1424,
+      "sha256": "3a4a9535b51de4ffa9235fcb338388c9b1e1bfb7bb4b3bca96277366c11b86cf"
+    },
+    "offline-fail-results.json": {
+      "bytes": 1146,
+      "sha256": "b7b3c1554a3d92863389f57cc534ddc19636c6230b17c572f8637b44233b9635"
+    },
+    "perf-baseline-first-screen-gzip.json": {
+      "bytes": 811,
+      "sha256": "7bcd86f8e351c0d7e5a64749bf5c8c35229f6497d7b3641725176ceaa035675b"
+    },
+    "perf-baseline-preheat-vp1366.json": {
+      "bytes": 5520,
+      "sha256": "971f045f02632927de55ea62386c68e554b2158d38fc20bfb7ceb68d3eb479cf"
+    },
+    "perf-baseline-preheat-vp390.json": {
+      "bytes": 5376,
+      "sha256": "f855bb78cc1e4c6461b510cb1db65e8b1623b1ca4b422d2b73568107b0561fdf"
+    },
+    "perf-baseline-raw-runs.json": {
+      "bytes": 66570,
+      "sha256": "83c7604bb39eb5ed1b84b0dca7244f6abd9c30cba712f6fa236efe0ec3028c48"
+    },
+    "perf-baseline-summary-median.csv": {
+      "bytes": 1790,
+      "sha256": "5df1013c25b949ed13f4e17baaf68158bd8e1bca722d466643857eec817acc0b"
+    },
+    "perf-baseline-summary-median.json": {
+      "bytes": 14508,
+      "sha256": "6479727c14ad6dedf22101a9ea59407150597f808099feb04df1b399280599dc"
+    },
+    "perf-proto-first-screen-gzip.json": {
+      "bytes": 1534,
+      "sha256": "34734648deade793824fe693986ec815ced2937a615ce018acab4c9efb69f783"
+    },
+    "perf-proto-preheat-vp1366.json": {
+      "bytes": 6321,
+      "sha256": "a9694abd13ed93d1d41b61bdb4ac3126acd8e965d6887b6601ae018652828c96"
+    },
+    "perf-proto-preheat-vp390.json": {
+      "bytes": 6232,
+      "sha256": "9313ad9a9311ffb801081ab523390f83c64646c1d6f675492c411974e2764ba2"
+    },
+    "perf-proto-raw-runs.json": {
+      "bytes": 73149,
+      "sha256": "361e4f89190a4ffc5f9a30c13324f9ccefa4b7162e9c23003a34dec32f9c0a9e"
+    },
+    "perf-proto-summary-median.csv": {
+      "bytes": 1838,
+      "sha256": "d23acb5eea9bbda051df35ed9f4cb6bad73b3ad9985d707cdaea9ca4ca646aac"
+    },
+    "perf-proto-summary-median.json": {
+      "bytes": 15316,
+      "sha256": "675cd7cca01c1ad43a5b2fee0ab228a6bbb662d1112eadf030e5a2d74509ce30"
+    },
+    "proto-check-log-excerpt.txt": {
+      "bytes": 1169,
+      "sha256": "c4c06979532b3b40e797b9d44b6e93802fb1f1a50dacb48f1b1700bf021e1d84"
+    },
+    "prototype-change-stats.json": {
+      "bytes": 1220,
+      "sha256": "ed4825e1e86b610c92347dbe7055e68f00d8012bc448d751f8a0229210b9ad6a"
+    },
+    "prototype.patch": {
+      "bytes": 112040,
+      "sha256": "2c4c6537de1ec4979b7ab8572324b7f04f35735e2d8108d09fdca43b910ac7c1"
+    },
+    "reg-k04-01-K04_______.json": {
+      "bytes": 6980,
+      "sha256": "fb020de6e669c72be3155da57399f4d39afed85e2252a29634cf9d6ce946af22"
+    },
+    "reg-k05-01-K05_______.json": {
+      "bytes": 9271,
+      "sha256": "a846521de2d18811f253c64737185ac677bf44886a8f6ada42b3234188da7173"
+    },
+    "reg-k08-01-K08_______.json": {
+      "bytes": 7553,
+      "sha256": "2fc4dcbd60ff45a9c9f16b5263fb5e68abe52b40119a3a1489846b1da032b3e0"
+    },
+    "reg-k08-02-browser-meta.json": {
+      "bytes": 164,
+      "sha256": "336867833695553f3d71e0f945a0477aeb08b6e3e7adc1254193a6fde0a0e41f"
+    },
+    "reg-k10-01-K10_________.json": {
+      "bytes": 51817,
+      "sha256": "4d22a00bc6e5b76efd505c52a77322f51d052d0e46d67ec14bbc5997b23adc94"
+    },
+    "reg-k10-02-k10-e2e-partial.json": {
+      "bytes": 50306,
+      "sha256": "100a5751f42a599e9576b066bf0894d9508f15adca0c0cd0acad8b92ecac745f"
+    },
+    "reg-k10-03-k10-e2e-summary.json": {
+      "bytes": 766,
+      "sha256": "35df302ade01f19e9e348e3eec0d02e791c7090bc3266970f577dbb25f9a3226"
+    },
+    "reg-p3-02-01-p3-02-browser-results.json": {
+      "bytes": 63950,
+      "sha256": "ac6ad5846c8aecb5b0e98a5beb774a729ca9cb8e2022434c11f16ab0247c6ef5"
+    },
+    "regression-summary.json": {
+      "bytes": 451,
+      "sha256": "84c1f3e8bd38cc285ba799588626ed970df599703e2962552cc424459921f6a3"
+    }
+  }
+}
