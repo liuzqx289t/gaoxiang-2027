@@ -1,0 +1,96 @@
+{
+  "testedAtIso": "2026-12-29T04:01:24.837Z",
+  "checks": {
+    "chapterDefaultDecoupling": {
+      "newJsAfterChap": [
+        "ChaptersView-Be_20dX1.js"
+      ],
+      "loadedQuestionsJs": false,
+      "practiceCountAfterApproach": 11,
+      "pageErrors": [],
+      "pass": true
+    },
+    "searchParity": {
+      "练习 · 1.1": {
+        "sameLength": true,
+        "exactOrderAndTitlesMatch": true,
+        "count": 11,
+        "pass": true
+      },
+      "干系人": {
+        "sameLength": true,
+        "exactOrderAndTitlesMatch": true,
+        "count": 376,
+        "pass": true
+      },
+      "风险": {
+        "sameLength": true,
+        "exactOrderAndTitlesMatch": true,
+        "count": 435,
+        "pass": true
+      },
+      "配置管理": {
+        "sameLength": true,
+        "exactOrderAndTitlesMatch": true,
+        "count": 61,
+        "pass": true
+      }
+    },
+    "search503AndRapidInput": {
+      "intercepted503": 2,
+      "during": "当前 0 条结果（仅含课程正文，配套练习加载失败，非全量）",
+      "notUnannouncedZero": true,
+      "inputKept": "练习 · 1.1",
+      "afterRetry": "11 条结果 · 点击进入所在节或题目",
+      "recovered11ItemsMatchingBaseline": true,
+      "rapidInput": "进度管理",
+      "rapidStatus": "67 条结果 · 点击进入所在节或题目",
+      "questionsJs503SearchStatus": "11 条结果 · 点击进入所在节或题目",
+      "pass": true
+    },
+    "chapterPractice503LocalRecovery": {
+      "lessonBodyCharsBefore": 1306,
+      "lessonBodyCharsDuringFault": 1306,
+      "bodyUnchanged": true,
+      "recoveredOptionsCount": 11,
+      "pass": true
+    },
+    "offlineSeparated": {
+      "coldOffline": {
+        "failedAsExpectedOffline": true,
+        "err": "page.goto: net::ERR_INTERNET_DISCONNECTED at http://127.0.0.1:57824/gaoxiang-2027/",
+        "recoveredOnlineAfterReconnect": true
+      },
+      "cachedOffline": {
+        "reloadHomeOk": true,
+        "offlineSearchStatus": "376 条结果 · 点击进入所在节或题目",
+        "offlineSearchMatchesOnline": true,
+        "chapterAndQuizNavOkOffline": true,
+        "pass": true
+      }
+    },
+    "upgradeAndRollback": {
+      "promptOnFirstInstall": true,
+      "steps": [
+        {
+          "name": "v77->v78",
+          "activeCache": "gaoxiang-2027-v78",
+          "promptWithoutAutoReload": true,
+          "dataIdentical": true,
+          "cacheCleanedToSingleKey": true,
+          "pass": true
+        },
+        {
+          "name": "rollback-v79-oldcode",
+          "activeCache": "gaoxiang-2027-v79",
+          "promptWithoutAutoReload": true,
+          "dataIdentical": true,
+          "cacheCleanedToSingleKey": true,
+          "pass": true
+        }
+      ],
+      "pass": true
+    }
+  },
+  "allPass": true
+}

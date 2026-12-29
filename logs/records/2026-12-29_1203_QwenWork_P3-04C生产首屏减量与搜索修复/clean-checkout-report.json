@@ -1,0 +1,37 @@
+{
+  "baseMain": "f757541cee1540121c4f8e55c5ba7aeda5c81b6a",
+  "changed": [],
+  "added": [],
+  "removed": [],
+  "swDiff": [],
+  "steps": [
+    {
+      "label": "npm-ci",
+      "exitCode": 0,
+      "durationMs": 9448,
+      "logPath": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\qwenwork\\gx\\p3-work\\clean-verify-npm-ci.log"
+    },
+    {
+      "label": "check-standalone-no-generated",
+      "exitCode": 0,
+      "durationMs": 3087,
+      "logPath": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\qwenwork\\gx\\p3-work\\clean-verify-check-standalone-no-generated.log"
+    },
+    {
+      "label": "build-standalone-no-generated",
+      "exitCode": 0,
+      "durationMs": 12677,
+      "logPath": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\qwenwork\\gx\\p3-work\\clean-verify-build-standalone-no-generated.log"
+    }
+  ],
+  "generatedAbsentBeforeCheck": true,
+  "generatedAbsentBeforeBuild": true,
+  "cleanBuildAssets": [
+    "ChaptersView-BJqzwtBk.js",
+    "index-B0JDgiNR.js",
+    "index-TGSOXlmR.css",
+    "LessonPractice-JpHYQcfb.js",
+    "questions-DOMScBlG.js",
+    "QuizView-BNoqS0b8.js"
+  ]
+}

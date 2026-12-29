@@ -1,0 +1,716 @@
+# P3-04C 相对 main b491452a4ad2c3cae3535b52bcb9fde04182cd32 的标准 unified diff（git apply 兼容格式）
+
+diff --git a/gaoxiang-app/.gitignore b/gaoxiang-app/.gitignore
+--- a/gaoxiang-app/.gitignore
++++ b/gaoxiang-app/.gitignore
+@@ -1,2 +1,3 @@
+ src/catalog.ts
+ public/generated-course/
++src/data/questionIndex.ts
+
+diff --git a/gaoxiang-app/package.json b/gaoxiang-app/package.json
+--- a/gaoxiang-app/package.json
++++ b/gaoxiang-app/package.json
+@@ -9,9 +9,10 @@
+     "preview": "vite preview --host",
+     "start": "node server.mjs",
+     "gen-audio": "node scripts/pregenerate-audio.mjs",
+-    "check": "node scripts/check-guide01.mjs && node scripts/check-guides.mjs && node scripts/check-bank.mjs && node scripts/check-learning.mjs && node scripts/check-question-ui.mjs && node scripts/check-smart-practice.mjs && node scripts/check-wrong-review.mjs && node scripts/check-responsive-layout.mjs && node scripts/check-daily-plan.mjs && node scripts/check-shell-touch.mjs && node scripts/check-progress-storage.mjs && node scripts/check-plan-entries.mjs",
+-    "predev": "node scripts/course.mjs",
+-    "prebuild": "npm run check && node scripts/course.mjs"
++    "check": "node scripts/check-guide01.mjs && node scripts/check-guides.mjs && node scripts/check-bank.mjs && node scripts/check-learning.mjs && node scripts/check-question-ui.mjs && node scripts/check-smart-practice.mjs && node scripts/check-wrong-review.mjs && node scripts/check-responsive-layout.mjs && node scripts/check-daily-plan.mjs && node scripts/check-shell-touch.mjs && node scripts/check-progress-storage.mjs && node scripts/check-plan-entries.mjs && node scripts/check-question-index.mjs",
++    "precheck": "node scripts/course.mjs && node scripts/gen-question-index.mjs",
++    "predev": "node scripts/course.mjs && node scripts/gen-question-index.mjs",
++    "prebuild": "npm run check"
+   },
+   "dependencies": {
+     "lucide-react": "^0.469.0",
+
+diff --git a/gaoxiang-app/public/sw.js b/gaoxiang-app/public/sw.js
+--- a/gaoxiang-app/public/sw.js
++++ b/gaoxiang-app/public/sw.js
+@@ -1,4 +1,4 @@
+-const CACHE_NAME = 'gaoxiang-2027-v77';
++const CACHE_NAME = 'gaoxiang-2027-v79';
+ const PRECACHE_URLS = ['./manifest.webmanifest', './icon.svg'];
+ 
+ self.addEventListener('install', (event) => {
+
+diff --git a/gaoxiang-app/scripts/course.mjs b/gaoxiang-app/scripts/course.mjs
+--- a/gaoxiang-app/scripts/course.mjs
++++ b/gaoxiang-app/scripts/course.mjs
+@@ -12,6 +12,8 @@
+   writeFileSync(dir+'/'+file,json);
+   return './generated-course/'+file;
+ }
++const qResult=await build({entryPoints:['src/data/questions.ts'],bundle:true,write:false,platform:'node',format:'esm',logLevel:'silent'});
++const {QUIZ_QUESTIONS}=await import('data:text/javascript;base64,'+Buffer.from(qResult.outputFiles[0].contents).toString('base64'));
+ const files={}, bodies={};
+ for(const [chapter,sections] of Object.entries(chapters)){
+   files[chapter]=output(chapter,sections);
+@@ -29,6 +31,11 @@
+   }
+ }
+ files.search=output('search',bodies);
++// 构建期静态题目搜索索引：字段、标题、body（解析关键词）、顺序与 item: 路径和原 searchIndex 题库段完全一致，
++// 前端按搜索意图 fetch，无需拉取完整题库 JS。
++// 紧凑元组 [title, body(原题解析关键词), id]：保留全部原题关键词、顺序，前端在 course.ts 还原为 item: 路径 SearchItem。
++const quizSearchItems=QUIZ_QUESTIONS.map(q=>['练习 · '+q.stem,q.explanation,q.id]);
++files['quiz-search']=output('quiz-search',quizSearchItems);
+ writeFileSync('src/catalog.ts',`import type {ChapterLessonSection} from './types';
+ export const CHAPTER_LESSONS:Record<number,ChapterLessonSection[]>=JSON.parse(${JSON.stringify(JSON.stringify(chapters))});
+ export const TOTAL_LESSON_COUNT=Object.values(CHAPTER_LESSONS).flat().length;
+
+diff --git a/gaoxiang-app/scripts/check-question-index.mjs b/gaoxiang-app/scripts/check-question-index.mjs
+new file mode 100644
+--- /dev/null
++++ b/gaoxiang-app/scripts/check-question-index.mjs
+@@ -1,1 +1,77 @@
++import assert from 'node:assert/strict';
++import { readFileSync } from 'node:fs';
++import { build } from 'esbuild';
+ 
++// P3-04C：轻量索引、共享到期规则与静态题目搜索索引的契约检查。
++// 依赖 precheck 已生成的 src/data/questionIndex.ts、src/catalog.ts 与 public/generated-course/quiz-search-*.json。
++const result = await build({
++  stdin: {
++    contents: `
++      export { QUIZ_QUESTIONS } from './src/data/questions';
++      export { QUESTION_INDEX } from './src/data/questionIndex';
++      export { dueIds, searchIndex } from './src/study';
++      export { files } from './src/catalog';
++    `,
++    resolveDir: process.cwd(),
++  },
++  platform: 'node',
++  bundle: true,
++  write: false,
++  format: 'cjs',
++});
++const mod = { exports: {} };
++new Function('module', 'exports', result.outputFiles[0].text)(mod, mod.exports);
++const { QUIZ_QUESTIONS, QUESTION_INDEX, dueIds, searchIndex, files } = mod.exports;
++
++// 1. 2705 个作答项：数量、ID、顺序、章节、大节、真题标记逐项一致
++assert.equal(QUIZ_QUESTIONS.length, 2705, 'QUIZ_QUESTIONS 应为 2705 项');
++assert.equal(QUESTION_INDEX.length, QUIZ_QUESTIONS.length, '轻量索引数量应与完整题库一致');
++for (let i = 0; i < QUIZ_QUESTIONS.length; i++) {
++  const q = QUIZ_QUESTIONS[i], idx = QUESTION_INDEX[i];
++  assert.equal(idx.id, q.id, `第 ${i} 项 id 顺序不一致`);
++  assert.equal(idx.chapterId, q.chapterId, `${q.id} chapterId 不一致`);
++  assert.equal(idx.section, q.section, `${q.id} section 不一致`);
++  assert.equal(idx.real, q.source ? 1 : 0, `${q.id} 真题标记不一致`);
++}
++
++// 2. 双空两空分别存在且归属一致（如英语 w2799 的 73/74 空）
++const blanks = QUIZ_QUESTIONS.filter((q) => q.blank);
++assert.ok(blanks.length >= 2, '题库应包含双空作答项');
++for (const q of blanks) {
++  const hit = QUESTION_INDEX.find((x) => x.id === q.id);
++  assert.ok(hit && hit.chapterId === q.chapterId && hit.section === q.section, `双空项 ${q.id} 索引缺失或归属错误`);
++}
++
++// 3. 首页与刷题共用 dueIds 与原 due() 规则在大量样本下（含孤立 ID、到期/未到期、错题无 due）结果与顺序完全一致
++let seed = 20261229;
++const rand = () => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; };
++const origDueIds = (p) => QUIZ_QUESTIONS.filter(q => {
++  const a = p.answeredQuestions[q.id];
++  return a?.due ? a.due <= Date.now() : p.wrongQuestionIds.includes(q.id);
++}).sort((a, b) => (p.answeredQuestions[a.id]?.due || 0) - (p.answeredQuestions[b.id]?.due || 0)).map(q => q.id);
++const now = Date.now();
++for (let round = 0; round < 40; round++) {
++  const answeredQuestions = {};
++  for (let j = 0; j < 120; j++) {
++    const q = QUIZ_QUESTIONS[Math.floor(rand() * QUIZ_QUESTIONS.length)];
++    // due 样本固定在距当前时间 ≥1 小时的过去或未来区间，避免随机值恰好落在两次 Date.now() 的毫秒间隔上造成跨期抖动
++    answeredQuestions[q.id] = { selected: 0, correct: rand() > 0.4, due: rand() > 0.3 ? (rand() > 0.5 ? now - 3600000 - Math.floor(rand() * 3600000) : now + 3600000 + Math.floor(rand() * 3600000)) : undefined, attempts: 1 };
++  }
++  if (round === 0) answeredQuestions['w-removed-orphan'] = { selected: 0, correct: false, due: now - 5000, attempts: 1 };
++  const wrongQuestionIds = Array.from({ length: 60 }, () => QUIZ_QUESTIONS[Math.floor(rand() * QUIZ_QUESTIONS.length)].id);
++  if (round === 0) wrongQuestionIds.push('w-removed-orphan');
++  const p = { answeredQuestions, wrongQuestionIds };
++  assert.deepEqual(dueIds(p), origDueIds(p), `第 ${round} 组样本 dueIds 与原 due 规则不一致`);
++}
++
++// 4. 静态题目搜索索引：条目字段、关键词 body、顺序、item: 跳转与原 searchIndex 题库段完全一致
++assert.ok(files['quiz-search'] && files['quiz-search'].startsWith('./generated-course/quiz-search-'), 'catalog 应包含 quiz-search 静态索引路径');
++const quizJson = JSON.parse(readFileSync('public/' + files['quiz-search'].slice(2), 'utf8'));
++const expectedQuiz = QUIZ_QUESTIONS.map(q => ['练习 · ' + q.stem, q.explanation, q.id]);
++assert.deepEqual(quizJson, expectedQuiz, '静态题目搜索索引（紧凑元组 title/body/id）与题库原条目不一致');
++
++// 5. 课程搜索索引只含课程条目且数量正确（不与题库源混杂）
++const courseEntries = searchIndex({});
++assert.ok(courseEntries.length > 100 && courseEntries.every((x) => x.tab === 'chapters'), '课程搜索索引应仅含课程正文与章节条目');
++
++console.log('Question index passed: 2705 order/id/chapter/section/real, blanks, shared due rule, static quiz-search JSON, course-only search index');
+
+diff --git a/gaoxiang-app/scripts/gen-question-index.mjs b/gaoxiang-app/scripts/gen-question-index.mjs
+new file mode 100644
+--- /dev/null
++++ b/gaoxiang-app/scripts/gen-question-index.mjs
+@@ -1,1 +1,26 @@
++import {build} from 'esbuild';
++import {writeFileSync, mkdirSync} from 'node:fs';
++import {dirname, join} from 'node:path';
+ 
++// 构建期轻量题库索引 src/data/questionIndex.ts（生成物不入 git）。
++// 保留 2705 个作答项的 id、顺序、chapterId、section 及真题标记（供学习统计与考情题数使用），
++// 完整题干/解析/题图路径等仍只在按需加载的完整题库 chunk 中。
++const bundle = await build({
++  entryPoints: ['src/data/questions.ts'],
++  platform: 'node',
++  format: 'esm',
++  bundle: true,
++  write: false,
++  logLevel: 'silent',
++});
++const mod = await import('data:text/javascript;base64,' + Buffer.from(bundle.outputFiles[0].contents).toString('base64'));
++const list = mod.QUIZ_QUESTIONS.map(q => ({id: q.id, chapterId: q.chapterId, section: q.section, real: q.source ? 1 : 0}));
++const json = JSON.stringify(list);
++const out = `// 由 scripts/gen-question-index.mjs 生成（构建期产物，不入 git）。来源：src/data/questions.ts 的 QUIZ_QUESTIONS。
++// 含 id/chapterId/section/real（是否标注真题），供首屏进度过滤、学习统计、到期规则与考情计数共用；完整题库按需加载。
++export const QUESTION_INDEX:{id:string;chapterId:number;section:number;real:number}[]=JSON.parse(${JSON.stringify(json)});
++`;
++const dest = join('src', 'data', 'questionIndex.ts');
++mkdirSync(dirname(dest), { recursive: true });
++writeFileSync(dest, out, 'utf8');
++console.log('questionIndex generated:', list.length, 'entries,', Buffer.byteLength(out, 'utf8'), 'bytes');
+
+diff --git a/gaoxiang-app/src/App.tsx b/gaoxiang-app/src/App.tsx
+--- a/gaoxiang-app/src/App.tsx
++++ b/gaoxiang-app/src/App.tsx
+@@ -10,16 +10,19 @@
+   UserRound, GraduationCap
+ } from 'lucide-react';
+ import { startup, recover } from "./progressStorage";
++import { loadCourse } from './course';
+ import { DEFAULT_PROGRESS, useStudyProgress } from './hooks/useStudyProgress';
+ import { TodayView } from './components/TodayView';
+-import { ChaptersView } from './components/ChaptersView';
+ import { MemoryView } from './components/MemoryView';
+-import { QuizView } from './components/QuizView';
+ 
+ import { FLASHCARDS } from './data/flashcards';
+ import type { AppTab } from './types';
+ 
+ import {Start,Profile,Project} from './components/StudyTools';
++
++// 章节页与刷题页按需加载异步 chunk；完整题库不再进入首屏主包。
++const ChaptersView = React.lazy(() => import('./components/ChaptersView').then(m => ({ default: m.ChaptersView })));
++const QuizView = React.lazy(() => import('./components/QuizView').then(m => ({ default: m.QuizView })));
+ type PrimarySection = 'mine' | 'today' | 'learn' | 'practice' | 'subjective';
+ 
+ const MAIN_NAV: { id: PrimarySection; label: string; icon: React.ComponentType<{ className?: string }> }[] = [
+@@ -88,6 +91,13 @@
+   const [practiceSub, setPracticeSub] = useState<'quiz' | 'flashcards'>('quiz');
+   const [deepFilter, setDeepFilter] = useState<string | undefined>(undefined);
+ 
++  // 明确导航进入章节学习时，与懒加载 ChaptersView chunk 并行拉取本章讲义 JSON（course.ts 模块缓存 Promise 自动去重；不在首页预取）。
++  useEffect(() => {
++    if (section !== 'learn' || learnSub !== 'chapters') return;
++    const chapterId = Number(deepFilter?.split(':')[0]) || 1;
++    if (chapterId >= 1 && chapterId <= 24) loadCourse(chapterId).catch(() => {});
++  }, [section, learnSub, deepFilter]);
++
+   // Unified router that keeps all 161-day study plan deep links working seamlessly!
+   const navigate = (tab: AppTab | PrimarySection, filter?: string) => {
+     setDeepFilter(filter);
+@@ -249,6 +259,7 @@
+             </div>
+ 
+             {learnSub === 'chapters' ? (
++              <React.Suspense fallback={<div className="py-10 text-center text-sm text-slate-500 dark:text-slate-300" role="status">加载中…</div>}>
+               <ChaptersView onRecordAnswer={recordAnswer}
+                 progress={progress}
+                 initialFilter={deepFilter}
+@@ -256,6 +267,7 @@
+                 onToggleLesson={toggleLesson}
+                 onNavigate={navigate}
+               />
++              </React.Suspense>
+             ) : (
+               <MemoryView
+                 progress={progress}
+@@ -292,6 +304,7 @@
+             </div>
+ 
+             {practiceSub === 'quiz' && (
++              <React.Suspense fallback={<div className="py-10 text-center text-sm text-slate-500 dark:text-slate-300" role="status">加载中…</div>}>
+               <QuizView
+                 progress={progress}
+                 initialFilter={deepFilter}
+@@ -301,6 +314,7 @@
+                 onAddMockRecord={addMockRecord}
+                 onNavigate={navigate}
+               />
++              </React.Suspense>
+             )}
+             {practiceSub === 'flashcards' && (
+               <MemoryView
+
+diff --git a/gaoxiang-app/src/components/ChaptersView.tsx b/gaoxiang-app/src/components/ChaptersView.tsx
+--- a/gaoxiang-app/src/components/ChaptersView.tsx
++++ b/gaoxiang-app/src/components/ChaptersView.tsx
+@@ -2,13 +2,13 @@
+ import {loadCourse} from '../course';
+ import { GuidePoints } from './GuidePoints';
+ import { ReviewHub } from './ReviewHub';
+-import { ChapterFocus, PointPriority } from './ChapterFocus';
++import { guidePriority } from '../data/reviewStars';
+ import { BookFigures } from './BookFigures';
+ import { ConceptTable } from './ConceptTable';
+ import { MANAGEMENT_PROCESSES, PERFORMANCE_DOMAINS } from '../data/processesAndDomains';
+-import { LessonPractice } from './LessonPractice';
++const LazyLessonPractice = React.lazy(() => import('./LessonPractice').then((m) => ({ default: m.LessonPractice })));
+ import { exercises } from '../data/pages';
+-import React, { useState, useEffect } from 'react';
++import React, { useState, useEffect, useRef } from 'react';
+ import {
+   CheckCircle2,
+   Circle,
+@@ -17,7 +17,6 @@
+   ChevronLeft,
+   ChevronRight,
+   ChevronDown,
+-  Zap,
+   PanelLeftClose,
+   PanelLeftOpen,
+   Star,
+@@ -25,9 +24,11 @@
+ import { CHAPTER_GUIDES } from '../data/chapters';
+ import { CHAPTER_LESSONS, TOTAL_LESSON_COUNT } from '../catalog';
+ import { SECTION_IMPORTANCE, SECTION_STAR_LEGEND, renderStars } from '../data/sectionImportance';
+-import { QUIZ_QUESTIONS } from '../data/questions';
++import { QUESTION_INDEX } from '../data/questionIndex';
++import { studyFocus } from '../data/reviewTopics';
++import { loadQuestionBank } from '../questionBank';
+ import { ChapterDiagram } from './ChapterDiagram';
+-import type { AppTab, StudyProgressState } from '../types';
++import type { AppTab, StudyProgressState, QuizQuestion } from '../types';
+ 
+ interface ChaptersViewProps {
+   onRecordAnswer:(id:string,selected:number,correct:boolean)=>void;
+@@ -38,6 +39,25 @@
+   onNavigate: (tab: AppTab, filter?: string) => void;
+ }
+ 
++// 与 ChapterFocus.tsx 的 PointPriority 完全一致的本地纯渲染实现，避免引入 ChapterFocus.tsx 顶部的完整题库副作用 import。
++function PointPriority({ location, fallback }: { location: string; fallback: number }) {
++  const ref = location.slice(0, location.lastIndexOf('.'));
++  const own = guidePriority[location];
++  const parent = guidePriority[ref];
++  const stars = own ?? parent ?? fallback;
++  const task =
++    stars === 0 ? '选读' : stars <= 2 ? '了解' : stars === 3 ? '理解' : stars === 4 ? '掌握' : '重点掌握';
++  return (
++    <span
++      data-point={location}
++      className="ml-2 inline-flex gap-1 items-center text-[11px] font-normal whitespace-nowrap"
++    >
++      {stars > 0 && <span className="text-amber-700 dark:text-amber-300">{renderStars(stars)}</span>}
++      <span className="text-slate-600 dark:text-slate-300">{task}</span>
++    </span>
++  );
++}
++
+ function getStarBadgeStyle(stars: number): string {
+   if (stars >= 5)
+     return 'bg-rose-100 text-rose-700 border-rose-200 dark:bg-rose-950/60 dark:text-rose-300 dark:border-rose-800';
+@@ -113,7 +133,8 @@
+   const safeSectionIdx = Math.min(sectionIdx, Math.max(0, chapterLessons.length - 1));
+   const activeLesson = chapterLessons[safeSectionIdx];
+   useEffect(()=>{
+-    if(ready && activeLesson) {
++    // 落点 gx-path 即时随选中章节/小节更新（CHAPTER_LESSONS 内嵌骨架已含准确小节 ID），无需等待完整正文 JSON 下载完成。
++    if(activeLesson) {
+       try { localStorage.setItem('gx-path',JSON.stringify(activeChapter.id+':'+safeSectionIdx)); }
+       catch { alert('阅读位置未保存，请检查存储空间。'); }
+     }
+@@ -172,6 +193,34 @@
+ 
+   const ref = activeChapter.id + '.' + activeLesson.sectionNo;
+   const [saved, setSaved] = useState<string[]>(() => read<string[]>('gx-bookmarks',[]));
++  const [bank, setBank] = useState<QuizQuestion[] | null>(null);
++  const [bankErr, setBankErr] = useState(false);
++  const bankBusyRef = useRef(false);
++  const practiceWrapRef = useRef<HTMLDivElement>(null);
++  function ensureBank() {
++    if (bank || bankBusyRef.current) return;
++    bankBusyRef.current = true;
++    setBankErr(false);
++    loadQuestionBank().then(
++      (qs) => { bankBusyRef.current = false; setBank(qs); },
++      () => { bankBusyRef.current = false; setBankErr(true); }
++    );
++  }
++  useEffect(() => {
++    if (!ready || bank) return;
++    // 深链直达具体小节（搜索/计划明确点击进入）或章末测试：与精讲并行加载本节练习数据；
++    // 普通导航进入章节：先展示精讲正文，接近本节习题（视口 400px 内）时再拉题库，不做定时或闲时预取。
++    if (initialFilter || cramMode) { ensureBank(); return; }
++    const el = practiceWrapRef.current;
++    if (!el) return;
++    if (typeof IntersectionObserver === 'undefined') { ensureBank(); return; }
++    const obs = new IntersectionObserver(
++      (entries) => { if (entries.some((e) => e.isIntersecting)) { obs.disconnect(); ensureBank(); } },
++      { rootMargin: '400px 0px' }
++    );
++    obs.observe(el);
++    return () => obs.disconnect();
++  }, [ready, bank, initialFilter, cramMode, ref]);
+   if(!ready)return <div className="p-6">{failed?<><button onClick={()=>setRetry(n=>n+1)}>本章未加载，联网后重试</button> · <button onClick={()=>setSelectedId(1)}>返回第一章</button></>:'正在加载第 '+activeChapter.id+' 章…'}</div>;
+   function bookmark() {
+     const next = saved.includes(activeLesson.id)
+@@ -183,10 +232,36 @@
+   const renderRichText = (line: string, id: string) =>
+     line.split(/【([^】]+)】/g).map((v, i) => (i % 2 ? <strong key={id + i}>{v}</strong> : v));
+   const review = () => document.getElementById('lesson-body')?.scrollIntoView({ behavior: 'smooth' });
+-  const test = QUIZ_QUESTIONS.filter(q=>q.chapterId===activeChapter.id);
++  const chapterQCount = QUESTION_INDEX.reduce((n, q) => (q.chapterId === activeChapter.id ? n + 1 : n), 0);
++  const chapterRealCount = QUESTION_INDEX.reduce((n, q) => (q.chapterId === activeChapter.id ? n + q.real : n), 0);
++  const sectionCount = QUESTION_INDEX.reduce((n, q) => (q.chapterId === activeChapter.id && q.section === activeLesson.sectionNo ? n + 1 : n), 0);
++  const test = bank ? bank.filter(q=>q.chapterId===activeChapter.id) : [];
+   const process = MANAGEMENT_PROCESSES.find((p) => p.name === activeLesson.title.replace(/ /g, ''));
+   const domain = PERFORMANCE_DOMAINS.find((p) => p.name === activeLesson.title);
+-  const sectionItems = test.filter(q=>q.section===activeLesson.sectionNo);
++  const sectionItems = bank ? test.filter(q=>q.section===activeLesson.sectionNo) : [];
++  const [focusModes, focusPlan] = studyFocus[activeChapter.id] || ['', ''];
++  const renderPractice = (items: QuizQuestion[], keyId: string, withOpen: boolean, count: number) => (
++    <div ref={practiceWrapRef}>
++      {bank ? (
++        <React.Suspense fallback={
++          <section aria-label={withOpen ? '本节习题' : '本章习题'} className={`my-6 rounded-2xl border p-5 text-sm space-y-3 ${dk ? 'bg-slate-800 border-slate-700 text-slate-100' : 'bg-white border-slate-200 text-slate-800'}`}>
++            <b className="text-base">{withOpen ? '本节习题' : '本章习题'} · 共 {count} 题</b>
++            <p className="text-xs">本节练习组件加载中…</p>
++          </section>
++        }>
++          {withOpen
++            ? <LazyLessonPractice key={keyId} items={items} record={onRecordAnswer} chapter={activeChapter.id} open={()=>onNavigate("quiz","chapter:"+activeChapter.id)}/>
++            : <LazyLessonPractice key={keyId} items={items} record={onRecordAnswer} chapter={activeChapter.id} />}
++        </React.Suspense>
++      ) : (
++        <section aria-label={withOpen ? '本节习题' : '本章习题'} className={`my-6 rounded-2xl border p-5 text-sm space-y-3 ${dk ? 'bg-slate-800 border-slate-700 text-slate-100' : 'bg-white border-slate-200 text-slate-800'}`}>
++          <b className="text-base">{withOpen ? '本节习题' : '本章习题'} · 共 {count} 题</b>
++          <p className="text-xs">{bankErr ? '本节练习题库加载失败，精讲正文不受影响，可点击重试或滚动接近时重试。' : '本节练习题库按需加载（滚动接近本节习题自动加载，也可立即手动加载）。'}</p>
++          <button type="button" onClick={ensureBank} className="cursor-pointer rounded-lg bg-indigo-600 px-3.5 py-2 text-white font-semibold hover:bg-indigo-700">{bankErr ? '重试加载本节练习' : '立即加载本节练习'}</button>
++        </section>
++      )}
++    </div>
++  );
+   function openSummary(id: number) {
+     const lessons = CHAPTER_LESSONS[id];
+     selectChapterAndSection(id, lessons.length - 1);
+@@ -426,7 +501,7 @@
+                       : 'border-slate-200 text-slate-600 hover:bg-slate-50'
+                 }`}
+               >
+-                <Zap className="w-3.5 h-3.5" /> {cramMode ? '返回精讲' : '章末速背与测试'}
++                <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z" /></svg> {cramMode ? '返回精讲' : '章末速背与测试'}
+               </button>
+             </div>
+           </div>
+@@ -441,7 +516,7 @@
+                   <span>考频参考 · {activeImportance.freqNote}</span>
+ 
+                   <span>
+-                    约 {activeLesson.readMinutes} 分钟 · 本节 {sectionItems.length} 题
++                    约 {activeLesson.readMinutes} 分钟 · 本节 {sectionCount} 题
+                   </span>
+                 </div>
+               )}
+@@ -456,7 +531,11 @@
+           >
+             <section className="space-y-2">
+               <h2 className="font-bold text-lg text-indigo-700 dark:text-indigo-300">本节核心</h2>
+-              <ChapterFocus chapter={activeChapter.id} />
++              <details className="text-sm leading-6">
++                <summary className="cursor-pointer text-indigo-700 dark:text-indigo-300">本章考情与学法 · {focusModes}</summary>
++                <p>{focusPlan}</p>
++                <p>{chapterQCount ? '配套练习 ' + chapterQCount + ' 题，其中标注真题 ' + chapterRealCount + ' 题。' : '本章暂无配套题。'}</p>
++              </details>
+               {process && <p className="text-sm font-semibold">{process.group}过程组</p>}
+               <p className="leading-7 whitespace-pre-line">{renderRichText(activeLesson.learningGoal, 'goal')}</p>
+               {domain && (
+@@ -531,7 +610,7 @@
+                 );
+               })}
+             </section>
+-            <LessonPractice key={ref} items={sectionItems} record={onRecordAnswer} chapter={activeChapter.id} open={()=>onNavigate("quiz","chapter:"+activeChapter.id)}/>
++            {renderPractice(sectionItems, ref, true, sectionCount)}
+ 
+             <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-100 dark:border-slate-800">
+               <button
+@@ -597,9 +676,9 @@
+               <p>{activeChapter.analogy}</p>
+             </details>
+             <ChapterDiagram chapterId={activeChapter.id} darkMode={dk} />
+-            <LessonPractice key={activeChapter.id} items={test} record={onRecordAnswer} chapter={activeChapter.id} />
++            {renderPractice(test, String(activeChapter.id), false, chapterQCount)}
+             <div className="flex justify-between gap-3 text-sm text-indigo-600 dark:text-indigo-300">
+-              {!!test.length && <button onClick={() => onNavigate('quiz', 'chapter:' + activeChapter.id)}>进入章节刷题</button>}
++              {!!chapterQCount && <button onClick={() => onNavigate('quiz', 'chapter:' + activeChapter.id)}>进入章节刷题</button>}
+               {activeChapter.id < 24 && (
+                 <button onClick={() => selectChapterAndSection(activeChapter.id + 1, 0)}>进入下一章 →</button>
+               )}
+
+diff --git a/gaoxiang-app/src/components/QuizView.tsx b/gaoxiang-app/src/components/QuizView.tsx
+--- a/gaoxiang-app/src/components/QuizView.tsx
++++ b/gaoxiang-app/src/components/QuizView.tsx
+@@ -55,7 +55,12 @@
+   '专业英语'
+ ] as const;
+ 
+-import {due} from '../study';
++import {dueIds} from '../study';
++const QUIZ_QUESTION_BY_ID=new Map(QUIZ_QUESTIONS.map(q=>[q.id,q]));
++// 到期完整题对象复用 study.ts dueIds 的同一到期规则与排序，再按题号取回完整题目。
++function dueQuestions(p:StudyProgressState){
++  return dueIds(p).map(id=>QUIZ_QUESTION_BY_ID.get(id)).filter((q):q is QuizQuestion=>!!q);
++}
+ const EXAM_SESSIONS = [
+  {id:'all-real',label:'全部真题'},
+  ...Array.from(new Set(QUIZ_QUESTIONS.map(q=>q.examSession).filter((s):s is string=>!!s))).sort().reverse().map(id=>({id,label:id}))
+@@ -98,7 +103,7 @@
+     if (!initialFilter) return;
+     if(initialFilter==='due'||initialFilter.startsWith('item:')){
+       setMode('review');
+-      setActiveList(initialFilter==='due'?due(progress):QUIZ_QUESTIONS.filter(q=>q.id===initialFilter.slice(5)));
++      setActiveList(initialFilter==='due'?dueQuestions(progress):QUIZ_QUESTIONS.filter(q=>q.id===initialFilter.slice(5)));
+       setIndex(0);setRoundChoices({});
+     }else if(initialFilter==='fav')setMode('fav');
+     else if (initialFilter.startsWith('chapter:')) {
+
+diff --git a/gaoxiang-app/src/components/StudyTools.tsx b/gaoxiang-app/src/components/StudyTools.tsx
+--- a/gaoxiang-app/src/components/StudyTools.tsx
++++ b/gaoxiang-app/src/components/StudyTools.tsx
+@@ -2,23 +2,62 @@
+ import {learningStats,practiceLabel} from '../learningStats';
+ import {Sync} from "./Sync";
+ import {loadCourse} from '../course';
+-import { useEffect,useState } from 'react';
+-import {due, points, lessons, read, searchIndex,useSaved} from '../study';
++import { useEffect,useMemo,useRef,useState } from 'react';
++import {dueIds, points, lessons, read, searchIndex,useSaved} from '../study';
++import type {SearchItem} from '../study';
+ import type {StudyProgressState,AppTab} from '../types';
+ 
+ type Props={progress:StudyProgressState;navigate:(tab:AppTab,path?:string)=>void};
+ const box='mb-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 text-sm';
+ const action='px-3 py-2 rounded-xl bg-indigo-50 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-200 font-semibold hover:underline';
+ const field='w-full p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700';
++type SourceState={status:'idle'|'loading'|'ok'|'error';items:SearchItem[]};
+ export function Start({progress:p,navigate}:Props){
+  const [text,set]=useState('');
+  const term=text.trim().toLowerCase();
+- const [index,setIndex]=useState<ReturnType<typeof searchIndex>>();
+- const [failed,setFailed]=useState(false);
++ const hasTerm=term.length>0;
++ // 课程与题库搜索状态相互独立；数据存 ref 保证只按需加载一次，失败允许原词重试或改词自动重试。
++ const courseCache=useRef<SearchItem[]|null>(null), quizCache=useRef<SearchItem[]|null>(null);
++ const courseBusy=useRef(false), quizBusy=useRef(false);
++ const [courseState,setCourseState]=useState<SourceState>({status:'idle',items:[]});
++ const [quizState,setQuizState]=useState<SourceState>({status:'idle',items:[]});
++ const [courseRetry,setCourseRetry]=useState(0), [quizRetry,setQuizRetry]=useState(0);
+  useEffect(()=>{
+-   if(term&&!index)loadCourse('search').then(data=>setIndex(searchIndex(data)),()=>setFailed(true));
+- },[term,index]);
+- const hits=term&&index?index.filter(x=>(x.title+x.body).toLowerCase().includes(term)).sort((a,b)=>Number(b.title.toLowerCase().includes(term))-Number(a.title.toLowerCase().includes(term))):[];
++   if(!hasTerm||courseCache.current||courseBusy.current)return;
++   courseBusy.current=true;
++   setCourseState(s=>({...s,status:'loading'}));
++   loadCourse('search').then(data=>{
++     const items=searchIndex(data);
++     courseCache.current=items; courseBusy.current=false;
++     setCourseState({status:'ok',items});
++   },()=>{courseBusy.current=false;setCourseState({status:'error',items:[]});});
++ },[hasTerm,courseRetry,term]);
++ useEffect(()=>{
++   if(!hasTerm||quizCache.current||quizBusy.current)return;
++   quizBusy.current=true;
++   setQuizState(s=>({...s,status:'loading'}));
++   loadCourse('quiz-search').then(data=>{
++     quizCache.current=data; quizBusy.current=false;
++     setQuizState({status:'ok',items:data});
++   },()=>{quizBusy.current=false;setQuizState({status:'error',items:[]});});
++ },[hasTerm,quizRetry,term]);
++ // 用当前输入词与已就绪数据源同步派生结果：快速输入不漏项、不重复、不串词。
++ const hits=useMemo(()=>{
++   if(!term)return [];
++   const all=[...(courseState.status==='ok'?courseState.items:[]),...(quizState.status==='ok'?quizState.items:[])];
++   return all.filter(x=>(x.title+x.body).toLowerCase().includes(term)).sort((a,b)=>Number(b.title.toLowerCase().includes(term))-Number(a.title.toLowerCase().includes(term)));
++ },[term,courseState,quizState]);
++ const courseOk=courseState.status==='ok', quizOk=quizState.status==='ok', allOk=courseOk&&quizOk;
++ const courseErr=courseState.status==='error', quizErr=quizState.status==='error';
++ const statusText=allOk
++   ?hits.length+" 条结果 · 点击进入所在节或题目"
++   :courseErr&&quizErr
++     ?"索引加载失败 · 当前 "+hits.length+" 条结果（非全量），请重试"
++     :!courseOk&&!quizOk
++       ?"索引加载中 · 当前已匹配 "+hits.length+" 条结果（加载完成前非全量）"
++       :!quizOk
++         ?"当前 "+hits.length+" 条结果（仅含课程正文，配套练习"+(quizErr?'加载失败':'加载中')+"，非全量）"
++         :"当前 "+hits.length+" 条结果（仅含配套练习，课程正文"+(courseErr?'加载失败':'加载中')+"，非全量）";
+  const weak=weakestSection(learningStats(p).sections);
+  const target=weak&&lessons.find(x=>x.lesson.id===weak[0]);
+  const last=lessons.find(x=>x.path===read('gx-path',''));
+@@ -27,7 +66,11 @@
+  return <section className={box+" max-w-3xl mx-auto"}>
+  <input type="search" className={field} aria-label="全局搜索" placeholder="搜索课程正文和配套练习" value={text} onChange={e=>set(e.target.value)}/>
+  {term?<div className="max-h-80 overflow-auto">
+- <p className="text-xs my-2">{index?hits.length+" 条结果":failed?"联网后重新输入":"加载中"} · 点击进入所在节或题目</p>
++ <p className="text-xs my-2">{statusText}</p>
++ {(courseErr||quizErr)&&<div className="my-1 flex flex-wrap items-center gap-2 text-xs">
++   {courseErr&&<button type="button" className="px-2.5 py-1 rounded-lg bg-amber-700 text-white font-semibold" onClick={()=>setCourseRetry(n=>n+1)}>重试课程正文索引</button>}
++   {quizErr&&<button type="button" className="px-2.5 py-1 rounded-lg bg-amber-700 text-white font-semibold" onClick={()=>setQuizRetry(n=>n+1)}>重试题库搜索索引</button>}
++ </div>}
+  {hits.map(x=><button className="block text-left w-full truncate py-2 hover:text-indigo-700 dark:hover:text-indigo-300" key={x.tab+x.path+x.title} onClick={()=>navigate(x.tab,x.path)}>{x.title}</button>)}
+  </div>:<div className="flex gap-2 flex-wrap items-center mt-3">
+  <button className={action+' mr-auto'} onClick={()=>navigate('chapters',next.path)}>{last?'继续':'开始'}学习 · {next.chapter}.{next.lesson.sectionNo} {next.lesson.title}</button>
+@@ -85,7 +128,7 @@
+    </details>
+  })}</details>
+  <p className="my-3 text-xs leading-6">刷题答对后按 1、3、7、14、30 天间隔复习。答错后次日重练，错题可随时回看。</p>
+- <div className="flex flex-wrap gap-2">{[['wrong','错题重练'],['fav','收藏题目'],['due','到期复习']].map(([k,t])=><button key={k} className={action} disabled={k==='due'&&!due(p).length} onClick={()=>navigate('quiz',k)}>{t}</button>)}</div>
++  <div className="flex flex-wrap gap-2">{[['wrong','错题重练'],['fav','收藏题目'],['due','到期复习']].map(([k,t])=><button key={k} className={action} disabled={k==='due'&&!dueIds(p).length} onClick={()=>navigate('quiz',k)}>{t}</button>)}</div>
+  </section>
+  <section className={box}><h3 className="font-bold mb-3">章节收藏 · {saved.length}</h3>
+  {!saved.length&&'在章节页收藏后，可从这里继续阅读。'}
+
+diff --git a/gaoxiang-app/src/components/TodayView.tsx b/gaoxiang-app/src/components/TodayView.tsx
+--- a/gaoxiang-app/src/components/TodayView.tsx
++++ b/gaoxiang-app/src/components/TodayView.tsx
+@@ -15,7 +15,7 @@
+ import { CHAPTER_GUIDES } from '../data/chapters';
+ import { TOTAL_LESSON_COUNT } from '../catalog';
+ import { dailyPlan, days, localDate } from '../dailyPlan';
+-import { due, useSaved } from '../study';
++import { dueIds, useSaved } from '../study';
+ import { FLASHCARDS } from '../data/flashcards';
+ 
+ import type { AppTab, StudyProgressState } from '../types';
+@@ -49,7 +49,7 @@
+   const [manual,setManual]=useState('');
+   const today=localDate(new Date(clock));
+   const spent=progress.studyMinutesLog[today]||0;
+-  const dueCount=due(progress).length;
++  const dueCount=dueIds(progress).length;
+   const dueCards=FLASHCARDS.filter(c=>progress.flashcardSrs[c.id]?.nextReviewAt<=clock).length;
+   const plan=dailyPlan(progress,today,budget,dueCount,dueCards);
+   const active=preview??(plan.index<0?days.length-1:plan.index);
+
+diff --git a/gaoxiang-app/src/course.ts b/gaoxiang-app/src/course.ts
+--- a/gaoxiang-app/src/course.ts
++++ b/gaoxiang-app/src/course.ts
+@@ -1,11 +1,13 @@
+ import {files} from './catalog';
+ import type {ChapterLessonSection} from './types';
++import type {SearchItem} from './study';
+ const cache=new Map<string,Promise<unknown>>();
+-export function loadCourse<K extends number|'search'>(id:K){
++export function loadCourse<K extends number|'search'|'quiz-search'>(id:K){
+   const url=files[String(id)];
++  if(!url)return Promise.reject(new Error('课程资源未配置'));
+   if(!cache.has(url))cache.set(url,fetch(url).then(r=>{
+-    if(!r.ok) throw Error('课程下载失败');
++    if(!r.ok) throw Error('资源下载失败 ('+r.status+')');
+     return r.json();
+-  }).catch(e=>{ cache.delete(url); throw e }));
+-  return cache.get(url) as Promise<K extends number?ChapterLessonSection[]:Record<string,string>>;
++  }).then(json=>id==='quiz-search'?(json as [string,string,string][]).map(([title,body,qid])=>({title,body,tab:'quiz' as const,path:'item:'+qid})):json).catch(e=>{ cache.delete(url); throw e }));
++  return cache.get(url) as Promise<K extends number?ChapterLessonSection[]:K extends 'quiz-search'?SearchItem[]:Record<string,string>>;
+ }
+
+diff --git a/gaoxiang-app/src/hooks/useStudyProgress.ts b/gaoxiang-app/src/hooks/useStudyProgress.ts
+--- a/gaoxiang-app/src/hooks/useStudyProgress.ts
++++ b/gaoxiang-app/src/hooks/useStudyProgress.ts
+@@ -4,8 +4,8 @@
+ 
+ import {commitImport} from '../storageSafety';
+ import {snapshot,validate,keys,validExtra} from '../study';
+-import {QUIZ_QUESTIONS} from '../data/questions';
+-const live=new Set(QUIZ_QUESTIONS.map(q=>q.id));
++import {QUESTION_INDEX} from '../data/questionIndex';
++const live=new Set(QUESTION_INDEX.map(q=>q.id));
+ function currentBank(p:StudyProgressState):StudyProgressState{
+   return {...p,answeredQuestions:Object.fromEntries(Object.entries(p.answeredQuestions).filter(([id])=>live.has(id))),
+     wrongQuestionIds:p.wrongQuestionIds.filter(id=>live.has(id)),favoriteQuestionIds:p.favoriteQuestionIds.filter(id=>live.has(id)),
+
+diff --git a/gaoxiang-app/src/learningStats.ts b/gaoxiang-app/src/learningStats.ts
+--- a/gaoxiang-app/src/learningStats.ts
++++ b/gaoxiang-app/src/learningStats.ts
+@@ -1,5 +1,5 @@
+ import type { StudyProgressState } from './types';
+-import { QUIZ_QUESTIONS } from './data/questions';
++import { QUESTION_INDEX } from './data/questionIndex';
+ import { FLASHCARDS } from './data/flashcards';
+ 
+ // 只使用已核准的单点关联。未列出的作答保留题库原有章节归属。
+@@ -29,7 +29,7 @@
+   const add=(id:string,value:string)=>{
+     if(id) (evidence[id]??=[]).push(value);
+   };
+-  for(const q of QUIZ_QUESTIONS){
++  for(const q of QUESTION_INDEX){
+     const a=progress.answeredQuestions[q.id];
+     const groups=[overall,chapters[q.chapterId]??=counts()];
+     if(q.chapterId!==25) groups.push(sections['ch'+q.chapterId+'-s'+q.section]??=counts());
+
+diff --git a/gaoxiang-app/src/questionBank.ts b/gaoxiang-app/src/questionBank.ts
+new file mode 100644
+--- /dev/null
++++ b/gaoxiang-app/src/questionBank.ts
+@@ -1,1 +1,17 @@
++import type {QuizQuestion} from './types';
+ 
++let bankPromise: Promise<QuizQuestion[]> | null = null;
++
++// 按需加载完整题库（刷题页、搜索深链或接近/明确加载本节习题时调用）。
++// 并发调用共享同一 Promise；失败时清空缓存，后续点击重试可重新拉取，不做首页闲时/定时预取。
++export function loadQuestionBank(): Promise<QuizQuestion[]> {
++  if (!bankPromise) {
++    bankPromise = import('./data/questions')
++      .then((m) => m.QUIZ_QUESTIONS)
++      .catch((err) => {
++        bankPromise = null;
++        throw err;
++      });
++  }
++  return bankPromise;
++}
+
+diff --git a/gaoxiang-app/src/study.ts b/gaoxiang-app/src/study.ts
+--- a/gaoxiang-app/src/study.ts
++++ b/gaoxiang-app/src/study.ts
+@@ -1,6 +1,6 @@
+ import {useEffect,useState} from 'react';
+ import type {StudyProgressState} from './types';
+-import {QUIZ_QUESTIONS} from './data/questions';
++import {QUESTION_INDEX} from './data/questionIndex';
+ import {CHAPTER_LESSONS} from './catalog';
+ 
+ 
+@@ -16,16 +16,18 @@
+     }))
+   );
+ });
+-export const searchIndex=(bodies:Record<string,string>)=>[
++export type SearchItem={title:string;body:string;tab:'chapters'|'quiz';path:string};
++// 课程正文条目；配套练习条目由构建期静态 quiz-search JSON 提供并在 Start 合并，首屏不再引入完整题库。
++export const searchIndex=(bodies:Record<string,string>):SearchItem[]=>[
+   ...points.map(v=>({title:v.ref+' · '+v.title,body:bodies[v.id]||"",tab:'chapters' as const,path:v.path+'#'+v.id})),
+   ...lessons.map(x=>({title:x.chapter+'.'+x.lesson.sectionNo+' · '+x.lesson.title,body:bodies[x.lesson.id]||"",tab:'chapters' as const,path:x.path})),
+-  ...QUIZ_QUESTIONS.map(q=>({title:'练习 · '+q.stem,body:q.explanation,tab:'quiz' as const,path:'item:'+q.id})),
+ ];
+-export function due(p:StudyProgressState){
+-  return QUIZ_QUESTIONS.filter(q=>{
++// 首页、个人与刷题共用的唯一到期规则（口径与原 due() 完全一致：有 due 看 due<=now，无 due 看错题本；排序键 due||0）。
++export function dueIds(p:StudyProgressState){
++  return QUESTION_INDEX.filter(q=>{
+     const a=p.answeredQuestions[q.id];
+     return a?.due ? a.due<=Date.now() : p.wrongQuestionIds.includes(q.id);
+-  }).sort((a,b)=>(p.answeredQuestions[a.id]?.due||0)-(p.answeredQuestions[b.id]?.due||0));
++  }).map(q=>q.id).sort((a,b)=>(p.answeredQuestions[a]?.due||0)-(p.answeredQuestions[b]?.due||0));
+ }
+ export const keys=['gx-bookmarks','gx-path','gx-project','gx-cases','gx-checks','gx-mastery'] as const;
+ export function read<T>(key:string,fallback:T):T{
+

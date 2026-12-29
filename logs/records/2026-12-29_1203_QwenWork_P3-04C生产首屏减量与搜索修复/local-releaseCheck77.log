@@ -1,0 +1,6 @@
+390 PASS same-origin GET only for home, materials, profile. Sync off.
+390 PASS storage blocked
+1366 PASS same-origin GET only for home, materials, profile. Sync off.
+1366 PASS storage blocked
+
+--- STDERR ---

@@ -1,0 +1,13 @@
+##[group]Run npm ci
+npm ci
+added 122 packages, and audited 129 packages in 2s
+questionIndex generated: 2705 entries, 163252 bytes
+Progress storage passed: startup, migration, corruption, explicit recovery, stale tab, quota, blocked access
+Plan entries passed: 483 IDs/minutes preserved, 175 chapter redirects & single pending notice verified, 19 dashboard items resolved (1 export, 4 review, 14 check-only), 468 navigations with 0 self-jumps
+Question index passed: 2705 order/id/chapter/section/real, blanks, shared due rule, static quiz-search JSON, course-only search index
+dist/assets/index-TGSOXlmR.css             63.05 kB │ gzip:  10.66 kB
+dist/assets/LessonPractice-JpHYQcfb.js     20.81 kB │ gzip:   9.93 kB
+dist/assets/QuizView-BNoqS0b8.js           35.14 kB │ gzip:  11.45 kB
+dist/assets/ChaptersView-BJqzwtBk.js      171.31 kB │ gzip:  65.21 kB
+dist/assets/questions-DOMScBlG.js         442.57 kB │ gzip: 134.45 kB
+dist/assets/index-B0JDgiNR.js           1,017.95 kB │ gzip: 297.68 kB

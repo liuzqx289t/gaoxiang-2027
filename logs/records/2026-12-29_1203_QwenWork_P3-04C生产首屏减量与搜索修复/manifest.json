@@ -1,0 +1,277 @@
+{
+  "task": "P3-04C",
+  "logBase": "2026-12-29_1203_QwenWork_P3-04C生产首屏减量与搜索修复",
+  "codeCommitSha": "f757541cee1540121c4f8e55c5ba7aeda5c81b6a",
+  "parentCommitSha": "b491452a4ad2c3cae3535b52bcb9fde04182cd32",
+  "cacheName": "gaoxiang-2027-v79",
+  "manifestSelfExcluded": true,
+  "fileCount": 53,
+  "totalFilesInDirectoryIncludingManifest": 54,
+  "files": [
+    {
+      "path": "ci-build-evidence.txt",
+      "bytes": 1008,
+      "sha256": "e705d320243a533f1d9473a6a13cc2a7c524e95f68b35974105252b2b7056d85"
+    },
+    {
+      "path": "clean-build-no-generated.log",
+      "bytes": 3625,
+      "sha256": "635fd5c5be13fdd9b6ea21f11dd528674df7418e4b8b615d7d617abd1f608dea"
+    },
+    {
+      "path": "clean-check-no-generated.log",
+      "bytes": 2135,
+      "sha256": "d39844688d079b4abbadaebc2042b6c8201d045efae3ab23c4f9905776dd043e"
+    },
+    {
+      "path": "clean-checkout-report.json",
+      "bytes": 1111,
+      "sha256": "19cc3f2b862001f851e30c3b014dfbd87253465341433362e989ad29fa9fffb4"
+    },
+    {
+      "path": "clean-npm-ci.log",
+      "bytes": 408,
+      "sha256": "82635d4476043e1a77f5aac2461ce1375ec5389b72d73cc84bbca1bf0315b42b"
+    },
+    {
+      "path": "code-push-result.json",
+      "bytes": 747,
+      "sha256": "c2afcc8a608dde77b534a23f80028b90d8edfafa6f065802edeb50a07d4419ee"
+    },
+    {
+      "path": "committed-app-files-blobs.json",
+      "bytes": 1954,
+      "sha256": "301167bf377af0c55330ade6245a547171d60101fe367ef180ebf486ac84c9aa"
+    },
+    {
+      "path": "live-asset-verify.json",
+      "bytes": 9738,
+      "sha256": "7258a89835d4299344a5ee7c34755d8b3d97f0766d9ea933b6b8ed04f0f31055"
+    },
+    {
+      "path": "live-python-safety-summary.json",
+      "bytes": 1275,
+      "sha256": "ec59bd2eb5227da6d721032a177aeea59b2db2974eacfdc97364b7af9cd5e8ac"
+    },
+    {
+      "path": "live-releaseCheck77.log",
+      "bytes": 208,
+      "sha256": "c4275f8bc6717258bf10850f870c5f06d5f12d06dfc7096d70cd68c19cfca3f6"
+    },
+    {
+      "path": "live-retry77.log",
+      "bytes": 101,
+      "sha256": "814d82c06edacd1350c17d5c9bdf312e86f321d0cc6d684de27e73cf4d807351"
+    },
+    {
+      "path": "live-safety77.log",
+      "bytes": 372,
+      "sha256": "cc8cb4e32370dcc209add3003be3ea055b7b2dc29bce1fb27b85a4a141d2d55c"
+    },
+    {
+      "path": "live-smoke-results.json",
+      "bytes": 1285,
+      "sha256": "8ed7f65b26f1c7aeb7f239e34df721c5c31efc43d791e17176ca927a7682e99d"
+    },
+    {
+      "path": "local-202-status.json",
+      "bytes": 1233,
+      "sha256": "2d0dff22be500b3fade784feb779a3236b77f954013b99dd3dd03ef90c728022"
+    },
+    {
+      "path": "local-k04-K04浏览器测试明细.json",
+      "bytes": 7053,
+      "sha256": "cd2071978adceebffc93d10f117c6c3e6a995a20a7df15e82ef3d2d2c43eca86"
+    },
+    {
+      "path": "local-k05-K05浏览器测试明细.json",
+      "bytes": 9353,
+      "sha256": "89dd2230637cc55f68ca96778a0c9ee0038375a8a32c802be57b132568a98fc6"
+    },
+    {
+      "path": "local-k08-K08浏览器测试明细.json",
+      "bytes": 7628,
+      "sha256": "ef60d772a6534e5b4ce37c5bfd773a8189b3d805d49e0599463d6ad0eb3a52df"
+    },
+    {
+      "path": "local-k10-K10双端场景端到端明细.json",
+      "bytes": 51822,
+      "sha256": "3c50ef815a9c9d2f04c3e93b335d54b30f89e27bc54581f459200da62d3bf09b"
+    },
+    {
+      "path": "local-k10-k10-e2e-partial.json",
+      "bytes": 50306,
+      "sha256": "f2f55c05fc5be959469d6762e08ac409aa90cb2c191eaa08b64189ebf53b1816"
+    },
+    {
+      "path": "local-k10-k10-e2e-summary.json",
+      "bytes": 771,
+      "sha256": "8ee7e6f5ff8789369bf6eef03f13e7e36f42dda7bf55f15b27b0db669d61595e"
+    },
+    {
+      "path": "local-p3-02-p3-02-browser-results.json",
+      "bytes": 63956,
+      "sha256": "0592d508ca7c26d0af046d1aa8c29508eb6d2204de692b0574b3606552e5cb1e"
+    },
+    {
+      "path": "local-python-safety-verified.json",
+      "bytes": 80,
+      "sha256": "db38883a1d9e3f5afc3a2ac3c93f4e3f66104e912e04b3374cc2734d66c7cb67"
+    },
+    {
+      "path": "local-releaseCheck77.log",
+      "bytes": 208,
+      "sha256": "c4275f8bc6717258bf10850f870c5f06d5f12d06dfc7096d70cd68c19cfca3f6"
+    },
+    {
+      "path": "local-retry77.log",
+      "bytes": 101,
+      "sha256": "814d82c06edacd1350c17d5c9bdf312e86f321d0cc6d684de27e73cf4d807351"
+    },
+    {
+      "path": "local-safety77.log",
+      "bytes": 372,
+      "sha256": "cc8cb4e32370dcc209add3003be3ea055b7b2dc29bce1fb27b85a4a141d2d55c"
+    },
+    {
+      "path": "offline-and-fault-results.json",
+      "bytes": 1294,
+      "sha256": "17f5c09d900b30bf5474ef6c91b765e233db0e16961059f023b4a3c24b5338e3"
+    },
+    {
+      "path": "online-202-status.json",
+      "bytes": 1235,
+      "sha256": "694187568aee59c15755520dde6cb757f4f942a204dfdc7fc2488ebeaa926775"
+    },
+    {
+      "path": "online-k04-K04浏览器测试明细.json",
+      "bytes": 7051,
+      "sha256": "762509d1009a20069a8b0a28e95acbe7d0d87c2f083a6faa6ffdccdf3751cae3"
+    },
+    {
+      "path": "online-k05-K05浏览器测试明细.json",
+      "bytes": 9350,
+      "sha256": "dda5bb4d681d420a8b2bdf54ad9d4534d441688a34329cff892fc5d4dad41301"
+    },
+    {
+      "path": "online-k08-K08浏览器测试明细.json",
+      "bytes": 7621,
+      "sha256": "19a84867a11031e5bafa62572699fd865566ecfe56c3c64eeb428c33c1630050"
+    },
+    {
+      "path": "online-k10-K10双端场景端到端明细.json",
+      "bytes": 51861,
+      "sha256": "df0fad6b048b5e651e0c01a81a8cc823e365ad703d50c631aba4494bdd5cc27a"
+    },
+    {
+      "path": "online-k10-k10-e2e-partial.json",
+      "bytes": 50326,
+      "sha256": "a98697821c85b061722c56ecaf175edc2d354626f4fceefa72647811a2acb983"
+    },
+    {
+      "path": "online-k10-k10-e2e-summary.json",
+      "bytes": 790,
+      "sha256": "8f4362f24e6f6db443d1eca9d39dbde33eafe1d88776f81cebf9972fac17ecf6"
+    },
+    {
+      "path": "online-p3-02-p3-02-browser-results.json",
+      "bytes": 63978,
+      "sha256": "d25dc75a778370bb8a98ae79d8bf95d00370c7481852f610b4fb7d3f0768cb3e"
+    },
+    {
+      "path": "p3-04c-diff-verify.json",
+      "bytes": 4766,
+      "sha256": "ea47c10bfeaf53dc55ae0c42991262f125f73549f00524a5b1e3cfb369773e31"
+    },
+    {
+      "path": "p3-04c.patch",
+      "bytes": 41136,
+      "sha256": "71cecee4376e7c4ea068f77013c4c5a8af80f0a906aa56879e1b63c1b83387de"
+    },
+    {
+      "path": "perf-comparison-summary.md",
+      "bytes": 3968,
+      "sha256": "91d3ba89de60c06842d2dd76815d9d3401a9d20ec6a06f67f9d8ab20cefb3490"
+    },
+    {
+      "path": "perf-first-screen-reduction.json",
+      "bytes": 909,
+      "sha256": "0803fa9de3d1711d04397c414f5759015cd7bfb7c7bee428958711b141b03374"
+    },
+    {
+      "path": "perf-raw-runs-baseline-v77.json",
+      "bytes": 141248,
+      "sha256": "f71881f6994e1b1079beace8622cf28824d4ca0e32baafbb15f84310a72aba57"
+    },
+    {
+      "path": "perf-raw-runs-new-v78.json",
+      "bytes": 160179,
+      "sha256": "808f84f41ddcdf696a3e95cdd659495176e35a4a97b3215063b3c4a12f496314"
+    },
+    {
+      "path": "perf-summary-median.csv",
+      "bytes": 5162,
+      "sha256": "bfcf84c54d135eae336604f35247ddc10ec378088486301266a303dfc246389e"
+    },
+    {
+      "path": "perf-summary-median.json",
+      "bytes": 40801,
+      "sha256": "e60e5d4ca01d47fd526e7ebdee3cab1cb4a7511fda68c22473015fd5e1eca8b5"
+    },
+    {
+      "path": "portable-functional-results.json",
+      "bytes": 2804,
+      "sha256": "82eb64ebf1bfd330dce2032d771924e2cef04ae5dc72823949c28ef9d560ed81"
+    },
+    {
+      "path": "releaseCheck77.py",
+      "bytes": 1628,
+      "sha256": "39c84b9d73dcfa435b3fce49f6475c4ac8fff442a02b7938eb053c40e03c75c2"
+    },
+    {
+      "path": "retry77.py",
+      "bytes": 1483,
+      "sha256": "8ab0eee6db7e66034b225b17839f1f99bb4e394b0d563e3f4fb0fe27435ce1e1"
+    },
+    {
+      "path": "round1-online-k10-status.json",
+      "bytes": 1235,
+      "sha256": "da408b1d86be16f19858156b7d22c9bfaf249d2aa8e5f86b333ce56919c078af"
+    },
+    {
+      "path": "round1-online-k10-summary.json",
+      "bytes": 1671,
+      "sha256": "fdd0d487d537cc71fbb69f20b6cf27178b94169947e66adab5cb2e213a8c83c3"
+    },
+    {
+      "path": "run-202-regression-suites.cjs",
+      "bytes": 4667,
+      "sha256": "9cf4cb45769ccecf3c494b868b0ef77c8934e950cbdecb5fee6c24112fdc5be6"
+    },
+    {
+      "path": "run-perf-matrix.cjs",
+      "bytes": 27206,
+      "sha256": "5cf352dc4cccb340bf07be2c8bb15ad71c61442300fd18e701640c84760b13ee"
+    },
+    {
+      "path": "safety77.py",
+      "bytes": 3738,
+      "sha256": "f395952e0aa1db478803d31a487a752e519c8ff33da276d1a0dd29e501d35506"
+    },
+    {
+      "path": "upgrade-rollback-drill.json",
+      "bytes": 1572,
+      "sha256": "ed44999cd80f45e44de7c2b3c19229ee0f2c567bfb1fc40a7b51911260c63a6d"
+    },
+    {
+      "path": "verify-clean-checkout.mjs",
+      "bytes": 4852,
+      "sha256": "06fa6c97dfc6a88b0089178226ca8b0228c0df2a91232cac343d64d9c356ce29"
+    },
+    {
+      "path": "verify-p3-04c-functional.cjs",
+      "bytes": 20096,
+      "sha256": "580578dc743a0cfc045b2dad710429243f3de43be2e1be894ee566cb3104aa89"
+    }
+  ]
+}

@@ -1,0 +1,5315 @@
+{
+  "build": "baseline-v77",
+  "cacheName": "gaoxiang-2027-v77",
+  "environment": {
+    "node": "v24.22.0",
+    "platform": "win32",
+    "cpu": "Intel(R) Core(TM) i5-14400F",
+    "rounds": 3,
+    "viewports": [
+      390,
+      1366
+    ],
+    "noRouteInterception": true,
+    "cacheControl": "public, max-age=600 + ETag/304 + gzip level 6",
+    "timestampIso": "2026-12-29T03:23:24.174Z"
+  },
+  "runs": [
+    {
+      "build": "baseline-v77",
+      "cacheName": "gaoxiang-2027-v77",
+      "round": 1,
+      "scenario": "homeOnly",
+      "viewport": 390,
+      "mode": "cold",
+      "firstScreenLoadedJsGzipBytes": 500593,
+      "homeWindow": {
+        "networkRequests": 7,
+        "status200Count": 7,
+        "status304Count": 0,
+        "networkTransferBytes": 514349,
+        "networkRawBodyBytes": 1615446,
+        "jsWireTransferBytes": 501490,
+        "stageWindowWallMs": 0
+      },
+      "stage": {
+        "networkRequests": 0,
+        "status200Count": 0,
+        "status304Count": 0,
+        "networkTransferBytes": 0,
+        "networkRawBodyBytes": 0,
+        "jsWireTransferBytes": 0,
+        "byPath": [],
+        "name": "homeIdle2sWindow",
+        "cdp": {
+          "responses": 0,
+          "fromServiceWorker": 0,
+          "fromDiskCache": 0,
+          "encodedDataLengthSum": 0
+        },
+        "stageWindowWallMs": 2007,
+        "actionLatencyMs": null,
+        "stageLoadedJsGzipBytes": 0,
+        "stageLoadedJsFiles": [],
+        "cumulativeLoadedJsFiles": [
+          "index-DGmYSpJt.js"
+        ],
+        "cumulativeLoadedJsGzipBytes": 500593
+      },
+      "cumulativeWindow": {
+        "networkRequests": 7,
+        "status200Count": 7,
+        "status304Count": 0,
+        "networkTransferBytes": 514349,
+        "networkRawBodyBytes": 1615446,
+        "jsWireTransferBytes": 501490
+      },
+      "homePerf": {
+        "lcp": 364,
+        "fcp": 364,
+        "cls": 0,
+        "longtasks": 0,
+        "eventTimingMaxMs": 0,
+        "prefetchLinkCount": 0,
+        "swControlled": true
+      },
+      "perfAtStageEnd": {
+        "lcp": 364,
+        "fcp": 364,
+        "cls": 0,
+        "longtasks": 0,
+        "eventTimingMaxMs": 0
+      }
+    },
+    {
+      "build": "baseline-v77",
+      "cacheName": "gaoxiang-2027-v77",
+      "round": 1,
+      "scenario": "chapterDirect",
+      "viewport": 390,
+      "mode": "cold",
+      "firstScreenLoadedJsGzipBytes": 500593,
+      "homeWindow": {
+        "networkRequests": 7,
+        "status200Count": 7,
+        "status304Count": 0,
+        "networkTransferBytes": 514349,
+        "networkRawBodyBytes": 1615446,
+        "jsWireTransferBytes": 501490,
+        "stageWindowWallMs": 0
+      },
+      "stage": {
+        "networkRequests": 1,
+        "status200Count": 1,
+        "status304Count": 0,
+        "networkTransferBytes": 14199,
+        "networkRawBodyBytes": 48825,
+        "jsWireTransferBytes": 0,
+        "byPath": [
+          {
+            "rel": "generated-course/1-6dca94970254baa9.json",
+            "count": 1,
+            "status200": 1,
+            "status304": 0,
+            "transferBytes": 14199,
+            "rawBytes": 48825
+          }
+        ],
+        "name": "chapter",
+        "cdp": {
+          "responses": 1,
+          "fromServiceWorker": 1,
+          "fromDiskCache": 0,
+          "encodedDataLengthSum": 0
+        },
+        "stageWindowWallMs": 1312,
+        "actionLatencyMs": 82.5,
+        "stageLoadedJsGzipBytes": 0,
+        "stageLoadedJsFiles": [],
+        "cumulativeLoadedJsFiles": [
+          "index-DGmYSpJt.js"
+        ],
+        "cumulativeLoadedJsGzipBytes": 500593
+      },
+      "cumulativeWindow": {
+        "networkRequests": 8,
+        "status200Count": 8,
+        "status304Count": 0,
+        "networkTransferBytes": 528548,
+        "networkRawBodyBytes": 1664271,
+        "jsWireTransferBytes": 501490
+      },
+      "homePerf": {
+        "lcp": 140,
+        "fcp": 140,
+        "cls": 0,
+        "longtasks": 0,
+        "eventTimingMaxMs": 0,
+        "prefetchLinkCount": 0,
+        "swControlled": true
+      },
+      "perfAtStageEnd": {
+        "lcp": 140,
+        "fcp": 140,
+        "cls": 0,
+        "longtasks": 0,
+        "eventTimingMaxMs": 16
+      }
+    },
+    {
+      "build": "baseline-v77",
+      "cacheName": "gaoxiang-2027-v77",
+      "round": 1,
+      "scenario": "quizDirect",
+      "viewport": 390,
+      "mode": "cold",
+      "firstScreenLoadedJsGzipBytes": 500593,
+      "homeWindow": {
+        "networkRequests": 7,
+        "status200Count": 7,
+        "status304Count": 0,
+        "networkTransferBytes": 514349,
+        "networkRawBodyBytes": 1615446,
+        "jsWireTransferBytes": 501490,
+        "stageWindowWallMs": 0
+      },
+      "stage": {
+        "networkRequests": 1,
+        "status200Count": 1,
+        "status304Count": 0,
+        "networkTransferBytes": 21110,
+        "networkRawBodyBytes": 21110,
+        "jsWireTransferBytes": 0,
+        "byPath": [
+          {
+            "rel": "practice/w1.webp",
+            "count": 1,
+            "status200": 1,
+            "status304": 0,
+            "transferBytes": 21110,
+            "rawBytes": 21110
+          }
+        ],
+        "name": "quiz",
+        "cdp": {
+          "responses": 1,
+          "fromServiceWorker": 1,
+          "fromDiskCache": 0,
+          "encodedDataLengthSum": 0
+        },
+        "stageWindowWallMs": 1320,
+        "actionLatencyMs": 90.3,
+        "stageLoadedJsFiles": [],
+        "stageLoadedJsGzipBytes": 0,
+        "cumulativeLoadedJsFiles": [
+          "index-DGmYSpJt.js"
+        ],
+        "cumulativeLoadedJsGzipBytes": 500593
+      },
+      "cumulativeWindow": {
+        "networkRequests": 8,
+        "status200Count": 8,
+        "status304Count": 0,
+        "networkTransferBytes": 535459,
+        "networkRawBodyBytes": 1636556,
+        "jsWireTransferBytes": 501490
+      },
+      "homePerf": {
+        "lcp": 136,
+        "fcp": 136,
+        "cls": 0,
+        "longtasks": 0,
+        "eventTimingMaxMs": 0,
+        "prefetchLinkCount": 0,
+        "swControlled": true
+      },
+      "perfAtStageEnd": {
+        "lcp": 136,
+        "fcp": 136,
+        "cls": 0,
+        "longtasks": 1,
+        "eventTimingMaxMs": 136
+      }
+    },
+    {
+      "build": "baseline-v77",
+      "cacheName": "gaoxiang-2027-v77",
+      "round": 1,
+      "scenario": "searchDirect",
+      "viewport": 390,
+      "mode": "cold",
+      "firstScreenLoadedJsGzipBytes": 500593,
+      "homeWindow": {
+        "networkRequests": 7,
+        "status200Count": 7,
+        "status304Count": 0,
+        "networkTransferBytes": 514349,
+        "networkRawBodyBytes": 1615446,
+        "jsWireTransferBytes": 501490,
+        "stageWindowWallMs": 0
+      },
+      "stage": {
+        "networkRequests": 1,
+        "status200Count": 1,
+        "status304Count": 0,
+        "networkTransferBytes": 104730,
+        "networkRawBodyBytes": 318236,
+        "jsWireTransferBytes": 0,
+        "byPath": [
+          {
+            "rel": "generated-course/search-89e40e15491d1548.json",
+            "count": 1,
+            "status200": 1,
+            "status304": 0,
+            "transferBytes": 104730,
+            "rawBytes": 318236
+          }
+        ],
+        "name": "search",
+        "cdp": {
+          "responses": 1,
+          "fromServiceWorker": 1,
+          "fromDiskCache": 0,
+          "encodedDataLengthSum": 0
+        },
+        "stageWindowWallMs": 1258,
+        "actionLatencyMs": 46.2,
+        "resultSummaryText": "11 条结果 · 点击进入所在节或题目",
+        "stageLoadedJsFiles": [],
+        "stageLoadedJsGzipBytes": 0,
+        "cumulativeLoadedJsFiles": [
+          "index-DGmYSpJt.js"
+        ],
+        "cumulativeLoadedJsGzipBytes": 500593
+      },
+      "cumulativeWindow": {
+        "networkRequests": 8,
+        "status200Count": 8,
+        "status304Count": 0,
+        "networkTransferBytes": 619079,
+        "networkRawBodyBytes": 1933682,
+        "jsWireTransferBytes": 501490
+      },
+      "homePerf": {
+        "lcp": 136,
+        "fcp": 136,
+        "cls": 0,
+        "longtasks": 0,
+        "eventTimingMaxMs": 0,
+        "prefetchLinkCount": 0,
+        "swControlled": true
+      },
+      "perfAtStageEnd": {
+        "lcp": 136,
+        "fcp": 136,
+        "cls": 0.26,
+        "longtasks": 0,
+        "eventTimingMaxMs": 0
+      }
+    },
+    {
+      "build": "baseline-v77",
+      "cacheName": "gaoxiang-2027-v77",
+      "round": 1,
+      "scenario": "chapterThenQuiz",
+      "viewport": 390,
+      "mode": "cold",
+      "firstScreenLoadedJsGzipBytes": 500593,
+      "homeWindow": {
+        "networkRequests": 7,
+        "status200Count": 7,
+        "status304Count": 0,
+        "networkTransferBytes": 514349,
+        "networkRawBodyBytes": 1615446,
+        "jsWireTransferBytes": 501490,
+        "stageWindowWallMs": 0
+      },
+      "stage": {
+        "networkRequests": 1,
+        "status200Count": 1,
+        "status304Count": 0,
+        "networkTransferBytes": 21110,
+        "networkRawBodyBytes": 21110,
+        "jsWireTransferBytes": 0,
+        "byPath": [
+          {
+            "rel": "practice/w1.webp",
+            "count": 1,
+            "status200": 1,
+            "status304": 0,
+            "transferBytes": 21110,
+            "rawBytes": 21110
+          }
+        ],
+        "name": "quizAfterChapter",
+        "cdp": {
+          "responses": 1,
+          "fromServiceWorker": 1,
+          "fromDiskCache": 0,
+          "encodedDataLengthSum": 0
+        },
+        "stageWindowWallMs": 1300,
+        "actionLatencyMs": 67.4,
+        "stageLoadedJsFiles": [],
+        "stageLoadedJsGzipBytes": 0,
+        "cumulativeLoadedJsFiles": [
+          "index-DGmYSpJt.js"
+        ],
+        "cumulativeLoadedJsGzipBytes": 500593
+      },
+      "cumulativeWindow": {
+        "networkRequests": 9,
+        "status200Count": 9,
+        "status304Count": 0,
+        "networkTransferBytes": 549658,
+        "networkRawBodyBytes": 1685381,
+        "jsWireTransferBytes": 501490
+      },
+      "homePerf": {
+        "lcp": 140,
+        "fcp": 140,
+        "cls": 0,
+        "longtasks": 0,
+        "eventTimingMaxMs": 0,
+        "prefetchLinkCount": 0,
+        "swControlled": true
+      },
+      "perfAtStageEnd": {
+        "lcp": 140,
+        "fcp": 140,
+        "cls": 0,
+        "longtasks": 2,
+        "eventTimingMaxMs": 72
+      }
+    },
+    {
+      "build": "baseline-v77",
+      "cacheName": "gaoxiang-2027-v77",
+      "round": 1,
+      "scenario": "repeatSamePage",
+      "viewport": 390,
+      "mode": "cold",
+      "firstScreenLoadedJsGzipBytes": 500593,
+      "homeWindow": {
+        "networkRequests": 7,
+        "status200Count": 7,
+        "status304Count": 0,
+        "networkTransferBytes": 514349,
+        "networkRawBodyBytes": 1615446,
+        "jsWireTransferBytes": 501490,
+        "stageWindowWallMs": 0
+      },
+      "stage": {
+        "networkRequests": 0,
+        "status200Count": 0,
+        "status304Count": 0,
+        "networkTransferBytes": 0,
+        "networkRawBodyBytes": 0,
+        "jsWireTransferBytes": 0,
+        "byPath": [],
+        "name": "repeatEntry",
+        "cdp": {
+          "responses": 0,
+          "fromServiceWorker": 0,
+          "fromDiskCache": 0,
+          "encodedDataLengthSum": 0
+        },
+        "stageWindowWallMs": 1295,
+        "actionLatencyMs": 26.05,
+        "subActionLatenciesMs": [
+          12.3,
+          39.8
+        ],
+        "stageLoadedJsFiles": [],
+        "stageLoadedJsGzipBytes": 0,
+        "cumulativeLoadedJsFiles": [
+          "index-DGmYSpJt.js"
+        ],
+        "cumulativeLoadedJsGzipBytes": 500593
+      },
+      "cumulativeWindow": {
+        "networkRequests": 9,
+        "status200Count": 9,
+        "status304Count": 0,
+        "networkTransferBytes": 549658,
+        "networkRawBodyBytes": 1685381,
+        "jsWireTransferBytes": 501490
+      },
+      "homePerf": {
+        "lcp": 164,
+        "fcp": 164,
+        "cls": 0,
+        "longtasks": 0,
+        "eventTimingMaxMs": 0,
+        "prefetchLinkCount": 0,
+        "swControlled": true
+      },
+      "perfAtStageEnd": {
+        "lcp": 164,
+        "fcp": 164,
+        "cls": 0,
+        "longtasks": 1,
+        "eventTimingMaxMs": 72
+      }
+    },
+    {
+      "build": "baseline-v77",
+      "cacheName": "gaoxiang-2027-v77",
+      "round": 2,
+      "scenario": "homeOnly",
+      "viewport": 390,
+      "mode": "cold",
+      "firstScreenLoadedJsGzipBytes": 500593,
+      "homeWindow": {
+        "networkRequests": 7,
+        "status200Count": 7,
+        "status304Count": 0,
+        "networkTransferBytes": 514349,
+        "networkRawBodyBytes": 1615446,
+        "jsWireTransferBytes": 501490,
+        "stageWindowWallMs": 0
+      },
+      "stage": {
+        "networkRequests": 0,
+        "status200Count": 0,
+        "status304Count": 0,
+        "networkTransferBytes": 0,
+        "networkRawBodyBytes": 0,
+        "jsWireTransferBytes": 0,
+        "byPath": [],
+        "name": "homeIdle2sWindow",
+        "cdp": {
+          "responses": 0,
+          "fromServiceWorker": 0,
+          "fromDiskCache": 0,
+          "encodedDataLengthSum": 0
+        },
+        "stageWindowWallMs": 2000,
+        "actionLatencyMs": null,
+        "stageLoadedJsGzipBytes": 0,
+        "stageLoadedJsFiles": [],
+        "cumulativeLoadedJsFiles": [
+          "index-DGmYSpJt.js"
+        ],
+        "cumulativeLoadedJsGzipBytes": 500593
+      },
+      "cumulativeWindow": {
+        "networkRequests": 7,
+        "status200Count": 7,
+        "status304Count": 0,
+        "networkTransferBytes": 514349,
+        "networkRawBodyBytes": 1615446,
+        "jsWireTransferBytes": 501490
+      },
+      "homePerf": {
+        "lcp": 152,
+        "fcp": 152,
+        "cls": 0,
+        "longtasks": 0,
+        "eventTimingMaxMs": 0,
+        "prefetchLinkCount": 0,
+        "swControlled": true
+      },
+      "perfAtStageEnd": {
+        "lcp": 152,
+        "fcp": 152,
+        "cls": 0,
+        "longtasks": 0,
+        "eventTimingMaxMs": 0
+      }
+    },
+    {
+      "build": "baseline-v77",
+      "cacheName": "gaoxiang-2027-v77",
+      "round": 2,
+      "scenario": "chapterDirect",
+      "viewport": 390,
+      "mode": "cold",
+      "firstScreenLoadedJsGzipBytes": 500593,
+      "homeWindow": {
+        "networkRequests": 7,
+        "status200Count": 7,
+        "status304Count": 0,
+        "networkTransferBytes": 514349,
+        "networkRawBodyBytes": 1615446,
+        "jsWireTransferBytes": 501490,
+        "stageWindowWallMs": 0
+      },
+      "stage": {
+        "networkRequests": 1,
+        "status200Count": 1,
+        "status304Count": 0,
+        "networkTransferBytes": 14199,
+        "networkRawBodyBytes": 48825,
+        "jsWireTransferBytes": 0,
+        "byPath": [
+          {
+            "rel": "generated-course/1-6dca94970254baa9.json",
+            "count": 1,
+            "status200": 1,
+            "status304": 0,
+            "transferBytes": 14199,
+            "rawBytes": 48825
+          }
+        ],
+        "name": "chapter",
+        "cdp": {
+          "responses": 1,
+          "fromServiceWorker": 1,
+          "fromDiskCache": 0,
+          "encodedDataLengthSum": 0
+        },
+        "stageWindowWallMs": 1337,
+        "actionLatencyMs": 106.9,
+        "stageLoadedJsGzipBytes": 0,
+        "stageLoadedJsFiles": [],
+        "cumulativeLoadedJsFiles": [
+          "index-DGmYSpJt.js"
+        ],
+        "cumulativeLoadedJsGzipBytes": 500593
+      },
+      "cumulativeWindow": {
+        "networkRequests": 8,
+        "status200Count": 8,
+        "status304Count": 0,
+        "networkTransferBytes": 528548,
+        "networkRawBodyBytes": 1664271,
+        "jsWireTransferBytes": 501490
+      },
+      "homePerf": {
+        "lcp": 168,
+        "fcp": 168,
+        "cls": 0,
+        "longtasks": 0,
+        "eventTimingMaxMs": 0,
+        "prefetchLinkCount": 0,
+        "swControlled": true
+      },
+      "perfAtStageEnd": {
+        "lcp": 168,
+        "fcp": 168,
+        "cls": 0,
+        "longtasks": 0,
+        "eventTimingMaxMs": 16
+      }
+    },
+    {
+      "build": "baseline-v77",
+      "cacheName": "gaoxiang-2027-v77",
+      "round": 2,
+      "scenario": "quizDirect",
+      "viewport": 390,
+      "mode": "cold",
+      "firstScreenLoadedJsGzipBytes": 500593,
+      "homeWindow": {
+        "networkRequests": 7,
+        "status200Count": 7,
+        "status304Count": 0,
+        "networkTransferBytes": 514349,
+        "networkRawBodyBytes": 1615446,
+        "jsWireTransferBytes": 501490,
+        "stageWindowWallMs": 0
+      },
+      "stage": {
+        "networkRequests": 1,
+        "status200Count": 1,
+        "status304Count": 0,
+        "networkTransferBytes": 21110,
+        "networkRawBodyBytes": 21110,
+        "jsWireTransferBytes": 0,
+        "byPath": [
+          {
+            "rel": "practice/w1.webp",
+            "count": 1,
+            "status200": 1,
+            "status304": 0,
+            "transferBytes": 21110,
+            "rawBytes": 21110
+          }
+        ],
+        "name": "quiz",
+        "cdp": {
+          "responses": 1,
+          "fromServiceWorker": 1,
+          "fromDiskCache": 0,
+          "encodedDataLengthSum": 0
+        },
+        "stageWindowWallMs": 1324,
+        "actionLatencyMs": 88.6,
+        "stageLoadedJsFiles": [],
+        "stageLoadedJsGzipBytes": 0,
+        "cumulativeLoadedJsFiles": [
+          "index-DGmYSpJt.js"
+        ],
+        "cumulativeLoadedJsGzipBytes": 500593
+      },
+      "cumulativeWindow": {
+        "networkRequests": 8,
+        "status200Count": 8,
+        "status304Count": 0,
+        "networkTransferBytes": 535459,
+        "networkRawBodyBytes": 1636556,
+        "jsWireTransferBytes": 501490
+      },
+      "homePerf": {
+        "lcp": 148,
+        "fcp": 148,
+        "cls": 0,
+        "longtasks": 0,
+        "eventTimingMaxMs": 0,
+        "prefetchLinkCount": 0,
+        "swControlled": true
+      },
+      "perfAtStageEnd": {
+        "lcp": 148,
+        "fcp": 148,
+        "cls": 0,
+        "longtasks": 1,
+        "eventTimingMaxMs": 80
+      }
+    },
+    {
+      "build": "baseline-v77",
+      "cacheName": "gaoxiang-2027-v77",
+      "round": 2,
+      "scenario": "searchDirect",
+      "viewport": 390,
+      "mode": "cold",
+      "firstScreenLoadedJsGzipBytes": 500593,
+      "homeWindow": {
+        "networkRequests": 7,
+        "status200Count": 7,
+        "status304Count": 0,
+        "networkTransferBytes": 514349,
+        "networkRawBodyBytes": 1615446,
+        "jsWireTransferBytes": 501490,
+        "stageWindowWallMs": 0
+      },
+      "stage": {
+        "networkRequests": 1,
+        "status200Count": 1,
+        "status304Count": 0,
+        "networkTransferBytes": 104730,
+        "networkRawBodyBytes": 318236,
+        "jsWireTransferBytes": 0,
+        "byPath": [
+          {
+            "rel": "generated-course/search-89e40e15491d1548.json",
+            "count": 1,
+            "status200": 1,
+            "status304": 0,
+            "transferBytes": 104730,
+            "rawBytes": 318236
+          }
+        ],
+        "name": "search",
+        "cdp": {
+          "responses": 1,
+          "fromServiceWorker": 1,
+          "fromDiskCache": 0,
+          "encodedDataLengthSum": 0
+        },
+        "stageWindowWallMs": 1264,
+        "actionLatencyMs": 47.4,
+        "resultSummaryText": "11 条结果 · 点击进入所在节或题目",
+        "stageLoadedJsFiles": [],
+        "stageLoadedJsGzipBytes": 0,
+        "cumulativeLoadedJsFiles": [
+          "index-DGmYSpJt.js"
+        ],
+        "cumulativeLoadedJsGzipBytes": 500593
+      },
+      "cumulativeWindow": {
+        "networkRequests": 8,
+        "status200Count": 8,
+        "status304Count": 0,
+        "networkTransferBytes": 619079,
+        "networkRawBodyBytes": 1933682,
+        "jsWireTransferBytes": 501490
+      },
+      "homePerf": {
+        "lcp": 136,
+        "fcp": 136,
+        "cls": 0,
+        "longtasks": 0,
+        "eventTimingMaxMs": 0,
+        "prefetchLinkCount": 0,
+        "swControlled": true
+      },
+      "perfAtStageEnd": {
+        "lcp": 136,
+        "fcp": 136,
+        "cls": 0.26,
+        "longtasks": 0,
+        "eventTimingMaxMs": 16
+      }
+    },
+    {
+      "build": "baseline-v77",
+      "cacheName": "gaoxiang-2027-v77",
+      "round": 2,
+      "scenario": "chapterThenQuiz",
+      "viewport": 390,
+      "mode": "cold",
+      "firstScreenLoadedJsGzipBytes": 500593,
+      "homeWindow": {
+        "networkRequests": 7,
+        "status200Count": 7,
+        "status304Count": 0,
+        "networkTransferBytes": 514349,
+        "networkRawBodyBytes": 1615446,
+        "jsWireTransferBytes": 501490,
+        "stageWindowWallMs": 0
+      },
+      "stage": {
+        "networkRequests": 1,
+        "status200Count": 1,
+        "status304Count": 0,
+        "networkTransferBytes": 21110,
+        "networkRawBodyBytes": 21110,
+        "jsWireTransferBytes": 0,
+        "byPath": [
+          {
+            "rel": "practice/w1.webp",
+            "count": 1,
+            "status200": 1,
+            "status304": 0,
+            "transferBytes": 21110,
+            "rawBytes": 21110
+          }
+        ],
+        "name": "quizAfterChapter",
+        "cdp": {
+          "responses": 1,
+          "fromServiceWorker": 1,
+          "fromDiskCache": 0,
+          "encodedDataLengthSum": 0
+        },
+        "stageWindowWallMs": 1302,
+        "actionLatencyMs": 77.7,
+        "stageLoadedJsFiles": [],
+        "stageLoadedJsGzipBytes": 0,
+        "cumulativeLoadedJsFiles": [
+          "index-DGmYSpJt.js"
+        ],
+        "cumulativeLoadedJsGzipBytes": 500593
+      },
+      "cumulativeWindow": {
+        "networkRequests": 9,
+        "status200Count": 9,
+        "status304Count": 0,
+        "networkTransferBytes": 549658,
+        "networkRawBodyBytes": 1685381,
+        "jsWireTransferBytes": 501490
+      },
+      "homePerf": {
+        "lcp": 140,
+        "fcp": 140,
+        "cls": 0,
+        "longtasks": 0,
+        "eventTimingMaxMs": 0,
+        "prefetchLinkCount": 0,
+        "swControlled": true
+      },
+      "perfAtStageEnd": {
+        "lcp": 140,
+        "fcp": 140,
+        "cls": 0,
+        "longtasks": 1,
+        "eventTimingMaxMs": 72
+      }
+    },
+    {
+      "build": "baseline-v77",
+      "cacheName": "gaoxiang-2027-v77",
+      "round": 2,
+      "scenario": "repeatSamePage",
+      "viewport": 390,
+      "mode": "cold",
+      "firstScreenLoadedJsGzipBytes": 500593,
+      "homeWindow": {
+        "networkRequests": 7,
+        "status200Count": 7,
+        "status304Count": 0,
+        "networkTransferBytes": 514349,
+        "networkRawBodyBytes": 1615446,
+        "jsWireTransferBytes": 501490,
+        "stageWindowWallMs": 0
+      },
+      "stage": {
+        "networkRequests": 0,
+        "status200Count": 0,
+        "status304Count": 0,
+        "networkTransferBytes": 0,
+        "networkRawBodyBytes": 0,
+        "jsWireTransferBytes": 0,
+        "byPath": [],
+        "name": "repeatEntry",
+        "cdp": {
+          "responses": 0,
+          "fromServiceWorker": 0,
+          "fromDiskCache": 0,
+          "encodedDataLengthSum": 0
+        },
+        "stageWindowWallMs": 1311,
+        "actionLatencyMs": 27.75,
+        "subActionLatenciesMs": [
+          15,
+          40.5
+        ],
+        "stageLoadedJsFiles": [],
+        "stageLoadedJsGzipBytes": 0,
+        "cumulativeLoadedJsFiles": [
+          "index-DGmYSpJt.js"
+        ],
+        "cumulativeLoadedJsGzipBytes": 500593
+      },
+      "cumulativeWindow": {
+        "networkRequests": 9,
+        "status200Count": 9,
+        "status304Count": 0,
+        "networkTransferBytes": 549658,
+        "networkRawBodyBytes": 1685381,
+        "jsWireTransferBytes": 501490
+      },
+      "homePerf": {
+        "lcp": 148,
+        "fcp": 148,
+        "cls": 0,
+        "longtasks": 0,
+        "eventTimingMaxMs": 0,
+        "prefetchLinkCount": 0,
+        "swControlled": true
+      },
+      "perfAtStageEnd": {
+        "lcp": 148,
+        "fcp": 148,
+        "cls": 0,
+        "longtasks": 1,
+        "eventTimingMaxMs": 72
+      }
+    },
+    {
+      "build": "baseline-v77",
+      "cacheName": "gaoxiang-2027-v77",
+      "round": 3,
+      "scenario": "homeOnly",
+      "viewport": 390,
+      "mode": "cold",
+      "firstScreenLoadedJsGzipBytes": 500593,
+      "homeWindow": {
+        "networkRequests": 7,
+        "status200Count": 7,
+        "status304Count": 0,
+        "networkTransferBytes": 514349,
+        "networkRawBodyBytes": 1615446,
+        "jsWireTransferBytes": 501490,
+        "stageWindowWallMs": 0
+      },
+      "stage": {
+        "networkRequests": 0,
+        "status200Count": 0,
+        "status304Count": 0,
+        "networkTransferBytes": 0,
+        "networkRawBodyBytes": 0,
+        "jsWireTransferBytes": 0,
+        "byPath": [],
+        "name": "homeIdle2sWindow",
+        "cdp": {
+          "responses": 0,
+          "fromServiceWorker": 0,
+          "fromDiskCache": 0,
+          "encodedDataLengthSum": 0
+        },
+        "stageWindowWallMs": 2011,
+        "actionLatencyMs": null,
+        "stageLoadedJsGzipBytes": 0,
+        "stageLoadedJsFiles": [],
+        "cumulativeLoadedJsFiles": [
+          "index-DGmYSpJt.js"
+        ],
+        "cumulativeLoadedJsGzipBytes": 500593
+      },
+      "cumulativeWindow": {
+        "networkRequests": 7,
+        "status200Count": 7,
+        "status304Count": 0,
+        "networkTransferBytes": 514349,
+        "networkRawBodyBytes": 1615446,
+        "jsWireTransferBytes": 501490
+      },
+      "homePerf": {
+        "lcp": 156,
+        "fcp": 156,
+        "cls": 0,
+        "longtasks": 0,
+        "eventTimingMaxMs": 0,
+        "prefetchLinkCount": 0,
+        "swControlled": true
+      },
+      "perfAtStageEnd": {
+        "lcp": 156,
+        "fcp": 156,
+        "cls": 0,
+        "longtasks": 0,
+        "eventTimingMaxMs": 0
+      }
+    },
+    {
+      "build": "baseline-v77",
+      "cacheName": "gaoxiang-2027-v77",
+      "round": 3,
+      "scenario": "chapterDirect",
+      "viewport": 390,
+      "mode": "cold",
+      "firstScreenLoadedJsGzipBytes": 500593,
+      "homeWindow": {
+        "networkRequests": 7,
+        "status200Count": 7,
+        "status304Count": 0,
+        "networkTransferBytes": 514349,
+        "networkRawBodyBytes": 1615446,
+        "jsWireTransferBytes": 501490,
+        "stageWindowWallMs": 0
+      },
+      "stage": {
+        "networkRequests": 1,
+        "status200Count": 1,
+        "status304Count": 0,
+        "networkTransferBytes": 14199,
+        "networkRawBodyBytes": 48825,
+        "jsWireTransferBytes": 0,
+        "byPath": [
+          {
+            "rel": "generated-course/1-6dca94970254baa9.json",
+            "count": 1,
+            "status200": 1,
+            "status304": 0,
+            "transferBytes": 14199,
+            "rawBytes": 48825
+          }
+        ],
+        "name": "chapter",
+        "cdp": {
+          "responses": 1,
+          "fromServiceWorker": 1,
+          "fromDiskCache": 0,
+          "encodedDataLengthSum": 0
+        },
+        "stageWindowWallMs": 1307,
+        "actionLatencyMs": 84,
+        "stageLoadedJsGzipBytes": 0,
+        "stageLoadedJsFiles": [],
+        "cumulativeLoadedJsFiles": [
+          "index-DGmYSpJt.js"
+        ],
+        "cumulativeLoadedJsGzipBytes": 500593
+      },
+      "cumulativeWindow": {
+        "networkRequests": 8,
+        "status200Count": 8,
+        "status304Count": 0,
+        "networkTransferBytes": 528548,
+        "networkRawBodyBytes": 1664271,
+        "jsWireTransferBytes": 501490
+      },
+      "homePerf": {
+        "lcp": 180,
+        "fcp": 180,
+        "cls": 0,
+        "longtasks": 0,
+        "eventTimingMaxMs": 0,
+        "prefetchLinkCount": 0,
+        "swControlled": true
+      },
+      "perfAtStageEnd": {
+        "lcp": 180,
+        "fcp": 180,
+        "cls": 0,
+        "longtasks": 0,
+        "eventTimingMaxMs": 16
+      }
+    },
+    {
+      "build": "baseline-v77",
+      "cacheName": "gaoxiang-2027-v77",
+      "round": 3,
+      "scenario": "quizDirect",
+      "viewport": 390,
+      "mode": "cold",
+      "firstScreenLoadedJsGzipBytes": 500593,
+      "homeWindow": {
+        "networkRequests": 7,
+        "status200Count": 7,
+        "status304Count": 0,
+        "networkTransferBytes": 514349,
+        "networkRawBodyBytes": 1615446,
+        "jsWireTransferBytes": 501490,
+        "stageWindowWallMs": 0
+      },
+      "stage": {
+        "networkRequests": 1,
+        "status200Count": 1,
+        "status304Count": 0,
+        "networkTransferBytes": 21110,
+        "networkRawBodyBytes": 21110,
+        "jsWireTransferBytes": 0,
+        "byPath": [
+          {
+            "rel": "practice/w1.webp",
+            "count": 1,
+            "status200": 1,
+            "status304": 0,
+            "transferBytes": 21110,
+            "rawBytes": 21110
+          }
+        ],
+        "name": "quiz",
+        "cdp": {
+          "responses": 1,
+          "fromServiceWorker": 1,
+          "fromDiskCache": 0,
+          "encodedDataLengthSum": 0
+        },
+        "stageWindowWallMs": 1321,
+        "actionLatencyMs": 98.7,
+        "stageLoadedJsFiles": [],
+        "stageLoadedJsGzipBytes": 0,
+        "cumulativeLoadedJsFiles": [
+          "index-DGmYSpJt.js"
+        ],
+        "cumulativeLoadedJsGzipBytes": 500593
+      },
+      "cumulativeWindow": {
+        "networkRequests": 8,
+        "status200Count": 8,
+        "status304Count": 0,
+        "networkTransferBytes": 535459,
+        "networkRawBodyBytes": 1636556,
+        "jsWireTransferBytes": 501490
+      },
+      "homePerf": {
+        "lcp": 172,
+        "fcp": 172,
+        "cls": 0,
+        "longtasks": 0,
+        "eventTimingMaxMs": 0,
+        "prefetchLinkCount": 0,
+        "swControlled": true
+      },
+      "perfAtStageEnd": {
+        "lcp": 172,
+        "fcp": 172,
+        "cls": 0,
+        "longtasks": 1,
+        "eventTimingMaxMs": 88
+      }
+    },
+    {
+      "build": "baseline-v77",
+      "cacheName": "gaoxiang-2027-v77",
+      "round": 3,
+      "scenario": "searchDirect",
+      "viewport": 390,
+      "mode": "cold",
+      "firstScreenLoadedJsGzipBytes": 500593,
+      "homeWindow": {
+        "networkRequests": 7,
+        "status200Count": 7,
+        "status304Count": 0,
+        "networkTransferBytes": 514349,
+        "networkRawBodyBytes": 1615446,
+        "jsWireTransferBytes": 501490,
+        "stageWindowWallMs": 0
+      },
+      "stage": {
+        "networkRequests": 1,
+        "status200Count": 1,
+        "status304Count": 0,
+        "networkTransferBytes": 104730,
+        "networkRawBodyBytes": 318236,
+        "jsWireTransferBytes": 0,
+        "byPath": [
+          {
+            "rel": "generated-course/search-89e40e15491d1548.json",
+            "count": 1,
+            "status200": 1,
+            "status304": 0,
+            "transferBytes": 104730,
+            "rawBytes": 318236
+          }
+        ],
+        "name": "search",
+        "cdp": {
+          "responses": 1,
+          "fromServiceWorker": 1,
+          "fromDiskCache": 0,
+          "encodedDataLengthSum": 0
+        },
+        "stageWindowWallMs": 1257,
+        "actionLatencyMs": 43.6,
+        "resultSummaryText": "11 条结果 · 点击进入所在节或题目",
+        "stageLoadedJsFiles": [],
+        "stageLoadedJsGzipBytes": 0,
+        "cumulativeLoadedJsFiles": [
+          "index-DGmYSpJt.js"
+        ],
+        "cumulativeLoadedJsGzipBytes": 500593
+      },
+      "cumulativeWindow": {
+        "networkRequests": 8,
+        "status200Count": 8,
+        "status304Count": 0,
+        "networkTransferBytes": 619079,
+        "networkRawBodyBytes": 1933682,
+        "jsWireTransferBytes": 501490
+      },
+      "homePerf": {
+        "lcp": 160,
+        "fcp": 160,
+        "cls": 0,
+        "longtasks": 0,
+        "eventTimingMaxMs": 0,
+        "prefetchLinkCount": 0,
+        "swControlled": true
+      },
+      "perfAtStageEnd": {
+        "lcp": 160,
+        "fcp": 160,
+        "cls": 0.26,
+        "longtasks": 0,
+        "eventTimingMaxMs": 16
+      }
+    },
+    {
+      "build": "baseline-v77",
+      "cacheName": "gaoxiang-2027-v77",
+      "round": 3,
+      "scenario": "chapterThenQuiz",
+      "viewport": 390,
+      "mode": "cold",
+      "firstScreenLoadedJsGzipBytes": 500593,
+      "homeWindow": {
+        "networkRequests": 7,
+        "status200Count": 7,
+        "status304Count": 0,
+        "networkTransferBytes": 514349,
+        "networkRawBodyBytes": 1615446,
+        "jsWireTransferBytes": 501490,
+        "stageWindowWallMs": 0
+      },
+      "stage": {
+        "networkRequests": 1,
+        "status200Count": 1,
+        "status304Count": 0,
+        "networkTransferBytes": 21110,
+        "networkRawBodyBytes": 21110,
+        "jsWireTransferBytes": 0,
+        "byPath": [
+          {
+            "rel": "practice/w1.webp",
+            "count": 1,
+            "status200": 1,
+            "status304": 0,
+            "transferBytes": 21110,
+            "rawBytes": 21110
+          }
+        ],
+        "name": "quizAfterChapter",
+        "cdp": {
+          "responses": 1,
+          "fromServiceWorker": 1,
+          "fromDiskCache": 0,
+          "encodedDataLengthSum": 0
+        },
+        "stageWindowWallMs": 1293,
+        "actionLatencyMs": 73.8,
+        "stageLoadedJsFiles": [],
+        "stageLoadedJsGzipBytes": 0,
+        "cumulativeLoadedJsFiles": [
+          "index-DGmYSpJt.js"
+        ],
+        "cumulativeLoadedJsGzipBytes": 500593
+      },
+      "cumulativeWindow": {
+        "networkRequests": 9,
+        "status200Count": 9,
+        "status304Count": 0,
+        "networkTransferBytes": 549658,
+        "networkRawBodyBytes": 1685381,
+        "jsWireTransferBytes": 501490
+      },
+      "homePerf": {
+        "lcp": 132,
+        "fcp": 132,
+        "cls": 0,
+        "longtasks": 0,
+        "eventTimingMaxMs": 0,
+        "prefetchLinkCount": 0,
+        "swControlled": true
+      },
+      "perfAtStageEnd": {
+        "lcp": 132,
+        "fcp": 132,
+        "cls": 0,
+        "longtasks": 1,
+        "eventTimingMaxMs": 72
+      }
+    },
+    {
+      "build": "baseline-v77",
+      "cacheName": "gaoxiang-2027-v77",
+      "round": 3,
+      "scenario": "repeatSamePage",
+      "viewport": 390,
+      "mode": "cold",
+      "firstScreenLoadedJsGzipBytes": 500593,
+      "homeWindow": {
+        "networkRequests": 7,
+        "status200Count": 7,
+        "status304Count": 0,
+        "networkTransferBytes": 514349,
+        "networkRawBodyBytes": 1615446,
+        "jsWireTransferBytes": 501490,
+        "stageWindowWallMs": 0
+      },
+      "stage": {
+        "networkRequests": 0,
+        "status200Count": 0,
+        "status304Count": 0,
+        "networkTransferBytes": 0,
+        "networkRawBodyBytes": 0,
+        "jsWireTransferBytes": 0,
+        "byPath": [],
+        "name": "repeatEntry",
+        "cdp": {
+          "responses": 0,
+          "fromServiceWorker": 0,
+          "fromDiskCache": 0,
+          "encodedDataLengthSum": 0
+        },
+        "stageWindowWallMs": 1296,
+        "actionLatencyMs": 28.35,
+        "subActionLatenciesMs": [
+          11,
+          45.7
+        ],
+        "stageLoadedJsFiles": [],
+        "stageLoadedJsGzipBytes": 0,
+        "cumulativeLoadedJsFiles": [
+          "index-DGmYSpJt.js"
+        ],
+        "cumulativeLoadedJsGzipBytes": 500593
+      },
+      "cumulativeWindow": {
+        "networkRequests": 9,
+        "status200Count": 9,
+        "status304Count": 0,
+        "networkTransferBytes": 549658,
+        "networkRawBodyBytes": 1685381,
+        "jsWireTransferBytes": 501490
+      },
+      "homePerf": {
+        "lcp": 140,
+        "fcp": 140,
+        "cls": 0,
+        "longtasks": 0,
+        "eventTimingMaxMs": 0,
+        "prefetchLinkCount": 0,
+        "swControlled": true
+      },
+      "perfAtStageEnd": {
+        "lcp": 140,
+        "fcp": 140,
+        "cls": 0,
+        "longtasks": 1,
+        "eventTimingMaxMs": 72
+      }
+    },
+    {
+      "build": "baseline-v77",
+      "cacheName": "gaoxiang-2027-v77",
+      "round": 1,
+      "scenario": "homeOnly",
+      "viewport": 390,
+      "mode": "warm",
+      "firstScreenLoadedJsGzipBytes": 500593,
+      "homeWindow": {
+        "networkRequests": 0,
+        "status200Count": 0,
+        "status304Count": 0,
+        "networkTransferBytes": 0,
+        "networkRawBodyBytes": 0,
+        "jsWireTransferBytes": 0,
+        "stageWindowWallMs": 0
+      },
+      "stage": {
+        "networkRequests": 1,
+        "status200Count": 0,
+        "status304Count": 1,
+        "networkTransferBytes": 0,
+        "networkRawBodyBytes": 2367,
+        "jsWireTransferBytes": 0,
+        "byPath": [
+          {
+            "rel": "sw.js",
+            "count": 1,
+            "status200": 0,
+            "status304": 1,
+            "transferBytes": 0,
+            "rawBytes": 2367
+          }
+        ],
+        "name": "homeIdle2sWindow",
+        "cdp": {
+          "responses": 0,
+          "fromServiceWorker": 0,
+          "fromDiskCache": 0,
+          "encodedDataLengthSum": 0
+        },
+        "stageWindowWallMs": 2004,
+        "actionLatencyMs": null,
+        "stageLoadedJsGzipBytes": 0,
+        "stageLoadedJsFiles": [],
+        "cumulativeLoadedJsFiles": [
+          "index-DGmYSpJt.js"
+        ],
+        "cumulativeLoadedJsGzipBytes": 500593
+      },
+      "cumulativeWindow": {
+        "networkRequests": 1,
+        "status200Count": 0,
+        "status304Count": 1,
+        "networkTransferBytes": 0,
+        "networkRawBodyBytes": 2367,
+        "jsWireTransferBytes": 0
+      },
+      "homePerf": {
+        "lcp": 176,
+        "fcp": 176,
+        "cls": 0,
+        "longtasks": 0,
+        "eventTimingMaxMs": 0,
+        "prefetchLinkCount": 0,
+        "swControlled": true
+      },
+      "perfAtStageEnd": {
+        "lcp": 176,
+        "fcp": 176,
+        "cls": 0,
+        "longtasks": 0,
+        "eventTimingMaxMs": 0
+      }
+    },
+    {
+      "build": "baseline-v77",
+      "cacheName": "gaoxiang-2027-v77",
+      "round": 1,
+      "scenario": "chapterDirect",
+      "viewport": 390,
+      "mode": "warm",
+      "firstScreenLoadedJsGzipBytes": 500593,
+      "homeWindow": {
+        "networkRequests": 0,
+        "status200Count": 0,
+        "status304Count": 0,
+        "networkTransferBytes": 0,
+        "networkRawBodyBytes": 0,
+        "jsWireTransferBytes": 0,
+        "stageWindowWallMs": 0
+      },
+      "stage": {
+        "networkRequests": 1,
+        "status200Count": 0,
+        "status304Count": 1,
+        "networkTransferBytes": 0,
+        "networkRawBodyBytes": 2367,
+        "jsWireTransferBytes": 0,
+        "byPath": [
+          {
+            "rel": "sw.js",
+            "count": 1,
+            "status200": 0,
+            "status304": 1,
+            "transferBytes": 0,
+            "rawBytes": 2367
+          }
+        ],
+        "name": "chapter",
+        "cdp": {
+          "responses": 1,
+          "fromServiceWorker": 1,
+          "fromDiskCache": 1,
+          "encodedDataLengthSum": 0
+        },
+        "stageWindowWallMs": 1340,
+        "actionLatencyMs": 105.4,
+        "stageLoadedJsGzipBytes": 0,
+        "stageLoadedJsFiles": [],
+        "cumulativeLoadedJsFiles": [
+          "index-DGmYSpJt.js"
+        ],
+        "cumulativeLoadedJsGzipBytes": 500593
+      },
+      "cumulativeWindow": {
+        "networkRequests": 1,
+        "status200Count": 0,
+        "status304Count": 1,
+        "networkTransferBytes": 0,
+        "networkRawBodyBytes": 2367,
+        "jsWireTransferBytes": 0
+      },
+      "homePerf": {
+        "lcp": 180,
+        "fcp": 180,
+        "cls": 0,
+        "longtasks": 0,
+        "eventTimingMaxMs": 0,
+        "prefetchLinkCount": 0,
+        "swControlled": true
+      },
+      "perfAtStageEnd": {
+        "lcp": 180,
+        "fcp": 180,
+        "cls": 0,
+        "longtasks": 0,
+        "eventTimingMaxMs": 24
+      }
+    },
+    {
+      "build": "baseline-v77",
+      "cacheName": "gaoxiang-2027-v77",
+      "round": 1,
+      "scenario": "quizDirect",
+      "viewport": 390,
+      "mode": "warm",
+      "firstScreenLoadedJsGzipBytes": 500593,
+      "homeWindow": {
+        "networkRequests": 0,
+        "status200Count": 0,
+        "status304Count": 0,
+        "networkTransferBytes": 0,
+        "networkRawBodyBytes": 0,
+        "jsWireTransferBytes": 0,
+        "stageWindowWallMs": 0
+      },
+      "stage": {
+        "networkRequests": 1,
+        "status200Count": 0,
+        "status304Count": 1,
+        "networkTransferBytes": 0,
+        "networkRawBodyBytes": 2367,
+        "jsWireTransferBytes": 0,
+        "byPath": [
+          {
+            "rel": "sw.js",
+            "count": 1,
+            "status200": 0,
+            "status304": 1,
+            "transferBytes": 0,
+            "rawBytes": 2367
+          }
+        ],
+        "name": "quiz",
+        "cdp": {
+          "responses": 1,
+          "fromServiceWorker": 1,
+          "fromDiskCache": 1,
+          "encodedDataLengthSum": 0
+        },
+        "stageWindowWallMs": 1333,
+        "actionLatencyMs": 94.9,
+        "stageLoadedJsFiles": [],
+        "stageLoadedJsGzipBytes": 0,
+        "cumulativeLoadedJsFiles": [
+          "index-DGmYSpJt.js"
+        ],
+        "cumulativeLoadedJsGzipBytes": 500593
+      },
+      "cumulativeWindow": {
+        "networkRequests": 1,
+        "status200Count": 0,
+        "status304Count": 1,
+        "networkTransferBytes": 0,
+        "networkRawBodyBytes": 2367,
+        "jsWireTransferBytes": 0
+      },
+      "homePerf": {
+        "lcp": 152,
+        "fcp": 152,
+        "cls": 0,
+        "longtasks": 0,
+        "eventTimingMaxMs": 0,
+        "prefetchLinkCount": 0,
+        "swControlled": true
+      },
+      "perfAtStageEnd": {
+        "lcp": 152,
+        "fcp": 152,
+        "cls": 0,
+        "longtasks": 1,
+        "eventTimingMaxMs": 80
+      }
+    },
+    {
+      "build": "baseline-v77",
+      "cacheName": "gaoxiang-2027-v77",
+      "round": 1,
+      "scenario": "searchDirect",
+      "viewport": 390,
+      "mode": "warm",
+      "firstScreenLoadedJsGzipBytes": 500593,
+      "homeWindow": {
+        "networkRequests": 0,
+        "status200Count": 0,
+        "status304Count": 0,
+        "networkTransferBytes": 0,
+        "networkRawBodyBytes": 0,
+        "jsWireTransferBytes": 0,
+        "stageWindowWallMs": 0
+      },
+      "stage": {
+        "networkRequests": 1,
+        "status200Count": 0,
+        "status304Count": 1,
+        "networkTransferBytes": 0,
+        "networkRawBodyBytes": 2367,
+        "jsWireTransferBytes": 0,
+        "byPath": [
+          {
+            "rel": "sw.js",
+            "count": 1,
+            "status200": 0,
+            "status304": 1,
+            "transferBytes": 0,
+            "rawBytes": 2367
+          }
+        ],
+        "name": "search",
+        "cdp": {
+          "responses": 1,
+          "fromServiceWorker": 1,
+          "fromDiskCache": 1,
+          "encodedDataLengthSum": 0
+        },
+        "stageWindowWallMs": 1269,
+        "actionLatencyMs": 43.7,
+        "resultSummaryText": "11 条结果 · 点击进入所在节或题目",
+        "stageLoadedJsFiles": [],
+        "stageLoadedJsGzipBytes": 0,
+        "cumulativeLoadedJsFiles": [
+          "index-DGmYSpJt.js"
+        ],
+        "cumulativeLoadedJsGzipBytes": 500593
+      },
+      "cumulativeWindow": {
+        "networkRequests": 1,
+        "status200Count": 0,
+        "status304Count": 1,
+        "networkTransferBytes": 0,
+        "networkRawBodyBytes": 2367,
+        "jsWireTransferBytes": 0
+      },
+      "homePerf": {
+        "lcp": 184,
+        "fcp": 184,
+        "cls": 0,
+        "longtasks": 0,
+        "eventTimingMaxMs": 0,
+        "prefetchLinkCount": 0,
+        "swControlled": true
+      },
+      "perfAtStageEnd": {
+        "lcp": 184,
+        "fcp": 184,
+        "cls": 0.26,
+        "longtasks": 0,
+        "eventTimingMaxMs": 16
+      }
+    },
+    {
+      "build": "baseline-v77",
+      "cacheName": "gaoxiang-2027-v77",
+      "round": 1,
+      "scenario": "chapterThenQuiz",
+      "viewport": 390,
+      "mode": "warm",
+      "firstScreenLoadedJsGzipBytes": 500593,
+      "homeWindow": {
+        "networkRequests": 0,
+        "status200Count": 0,
+        "status304Count": 0,
+        "networkTransferBytes": 0,
+        "networkRawBodyBytes": 0,
+        "jsWireTransferBytes": 0,
+        "stageWindowWallMs": 0
+      },
+      "stage": {
+        "networkRequests": 0,
+        "status200Count": 0,
+        "status304Count": 0,
+        "networkTransferBytes": 0,
+        "networkRawBodyBytes": 0,
+        "jsWireTransferBytes": 0,
+        "byPath": [],
+        "name": "quizAfterChapter",
+        "cdp": {
+          "responses": 1,
+          "fromServiceWorker": 1,
+          "fromDiskCache": 1,
+          "encodedDataLengthSum": 0
+        },
+        "stageWindowWallMs": 1315,
+        "actionLatencyMs": 91.1,
+        "stageLoadedJsFiles": [],
+        "stageLoadedJsGzipBytes": 0,
+        "cumulativeLoadedJsFiles": [
+          "index-DGmYSpJt.js"
+        ],
+        "cumulativeLoadedJsGzipBytes": 500593
+      },
+      "cumulativeWindow": {
+        "networkRequests": 1,
+        "status200Count": 0,
+        "status304Count": 1,
+        "networkTransferBytes": 0,
+        "networkRawBodyBytes": 2367,
+        "jsWireTransferBytes": 0
+      },
+      "homePerf": {
+        "lcp": 148,
+        "fcp": 148,
+        "cls": 0,
+        "longtasks": 0,
+        "eventTimingMaxMs": 0,
+        "prefetchLinkCount": 0,
+        "swControlled": true
+      },
+      "perfAtStageEnd": {
+        "lcp": 148,
+        "fcp": 148,
+        "cls": 0,
+        "longtasks": 2,
+        "eventTimingMaxMs": 88
+      }
+    },
+    {
+      "build": "baseline-v77",
+      "cacheName": "gaoxiang-2027-v77",
+      "round": 1,
+      "scenario": "repeatSamePage",
+      "viewport": 390,
+      "mode": "warm",
+      "firstScreenLoadedJsGzipBytes": 500593,
+      "homeWindow": {
+        "networkRequests": 0,
+        "status200Count": 0,
+        "status304Count": 0,
+        "networkTransferBytes": 0,
+        "networkRawBodyBytes": 0,
+        "jsWireTransferBytes": 0,
+        "stageWindowWallMs": 0
+      },
+      "stage": {
+        "networkRequests": 0,
+        "status200Count": 0,
+        "status304Count": 0,
+        "networkTransferBytes": 0,
+        "networkRawBodyBytes": 0,
+        "jsWireTransferBytes": 0,
+        "byPath": [],
+        "name": "repeatEntry",
+        "cdp": {
+          "responses": 0,
+          "fromServiceWorker": 0,
+          "fromDiskCache": 0,
+          "encodedDataLengthSum": 0
+        },
+        "stageWindowWallMs": 1296,
+        "actionLatencyMs": 27.95,
+        "subActionLatenciesMs": [
+          11.3,
+          44.6
+        ],
+        "stageLoadedJsFiles": [],
+        "stageLoadedJsGzipBytes": 0,
+        "cumulativeLoadedJsFiles": [
+          "index-DGmYSpJt.js"
+        ],
+        "cumulativeLoadedJsGzipBytes": 500593
+      },
+      "cumulativeWindow": {
+        "networkRequests": 3,
+        "status200Count": 2,
+        "status304Count": 1,
+        "networkTransferBytes": 35309,
+        "networkRawBodyBytes": 72302,
+        "jsWireTransferBytes": 0
+      },
+      "homePerf": {
+        "lcp": 140,
+        "fcp": 140,
+        "cls": 0,
+        "longtasks": 0,
+        "eventTimingMaxMs": 0,
+        "prefetchLinkCount": 0,
+        "swControlled": true
+      },
+      "perfAtStageEnd": {
+        "lcp": 140,
+        "fcp": 140,
+        "cls": 0,
+        "longtasks": 1,
+        "eventTimingMaxMs": 72
+      }
+    },
+    {
+      "build": "baseline-v77",
+      "cacheName": "gaoxiang-2027-v77",
+      "round": 2,
+      "scenario": "homeOnly",
+      "viewport": 390,
+      "mode": "warm",
+      "firstScreenLoadedJsGzipBytes": 500593,
+      "homeWindow": {
+        "networkRequests": 0,
+        "status200Count": 0,
+        "status304Count": 0,
+        "networkTransferBytes": 0,
+        "networkRawBodyBytes": 0,
+        "jsWireTransferBytes": 0,
+        "stageWindowWallMs": 0
+      },
+      "stage": {
+        "networkRequests": 1,
+        "status200Count": 0,
+        "status304Count": 1,
+        "networkTransferBytes": 0,
+        "networkRawBodyBytes": 2367,
+        "jsWireTransferBytes": 0,
+        "byPath": [
+          {
+            "rel": "sw.js",
+            "count": 1,
+            "status200": 0,
+            "status304": 1,
+            "transferBytes": 0,
+            "rawBytes": 2367
+          }
+        ],
+        "name": "homeIdle2sWindow",
+        "cdp": {
+          "responses": 0,
+          "fromServiceWorker": 0,
+          "fromDiskCache": 0,
+          "encodedDataLengthSum": 0
+        },
+        "stageWindowWallMs": 2015,
+        "actionLatencyMs": null,
+        "stageLoadedJsGzipBytes": 0,
+        "stageLoadedJsFiles": [],
+        "cumulativeLoadedJsFiles": [
+          "index-DGmYSpJt.js"
+        ],
+        "cumulativeLoadedJsGzipBytes": 500593
+      },
+      "cumulativeWindow": {
+        "networkRequests": 1,
+        "status200Count": 0,
+        "status304Count": 1,
+        "networkTransferBytes": 0,
+        "networkRawBodyBytes": 2367,
+        "jsWireTransferBytes": 0
+      },
+      "homePerf": {
+        "lcp": 148,
+        "fcp": 148,
+        "cls": 0,
+        "longtasks": 0,
+        "eventTimingMaxMs": 0,
+        "prefetchLinkCount": 0,
+        "swControlled": true
+      },
+      "perfAtStageEnd": {
+        "lcp": 148,
+        "fcp": 148,
+        "cls": 0,
+        "longtasks": 0,
+        "eventTimingMaxMs": 0
+      }
+    },
+    {
+      "build": "baseline-v77",
+      "cacheName": "gaoxiang-2027-v77",
+      "round": 2,
+      "scenario": "chapterDirect",
+      "viewport": 390,
+      "mode": "warm",
+      "firstScreenLoadedJsGzipBytes": 500593,
+      "homeWindow": {
+        "networkRequests": 0,
+        "status200Count": 0,
+        "status304Count": 0,
+        "networkTransferBytes": 0,
+        "networkRawBodyBytes": 0,
+        "jsWireTransferBytes": 0,
+        "stageWindowWallMs": 0
+      },
+      "stage": {
+        "networkRequests": 1,
+        "status200Count": 0,
+        "status304Count": 1,
+        "networkTransferBytes": 0,
+        "networkRawBodyBytes": 2367,
+        "jsWireTransferBytes": 0,
+        "byPath": [
+          {
+            "rel": "sw.js",
+            "count": 1,
+            "status200": 0,
+            "status304": 1,
+            "transferBytes": 0,
+            "rawBytes": 2367
+          }
+        ],
+        "name": "chapter",
+        "cdp": {
+          "responses": 1,
+          "fromServiceWorker": 1,
+          "fromDiskCache": 1,
+          "encodedDataLengthSum": 0
+        },
+        "stageWindowWallMs": 1308,
+        "actionLatencyMs": 80.6,
+        "stageLoadedJsGzipBytes": 0,
+        "stageLoadedJsFiles": [],
+        "cumulativeLoadedJsFiles": [
+          "index-DGmYSpJt.js"
+        ],
+        "cumulativeLoadedJsGzipBytes": 500593
+      },
+      "cumulativeWindow": {
+        "networkRequests": 1,
+        "status200Count": 0,
+        "status304Count": 1,
+        "networkTransferBytes": 0,
+        "networkRawBodyBytes": 2367,
+        "jsWireTransferBytes": 0
+      },
+      "homePerf": {
+        "lcp": 136,
+        "fcp": 136,
+        "cls": 0,
+        "longtasks": 0,
+        "eventTimingMaxMs": 0,
+        "prefetchLinkCount": 0,
+        "swControlled": true
+      },
+      "perfAtStageEnd": {
+        "lcp": 136,
+        "fcp": 136,
+        "cls": 0,
+        "longtasks": 0,
+        "eventTimingMaxMs": 16
+      }
+    },
+    {
+      "build": "baseline-v77",
+      "cacheName": "gaoxiang-2027-v77",
+      "round": 2,
+      "scenario": "quizDirect",
+      "viewport": 390,
+      "mode": "warm",
+      "firstScreenLoadedJsGzipBytes": 500593,
+      "homeWindow": {
+        "networkRequests": 0,
+        "status200Count": 0,
+        "status304Count": 0,
+        "networkTransferBytes": 0,
+        "networkRawBodyBytes": 0,
+        "jsWireTransferBytes": 0,
+        "stageWindowWallMs": 0
+      },
+      "stage": {
+        "networkRequests": 1,
+        "status200Count": 0,
+        "status304Count": 1,
+        "networkTransferBytes": 0,
+        "networkRawBodyBytes": 2367,
+        "jsWireTransferBytes": 0,
+        "byPath": [
+          {
+            "rel": "sw.js",
+            "count": 1,
+            "status200": 0,
+            "status304": 1,
+            "transferBytes": 0,
+            "rawBytes": 2367
+          }
+        ],
+        "name": "quiz",
+        "cdp": {
+          "responses": 1,
+          "fromServiceWorker": 1,
+          "fromDiskCache": 1,
+          "encodedDataLengthSum": 0
+        },
+        "stageWindowWallMs": 1327,
+        "actionLatencyMs": 98.5,
+        "stageLoadedJsFiles": [],
+        "stageLoadedJsGzipBytes": 0,
+        "cumulativeLoadedJsFiles": [
+          "index-DGmYSpJt.js"
+        ],
+        "cumulativeLoadedJsGzipBytes": 500593
+      },
+      "cumulativeWindow": {
+        "networkRequests": 1,
+        "status200Count": 0,
+        "status304Count": 1,
+        "networkTransferBytes": 0,
+        "networkRawBodyBytes": 2367,
+        "jsWireTransferBytes": 0
+      },
+      "homePerf": {
+        "lcp": 128,
+        "fcp": 128,
+        "cls": 0,
+        "longtasks": 0,
+        "eventTimingMaxMs": 0,
+        "prefetchLinkCount": 0,
+        "swControlled": true
+      },
+      "perfAtStageEnd": {
+        "lcp": 128,
+        "fcp": 128,
+        "cls": 0,
+        "longtasks": 1,
+        "eventTimingMaxMs": 88
+      }
+    },
+    {
+      "build": "baseline-v77",
+      "cacheName": "gaoxiang-2027-v77",
+      "round": 2,
+      "scenario": "searchDirect",
+      "viewport": 390,
+      "mode": "warm",
+      "firstScreenLoadedJsGzipBytes": 500593,
+      "homeWindow": {
+        "networkRequests": 0,
+        "status200Count": 0,
+        "status304Count": 0,
+        "networkTransferBytes": 0,
+        "networkRawBodyBytes": 0,
+        "jsWireTransferBytes": 0,
+        "stageWindowWallMs": 0
+      },
+      "stage": {
+        "networkRequests": 1,
+        "status200Count": 0,
+        "status304Count": 1,
+        "networkTransferBytes": 0,
+        "networkRawBodyBytes": 2367,
+        "jsWireTransferBytes": 0,
+        "byPath": [
+          {
+            "rel": "sw.js",
+            "count": 1,
+            "status200": 0,
+            "status304": 1,
+            "transferBytes": 0,
+            "rawBytes": 2367
+          }
+        ],
+        "name": "search",
+        "cdp": {
+          "responses": 1,
+          "fromServiceWorker": 1,
+          "fromDiskCache": 1,
+          "encodedDataLengthSum": 0
+        },
+        "stageWindowWallMs": 1267,
+        "actionLatencyMs": 46.2,
+        "resultSummaryText": "11 条结果 · 点击进入所在节或题目",
+        "stageLoadedJsFiles": [],
+        "stageLoadedJsGzipBytes": 0,
+        "cumulativeLoadedJsFiles": [
+          "index-DGmYSpJt.js"
+        ],
+        "cumulativeLoadedJsGzipBytes": 500593
+      },
+      "cumulativeWindow": {
+        "networkRequests": 1,
+        "status200Count": 0,
+        "status304Count": 1,
+        "networkTransferBytes": 0,
+        "networkRawBodyBytes": 2367,
+        "jsWireTransferBytes": 0
+      },
+      "homePerf": {
+        "lcp": 148,
+        "fcp": 148,
+        "cls": 0,
+        "longtasks": 0,
+        "eventTimingMaxMs": 0,
+        "prefetchLinkCount": 0,
+        "swControlled": true
+      },
+      "perfAtStageEnd": {
+        "lcp": 148,
+        "fcp": 148,
+        "cls": 0.26,
+        "longtasks": 0,
+        "eventTimingMaxMs": 16
+      }
+    },
+    {
+      "build": "baseline-v77",
+      "cacheName": "gaoxiang-2027-v77",
+      "round": 2,
+      "scenario": "chapterThenQuiz",
+      "viewport": 390,
+      "mode": "warm",
+      "firstScreenLoadedJsGzipBytes": 500593,
+      "homeWindow": {
+        "networkRequests": 0,
+        "status200Count": 0,
+        "status304Count": 0,
+        "networkTransferBytes": 0,
+        "networkRawBodyBytes": 0,
+        "jsWireTransferBytes": 0,
+        "stageWindowWallMs": 0
+      },
+      "stage": {
+        "networkRequests": 0,
+        "status200Count": 0,
+        "status304Count": 0,
+        "networkTransferBytes": 0,
+        "networkRawBodyBytes": 0,
+        "jsWireTransferBytes": 0,
+        "byPath": [],
+        "name": "quizAfterChapter",
+        "cdp": {
+          "responses": 1,
+          "fromServiceWorker": 1,
+          "fromDiskCache": 1,
+          "encodedDataLengthSum": 0
+        },
+        "stageWindowWallMs": 1304,
+        "actionLatencyMs": 78.9,
+        "stageLoadedJsFiles": [],
+        "stageLoadedJsGzipBytes": 0,
+        "cumulativeLoadedJsFiles": [
+          "index-DGmYSpJt.js"
+        ],
+        "cumulativeLoadedJsGzipBytes": 500593
+      },
+      "cumulativeWindow": {
+        "networkRequests": 1,
+        "status200Count": 0,
+        "status304Count": 1,
+        "networkTransferBytes": 0,
+        "networkRawBodyBytes": 2367,
+        "jsWireTransferBytes": 0
+      },
+      "homePerf": {
+        "lcp": 136,
+        "fcp": 136,
+        "cls": 0,
+        "longtasks": 0,
+        "eventTimingMaxMs": 0,
+        "prefetchLinkCount": 0,
+        "swControlled": true
+      },
+      "perfAtStageEnd": {
+        "lcp": 136,
+        "fcp": 136,
+        "cls": 0,
+        "longtasks": 1,
+        "eventTimingMaxMs": 72
+      }
+    },
+    {
+      "build": "baseline-v77",
+      "cacheName": "gaoxiang-2027-v77",
+      "round": 2,
+      "scenario": "repeatSamePage",
+      "viewport": 390,
+      "mode": "warm",
+      "firstScreenLoadedJsGzipBytes": 500593,
+      "homeWindow": {
+        "networkRequests": 0,
+        "status200Count": 0,
+        "status304Count": 0,
+        "networkTransferBytes": 0,
+        "networkRawBodyBytes": 0,
+        "jsWireTransferBytes": 0,
+        "stageWindowWallMs": 0
+      },
+      "stage": {
+        "networkRequests": 0,
+        "status200Count": 0,
+        "status304Count": 0,
+        "networkTransferBytes": 0,
+        "networkRawBodyBytes": 0,
+        "jsWireTransferBytes": 0,
+        "byPath": [],
+        "name": "repeatEntry",
+        "cdp": {
+          "responses": 0,
+          "fromServiceWorker": 0,
+          "fromDiskCache": 0,
+          "encodedDataLengthSum": 0
+        },
+        "stageWindowWallMs": 1301,
+        "actionLatencyMs": 30.35,
+        "subActionLatenciesMs": [
+          15.3,
+          45.4
+        ],
+        "stageLoadedJsFiles": [],
+        "stageLoadedJsGzipBytes": 0,
+        "cumulativeLoadedJsFiles": [
+          "index-DGmYSpJt.js"
+        ],
+        "cumulativeLoadedJsGzipBytes": 500593
+      },
+      "cumulativeWindow": {
+        "networkRequests": 3,
+        "status200Count": 2,
+        "status304Count": 1,
+        "networkTransferBytes": 35309,
+        "networkRawBodyBytes": 72302,
+        "jsWireTransferBytes": 0
+      },
+      "homePerf": {
+        "lcp": 144,
+        "fcp": 144,
+        "cls": 0,
+        "longtasks": 0,
+        "eventTimingMaxMs": 0,
+        "prefetchLinkCount": 0,
+        "swControlled": true
+      },
+      "perfAtStageEnd": {
+        "lcp": 144,
+        "fcp": 144,
+        "cls": 0,
+        "longtasks": 1,
+        "eventTimingMaxMs": 80
+      }
+    },
+    {
+      "build": "baseline-v77",
+      "cacheName": "gaoxiang-2027-v77",
+      "round": 3,
+      "scenario": "homeOnly",
+      "viewport": 390,
+      "mode": "warm",
+      "firstScreenLoadedJsGzipBytes": 500593,
+      "homeWindow": {
+        "networkRequests": 0,
+        "status200Count": 0,
+        "status304Count": 0,
+        "networkTransferBytes": 0,
+        "networkRawBodyBytes": 0,
+        "jsWireTransferBytes": 0,
+        "stageWindowWallMs": 0
+      },
+      "stage": {
+        "networkRequests": 1,
+        "status200Count": 0,
+        "status304Count": 1,
+        "networkTransferBytes": 0,
+        "networkRawBodyBytes": 2367,
+        "jsWireTransferBytes": 0,
+        "byPath": [
+          {
+            "rel": "sw.js",
+            "count": 1,
+            "status200": 0,
+            "status304": 1,
+            "transferBytes": 0,
+            "rawBytes": 2367
+          }
+        ],
+        "name": "homeIdle2sWindow",
+        "cdp": {
+          "responses": 0,
+          "fromServiceWorker": 0,
+          "fromDiskCache": 0,
+          "encodedDataLengthSum": 0
+        },
+        "stageWindowWallMs": 2013,
+        "actionLatencyMs": null,
+        "stageLoadedJsGzipBytes": 0,
+        "stageLoadedJsFiles": [],
+        "cumulativeLoadedJsFiles": [
+          "index-DGmYSpJt.js"
+        ],
+        "cumulativeLoadedJsGzipBytes": 500593
+      },
+      "cumulativeWindow": {
+        "networkRequests": 1,
+        "status200Count": 0,
+        "status304Count": 1,
+        "networkTransferBytes": 0,
+        "networkRawBodyBytes": 2367,
+        "jsWireTransferBytes": 0
+      },
+      "homePerf": {
+        "lcp": 196,
+        "fcp": 196,
+        "cls": 0,
+        "longtasks": 0,
+        "eventTimingMaxMs": 0,
+        "prefetchLinkCount": 0,
+        "swControlled": true
+      },
+      "perfAtStageEnd": {
+        "lcp": 196,
+        "fcp": 196,
+        "cls": 0,
+        "longtasks": 0,
+        "eventTimingMaxMs": 0
+      }
+    },
+    {
+      "build": "baseline-v77",
+      "cacheName": "gaoxiang-2027-v77",
+      "round": 3,
+      "scenario": "chapterDirect",
+      "viewport": 390,
+      "mode": "warm",
+      "firstScreenLoadedJsGzipBytes": 500593,
+      "homeWindow": {
+        "networkRequests": 0,
+        "status200Count": 0,
+        "status304Count": 0,
+        "networkTransferBytes": 0,
+        "networkRawBodyBytes": 0,
+        "jsWireTransferBytes": 0,
+        "stageWindowWallMs": 0
+      },
+      "stage": {
+        "networkRequests": 1,
+        "status200Count": 0,
+        "status304Count": 1,
+        "networkTransferBytes": 0,
+        "networkRawBodyBytes": 2367,
+        "jsWireTransferBytes": 0,
+        "byPath": [
+          {
+            "rel": "sw.js",
+            "count": 1,
+            "status200": 0,
+            "status304": 1,
+            "transferBytes": 0,
+            "rawBytes": 2367
+          }
+        ],
+        "name": "chapter",
+        "cdp": {
+          "responses": 1,
+          "fromServiceWorker": 1,
+          "fromDiskCache": 1,
+          "encodedDataLengthSum": 0
+        },
+        "stageWindowWallMs": 1312,
+        "actionLatencyMs": 77.6,
+        "stageLoadedJsGzipBytes": 0,
+        "stageLoadedJsFiles": [],
+        "cumulativeLoadedJsFiles": [
+          "index-DGmYSpJt.js"
+        ],
+        "cumulativeLoadedJsGzipBytes": 500593
+      },
+      "cumulativeWindow": {
+        "networkRequests": 1,
+        "status200Count": 0,
+        "status304Count": 1,
+        "networkTransferBytes": 0,
+        "networkRawBodyBytes": 2367,
+        "jsWireTransferBytes": 0
+      },
+      "homePerf": {
+        "lcp": 132,
+        "fcp": 132,
+        "cls": 0,
+        "longtasks": 0,
+        "eventTimingMaxMs": 0,
+        "prefetchLinkCount": 0,
+        "swControlled": true
+      },
+      "perfAtStageEnd": {
+        "lcp": 132,
+        "fcp": 132,
+        "cls": 0,
+        "longtasks": 0,
+        "eventTimingMaxMs": 16
+      }
+    },
+    {
+      "build": "baseline-v77",
+      "cacheName": "gaoxiang-2027-v77",
+      "round": 3,
+      "scenario": "quizDirect",
+      "viewport": 390,
+      "mode": "warm",
+      "firstScreenLoadedJsGzipBytes": 500593,
+      "homeWindow": {
+        "networkRequests": 0,
+        "status200Count": 0,
+        "status304Count": 0,
+        "networkTransferBytes": 0,
+        "networkRawBodyBytes": 0,
+        "jsWireTransferBytes": 0,
+        "stageWindowWallMs": 0
+      },
+      "stage": {
+        "networkRequests": 1,
+        "status200Count": 0,
+        "status304Count": 1,
+        "networkTransferBytes": 0,
+        "networkRawBodyBytes": 2367,
+        "jsWireTransferBytes": 0,
+        "byPath": [
+          {
+            "rel": "sw.js",
+            "count": 1,
+            "status200": 0,
+            "status304": 1,
+            "transferBytes": 0,
+            "rawBytes": 2367
+          }
+        ],
+        "name": "quiz",
+        "cdp": {
+          "responses": 1,
+          "fromServiceWorker": 1,
+          "fromDiskCache": 1,
+          "encodedDataLengthSum": 0
+        },
+        "stageWindowWallMs": 1321,
+        "actionLatencyMs": 90.9,
+        "stageLoadedJsFiles": [],
+        "stageLoadedJsGzipBytes": 0,
+        "cumulativeLoadedJsFiles": [
+          "index-DGmYSpJt.js"
+        ],
+        "cumulativeLoadedJsGzipBytes": 500593
+      },
+      "cumulativeWindow": {
+        "networkRequests": 1,
+        "status200Count": 0,
+        "status304Count": 1,
+        "networkTransferBytes": 0,
+        "networkRawBodyBytes": 2367,
+        "jsWireTransferBytes": 0
+      },
+      "homePerf": {
+        "lcp": 136,
+        "fcp": 136,
+        "cls": 0,
+        "longtasks": 0,
+        "eventTimingMaxMs": 0,
+        "prefetchLinkCount": 0,
+        "swControlled": true
+      },
+      "perfAtStageEnd": {
+        "lcp": 136,
+        "fcp": 136,
+        "cls": 0,
+        "longtasks": 1,
+        "eventTimingMaxMs": 80
+      }
+    },
+    {
+      "build": "baseline-v77",
+      "cacheName": "gaoxiang-2027-v77",
+      "round": 3,
+      "scenario": "searchDirect",
+      "viewport": 390,
+      "mode": "warm",
+      "firstScreenLoadedJsGzipBytes": 500593,
+      "homeWindow": {
+        "networkRequests": 0,
+        "status200Count": 0,
+        "status304Count": 0,
+        "networkTransferBytes": 0,
+        "networkRawBodyBytes": 0,
+        "jsWireTransferBytes": 0,
+        "stageWindowWallMs": 0
+      },
+      "stage": {
+        "networkRequests": 1,
+        "status200Count": 0,
+        "status304Count": 1,
+        "networkTransferBytes": 0,
+        "networkRawBodyBytes": 2367,
+        "jsWireTransferBytes": 0,
+        "byPath": [
+          {
+            "rel": "sw.js",
+            "count": 1,
+            "status200": 0,
+            "status304": 1,
+            "transferBytes": 0,
+            "rawBytes": 2367
+          }
+        ],
+        "name": "search",
+        "cdp": {
+          "responses": 1,
+          "fromServiceWorker": 1,
+          "fromDiskCache": 1,
+          "encodedDataLengthSum": 0
+        },
+        "stageWindowWallMs": 1267,
+        "actionLatencyMs": 44.8,
+        "resultSummaryText": "11 条结果 · 点击进入所在节或题目",
+        "stageLoadedJsFiles": [],
+        "stageLoadedJsGzipBytes": 0,
+        "cumulativeLoadedJsFiles": [
+          "index-DGmYSpJt.js"
+        ],
+        "cumulativeLoadedJsGzipBytes": 500593
+      },
+      "cumulativeWindow": {
+        "networkRequests": 1,
+        "status200Count": 0,
+        "status304Count": 1,
+        "networkTransferBytes": 0,
+        "networkRawBodyBytes": 2367,
+        "jsWireTransferBytes": 0
+      },
+      "homePerf": {
+        "lcp": 156,
+        "fcp": 156,
+        "cls": 0,
+        "longtasks": 0,
+        "eventTimingMaxMs": 0,
+        "prefetchLinkCount": 0,
+        "swControlled": true
+      },
+      "perfAtStageEnd": {
+        "lcp": 156,
+        "fcp": 156,
+        "cls": 0.26,
+        "longtasks": 0,
+        "eventTimingMaxMs": 16
+      }
+    },
+    {
+      "build": "baseline-v77",
+      "cacheName": "gaoxiang-2027-v77",
+      "round": 3,
+      "scenario": "chapterThenQuiz",
+      "viewport": 390,
+      "mode": "warm",
+      "firstScreenLoadedJsGzipBytes": 500593,
+      "homeWindow": {
+        "networkRequests": 0,
+        "status200Count": 0,
+        "status304Count": 0,
+        "networkTransferBytes": 0,
+        "networkRawBodyBytes": 0,
+        "jsWireTransferBytes": 0,
+        "stageWindowWallMs": 0
+      },
+      "stage": {
+        "networkRequests": 0,
+        "status200Count": 0,
+        "status304Count": 0,
+        "networkTransferBytes": 0,
+        "networkRawBodyBytes": 0,
+        "jsWireTransferBytes": 0,
+        "byPath": [],
+        "name": "quizAfterChapter",
+        "cdp": {
+          "responses": 1,
+          "fromServiceWorker": 1,
+          "fromDiskCache": 1,
+          "encodedDataLengthSum": 0
+        },
+        "stageWindowWallMs": 1300,
+        "actionLatencyMs": 76,
+        "stageLoadedJsFiles": [],
+        "stageLoadedJsGzipBytes": 0,
+        "cumulativeLoadedJsFiles": [
+          "index-DGmYSpJt.js"
+        ],
+        "cumulativeLoadedJsGzipBytes": 500593
+      },
+      "cumulativeWindow": {
+        "networkRequests": 1,
+        "status200Count": 0,
+        "status304Count": 1,
+        "networkTransferBytes": 0,
+        "networkRawBodyBytes": 2367,
+        "jsWireTransferBytes": 0
+      },
+      "homePerf": {
+        "lcp": 132,
+        "fcp": 132,
+        "cls": 0,
+        "longtasks": 0,
+        "eventTimingMaxMs": 0,
+        "prefetchLinkCount": 0,
+        "swControlled": true
+      },
+      "perfAtStageEnd": {
+        "lcp": 132,
+        "fcp": 132,
+        "cls": 0,
+        "longtasks": 1,
+        "eventTimingMaxMs": 72
+      }
+    },
+    {
+      "build": "baseline-v77",
+      "cacheName": "gaoxiang-2027-v77",
+      "round": 3,
+      "scenario": "repeatSamePage",
+      "viewport": 390,
+      "mode": "warm",
+      "firstScreenLoadedJsGzipBytes": 500593,
+      "homeWindow": {
+        "networkRequests": 0,
+        "status200Count": 0,
+        "status304Count": 0,
+        "networkTransferBytes": 0,
+        "networkRawBodyBytes": 0,
+        "jsWireTransferBytes": 0,
+        "stageWindowWallMs": 0
+      },
+      "stage": {
+        "networkRequests": 0,
+        "status200Count": 0,
+        "status304Count": 0,
+        "networkTransferBytes": 0,
+        "networkRawBodyBytes": 0,
+        "jsWireTransferBytes": 0,
+        "byPath": [],
+        "name": "repeatEntry",
+        "cdp": {
+          "responses": 0,
+          "fromServiceWorker": 0,
+          "fromDiskCache": 0,
+          "encodedDataLengthSum": 0
+        },
+        "stageWindowWallMs": 1293,
+        "actionLatencyMs": 25.55,
+        "subActionLatenciesMs": [
+          10.6,
+          40.5
+        ],
+        "stageLoadedJsFiles": [],
+        "stageLoadedJsGzipBytes": 0,
+        "cumulativeLoadedJsFiles": [
+          "index-DGmYSpJt.js"
+        ],
+        "cumulativeLoadedJsGzipBytes": 500593
+      },
+      "cumulativeWindow": {
+        "networkRequests": 3,
+        "status200Count": 2,
+        "status304Count": 1,
+        "networkTransferBytes": 35309,
+        "networkRawBodyBytes": 72302,
+        "jsWireTransferBytes": 0
+      },
+      "homePerf": {
+        "lcp": 136,
+        "fcp": 136,
+        "cls": 0,
+        "longtasks": 0,
+        "eventTimingMaxMs": 0,
+        "prefetchLinkCount": 0,
+        "swControlled": true
+      },
+      "perfAtStageEnd": {
+        "lcp": 136,
+        "fcp": 136,
+        "cls": 0,
+        "longtasks": 1,
+        "eventTimingMaxMs": 64
+      }
+    },
+    {
+      "build": "baseline-v77",
+      "cacheName": "gaoxiang-2027-v77",
+      "round": 1,
+      "scenario": "homeOnly",
+      "viewport": 1366,
+      "mode": "cold",
+      "firstScreenLoadedJsGzipBytes": 500593,
+      "homeWindow": {
+        "networkRequests": 7,
+        "status200Count": 7,
+        "status304Count": 0,
+        "networkTransferBytes": 514349,
+        "networkRawBodyBytes": 1615446,
+        "jsWireTransferBytes": 501490,
+        "stageWindowWallMs": 0
+      },
+      "stage": {
+        "networkRequests": 0,
+        "status200Count": 0,
+        "status304Count": 0,
+        "networkTransferBytes": 0,
+        "networkRawBodyBytes": 0,
+        "jsWireTransferBytes": 0,
+        "byPath": [],
+        "name": "homeIdle2sWindow",
+        "cdp": {
+          "responses": 0,
+          "fromServiceWorker": 0,
+          "fromDiskCache": 0,
+          "encodedDataLengthSum": 0
+        },
+        "stageWindowWallMs": 2014,
+        "actionLatencyMs": null,
+        "stageLoadedJsGzipBytes": 0,
+        "stageLoadedJsFiles": [],
+        "cumulativeLoadedJsFiles": [
+          "index-DGmYSpJt.js"
+        ],
+        "cumulativeLoadedJsGzipBytes": 500593
+      },
+      "cumulativeWindow": {
+        "networkRequests": 7,
+        "status200Count": 7,
+        "status304Count": 0,
+        "networkTransferBytes": 514349,
+        "networkRawBodyBytes": 1615446,
+        "jsWireTransferBytes": 501490
+      },
+      "homePerf": {
+        "lcp": 144,
+        "fcp": 144,
+        "cls": 0,
+        "longtasks": 0,
+        "eventTimingMaxMs": 0,
+        "prefetchLinkCount": 0,
+        "swControlled": true
+      },
+      "perfAtStageEnd": {
+        "lcp": 144,
+        "fcp": 144,
+        "cls": 0,
+        "longtasks": 0,
+        "eventTimingMaxMs": 0
+      }
+    },
+    {
+      "build": "baseline-v77",
+      "cacheName": "gaoxiang-2027-v77",
+      "round": 1,
+      "scenario": "chapterDirect",
+      "viewport": 1366,
+      "mode": "cold",
+      "firstScreenLoadedJsGzipBytes": 500593,
+      "homeWindow": {
+        "networkRequests": 7,
+        "status200Count": 7,
+        "status304Count": 0,
+        "networkTransferBytes": 514349,
+        "networkRawBodyBytes": 1615446,
+        "jsWireTransferBytes": 501490,
+        "stageWindowWallMs": 0
+      },
+      "stage": {
+        "networkRequests": 2,
+        "status200Count": 2,
+        "status304Count": 0,
+        "networkTransferBytes": 35069,
+        "networkRawBodyBytes": 69695,
+        "jsWireTransferBytes": 0,
+        "byPath": [
+          {
+            "rel": "textbook/3-0.webp",
+            "count": 1,
+            "status200": 1,
+            "status304": 0,
+            "transferBytes": 20870,
+            "rawBytes": 20870
+          },
+          {
+            "rel": "generated-course/1-6dca94970254baa9.json",
+            "count": 1,
+            "status200": 1,
+            "status304": 0,
+            "transferBytes": 14199,
+            "rawBytes": 48825
+          }
+        ],
+        "name": "chapter",
+        "cdp": {
+          "responses": 2,
+          "fromServiceWorker": 2,
+          "fromDiskCache": 0,
+          "encodedDataLengthSum": 0
+        },
+        "stageWindowWallMs": 1318,
+        "actionLatencyMs": 97.7,
+        "stageLoadedJsGzipBytes": 0,
+        "stageLoadedJsFiles": [],
+        "cumulativeLoadedJsFiles": [
+          "index-DGmYSpJt.js"
+        ],
+        "cumulativeLoadedJsGzipBytes": 500593
+      },
+      "cumulativeWindow": {
+        "networkRequests": 9,
+        "status200Count": 9,
+        "status304Count": 0,
+        "networkTransferBytes": 549418,
+        "networkRawBodyBytes": 1685141,
+        "jsWireTransferBytes": 501490
+      },
+      "homePerf": {
+        "lcp": 140,
+        "fcp": 140,
+        "cls": 0,
+        "longtasks": 0,
+        "eventTimingMaxMs": 0,
+        "prefetchLinkCount": 0,
+        "swControlled": true
+      },
+      "perfAtStageEnd": {
+        "lcp": 140,
+        "fcp": 140,
+        "cls": 0,
+        "longtasks": 0,
+        "eventTimingMaxMs": 16
+      }
+    },
+    {
+      "build": "baseline-v77",
+      "cacheName": "gaoxiang-2027-v77",
+      "round": 1,
+      "scenario": "quizDirect",
+      "viewport": 1366,
+      "mode": "cold",
+      "firstScreenLoadedJsGzipBytes": 500593,
+      "homeWindow": {
+        "networkRequests": 7,
+        "status200Count": 7,
+        "status304Count": 0,
+        "networkTransferBytes": 514349,
+        "networkRawBodyBytes": 1615446,
+        "jsWireTransferBytes": 501490,
+        "stageWindowWallMs": 0
+      },
+      "stage": {
+        "networkRequests": 1,
+        "status200Count": 1,
+        "status304Count": 0,
+        "networkTransferBytes": 21110,
+        "networkRawBodyBytes": 21110,
+        "jsWireTransferBytes": 0,
+        "byPath": [
+          {
+            "rel": "practice/w1.webp",
+            "count": 1,
+            "status200": 1,
+            "status304": 0,
+            "transferBytes": 21110,
+            "rawBytes": 21110
+          }
+        ],
+        "name": "quiz",
+        "cdp": {
+          "responses": 1,
+          "fromServiceWorker": 1,
+          "fromDiskCache": 0,
+          "encodedDataLengthSum": 0
+        },
+        "stageWindowWallMs": 1350,
+        "actionLatencyMs": 123.5,
+        "stageLoadedJsFiles": [],
+        "stageLoadedJsGzipBytes": 0,
+        "cumulativeLoadedJsFiles": [
+          "index-DGmYSpJt.js"
+        ],
+        "cumulativeLoadedJsGzipBytes": 500593
+      },
+      "cumulativeWindow": {
+        "networkRequests": 8,
+        "status200Count": 8,
+        "status304Count": 0,
+        "networkTransferBytes": 535459,
+        "networkRawBodyBytes": 1636556,
+        "jsWireTransferBytes": 501490
+      },
+      "homePerf": {
+        "lcp": 132,
+        "fcp": 132,
+        "cls": 0,
+        "longtasks": 0,
+        "eventTimingMaxMs": 0,
+        "prefetchLinkCount": 0,
+        "swControlled": true
+      },
+      "perfAtStageEnd": {
+        "lcp": 132,
+        "fcp": 132,
+        "cls": 0,
+        "longtasks": 1,
+        "eventTimingMaxMs": 104
+      }
+    },
+    {
+      "build": "baseline-v77",
+      "cacheName": "gaoxiang-2027-v77",
+      "round": 1,
+      "scenario": "searchDirect",
+      "viewport": 1366,
+      "mode": "cold",
+      "firstScreenLoadedJsGzipBytes": 500593,
+      "homeWindow": {
+        "networkRequests": 7,
+        "status200Count": 7,
+        "status304Count": 0,
+        "networkTransferBytes": 514349,
+        "networkRawBodyBytes": 1615446,
+        "jsWireTransferBytes": 501490,
+        "stageWindowWallMs": 0
+      },
+      "stage": {
+        "networkRequests": 1,
+        "status200Count": 1,
+        "status304Count": 0,
+        "networkTransferBytes": 104730,
+        "networkRawBodyBytes": 318236,
+        "jsWireTransferBytes": 0,
+        "byPath": [
+          {
+            "rel": "generated-course/search-89e40e15491d1548.json",
+            "count": 1,
+            "status200": 1,
+            "status304": 0,
+            "transferBytes": 104730,
+            "rawBytes": 318236
+          }
+        ],
+        "name": "search",
+        "cdp": {
+          "responses": 1,
+          "fromServiceWorker": 1,
+          "fromDiskCache": 0,
+          "encodedDataLengthSum": 0
+        },
+        "stageWindowWallMs": 1256,
+        "actionLatencyMs": 43.8,
+        "resultSummaryText": "11 条结果 · 点击进入所在节或题目",
+        "stageLoadedJsFiles": [],
+        "stageLoadedJsGzipBytes": 0,
+        "cumulativeLoadedJsFiles": [
+          "index-DGmYSpJt.js"
+        ],
+        "cumulativeLoadedJsGzipBytes": 500593
+      },
+      "cumulativeWindow": {
+        "networkRequests": 8,
+        "status200Count": 8,
+        "status304Count": 0,
+        "networkTransferBytes": 619079,
+        "networkRawBodyBytes": 1933682,
+        "jsWireTransferBytes": 501490
+      },
+      "homePerf": {
+        "lcp": 140,
+        "fcp": 140,
+        "cls": 0,
+        "longtasks": 0,
+        "eventTimingMaxMs": 0,
+        "prefetchLinkCount": 0,
+        "swControlled": true
+      },
+      "perfAtStageEnd": {
+        "lcp": 140,
+        "fcp": 140,
+        "cls": 0.1,
+        "longtasks": 0,
+        "eventTimingMaxMs": 16
+      }
+    },
+    {
+      "build": "baseline-v77",
+      "cacheName": "gaoxiang-2027-v77",
+      "round": 1,
+      "scenario": "chapterThenQuiz",
+      "viewport": 1366,
+      "mode": "cold",
+      "firstScreenLoadedJsGzipBytes": 500593,
+      "homeWindow": {
+        "networkRequests": 7,
+        "status200Count": 7,
+        "status304Count": 0,
+        "networkTransferBytes": 514349,
+        "networkRawBodyBytes": 1615446,
+        "jsWireTransferBytes": 501490,
+        "stageWindowWallMs": 0
+      },
+      "stage": {
+        "networkRequests": 1,
+        "status200Count": 1,
+        "status304Count": 0,
+        "networkTransferBytes": 21110,
+        "networkRawBodyBytes": 21110,
+        "jsWireTransferBytes": 0,
+        "byPath": [
+          {
+            "rel": "practice/w1.webp",
+            "count": 1,
+            "status200": 1,
+            "status304": 0,
+            "transferBytes": 21110,
+            "rawBytes": 21110
+          }
+        ],
+        "name": "quizAfterChapter",
+        "cdp": {
+          "responses": 1,
+          "fromServiceWorker": 1,
+          "fromDiskCache": 0,
+          "encodedDataLengthSum": 0
+        },
+        "stageWindowWallMs": 1303,
+        "actionLatencyMs": 69.4,
+        "stageLoadedJsFiles": [],
+        "stageLoadedJsGzipBytes": 0,
+        "cumulativeLoadedJsFiles": [
+          "index-DGmYSpJt.js"
+        ],
+        "cumulativeLoadedJsGzipBytes": 500593
+      },
+      "cumulativeWindow": {
+        "networkRequests": 10,
+        "status200Count": 10,
+        "status304Count": 0,
+        "networkTransferBytes": 570528,
+        "networkRawBodyBytes": 1706251,
+        "jsWireTransferBytes": 501490
+      },
+      "homePerf": {
+        "lcp": 144,
+        "fcp": 144,
+        "cls": 0,
+        "longtasks": 0,
+        "eventTimingMaxMs": 0,
+        "prefetchLinkCount": 0,
+        "swControlled": true
+      },
+      "perfAtStageEnd": {
+        "lcp": 144,
+        "fcp": 144,
+        "cls": 0,
+        "longtasks": 1,
+        "eventTimingMaxMs": 72
+      }
+    },
+    {
+      "build": "baseline-v77",
+      "cacheName": "gaoxiang-2027-v77",
+      "round": 1,
+      "scenario": "repeatSamePage",
+      "viewport": 1366,
+      "mode": "cold",
+      "firstScreenLoadedJsGzipBytes": 500593,
+      "homeWindow": {
+        "networkRequests": 7,
+        "status200Count": 7,
+        "status304Count": 0,
+        "networkTransferBytes": 514349,
+        "networkRawBodyBytes": 1615446,
+        "jsWireTransferBytes": 501490,
+        "stageWindowWallMs": 0
+      },
+      "stage": {
+        "networkRequests": 0,
+        "status200Count": 0,
+        "status304Count": 0,
+        "networkTransferBytes": 0,
+        "networkRawBodyBytes": 0,
+        "jsWireTransferBytes": 0,
+        "byPath": [],
+        "name": "repeatEntry",
+        "cdp": {
+          "responses": 0,
+          "fromServiceWorker": 0,
+          "fromDiskCache": 0,
+          "encodedDataLengthSum": 0
+        },
+        "stageWindowWallMs": 1321,
+        "actionLatencyMs": 32.15,
+        "subActionLatenciesMs": [
+          16.7,
+          47.6
+        ],
+        "stageLoadedJsFiles": [],
+        "stageLoadedJsGzipBytes": 0,
+        "cumulativeLoadedJsFiles": [
+          "index-DGmYSpJt.js"
+        ],
+        "cumulativeLoadedJsGzipBytes": 500593
+      },
+      "cumulativeWindow": {
+        "networkRequests": 10,
+        "status200Count": 10,
+        "status304Count": 0,
+        "networkTransferBytes": 570528,
+        "networkRawBodyBytes": 1706251,
+        "jsWireTransferBytes": 501490
+      },
+      "homePerf": {
+        "lcp": 148,
+        "fcp": 148,
+        "cls": 0,
+        "longtasks": 0,
+        "eventTimingMaxMs": 0,
+        "prefetchLinkCount": 0,
+        "swControlled": true
+      },
+      "perfAtStageEnd": {
+        "lcp": 148,
+        "fcp": 148,
+        "cls": 0,
+        "longtasks": 1,
+        "eventTimingMaxMs": 72
+      }
+    },
+    {
+      "build": "baseline-v77",
+      "cacheName": "gaoxiang-2027-v77",
+      "round": 2,
+      "scenario": "homeOnly",
+      "viewport": 1366,
+      "mode": "cold",
+      "firstScreenLoadedJsGzipBytes": 500593,
+      "homeWindow": {
+        "networkRequests": 7,
+        "status200Count": 7,
+        "status304Count": 0,
+        "networkTransferBytes": 514349,
+        "networkRawBodyBytes": 1615446,
+        "jsWireTransferBytes": 501490,
+        "stageWindowWallMs": 0
+      },
+      "stage": {
+        "networkRequests": 0,
+        "status200Count": 0,
+        "status304Count": 0,
+        "networkTransferBytes": 0,
+        "networkRawBodyBytes": 0,
+        "jsWireTransferBytes": 0,
+        "byPath": [],
+        "name": "homeIdle2sWindow",
+        "cdp": {
+          "responses": 0,
+          "fromServiceWorker": 0,
+          "fromDiskCache": 0,
+          "encodedDataLengthSum": 0
+        },
+        "stageWindowWallMs": 2001,
+        "actionLatencyMs": null,
+        "stageLoadedJsGzipBytes": 0,
+        "stageLoadedJsFiles": [],
+        "cumulativeLoadedJsFiles": [
+          "index-DGmYSpJt.js"
+        ],
+        "cumulativeLoadedJsGzipBytes": 500593
+      },
+      "cumulativeWindow": {
+        "networkRequests": 7,
+        "status200Count": 7,
+        "status304Count": 0,
+        "networkTransferBytes": 514349,
+        "networkRawBodyBytes": 1615446,
+        "jsWireTransferBytes": 501490
+      },
+      "homePerf": {
+        "lcp": 200,
+        "fcp": 200,
+        "cls": 0,
+        "longtasks": 0,
+        "eventTimingMaxMs": 0,
+        "prefetchLinkCount": 0,
+        "swControlled": true
+      },
+      "perfAtStageEnd": {
+        "lcp": 200,
+        "fcp": 200,
+        "cls": 0,
+        "longtasks": 0,
+        "eventTimingMaxMs": 0
+      }
+    },
+    {
+      "build": "baseline-v77",
+      "cacheName": "gaoxiang-2027-v77",
+      "round": 2,
+      "scenario": "chapterDirect",
+      "viewport": 1366,
+      "mode": "cold",
+      "firstScreenLoadedJsGzipBytes": 500593,
+      "homeWindow": {
+        "networkRequests": 7,
+        "status200Count": 7,
+        "status304Count": 0,
+        "networkTransferBytes": 514349,
+        "networkRawBodyBytes": 1615446,
+        "jsWireTransferBytes": 501490,
+        "stageWindowWallMs": 0
+      },
+      "stage": {
+        "networkRequests": 2,
+        "status200Count": 2,
+        "status304Count": 0,
+        "networkTransferBytes": 35069,
+        "networkRawBodyBytes": 69695,
+        "jsWireTransferBytes": 0,
+        "byPath": [
+          {
+            "rel": "textbook/3-0.webp",
+            "count": 1,
+            "status200": 1,
+            "status304": 0,
+            "transferBytes": 20870,
+            "rawBytes": 20870
+          },
+          {
+            "rel": "generated-course/1-6dca94970254baa9.json",
+            "count": 1,
+            "status200": 1,
+            "status304": 0,
+            "transferBytes": 14199,
+            "rawBytes": 48825
+          }
+        ],
+        "name": "chapter",
+        "cdp": {
+          "responses": 2,
+          "fromServiceWorker": 2,
+          "fromDiskCache": 0,
+          "encodedDataLengthSum": 0
+        },
+        "stageWindowWallMs": 1336,
+        "actionLatencyMs": 109.3,
+        "stageLoadedJsGzipBytes": 0,
+        "stageLoadedJsFiles": [],
+        "cumulativeLoadedJsFiles": [
+          "index-DGmYSpJt.js"
+        ],
+        "cumulativeLoadedJsGzipBytes": 500593
+      },
+      "cumulativeWindow": {
+        "networkRequests": 9,
+        "status200Count": 9,
+        "status304Count": 0,
+        "networkTransferBytes": 549418,
+        "networkRawBodyBytes": 1685141,
+        "jsWireTransferBytes": 501490
+      },
+      "homePerf": {
+        "lcp": 140,
+        "fcp": 140,
+        "cls": 0,
+        "longtasks": 0,
+        "eventTimingMaxMs": 0,
+        "prefetchLinkCount": 0,
+        "swControlled": true
+      },
+      "perfAtStageEnd": {
+        "lcp": 140,
+        "fcp": 140,
+        "cls": 0,
+        "longtasks": 0,
+        "eventTimingMaxMs": 24
+      }
+    },
+    {
+      "build": "baseline-v77",
+      "cacheName": "gaoxiang-2027-v77",
+      "round": 2,
+      "scenario": "quizDirect",
+      "viewport": 1366,
+      "mode": "cold",
+      "firstScreenLoadedJsGzipBytes": 500593,
+      "homeWindow": {
+        "networkRequests": 7,
+        "status200Count": 7,
+        "status304Count": 0,
+        "networkTransferBytes": 514349,
+        "networkRawBodyBytes": 1615446,
+        "jsWireTransferBytes": 501490,
+        "stageWindowWallMs": 0
+      },
+      "stage": {
+        "networkRequests": 1,
+        "status200Count": 1,
+        "status304Count": 0,
+        "networkTransferBytes": 21110,
+        "networkRawBodyBytes": 21110,
+        "jsWireTransferBytes": 0,
+        "byPath": [
+          {
+            "rel": "practice/w1.webp",
+            "count": 1,
+            "status200": 1,
+            "status304": 0,
+            "transferBytes": 21110,
+            "rawBytes": 21110
+          }
+        ],
+        "name": "quiz",
+        "cdp": {
+          "responses": 1,
+          "fromServiceWorker": 1,
+          "fromDiskCache": 0,
+          "encodedDataLengthSum": 0
+        },
+        "stageWindowWallMs": 1325,
+        "actionLatencyMs": 97.2,
+        "stageLoadedJsFiles": [],
+        "stageLoadedJsGzipBytes": 0,
+        "cumulativeLoadedJsFiles": [
+          "index-DGmYSpJt.js"
+        ],
+        "cumulativeLoadedJsGzipBytes": 500593
+      },
+      "cumulativeWindow": {
+        "networkRequests": 8,
+        "status200Count": 8,
+        "status304Count": 0,
+        "networkTransferBytes": 535459,
+        "networkRawBodyBytes": 1636556,
+        "jsWireTransferBytes": 501490
+      },
+      "homePerf": {
+        "lcp": 132,
+        "fcp": 132,
+        "cls": 0,
+        "longtasks": 0,
+        "eventTimingMaxMs": 0,
+        "prefetchLinkCount": 0,
+        "swControlled": true
+      },
+      "perfAtStageEnd": {
+        "lcp": 132,
+        "fcp": 132,
+        "cls": 0,
+        "longtasks": 1,
+        "eventTimingMaxMs": 88
+      }
+    },
+    {
+      "build": "baseline-v77",
+      "cacheName": "gaoxiang-2027-v77",
+      "round": 2,
+      "scenario": "searchDirect",
+      "viewport": 1366,
+      "mode": "cold",
+      "firstScreenLoadedJsGzipBytes": 500593,
+      "homeWindow": {
+        "networkRequests": 7,
+        "status200Count": 7,
+        "status304Count": 0,
+        "networkTransferBytes": 514349,
+        "networkRawBodyBytes": 1615446,
+        "jsWireTransferBytes": 501490,
+        "stageWindowWallMs": 0
+      },
+      "stage": {
+        "networkRequests": 1,
+        "status200Count": 1,
+        "status304Count": 0,
+        "networkTransferBytes": 104730,
+        "networkRawBodyBytes": 318236,
+        "jsWireTransferBytes": 0,
+        "byPath": [
+          {
+            "rel": "generated-course/search-89e40e15491d1548.json",
+            "count": 1,
+            "status200": 1,
+            "status304": 0,
+            "transferBytes": 104730,
+            "rawBytes": 318236
+          }
+        ],
+        "name": "search",
+        "cdp": {
+          "responses": 1,
+          "fromServiceWorker": 1,
+          "fromDiskCache": 0,
+          "encodedDataLengthSum": 0
+        },
+        "stageWindowWallMs": 1272,
+        "actionLatencyMs": 59,
+        "resultSummaryText": "11 条结果 · 点击进入所在节或题目",
+        "stageLoadedJsFiles": [],
+        "stageLoadedJsGzipBytes": 0,
+        "cumulativeLoadedJsFiles": [
+          "index-DGmYSpJt.js"
+        ],
+        "cumulativeLoadedJsGzipBytes": 500593
+      },
+      "cumulativeWindow": {
+        "networkRequests": 8,
+        "status200Count": 8,
+        "status304Count": 0,
+        "networkTransferBytes": 619079,
+        "networkRawBodyBytes": 1933682,
+        "jsWireTransferBytes": 501490
+      },
+      "homePerf": {
+        "lcp": 144,
+        "fcp": 144,
+        "cls": 0,
+        "longtasks": 0,
+        "eventTimingMaxMs": 0,
+        "prefetchLinkCount": 0,
+        "swControlled": true
+      },
+      "perfAtStageEnd": {
+        "lcp": 144,
+        "fcp": 144,
+        "cls": 0.1,
+        "longtasks": 0,
+        "eventTimingMaxMs": 32
+      }
+    },
+    {
+      "build": "baseline-v77",
+      "cacheName": "gaoxiang-2027-v77",
+      "round": 2,
+      "scenario": "chapterThenQuiz",
+      "viewport": 1366,
+      "mode": "cold",
+      "firstScreenLoadedJsGzipBytes": 500593,
+      "homeWindow": {
+        "networkRequests": 7,
+        "status200Count": 7,
+        "status304Count": 0,
+        "networkTransferBytes": 514349,
+        "networkRawBodyBytes": 1615446,
+        "jsWireTransferBytes": 501490,
+        "stageWindowWallMs": 0
+      },
+      "stage": {
+        "networkRequests": 1,
+        "status200Count": 1,
+        "status304Count": 0,
+        "networkTransferBytes": 21110,
+        "networkRawBodyBytes": 21110,
+        "jsWireTransferBytes": 0,
+        "byPath": [
+          {
+            "rel": "practice/w1.webp",
+            "count": 1,
+            "status200": 1,
+            "status304": 0,
+            "transferBytes": 21110,
+            "rawBytes": 21110
+          }
+        ],
+        "name": "quizAfterChapter",
+        "cdp": {
+          "responses": 1,
+          "fromServiceWorker": 1,
+          "fromDiskCache": 0,
+          "encodedDataLengthSum": 0
+        },
+        "stageWindowWallMs": 1302,
+        "actionLatencyMs": 71.4,
+        "stageLoadedJsFiles": [],
+        "stageLoadedJsGzipBytes": 0,
+        "cumulativeLoadedJsFiles": [
+          "index-DGmYSpJt.js"
+        ],
+        "cumulativeLoadedJsGzipBytes": 500593
+      },
+      "cumulativeWindow": {
+        "networkRequests": 10,
+        "status200Count": 10,
+        "status304Count": 0,
+        "networkTransferBytes": 570528,
+        "networkRawBodyBytes": 1706251,
+        "jsWireTransferBytes": 501490
+      },
+      "homePerf": {
+        "lcp": 132,
+        "fcp": 132,
+        "cls": 0,
+        "longtasks": 0,
+        "eventTimingMaxMs": 0,
+        "prefetchLinkCount": 0,
+        "swControlled": true
+      },
+      "perfAtStageEnd": {
+        "lcp": 132,
+        "fcp": 132,
+        "cls": 0,
+        "longtasks": 1,
+        "eventTimingMaxMs": 72
+      }
+    },
+    {
+      "build": "baseline-v77",
+      "cacheName": "gaoxiang-2027-v77",
+      "round": 2,
+      "scenario": "repeatSamePage",
+      "viewport": 1366,
+      "mode": "cold",
+      "firstScreenLoadedJsGzipBytes": 500593,
+      "homeWindow": {
+        "networkRequests": 7,
+        "status200Count": 7,
+        "status304Count": 0,
+        "networkTransferBytes": 514349,
+        "networkRawBodyBytes": 1615446,
+        "jsWireTransferBytes": 501490,
+        "stageWindowWallMs": 0
+      },
+      "stage": {
+        "networkRequests": 0,
+        "status200Count": 0,
+        "status304Count": 0,
+        "networkTransferBytes": 0,
+        "networkRawBodyBytes": 0,
+        "jsWireTransferBytes": 0,
+        "byPath": [],
+        "name": "repeatEntry",
+        "cdp": {
+          "responses": 0,
+          "fromServiceWorker": 0,
+          "fromDiskCache": 0,
+          "encodedDataLengthSum": 0
+        },
+        "stageWindowWallMs": 1336,
+        "actionLatencyMs": 39.35,
+        "subActionLatenciesMs": [
+          18.2,
+          60.5
+        ],
+        "stageLoadedJsFiles": [],
+        "stageLoadedJsGzipBytes": 0,
+        "cumulativeLoadedJsFiles": [
+          "index-DGmYSpJt.js"
+        ],
+        "cumulativeLoadedJsGzipBytes": 500593
+      },
+      "cumulativeWindow": {
+        "networkRequests": 10,
+        "status200Count": 10,
+        "status304Count": 0,
+        "networkTransferBytes": 570528,
+        "networkRawBodyBytes": 1706251,
+        "jsWireTransferBytes": 501490
+      },
+      "homePerf": {
+        "lcp": 156,
+        "fcp": 156,
+        "cls": 0,
+        "longtasks": 0,
+        "eventTimingMaxMs": 0,
+        "prefetchLinkCount": 0,
+        "swControlled": true
+      },
+      "perfAtStageEnd": {
+        "lcp": 156,
+        "fcp": 156,
+        "cls": 0,
+        "longtasks": 1,
+        "eventTimingMaxMs": 80
+      }
+    },
+    {
+      "build": "baseline-v77",
+      "cacheName": "gaoxiang-2027-v77",
+      "round": 3,
+      "scenario": "homeOnly",
+      "viewport": 1366,
+      "mode": "cold",
+      "firstScreenLoadedJsGzipBytes": 500593,
+      "homeWindow": {
+        "networkRequests": 7,
+        "status200Count": 7,
+        "status304Count": 0,
+        "networkTransferBytes": 514349,
+        "networkRawBodyBytes": 1615446,
+        "jsWireTransferBytes": 501490,
+        "stageWindowWallMs": 0
+      },
+      "stage": {
+        "networkRequests": 0,
+        "status200Count": 0,
+        "status304Count": 0,
+        "networkTransferBytes": 0,
+        "networkRawBodyBytes": 0,
+        "jsWireTransferBytes": 0,
+        "byPath": [],
+        "name": "homeIdle2sWindow",
+        "cdp": {
+          "responses": 0,
+          "fromServiceWorker": 0,
+          "fromDiskCache": 0,
+          "encodedDataLengthSum": 0
+        },
+        "stageWindowWallMs": 2001,
+        "actionLatencyMs": null,
+        "stageLoadedJsGzipBytes": 0,
+        "stageLoadedJsFiles": [],
+        "cumulativeLoadedJsFiles": [
+          "index-DGmYSpJt.js"
+        ],
+        "cumulativeLoadedJsGzipBytes": 500593
+      },
+      "cumulativeWindow": {
+        "networkRequests": 7,
+        "status200Count": 7,
+        "status304Count": 0,
+        "networkTransferBytes": 514349,
+        "networkRawBodyBytes": 1615446,
+        "jsWireTransferBytes": 501490
+      },
+      "homePerf": {
+        "lcp": 152,
+        "fcp": 152,
+        "cls": 0,
+        "longtasks": 0,
+        "eventTimingMaxMs": 0,
+        "prefetchLinkCount": 0,
+        "swControlled": true
+      },
+      "perfAtStageEnd": {
+        "lcp": 152,
+        "fcp": 152,
+        "cls": 0,
+        "longtasks": 0,
+        "eventTimingMaxMs": 0
+      }
+    },
+    {
+      "build": "baseline-v77",
+      "cacheName": "gaoxiang-2027-v77",
+      "round": 3,
+      "scenario": "chapterDirect",
+      "viewport": 1366,
+      "mode": "cold",
+      "firstScreenLoadedJsGzipBytes": 500593,
+      "homeWindow": {
+        "networkRequests": 7,
+        "status200Count": 7,
+        "status304Count": 0,
+        "networkTransferBytes": 514349,
+        "networkRawBodyBytes": 1615446,
+        "jsWireTransferBytes": 501490,
+        "stageWindowWallMs": 0
+      },
+      "stage": {
+        "networkRequests": 2,
+        "status200Count": 2,
+        "status304Count": 0,
+        "networkTransferBytes": 35069,
+        "networkRawBodyBytes": 69695,
+        "jsWireTransferBytes": 0,
+        "byPath": [
+          {
+            "rel": "textbook/3-0.webp",
+            "count": 1,
+            "status200": 1,
+            "status304": 0,
+            "transferBytes": 20870,
+            "rawBytes": 20870
+          },
+          {
+            "rel": "generated-course/1-6dca94970254baa9.json",
+            "count": 1,
+            "status200": 1,
+            "status304": 0,
+            "transferBytes": 14199,
+            "rawBytes": 48825
+          }
+        ],
+        "name": "chapter",
+        "cdp": {
+          "responses": 2,
+          "fromServiceWorker": 2,
+          "fromDiskCache": 0,
+          "encodedDataLengthSum": 0
+        },
+        "stageWindowWallMs": 1319,
+        "actionLatencyMs": 92.7,
+        "stageLoadedJsGzipBytes": 0,
+        "stageLoadedJsFiles": [],
+        "cumulativeLoadedJsFiles": [
+          "index-DGmYSpJt.js"
+        ],
+        "cumulativeLoadedJsGzipBytes": 500593
+      },
+      "cumulativeWindow": {
+        "networkRequests": 9,
+        "status200Count": 9,
+        "status304Count": 0,
+        "networkTransferBytes": 549418,
+        "networkRawBodyBytes": 1685141,
+        "jsWireTransferBytes": 501490
+      },
+      "homePerf": {
+        "lcp": 156,
+        "fcp": 156,
+        "cls": 0,
+        "longtasks": 0,
+        "eventTimingMaxMs": 0,
+        "prefetchLinkCount": 0,
+        "swControlled": true
+      },
+      "perfAtStageEnd": {
+        "lcp": 156,
+        "fcp": 156,
+        "cls": 0,
+        "longtasks": 0,
+        "eventTimingMaxMs": 16
+      }
+    },
+    {
+      "build": "baseline-v77",
+      "cacheName": "gaoxiang-2027-v77",
+      "round": 3,
+      "scenario": "quizDirect",
+      "viewport": 1366,
+      "mode": "cold",
+      "firstScreenLoadedJsGzipBytes": 500593,
+      "homeWindow": {
+        "networkRequests": 7,
+        "status200Count": 7,
+        "status304Count": 0,
+        "networkTransferBytes": 514349,
+        "networkRawBodyBytes": 1615446,
+        "jsWireTransferBytes": 501490,
+        "stageWindowWallMs": 0
+      },
+      "stage": {
+        "networkRequests": 1,
+        "status200Count": 1,
+        "status304Count": 0,
+        "networkTransferBytes": 21110,
+        "networkRawBodyBytes": 21110,
+        "jsWireTransferBytes": 0,
+        "byPath": [
+          {
+            "rel": "practice/w1.webp",
+            "count": 1,
+            "status200": 1,
+            "status304": 0,
+            "transferBytes": 21110,
+            "rawBytes": 21110
+          }
+        ],
+        "name": "quiz",
+        "cdp": {
+          "responses": 1,
+          "fromServiceWorker": 1,
+          "fromDiskCache": 0,
+          "encodedDataLengthSum": 0
+        },
+        "stageWindowWallMs": 1345,
+        "actionLatencyMs": 109.2,
+        "stageLoadedJsFiles": [],
+        "stageLoadedJsGzipBytes": 0,
+        "cumulativeLoadedJsFiles": [
+          "index-DGmYSpJt.js"
+        ],
+        "cumulativeLoadedJsGzipBytes": 500593
+      },
+      "cumulativeWindow": {
+        "networkRequests": 8,
+        "status200Count": 8,
+        "status304Count": 0,
+        "networkTransferBytes": 535459,
+        "networkRawBodyBytes": 1636556,
+        "jsWireTransferBytes": 501490
+      },
+      "homePerf": {
+        "lcp": 144,
+        "fcp": 144,
+        "cls": 0,
+        "longtasks": 0,
+        "eventTimingMaxMs": 0,
+        "prefetchLinkCount": 0,
+        "swControlled": true
+      },
+      "perfAtStageEnd": {
+        "lcp": 144,
+        "fcp": 144,
+        "cls": 0,
+        "longtasks": 1,
+        "eventTimingMaxMs": 96
+      }
+    },
+    {
+      "build": "baseline-v77",
+      "cacheName": "gaoxiang-2027-v77",
+      "round": 3,
+      "scenario": "searchDirect",
+      "viewport": 1366,
+      "mode": "cold",
+      "firstScreenLoadedJsGzipBytes": 500593,
+      "homeWindow": {
+        "networkRequests": 7,
+        "status200Count": 7,
+        "status304Count": 0,
+        "networkTransferBytes": 514349,
+        "networkRawBodyBytes": 1615446,
+        "jsWireTransferBytes": 501490,
+        "stageWindowWallMs": 0
+      },
+      "stage": {
+        "networkRequests": 1,
+        "status200Count": 1,
+        "status304Count": 0,
+        "networkTransferBytes": 104730,
+        "networkRawBodyBytes": 318236,
+        "jsWireTransferBytes": 0,
+        "byPath": [
+          {
+            "rel": "generated-course/search-89e40e15491d1548.json",
+            "count": 1,
+            "status200": 1,
+            "status304": 0,
+            "transferBytes": 104730,
+            "rawBytes": 318236
+          }
+        ],
+        "name": "search",
+        "cdp": {
+          "responses": 1,
+          "fromServiceWorker": 1,
+          "fromDiskCache": 0,
+          "encodedDataLengthSum": 0
+        },
+        "stageWindowWallMs": 1260,
+        "actionLatencyMs": 39.2,
+        "resultSummaryText": "11 条结果 · 点击进入所在节或题目",
+        "stageLoadedJsFiles": [],
+        "stageLoadedJsGzipBytes": 0,
+        "cumulativeLoadedJsFiles": [
+          "index-DGmYSpJt.js"
+        ],
+        "cumulativeLoadedJsGzipBytes": 500593
+      },
+      "cumulativeWindow": {
+        "networkRequests": 8,
+        "status200Count": 8,
+        "status304Count": 0,
+        "networkTransferBytes": 619079,
+        "networkRawBodyBytes": 1933682,
+        "jsWireTransferBytes": 501490
+      },
+      "homePerf": {
+        "lcp": 148,
+        "fcp": 148,
+        "cls": 0,
+        "longtasks": 0,
+        "eventTimingMaxMs": 0,
+        "prefetchLinkCount": 0,
+        "swControlled": true
+      },
+      "perfAtStageEnd": {
+        "lcp": 148,
+        "fcp": 148,
+        "cls": 0.1,
+        "longtasks": 0,
+        "eventTimingMaxMs": 16
+      }
+    },
+    {
+      "build": "baseline-v77",
+      "cacheName": "gaoxiang-2027-v77",
+      "round": 3,
+      "scenario": "chapterThenQuiz",
+      "viewport": 1366,
+      "mode": "cold",
+      "firstScreenLoadedJsGzipBytes": 500593,
+      "homeWindow": {
+        "networkRequests": 7,
+        "status200Count": 7,
+        "status304Count": 0,
+        "networkTransferBytes": 514349,
+        "networkRawBodyBytes": 1615446,
+        "jsWireTransferBytes": 501490,
+        "stageWindowWallMs": 0
+      },
+      "stage": {
+        "networkRequests": 1,
+        "status200Count": 1,
+        "status304Count": 0,
+        "networkTransferBytes": 21110,
+        "networkRawBodyBytes": 21110,
+        "jsWireTransferBytes": 0,
+        "byPath": [
+          {
+            "rel": "practice/w1.webp",
+            "count": 1,
+            "status200": 1,
+            "status304": 0,
+            "transferBytes": 21110,
+            "rawBytes": 21110
+          }
+        ],
+        "name": "quizAfterChapter",
+        "cdp": {
+          "responses": 1,
+          "fromServiceWorker": 1,
+          "fromDiskCache": 0,
+          "encodedDataLengthSum": 0
+        },
+        "stageWindowWallMs": 1310,
+        "actionLatencyMs": 69.3,
+        "stageLoadedJsFiles": [],
+        "stageLoadedJsGzipBytes": 0,
+        "cumulativeLoadedJsFiles": [
+          "index-DGmYSpJt.js"
+        ],
+        "cumulativeLoadedJsGzipBytes": 500593
+      },
+      "cumulativeWindow": {
+        "networkRequests": 10,
+        "status200Count": 10,
+        "status304Count": 0,
+        "networkTransferBytes": 570528,
+        "networkRawBodyBytes": 1706251,
+        "jsWireTransferBytes": 501490
+      },
+      "homePerf": {
+        "lcp": 140,
+        "fcp": 140,
+        "cls": 0,
+        "longtasks": 0,
+        "eventTimingMaxMs": 0,
+        "prefetchLinkCount": 0,
+        "swControlled": true
+      },
+      "perfAtStageEnd": {
+        "lcp": 140,
+        "fcp": 140,
+        "cls": 0,
+        "longtasks": 1,
+        "eventTimingMaxMs": 64
+      }
+    },
+    {
+      "build": "baseline-v77",
+      "cacheName": "gaoxiang-2027-v77",
+      "round": 3,
+      "scenario": "repeatSamePage",
+      "viewport": 1366,
+      "mode": "cold",
+      "firstScreenLoadedJsGzipBytes": 500593,
+      "homeWindow": {
+        "networkRequests": 7,
+        "status200Count": 7,
+        "status304Count": 0,
+        "networkTransferBytes": 514349,
+        "networkRawBodyBytes": 1615446,
+        "jsWireTransferBytes": 501490,
+        "stageWindowWallMs": 0
+      },
+      "stage": {
+        "networkRequests": 0,
+        "status200Count": 0,
+        "status304Count": 0,
+        "networkTransferBytes": 0,
+        "networkRawBodyBytes": 0,
+        "jsWireTransferBytes": 0,
+        "byPath": [],
+        "name": "repeatEntry",
+        "cdp": {
+          "responses": 0,
+          "fromServiceWorker": 0,
+          "fromDiskCache": 0,
+          "encodedDataLengthSum": 0
+        },
+        "stageWindowWallMs": 1336,
+        "actionLatencyMs": 32.8,
+        "subActionLatenciesMs": [
+          22.2,
+          43.4
+        ],
+        "stageLoadedJsFiles": [],
+        "stageLoadedJsGzipBytes": 0,
+        "cumulativeLoadedJsFiles": [
+          "index-DGmYSpJt.js"
+        ],
+        "cumulativeLoadedJsGzipBytes": 500593
+      },
+      "cumulativeWindow": {
+        "networkRequests": 10,
+        "status200Count": 10,
+        "status304Count": 0,
+        "networkTransferBytes": 570528,
+        "networkRawBodyBytes": 1706251,
+        "jsWireTransferBytes": 501490
+      },
+      "homePerf": {
+        "lcp": 140,
+        "fcp": 140,
+        "cls": 0,
+        "longtasks": 0,
+        "eventTimingMaxMs": 0,
+        "prefetchLinkCount": 0,
+        "swControlled": true
+      },
+      "perfAtStageEnd": {
+        "lcp": 140,
+        "fcp": 140,
+        "cls": 0,
+        "longtasks": 1,
+        "eventTimingMaxMs": 72
+      }
+    },
+    {
+      "build": "baseline-v77",
+      "cacheName": "gaoxiang-2027-v77",
+      "round": 1,
+      "scenario": "homeOnly",
+      "viewport": 1366,
+      "mode": "warm",
+      "firstScreenLoadedJsGzipBytes": 500593,
+      "homeWindow": {
+        "networkRequests": 0,
+        "status200Count": 0,
+        "status304Count": 0,
+        "networkTransferBytes": 0,
+        "networkRawBodyBytes": 0,
+        "jsWireTransferBytes": 0,
+        "stageWindowWallMs": 0
+      },
+      "stage": {
+        "networkRequests": 1,
+        "status200Count": 0,
+        "status304Count": 1,
+        "networkTransferBytes": 0,
+        "networkRawBodyBytes": 2367,
+        "jsWireTransferBytes": 0,
+        "byPath": [
+          {
+            "rel": "sw.js",
+            "count": 1,
+            "status200": 0,
+            "status304": 1,
+            "transferBytes": 0,
+            "rawBytes": 2367
+          }
+        ],
+        "name": "homeIdle2sWindow",
+        "cdp": {
+          "responses": 0,
+          "fromServiceWorker": 0,
+          "fromDiskCache": 0,
+          "encodedDataLengthSum": 0
+        },
+        "stageWindowWallMs": 2011,
+        "actionLatencyMs": null,
+        "stageLoadedJsGzipBytes": 0,
+        "stageLoadedJsFiles": [],
+        "cumulativeLoadedJsFiles": [
+          "index-DGmYSpJt.js"
+        ],
+        "cumulativeLoadedJsGzipBytes": 500593
+      },
+      "cumulativeWindow": {
+        "networkRequests": 1,
+        "status200Count": 0,
+        "status304Count": 1,
+        "networkTransferBytes": 0,
+        "networkRawBodyBytes": 2367,
+        "jsWireTransferBytes": 0
+      },
+      "homePerf": {
+        "lcp": 144,
+        "fcp": 144,
+        "cls": 0,
+        "longtasks": 0,
+        "eventTimingMaxMs": 0,
+        "prefetchLinkCount": 0,
+        "swControlled": true
+      },
+      "perfAtStageEnd": {
+        "lcp": 144,
+        "fcp": 144,
+        "cls": 0,
+        "longtasks": 0,
+        "eventTimingMaxMs": 0
+      }
+    },
+    {
+      "build": "baseline-v77",
+      "cacheName": "gaoxiang-2027-v77",
+      "round": 1,
+      "scenario": "chapterDirect",
+      "viewport": 1366,
+      "mode": "warm",
+      "firstScreenLoadedJsGzipBytes": 500593,
+      "homeWindow": {
+        "networkRequests": 0,
+        "status200Count": 0,
+        "status304Count": 0,
+        "networkTransferBytes": 0,
+        "networkRawBodyBytes": 0,
+        "jsWireTransferBytes": 0,
+        "stageWindowWallMs": 0
+      },
+      "stage": {
+        "networkRequests": 1,
+        "status200Count": 0,
+        "status304Count": 1,
+        "networkTransferBytes": 0,
+        "networkRawBodyBytes": 2367,
+        "jsWireTransferBytes": 0,
+        "byPath": [
+          {
+            "rel": "sw.js",
+            "count": 1,
+            "status200": 0,
+            "status304": 1,
+            "transferBytes": 0,
+            "rawBytes": 2367
+          }
+        ],
+        "name": "chapter",
+        "cdp": {
+          "responses": 2,
+          "fromServiceWorker": 2,
+          "fromDiskCache": 2,
+          "encodedDataLengthSum": 0
+        },
+        "stageWindowWallMs": 1330,
+        "actionLatencyMs": 95.8,
+        "stageLoadedJsGzipBytes": 0,
+        "stageLoadedJsFiles": [],
+        "cumulativeLoadedJsFiles": [
+          "index-DGmYSpJt.js"
+        ],
+        "cumulativeLoadedJsGzipBytes": 500593
+      },
+      "cumulativeWindow": {
+        "networkRequests": 1,
+        "status200Count": 0,
+        "status304Count": 1,
+        "networkTransferBytes": 0,
+        "networkRawBodyBytes": 2367,
+        "jsWireTransferBytes": 0
+      },
+      "homePerf": {
+        "lcp": 152,
+        "fcp": 152,
+        "cls": 0,
+        "longtasks": 0,
+        "eventTimingMaxMs": 0,
+        "prefetchLinkCount": 0,
+        "swControlled": true
+      },
+      "perfAtStageEnd": {
+        "lcp": 152,
+        "fcp": 152,
+        "cls": 0,
+        "longtasks": 0,
+        "eventTimingMaxMs": 16
+      }
+    },
+    {
+      "build": "baseline-v77",
+      "cacheName": "gaoxiang-2027-v77",
+      "round": 1,
+      "scenario": "quizDirect",
+      "viewport": 1366,
+      "mode": "warm",
+      "firstScreenLoadedJsGzipBytes": 500593,
+      "homeWindow": {
+        "networkRequests": 0,
+        "status200Count": 0,
+        "status304Count": 0,
+        "networkTransferBytes": 0,
+        "networkRawBodyBytes": 0,
+        "jsWireTransferBytes": 0,
+        "stageWindowWallMs": 0
+      },
+      "stage": {
+        "networkRequests": 1,
+        "status200Count": 0,
+        "status304Count": 1,
+        "networkTransferBytes": 0,
+        "networkRawBodyBytes": 2367,
+        "jsWireTransferBytes": 0,
+        "byPath": [
+          {
+            "rel": "sw.js",
+            "count": 1,
+            "status200": 0,
+            "status304": 1,
+            "transferBytes": 0,
+            "rawBytes": 2367
+          }
+        ],
+        "name": "quiz",
+        "cdp": {
+          "responses": 1,
+          "fromServiceWorker": 1,
+          "fromDiskCache": 1,
+          "encodedDataLengthSum": 0
+        },
+        "stageWindowWallMs": 1314,
+        "actionLatencyMs": 83.2,
+        "stageLoadedJsFiles": [],
+        "stageLoadedJsGzipBytes": 0,
+        "cumulativeLoadedJsFiles": [
+          "index-DGmYSpJt.js"
+        ],
+        "cumulativeLoadedJsGzipBytes": 500593
+      },
+      "cumulativeWindow": {
+        "networkRequests": 1,
+        "status200Count": 0,
+        "status304Count": 1,
+        "networkTransferBytes": 0,
+        "networkRawBodyBytes": 2367,
+        "jsWireTransferBytes": 0
+      },
+      "homePerf": {
+        "lcp": 148,
+        "fcp": 148,
+        "cls": 0,
+        "longtasks": 0,
+        "eventTimingMaxMs": 0,
+        "prefetchLinkCount": 0,
+        "swControlled": true
+      },
+      "perfAtStageEnd": {
+        "lcp": 148,
+        "fcp": 148,
+        "cls": 0,
+        "longtasks": 1,
+        "eventTimingMaxMs": 72
+      }
+    },
+    {
+      "build": "baseline-v77",
+      "cacheName": "gaoxiang-2027-v77",
+      "round": 1,
+      "scenario": "searchDirect",
+      "viewport": 1366,
+      "mode": "warm",
+      "firstScreenLoadedJsGzipBytes": 500593,
+      "homeWindow": {
+        "networkRequests": 0,
+        "status200Count": 0,
+        "status304Count": 0,
+        "networkTransferBytes": 0,
+        "networkRawBodyBytes": 0,
+        "jsWireTransferBytes": 0,
+        "stageWindowWallMs": 0
+      },
+      "stage": {
+        "networkRequests": 1,
+        "status200Count": 0,
+        "status304Count": 1,
+        "networkTransferBytes": 0,
+        "networkRawBodyBytes": 2367,
+        "jsWireTransferBytes": 0,
+        "byPath": [
+          {
+            "rel": "sw.js",
+            "count": 1,
+            "status200": 0,
+            "status304": 1,
+            "transferBytes": 0,
+            "rawBytes": 2367
+          }
+        ],
+        "name": "search",
+        "cdp": {
+          "responses": 1,
+          "fromServiceWorker": 1,
+          "fromDiskCache": 1,
+          "encodedDataLengthSum": 0
+        },
+        "stageWindowWallMs": 1276,
+        "actionLatencyMs": 55.2,
+        "resultSummaryText": "11 条结果 · 点击进入所在节或题目",
+        "stageLoadedJsFiles": [],
+        "stageLoadedJsGzipBytes": 0,
+        "cumulativeLoadedJsFiles": [
+          "index-DGmYSpJt.js"
+        ],
+        "cumulativeLoadedJsGzipBytes": 500593
+      },
+      "cumulativeWindow": {
+        "networkRequests": 1,
+        "status200Count": 0,
+        "status304Count": 1,
+        "networkTransferBytes": 0,
+        "networkRawBodyBytes": 2367,
+        "jsWireTransferBytes": 0
+      },
+      "homePerf": {
+        "lcp": 136,
+        "fcp": 136,
+        "cls": 0,
+        "longtasks": 0,
+        "eventTimingMaxMs": 0,
+        "prefetchLinkCount": 0,
+        "swControlled": true
+      },
+      "perfAtStageEnd": {
+        "lcp": 136,
+        "fcp": 136,
+        "cls": 0.1,
+        "longtasks": 0,
+        "eventTimingMaxMs": 16
+      }
+    },
+    {
+      "build": "baseline-v77",
+      "cacheName": "gaoxiang-2027-v77",
+      "round": 1,
+      "scenario": "chapterThenQuiz",
+      "viewport": 1366,
+      "mode": "warm",
+      "firstScreenLoadedJsGzipBytes": 500593,
+      "homeWindow": {
+        "networkRequests": 0,
+        "status200Count": 0,
+        "status304Count": 0,
+        "networkTransferBytes": 0,
+        "networkRawBodyBytes": 0,
+        "jsWireTransferBytes": 0,
+        "stageWindowWallMs": 0
+      },
+      "stage": {
+        "networkRequests": 1,
+        "status200Count": 0,
+        "status304Count": 1,
+        "networkTransferBytes": 0,
+        "networkRawBodyBytes": 2367,
+        "jsWireTransferBytes": 0,
+        "byPath": [
+          {
+            "rel": "sw.js",
+            "count": 1,
+            "status200": 0,
+            "status304": 1,
+            "transferBytes": 0,
+            "rawBytes": 2367
+          }
+        ],
+        "name": "quizAfterChapter",
+        "cdp": {
+          "responses": 1,
+          "fromServiceWorker": 1,
+          "fromDiskCache": 1,
+          "encodedDataLengthSum": 0
+        },
+        "stageWindowWallMs": 1316,
+        "actionLatencyMs": 75,
+        "stageLoadedJsFiles": [],
+        "stageLoadedJsGzipBytes": 0,
+        "cumulativeLoadedJsFiles": [
+          "index-DGmYSpJt.js"
+        ],
+        "cumulativeLoadedJsGzipBytes": 500593
+      },
+      "cumulativeWindow": {
+        "networkRequests": 1,
+        "status200Count": 0,
+        "status304Count": 1,
+        "networkTransferBytes": 0,
+        "networkRawBodyBytes": 2367,
+        "jsWireTransferBytes": 0
+      },
+      "homePerf": {
+        "lcp": 128,
+        "fcp": 128,
+        "cls": 0,
+        "longtasks": 0,
+        "eventTimingMaxMs": 0,
+        "prefetchLinkCount": 0,
+        "swControlled": true
+      },
+      "perfAtStageEnd": {
+        "lcp": 128,
+        "fcp": 128,
+        "cls": 0,
+        "longtasks": 1,
+        "eventTimingMaxMs": 72
+      }
+    },
+    {
+      "build": "baseline-v77",
+      "cacheName": "gaoxiang-2027-v77",
+      "round": 1,
+      "scenario": "repeatSamePage",
+      "viewport": 1366,
+      "mode": "warm",
+      "firstScreenLoadedJsGzipBytes": 500593,
+      "homeWindow": {
+        "networkRequests": 0,
+        "status200Count": 0,
+        "status304Count": 0,
+        "networkTransferBytes": 0,
+        "networkRawBodyBytes": 0,
+        "jsWireTransferBytes": 0,
+        "stageWindowWallMs": 0
+      },
+      "stage": {
+        "networkRequests": 0,
+        "status200Count": 0,
+        "status304Count": 0,
+        "networkTransferBytes": 0,
+        "networkRawBodyBytes": 0,
+        "jsWireTransferBytes": 0,
+        "byPath": [],
+        "name": "repeatEntry",
+        "cdp": {
+          "responses": 0,
+          "fromServiceWorker": 0,
+          "fromDiskCache": 0,
+          "encodedDataLengthSum": 0
+        },
+        "stageWindowWallMs": 1310,
+        "actionLatencyMs": 31.65,
+        "subActionLatenciesMs": [
+          16.3,
+          47
+        ],
+        "stageLoadedJsFiles": [],
+        "stageLoadedJsGzipBytes": 0,
+        "cumulativeLoadedJsFiles": [
+          "index-DGmYSpJt.js"
+        ],
+        "cumulativeLoadedJsGzipBytes": 500593
+      },
+      "cumulativeWindow": {
+        "networkRequests": 4,
+        "status200Count": 3,
+        "status304Count": 1,
+        "networkTransferBytes": 56179,
+        "networkRawBodyBytes": 93172,
+        "jsWireTransferBytes": 0
+      },
+      "homePerf": {
+        "lcp": 152,
+        "fcp": 152,
+        "cls": 0,
+        "longtasks": 0,
+        "eventTimingMaxMs": 0,
+        "prefetchLinkCount": 0,
+        "swControlled": true
+      },
+      "perfAtStageEnd": {
+        "lcp": 152,
+        "fcp": 152,
+        "cls": 0,
+        "longtasks": 1,
+        "eventTimingMaxMs": 80
+      }
+    },
+    {
+      "build": "baseline-v77",
+      "cacheName": "gaoxiang-2027-v77",
+      "round": 2,
+      "scenario": "homeOnly",
+      "viewport": 1366,
+      "mode": "warm",
+      "firstScreenLoadedJsGzipBytes": 500593,
+      "homeWindow": {
+        "networkRequests": 0,
+        "status200Count": 0,
+        "status304Count": 0,
+        "networkTransferBytes": 0,
+        "networkRawBodyBytes": 0,
+        "jsWireTransferBytes": 0,
+        "stageWindowWallMs": 0
+      },
+      "stage": {
+        "networkRequests": 1,
+        "status200Count": 0,
+        "status304Count": 1,
+        "networkTransferBytes": 0,
+        "networkRawBodyBytes": 2367,
+        "jsWireTransferBytes": 0,
+        "byPath": [
+          {
+            "rel": "sw.js",
+            "count": 1,
+            "status200": 0,
+            "status304": 1,
+            "transferBytes": 0,
+            "rawBytes": 2367
+          }
+        ],
+        "name": "homeIdle2sWindow",
+        "cdp": {
+          "responses": 0,
+          "fromServiceWorker": 0,
+          "fromDiskCache": 0,
+          "encodedDataLengthSum": 0
+        },
+        "stageWindowWallMs": 2009,
+        "actionLatencyMs": null,
+        "stageLoadedJsGzipBytes": 0,
+        "stageLoadedJsFiles": [],
+        "cumulativeLoadedJsFiles": [
+          "index-DGmYSpJt.js"
+        ],
+        "cumulativeLoadedJsGzipBytes": 500593
+      },
+      "cumulativeWindow": {
+        "networkRequests": 1,
+        "status200Count": 0,
+        "status304Count": 1,
+        "networkTransferBytes": 0,
+        "networkRawBodyBytes": 2367,
+        "jsWireTransferBytes": 0
+      },
+      "homePerf": {
+        "lcp": 164,
+        "fcp": 164,
+        "cls": 0,
+        "longtasks": 0,
+        "eventTimingMaxMs": 0,
+        "prefetchLinkCount": 0,
+        "swControlled": true
+      },
+      "perfAtStageEnd": {
+        "lcp": 164,
+        "fcp": 164,
+        "cls": 0,
+        "longtasks": 0,
+        "eventTimingMaxMs": 0
+      }
+    },
+    {
+      "build": "baseline-v77",
+      "cacheName": "gaoxiang-2027-v77",
+      "round": 2,
+      "scenario": "chapterDirect",
+      "viewport": 1366,
+      "mode": "warm",
+      "firstScreenLoadedJsGzipBytes": 500593,
+      "homeWindow": {
+        "networkRequests": 0,
+        "status200Count": 0,
+        "status304Count": 0,
+        "networkTransferBytes": 0,
+        "networkRawBodyBytes": 0,
+        "jsWireTransferBytes": 0,
+        "stageWindowWallMs": 0
+      },
+      "stage": {
+        "networkRequests": 1,
+        "status200Count": 0,
+        "status304Count": 1,
+        "networkTransferBytes": 0,
+        "networkRawBodyBytes": 2367,
+        "jsWireTransferBytes": 0,
+        "byPath": [
+          {
+            "rel": "sw.js",
+            "count": 1,
+            "status200": 0,
+            "status304": 1,
+            "transferBytes": 0,
+            "rawBytes": 2367
+          }
+        ],
+        "name": "chapter",
+        "cdp": {
+          "responses": 2,
+          "fromServiceWorker": 2,
+          "fromDiskCache": 2,
+          "encodedDataLengthSum": 0
+        },
+        "stageWindowWallMs": 1366,
+        "actionLatencyMs": 123.1,
+        "stageLoadedJsGzipBytes": 0,
+        "stageLoadedJsFiles": [],
+        "cumulativeLoadedJsFiles": [
+          "index-DGmYSpJt.js"
+        ],
+        "cumulativeLoadedJsGzipBytes": 500593
+      },
+      "cumulativeWindow": {
+        "networkRequests": 1,
+        "status200Count": 0,
+        "status304Count": 1,
+        "networkTransferBytes": 0,
+        "networkRawBodyBytes": 2367,
+        "jsWireTransferBytes": 0
+      },
+      "homePerf": {
+        "lcp": 152,
+        "fcp": 152,
+        "cls": 0,
+        "longtasks": 0,
+        "eventTimingMaxMs": 0,
+        "prefetchLinkCount": 0,
+        "swControlled": true
+      },
+      "perfAtStageEnd": {
+        "lcp": 152,
+        "fcp": 152,
+        "cls": 0,
+        "longtasks": 0,
+        "eventTimingMaxMs": 16
+      }
+    },
+    {
+      "build": "baseline-v77",
+      "cacheName": "gaoxiang-2027-v77",
+      "round": 2,
+      "scenario": "quizDirect",
+      "viewport": 1366,
+      "mode": "warm",
+      "firstScreenLoadedJsGzipBytes": 500593,
+      "homeWindow": {
+        "networkRequests": 0,
+        "status200Count": 0,
+        "status304Count": 0,
+        "networkTransferBytes": 0,
+        "networkRawBodyBytes": 0,
+        "jsWireTransferBytes": 0,
+        "stageWindowWallMs": 0
+      },
+      "stage": {
+        "networkRequests": 1,
+        "status200Count": 0,
+        "status304Count": 1,
+        "networkTransferBytes": 0,
+        "networkRawBodyBytes": 2367,
+        "jsWireTransferBytes": 0,
+        "byPath": [
+          {
+            "rel": "sw.js",
+            "count": 1,
+            "status200": 0,
+            "status304": 1,
+            "transferBytes": 0,
+            "rawBytes": 2367
+          }
+        ],
+        "name": "quiz",
+        "cdp": {
+          "responses": 1,
+          "fromServiceWorker": 1,
+          "fromDiskCache": 1,
+          "encodedDataLengthSum": 0
+        },
+        "stageWindowWallMs": 1321,
+        "actionLatencyMs": 91.9,
+        "stageLoadedJsFiles": [],
+        "stageLoadedJsGzipBytes": 0,
+        "cumulativeLoadedJsFiles": [
+          "index-DGmYSpJt.js"
+        ],
+        "cumulativeLoadedJsGzipBytes": 500593
+      },
+      "cumulativeWindow": {
+        "networkRequests": 1,
+        "status200Count": 0,
+        "status304Count": 1,
+        "networkTransferBytes": 0,
+        "networkRawBodyBytes": 2367,
+        "jsWireTransferBytes": 0
+      },
+      "homePerf": {
+        "lcp": 136,
+        "fcp": 136,
+        "cls": 0,
+        "longtasks": 0,
+        "eventTimingMaxMs": 0,
+        "prefetchLinkCount": 0,
+        "swControlled": true
+      },
+      "perfAtStageEnd": {
+        "lcp": 136,
+        "fcp": 136,
+        "cls": 0,
+        "longtasks": 1,
+        "eventTimingMaxMs": 80
+      }
+    },
+    {
+      "build": "baseline-v77",
+      "cacheName": "gaoxiang-2027-v77",
+      "round": 2,
+      "scenario": "searchDirect",
+      "viewport": 1366,
+      "mode": "warm",
+      "firstScreenLoadedJsGzipBytes": 500593,
+      "homeWindow": {
+        "networkRequests": 0,
+        "status200Count": 0,
+        "status304Count": 0,
+        "networkTransferBytes": 0,
+        "networkRawBodyBytes": 0,
+        "jsWireTransferBytes": 0,
+        "stageWindowWallMs": 0
+      },
+      "stage": {
+        "networkRequests": 1,
+        "status200Count": 0,
+        "status304Count": 1,
+        "networkTransferBytes": 0,
+        "networkRawBodyBytes": 2367,
+        "jsWireTransferBytes": 0,
+        "byPath": [
+          {
+            "rel": "sw.js",
+            "count": 1,
+            "status200": 0,
+            "status304": 1,
+            "transferBytes": 0,
+            "rawBytes": 2367
+          }
+        ],
+        "name": "search",
+        "cdp": {
+          "responses": 1,
+          "fromServiceWorker": 1,
+          "fromDiskCache": 1,
+          "encodedDataLengthSum": 0
+        },
+        "stageWindowWallMs": 1261,
+        "actionLatencyMs": 44.4,
+        "resultSummaryText": "11 条结果 · 点击进入所在节或题目",
+        "stageLoadedJsFiles": [],
+        "stageLoadedJsGzipBytes": 0,
+        "cumulativeLoadedJsFiles": [
+          "index-DGmYSpJt.js"
+        ],
+        "cumulativeLoadedJsGzipBytes": 500593
+      },
+      "cumulativeWindow": {
+        "networkRequests": 1,
+        "status200Count": 0,
+        "status304Count": 1,
+        "networkTransferBytes": 0,
+        "networkRawBodyBytes": 2367,
+        "jsWireTransferBytes": 0
+      },
+      "homePerf": {
+        "lcp": 132,
+        "fcp": 132,
+        "cls": 0,
+        "longtasks": 0,
+        "eventTimingMaxMs": 0,
+        "prefetchLinkCount": 0,
+        "swControlled": true
+      },
+      "perfAtStageEnd": {
+        "lcp": 132,
+        "fcp": 132,
+        "cls": 0.1,
+        "longtasks": 0,
+        "eventTimingMaxMs": 16
+      }
+    },
+    {
+      "build": "baseline-v77",
+      "cacheName": "gaoxiang-2027-v77",
+      "round": 2,
+      "scenario": "chapterThenQuiz",
+      "viewport": 1366,
+      "mode": "warm",
+      "firstScreenLoadedJsGzipBytes": 500593,
+      "homeWindow": {
+        "networkRequests": 0,
+        "status200Count": 0,
+        "status304Count": 0,
+        "networkTransferBytes": 0,
+        "networkRawBodyBytes": 0,
+        "jsWireTransferBytes": 0,
+        "stageWindowWallMs": 0
+      },
+      "stage": {
+        "networkRequests": 1,
+        "status200Count": 0,
+        "status304Count": 1,
+        "networkTransferBytes": 0,
+        "networkRawBodyBytes": 2367,
+        "jsWireTransferBytes": 0,
+        "byPath": [
+          {
+            "rel": "sw.js",
+            "count": 1,
+            "status200": 0,
+            "status304": 1,
+            "transferBytes": 0,
+            "rawBytes": 2367
+          }
+        ],
+        "name": "quizAfterChapter",
+        "cdp": {
+          "responses": 1,
+          "fromServiceWorker": 1,
+          "fromDiskCache": 1,
+          "encodedDataLengthSum": 0
+        },
+        "stageWindowWallMs": 1294,
+        "actionLatencyMs": 69.8,
+        "stageLoadedJsFiles": [],
+        "stageLoadedJsGzipBytes": 0,
+        "cumulativeLoadedJsFiles": [
+          "index-DGmYSpJt.js"
+        ],
+        "cumulativeLoadedJsGzipBytes": 500593
+      },
+      "cumulativeWindow": {
+        "networkRequests": 1,
+        "status200Count": 0,
+        "status304Count": 1,
+        "networkTransferBytes": 0,
+        "networkRawBodyBytes": 2367,
+        "jsWireTransferBytes": 0
+      },
+      "homePerf": {
+        "lcp": 132,
+        "fcp": 132,
+        "cls": 0,
+        "longtasks": 0,
+        "eventTimingMaxMs": 0,
+        "prefetchLinkCount": 0,
+        "swControlled": true
+      },
+      "perfAtStageEnd": {
+        "lcp": 132,
+        "fcp": 132,
+        "cls": 0,
+        "longtasks": 1,
+        "eventTimingMaxMs": 64
+      }
+    },
+    {
+      "build": "baseline-v77",
+      "cacheName": "gaoxiang-2027-v77",
+      "round": 2,
+      "scenario": "repeatSamePage",
+      "viewport": 1366,
+      "mode": "warm",
+      "firstScreenLoadedJsGzipBytes": 500593,
+      "homeWindow": {
+        "networkRequests": 0,
+        "status200Count": 0,
+        "status304Count": 0,
+        "networkTransferBytes": 0,
+        "networkRawBodyBytes": 0,
+        "jsWireTransferBytes": 0,
+        "stageWindowWallMs": 0
+      },
+      "stage": {
+        "networkRequests": 0,
+        "status200Count": 0,
+        "status304Count": 0,
+        "networkTransferBytes": 0,
+        "networkRawBodyBytes": 0,
+        "jsWireTransferBytes": 0,
+        "byPath": [],
+        "name": "repeatEntry",
+        "cdp": {
+          "responses": 0,
+          "fromServiceWorker": 0,
+          "fromDiskCache": 0,
+          "encodedDataLengthSum": 0
+        },
+        "stageWindowWallMs": 1328,
+        "actionLatencyMs": 31.6,
+        "subActionLatenciesMs": [
+          18.1,
+          45.1
+        ],
+        "stageLoadedJsFiles": [],
+        "stageLoadedJsGzipBytes": 0,
+        "cumulativeLoadedJsFiles": [
+          "index-DGmYSpJt.js"
+        ],
+        "cumulativeLoadedJsGzipBytes": 500593
+      },
+      "cumulativeWindow": {
+        "networkRequests": 4,
+        "status200Count": 3,
+        "status304Count": 1,
+        "networkTransferBytes": 56179,
+        "networkRawBodyBytes": 93172,
+        "jsWireTransferBytes": 0
+      },
+      "homePerf": {
+        "lcp": 128,
+        "fcp": 128,
+        "cls": 0,
+        "longtasks": 0,
+        "eventTimingMaxMs": 0,
+        "prefetchLinkCount": 0,
+        "swControlled": true
+      },
+      "perfAtStageEnd": {
+        "lcp": 128,
+        "fcp": 128,
+        "cls": 0,
+        "longtasks": 1,
+        "eventTimingMaxMs": 80
+      }
+    },
+    {
+      "build": "baseline-v77",
+      "cacheName": "gaoxiang-2027-v77",
+      "round": 3,
+      "scenario": "homeOnly",
+      "viewport": 1366,
+      "mode": "warm",
+      "firstScreenLoadedJsGzipBytes": 500593,
+      "homeWindow": {
+        "networkRequests": 0,
+        "status200Count": 0,
+        "status304Count": 0,
+        "networkTransferBytes": 0,
+        "networkRawBodyBytes": 0,
+        "jsWireTransferBytes": 0,
+        "stageWindowWallMs": 0
+      },
+      "stage": {
+        "networkRequests": 1,
+        "status200Count": 0,
+        "status304Count": 1,
+        "networkTransferBytes": 0,
+        "networkRawBodyBytes": 2367,
+        "jsWireTransferBytes": 0,
+        "byPath": [
+          {
+            "rel": "sw.js",
+            "count": 1,
+            "status200": 0,
+            "status304": 1,
+            "transferBytes": 0,
+            "rawBytes": 2367
+          }
+        ],
+        "name": "homeIdle2sWindow",
+        "cdp": {
+          "responses": 0,
+          "fromServiceWorker": 0,
+          "fromDiskCache": 0,
+          "encodedDataLengthSum": 0
+        },
+        "stageWindowWallMs": 2013,
+        "actionLatencyMs": null,
+        "stageLoadedJsGzipBytes": 0,
+        "stageLoadedJsFiles": [],
+        "cumulativeLoadedJsFiles": [
+          "index-DGmYSpJt.js"
+        ],
+        "cumulativeLoadedJsGzipBytes": 500593
+      },
+      "cumulativeWindow": {
+        "networkRequests": 1,
+        "status200Count": 0,
+        "status304Count": 1,
+        "networkTransferBytes": 0,
+        "networkRawBodyBytes": 2367,
+        "jsWireTransferBytes": 0
+      },
+      "homePerf": {
+        "lcp": 132,
+        "fcp": 132,
+        "cls": 0,
+        "longtasks": 0,
+        "eventTimingMaxMs": 0,
+        "prefetchLinkCount": 0,
+        "swControlled": true
+      },
+      "perfAtStageEnd": {
+        "lcp": 132,
+        "fcp": 132,
+        "cls": 0,
+        "longtasks": 0,
+        "eventTimingMaxMs": 0
+      }
+    },
+    {
+      "build": "baseline-v77",
+      "cacheName": "gaoxiang-2027-v77",
+      "round": 3,
+      "scenario": "chapterDirect",
+      "viewport": 1366,
+      "mode": "warm",
+      "firstScreenLoadedJsGzipBytes": 500593,
+      "homeWindow": {
+        "networkRequests": 0,
+        "status200Count": 0,
+        "status304Count": 0,
+        "networkTransferBytes": 0,
+        "networkRawBodyBytes": 0,
+        "jsWireTransferBytes": 0,
+        "stageWindowWallMs": 0
+      },
+      "stage": {
+        "networkRequests": 1,
+        "status200Count": 0,
+        "status304Count": 1,
+        "networkTransferBytes": 0,
+        "networkRawBodyBytes": 2367,
+        "jsWireTransferBytes": 0,
+        "byPath": [
+          {
+            "rel": "sw.js",
+            "count": 1,
+            "status200": 0,
+            "status304": 1,
+            "transferBytes": 0,
+            "rawBytes": 2367
+          }
+        ],
+        "name": "chapter",
+        "cdp": {
+          "responses": 2,
+          "fromServiceWorker": 2,
+          "fromDiskCache": 2,
+          "encodedDataLengthSum": 0
+        },
+        "stageWindowWallMs": 1326,
+        "actionLatencyMs": 102,
+        "stageLoadedJsGzipBytes": 0,
+        "stageLoadedJsFiles": [],
+        "cumulativeLoadedJsFiles": [
+          "index-DGmYSpJt.js"
+        ],
+        "cumulativeLoadedJsGzipBytes": 500593
+      },
+      "cumulativeWindow": {
+        "networkRequests": 1,
+        "status200Count": 0,
+        "status304Count": 1,
+        "networkTransferBytes": 0,
+        "networkRawBodyBytes": 2367,
+        "jsWireTransferBytes": 0
+      },
+      "homePerf": {
+        "lcp": 156,
+        "fcp": 156,
+        "cls": 0,
+        "longtasks": 0,
+        "eventTimingMaxMs": 0,
+        "prefetchLinkCount": 0,
+        "swControlled": true
+      },
+      "perfAtStageEnd": {
+        "lcp": 156,
+        "fcp": 156,
+        "cls": 0,
+        "longtasks": 0,
+        "eventTimingMaxMs": 16
+      }
+    },
+    {
+      "build": "baseline-v77",
+      "cacheName": "gaoxiang-2027-v77",
+      "round": 3,
+      "scenario": "quizDirect",
+      "viewport": 1366,
+      "mode": "warm",
+      "firstScreenLoadedJsGzipBytes": 500593,
+      "homeWindow": {
+        "networkRequests": 0,
+        "status200Count": 0,
+        "status304Count": 0,
+        "networkTransferBytes": 0,
+        "networkRawBodyBytes": 0,
+        "jsWireTransferBytes": 0,
+        "stageWindowWallMs": 0
+      },
+      "stage": {
+        "networkRequests": 1,
+        "status200Count": 0,
+        "status304Count": 1,
+        "networkTransferBytes": 0,
+        "networkRawBodyBytes": 2367,
+        "jsWireTransferBytes": 0,
+        "byPath": [
+          {
+            "rel": "sw.js",
+            "count": 1,
+            "status200": 0,
+            "status304": 1,
+            "transferBytes": 0,
+            "rawBytes": 2367
+          }
+        ],
+        "name": "quiz",
+        "cdp": {
+          "responses": 1,
+          "fromServiceWorker": 1,
+          "fromDiskCache": 1,
+          "encodedDataLengthSum": 0
+        },
+        "stageWindowWallMs": 1329,
+        "actionLatencyMs": 100.9,
+        "stageLoadedJsFiles": [],
+        "stageLoadedJsGzipBytes": 0,
+        "cumulativeLoadedJsFiles": [
+          "index-DGmYSpJt.js"
+        ],
+        "cumulativeLoadedJsGzipBytes": 500593
+      },
+      "cumulativeWindow": {
+        "networkRequests": 1,
+        "status200Count": 0,
+        "status304Count": 1,
+        "networkTransferBytes": 0,
+        "networkRawBodyBytes": 2367,
+        "jsWireTransferBytes": 0
+      },
+      "homePerf": {
+        "lcp": 140,
+        "fcp": 140,
+        "cls": 0,
+        "longtasks": 0,
+        "eventTimingMaxMs": 0,
+        "prefetchLinkCount": 0,
+        "swControlled": true
+      },
+      "perfAtStageEnd": {
+        "lcp": 140,
+        "fcp": 140,
+        "cls": 0,
+        "longtasks": 1,
+        "eventTimingMaxMs": 80
+      }
+    },
+    {
+      "build": "baseline-v77",
+      "cacheName": "gaoxiang-2027-v77",
+      "round": 3,
+      "scenario": "searchDirect",
+      "viewport": 1366,
+      "mode": "warm",
+      "firstScreenLoadedJsGzipBytes": 500593,
+      "homeWindow": {
+        "networkRequests": 0,
+        "status200Count": 0,
+        "status304Count": 0,
+        "networkTransferBytes": 0,
+        "networkRawBodyBytes": 0,
+        "jsWireTransferBytes": 0,
+        "stageWindowWallMs": 0
+      },
+      "stage": {
+        "networkRequests": 1,
+        "status200Count": 0,
+        "status304Count": 1,
+        "networkTransferBytes": 0,
+        "networkRawBodyBytes": 2367,
+        "jsWireTransferBytes": 0,
+        "byPath": [
+          {
+            "rel": "sw.js",
+            "count": 1,
+            "status200": 0,
+            "status304": 1,
+            "transferBytes": 0,
+            "rawBytes": 2367
+          }
+        ],
+        "name": "search",
+        "cdp": {
+          "responses": 1,
+          "fromServiceWorker": 1,
+          "fromDiskCache": 1,
+          "encodedDataLengthSum": 0
+        },
+        "stageWindowWallMs": 1264,
+        "actionLatencyMs": 47.6,
+        "resultSummaryText": "11 条结果 · 点击进入所在节或题目",
+        "stageLoadedJsFiles": [],
+        "stageLoadedJsGzipBytes": 0,
+        "cumulativeLoadedJsFiles": [
+          "index-DGmYSpJt.js"
+        ],
+        "cumulativeLoadedJsGzipBytes": 500593
+      },
+      "cumulativeWindow": {
+        "networkRequests": 1,
+        "status200Count": 0,
+        "status304Count": 1,
+        "networkTransferBytes": 0,
+        "networkRawBodyBytes": 2367,
+        "jsWireTransferBytes": 0
+      },
+      "homePerf": {
+        "lcp": 140,
+        "fcp": 140,
+        "cls": 0,
+        "longtasks": 0,
+        "eventTimingMaxMs": 0,
+        "prefetchLinkCount": 0,
+        "swControlled": true
+      },
+      "perfAtStageEnd": {
+        "lcp": 140,
+        "fcp": 140,
+        "cls": 0.1,
+        "longtasks": 0,
+        "eventTimingMaxMs": 16
+      }
+    },
+    {
+      "build": "baseline-v77",
+      "cacheName": "gaoxiang-2027-v77",
+      "round": 3,
+      "scenario": "chapterThenQuiz",
+      "viewport": 1366,
+      "mode": "warm",
+      "firstScreenLoadedJsGzipBytes": 500593,
+      "homeWindow": {
+        "networkRequests": 0,
+        "status200Count": 0,
+        "status304Count": 0,
+        "networkTransferBytes": 0,
+        "networkRawBodyBytes": 0,
+        "jsWireTransferBytes": 0,
+        "stageWindowWallMs": 0
+      },
+      "stage": {
+        "networkRequests": 1,
+        "status200Count": 0,
+        "status304Count": 1,
+        "networkTransferBytes": 0,
+        "networkRawBodyBytes": 2367,
+        "jsWireTransferBytes": 0,
+        "byPath": [
+          {
+            "rel": "sw.js",
+            "count": 1,
+            "status200": 0,
+            "status304": 1,
+            "transferBytes": 0,
+            "rawBytes": 2367
+          }
+        ],
+        "name": "quizAfterChapter",
+        "cdp": {
+          "responses": 1,
+          "fromServiceWorker": 1,
+          "fromDiskCache": 1,
+          "encodedDataLengthSum": 0
+        },
+        "stageWindowWallMs": 1312,
+        "actionLatencyMs": 70.5,
+        "stageLoadedJsFiles": [],
+        "stageLoadedJsGzipBytes": 0,
+        "cumulativeLoadedJsFiles": [
+          "index-DGmYSpJt.js"
+        ],
+        "cumulativeLoadedJsGzipBytes": 500593
+      },
+      "cumulativeWindow": {
+        "networkRequests": 1,
+        "status200Count": 0,
+        "status304Count": 1,
+        "networkTransferBytes": 0,
+        "networkRawBodyBytes": 2367,
+        "jsWireTransferBytes": 0
+      },
+      "homePerf": {
+        "lcp": 124,
+        "fcp": 124,
+        "cls": 0,
+        "longtasks": 0,
+        "eventTimingMaxMs": 0,
+        "prefetchLinkCount": 0,
+        "swControlled": true
+      },
+      "perfAtStageEnd": {
+        "lcp": 124,
+        "fcp": 124,
+        "cls": 0,
+        "longtasks": 1,
+        "eventTimingMaxMs": 72
+      }
+    },
+    {
+      "build": "baseline-v77",
+      "cacheName": "gaoxiang-2027-v77",
+      "round": 3,
+      "scenario": "repeatSamePage",
+      "viewport": 1366,
+      "mode": "warm",
+      "firstScreenLoadedJsGzipBytes": 500593,
+      "homeWindow": {
+        "networkRequests": 0,
+        "status200Count": 0,
+        "status304Count": 0,
+        "networkTransferBytes": 0,
+        "networkRawBodyBytes": 0,
+        "jsWireTransferBytes": 0,
+        "stageWindowWallMs": 0
+      },
+      "stage": {
+        "networkRequests": 0,
+        "status200Count": 0,
+        "status304Count": 0,
+        "networkTransferBytes": 0,
+        "networkRawBodyBytes": 0,
+        "jsWireTransferBytes": 0,
+        "byPath": [],
+        "name": "repeatEntry",
+        "cdp": {
+          "responses": 0,
+          "fromServiceWorker": 0,
+          "fromDiskCache": 0,
+          "encodedDataLengthSum": 0
+        },
+        "stageWindowWallMs": 1312,
+        "actionLatencyMs": 31.65,
+        "subActionLatenciesMs": [
+          17.5,
+          45.8
+        ],
+        "stageLoadedJsFiles": [],
+        "stageLoadedJsGzipBytes": 0,
+        "cumulativeLoadedJsFiles": [
+          "index-DGmYSpJt.js"
+        ],
+        "cumulativeLoadedJsGzipBytes": 500593
+      },
+      "cumulativeWindow": {
+        "networkRequests": 4,
+        "status200Count": 3,
+        "status304Count": 1,
+        "networkTransferBytes": 56179,
+        "networkRawBodyBytes": 93172,
+        "jsWireTransferBytes": 0
+      },
+      "homePerf": {
+        "lcp": 132,
+        "fcp": 132,
+        "cls": 0,
+        "longtasks": 0,
+        "eventTimingMaxMs": 0,
+        "prefetchLinkCount": 0,
+        "swControlled": true
+      },
+      "perfAtStageEnd": {
+        "lcp": 132,
+        "fcp": 132,
+        "cls": 0,
+        "longtasks": 1,
+        "eventTimingMaxMs": 88
+      }
+    }
+  ],
+  "jsGzipFieldDerivation": "按逐次记录的去重 JS 文件名清单在 dist/assets 中对应文件 gzip(level 6) 字节精确重算（修复 path 前缀截取）；首屏脚本数=1"
+}

@@ -1,0 +1,134 @@
+{
+  "baseMain": "b491452a4ad2c3cae3535b52bcb9fde04182cd32",
+  "files": [
+    {
+      "file": "gaoxiang-app/.gitignore",
+      "isNew": false,
+      "baseGitBlobSha": "f25b2a069d7d4659a6c9f518ceb83ae1a6570ed1",
+      "localSha256": "02ef0bbc58ba9bfbf866460bed7265b9a8a55bf044b2245e195b887399cc4d53",
+      "roundtripExact": true,
+      "patchBytes": 145
+    },
+    {
+      "file": "gaoxiang-app/package.json",
+      "isNew": false,
+      "baseGitBlobSha": "0dee856b2815cc70b3c9caa53084753caaafdddf",
+      "localSha256": "5edd188d7ac9985fbbb7e3cfbc6e43e5f0a8466bfc3ab82e79a6ee31d6f408a0",
+      "roundtripExact": true,
+      "patchBytes": 1541
+    },
+    {
+      "file": "gaoxiang-app/public/sw.js",
+      "isNew": false,
+      "baseGitBlobSha": "89235b43da6e743b1e4f0256adf1f87a59328cd9",
+      "localSha256": "f344b96b47fa72134b8d9b28f85fa7825d21a5d0bbfd0d95c4a515fa9e254820",
+      "roundtripExact": true,
+      "patchBytes": 276
+    },
+    {
+      "file": "gaoxiang-app/scripts/course.mjs",
+      "isNew": false,
+      "baseGitBlobSha": "9d14abd190bdd88ea560fb1d91ce39f4140422c4",
+      "localSha256": "bcfa494936b38cb9fb29feff1df7a47d980eee5b1f66b45ceca2a82c633b550c",
+      "roundtripExact": true,
+      "patchBytes": 1454
+    },
+    {
+      "file": "gaoxiang-app/scripts/check-question-index.mjs",
+      "isNew": true,
+      "baseGitBlobSha": null,
+      "localSha256": "979f2fc294dc65ced0d16c5a4e4b82b09ee96753e836ae1b7af951ab1b9ffc4f",
+      "roundtripExact": true,
+      "patchBytes": 4816
+    },
+    {
+      "file": "gaoxiang-app/scripts/gen-question-index.mjs",
+      "isNew": true,
+      "baseGitBlobSha": null,
+      "localSha256": "6f040ba7221ed2e57d0c9cb46ecb1e99fc09705418847d50d4b00509307bc034",
+      "roundtripExact": true,
+      "patchBytes": 1654
+    },
+    {
+      "file": "gaoxiang-app/src/App.tsx",
+      "isNew": false,
+      "baseGitBlobSha": "451095c16de0a30cb3a2bcf3c7888dca22306cd6",
+      "localSha256": "5f9bd83cf68eff9f64b29d626cb749c86199bc5b807b3c757c103336d327e315",
+      "roundtripExact": true,
+      "patchBytes": 3228
+    },
+    {
+      "file": "gaoxiang-app/src/components/ChaptersView.tsx",
+      "isNew": false,
+      "baseGitBlobSha": "859d22c16019403a016204abe9ceddba0e40bd8e",
+      "localSha256": "2799851d597729415cff10659f3694e90b6f3817bb29635df5d0771fb0ef2a69",
+      "roundtripExact": true,
+      "patchBytes": 12039
+    },
+    {
+      "file": "gaoxiang-app/src/components/QuizView.tsx",
+      "isNew": false,
+      "baseGitBlobSha": "edc941db3e5fb10e1872c8bd86fcbb817272dadb",
+      "localSha256": "84d14201ad1a3e5026c286b47bc34538db9f608bd207803daa78dc1491458dce",
+      "roundtripExact": true,
+      "patchBytes": 1266
+    },
+    {
+      "file": "gaoxiang-app/src/components/StudyTools.tsx",
+      "isNew": false,
+      "baseGitBlobSha": "f314327dabcf2f56cb33e9286b2b811a3867832e",
+      "localSha256": "bd6221d960c03431797518b176ba583764b8fb739e736ac62f35fe77b1aeef1c",
+      "roundtripExact": true,
+      "patchBytes": 6904
+    },
+    {
+      "file": "gaoxiang-app/src/components/TodayView.tsx",
+      "isNew": false,
+      "baseGitBlobSha": "b31e1ca2ca36e8f95802fab4c133b15b3ffd9091",
+      "localSha256": "d260536dd671ac3ac10eb0a67934b115ffbfd1fb25cff4447df67c7f126bf3ee",
+      "roundtripExact": true,
+      "patchBytes": 944
+    },
+    {
+      "file": "gaoxiang-app/src/course.ts",
+      "isNew": false,
+      "baseGitBlobSha": "2da2e366f18d546daa77a00caea20af7c1ec4cfa",
+      "localSha256": "09fdb6a244f68739db33ae38f6f8fe1a4b871e7751410fb86d36d37d0ea0c5a2",
+      "roundtripExact": true,
+      "patchBytes": 1181
+    },
+    {
+      "file": "gaoxiang-app/src/hooks/useStudyProgress.ts",
+      "isNew": false,
+      "baseGitBlobSha": "475408e6725a4e829ed3010194dd2a302d9564f2",
+      "localSha256": "6b82185cd580c8b768fc2a44b13b64d295d00ad09d67b190e511b362e88a89a5",
+      "roundtripExact": true,
+      "patchBytes": 749
+    },
+    {
+      "file": "gaoxiang-app/src/learningStats.ts",
+      "isNew": false,
+      "baseGitBlobSha": "248e9fd08edfc9d77b050b482cb7a4ff398e8126",
+      "localSha256": "30d06593226fcaac0f25bf71cf31af95e5eb20daf76c74b1a89babf050de2add",
+      "roundtripExact": true,
+      "patchBytes": 781
+    },
+    {
+      "file": "gaoxiang-app/src/questionBank.ts",
+      "isNew": true,
+      "baseGitBlobSha": null,
+      "localSha256": "26c4486403ed867e28983ef46339d619049b774d2b32463239ba0bc67c968c8a",
+      "roundtripExact": true,
+      "patchBytes": 700
+    },
+    {
+      "file": "gaoxiang-app/src/study.ts",
+      "isNew": false,
+      "baseGitBlobSha": "266d4bcf7ea9f7f6c31a6fcb72767a7dd05bd17a",
+      "localSha256": "46b4279da28fb88fde7a677a3658a4b99412db0b8522659981876040976393eb",
+      "roundtripExact": true,
+      "patchBytes": 1911
+    }
+  ],
+  "allRoundtripExact": true
+}

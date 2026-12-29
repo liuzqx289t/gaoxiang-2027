@@ -1,0 +1,10 @@
+390 PASS tab handoff
+390 PASS startup rollback
+390 PASS cancel and isolate 5 fields, retain project and progress
+390 PASS mid-import write failure, bytewise rollback and retry
+1366 PASS tab handoff
+1366 PASS startup rollback
+1366 PASS cancel and isolate 5 fields, retain project and progress
+1366 PASS mid-import write failure, bytewise rollback and retry
+
+--- STDERR ---

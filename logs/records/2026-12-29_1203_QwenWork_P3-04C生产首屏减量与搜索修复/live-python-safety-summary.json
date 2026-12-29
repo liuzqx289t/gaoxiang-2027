@@ -1,0 +1,31 @@
+{
+  "url": "https://liuzqx289t.github.io/gaoxiang-2027/",
+  "testedAtIso": "2026-12-29T03:46:08.905Z",
+  "results": [
+    {
+      "script": "safety77.py",
+      "exitCode": 0,
+      "ok": true,
+      "durationMs": 7243,
+      "stdoutTail": "390 PASS tab handoff\r\n390 PASS startup rollback\r\n390 PASS cancel and isolate 5 fields, retain project and progress\r\n390 PASS mid-import write failure, bytewise rollback and retry\r\n1366 PASS tab handoff\r\n1366 PASS startup rollback\r\n1366 PASS cancel and isolate 5 fields, retain project and progress\r\n1366 PASS mid-import write failure, bytewise rollback and retry",
+      "stderrTail": ""
+    },
+    {
+      "script": "releaseCheck77.py",
+      "exitCode": 0,
+      "ok": true,
+      "durationMs": 5826,
+      "stdoutTail": "390 PASS same-origin GET only for home, materials, profile. Sync off.\r\n390 PASS storage blocked\r\n1366 PASS same-origin GET only for home, materials, profile. Sync off.\r\n1366 PASS storage blocked",
+      "stderrTail": ""
+    },
+    {
+      "script": "retry77.py",
+      "exitCode": 0,
+      "ok": true,
+      "durationMs": 3724,
+      "stdoutTail": "PASS interrupted rollback blocked writes, retained journal, refresh restored project",
+      "stderrTail": ""
+    }
+  ],
+  "allPass": true
+}

@@ -1,0 +1,60 @@
+{
+  "pass": true,
+  "testedAtIso": "2026-12-29T04:01:58.853Z",
+  "results": [
+    {
+      "viewport": 390,
+      "pass": true,
+      "rows": [
+        {
+          "step": "initial-v77",
+          "cacheName": "gaoxiang-2027-v77",
+          "promptOnFirstInstall": false
+        },
+        {
+          "step": "upgrade-v77-to-v79",
+          "activeCache": "gaoxiang-2027-v79",
+          "bannerObserved": false,
+          "promptWithoutAutoReload": true,
+          "dataByteIdentical": true,
+          "offlineReloadOk": true
+        },
+        {
+          "step": "rollback-oldcode-higher-cache-v80",
+          "activeCache": "gaoxiang-2027-v80",
+          "bannerObserved": false,
+          "promptWithoutAutoReload": true,
+          "dataByteIdentical": true,
+          "offlineReloadOk": true
+        }
+      ]
+    },
+    {
+      "viewport": 1366,
+      "pass": true,
+      "rows": [
+        {
+          "step": "initial-v77",
+          "cacheName": "gaoxiang-2027-v77",
+          "promptOnFirstInstall": false
+        },
+        {
+          "step": "upgrade-v77-to-v79",
+          "activeCache": "gaoxiang-2027-v79",
+          "bannerObserved": false,
+          "promptWithoutAutoReload": true,
+          "dataByteIdentical": true,
+          "offlineReloadOk": true
+        },
+        {
+          "step": "rollback-oldcode-higher-cache-v80",
+          "activeCache": "gaoxiang-2027-v80",
+          "bannerObserved": false,
+          "promptWithoutAutoReload": true,
+          "dataByteIdentical": true,
+          "offlineReloadOk": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "firstScreenReductionRows": [
+    {
+      "viewport": 390,
+      "mode": "cold",
+      "baselineJsGzip": 500593,
+      "newJsGzip": 297661,
+      "reductionPct": 40.54,
+      "homeWindowNetBase": 514349,
+      "homeWindowNetNew": 311418
+    },
+    {
+      "viewport": 390,
+      "mode": "warm",
+      "baselineJsGzip": 500593,
+      "newJsGzip": 297661,
+      "reductionPct": 40.54,
+      "homeWindowNetBase": 0,
+      "homeWindowNetNew": 0
+    },
+    {
+      "viewport": 1366,
+      "mode": "cold",
+      "baselineJsGzip": 500593,
+      "newJsGzip": 297661,
+      "reductionPct": 40.54,
+      "homeWindowNetBase": 514349,
+      "homeWindowNetNew": 311418
+    },
+    {
+      "viewport": 1366,
+      "mode": "warm",
+      "baselineJsGzip": 500593,
+      "newJsGzip": 297661,
+      "reductionPct": 40.54,
+      "homeWindowNetBase": 0,
+      "homeWindowNetNew": 0
+    }
+  ],
+  "verifiedAllOver10Pct": true
+}

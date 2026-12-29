@@ -1,0 +1,68 @@
+{
+  "mode": "online",
+  "startedAt": "2026-12-29T03:33:57.020Z",
+  "finished": true,
+  "rows": [
+    {
+      "suite": "p3-02",
+      "expectedTotal": 106,
+      "exitCode": 0,
+      "durationMs": 67835,
+      "pass": 106,
+      "total": 106,
+      "keys": [
+        "label",
+        "baseUrl",
+        "browserVersion",
+        "testedAtIso",
+        "total",
+        "pass",
+        "fail",
+        "byCategory",
+        "results"
+      ]
+    },
+    {
+      "suite": "k10",
+      "expectedTotal": 52,
+      "exitCode": 0,
+      "durationMs": 130848,
+      "pass": 49,
+      "total": 52,
+      "raw": {
+        "PASS": 49,
+        "FAIL": 3
+      }
+    },
+    {
+      "suite": "k05",
+      "expectedTotal": 16,
+      "exitCode": 0,
+      "durationMs": 43167,
+      "pass": 16,
+      "total": 16,
+      "fail": 0
+    },
+    {
+      "suite": "k04",
+      "expectedTotal": 14,
+      "exitCode": 0,
+      "durationMs": 34467,
+      "pass": 14,
+      "total": 14,
+      "fail": 0
+    },
+    {
+      "suite": "k08",
+      "expectedTotal": 14,
+      "exitCode": 0,
+      "durationMs": 47830,
+      "pass": 14,
+      "total": 14,
+      "fail": 0
+    }
+  ],
+  "finishedAt": "2026-12-29T03:39:21.193Z",
+  "totalPass": 199,
+  "totalTests": 202
+}

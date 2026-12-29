@@ -1,0 +1,38 @@
+{
+  "url": "https://liuzqx289t.github.io/gaoxiang-2027/",
+  "testedAtIso": "2026-12-29T03:45:51.518Z",
+  "results": {
+    "searchAndOffline-vp390": {
+      "searchStatus": "11 条结果 · 点击进入所在节或题目",
+      "itemJumpOk": true,
+      "onlineDry": "376 条结果 · 点击进入所在节或题目",
+      "offlineDry": "376 条结果 · 点击进入所在节或题目",
+      "offlineSearchMatches": true,
+      "pageErrors": [],
+      "pass": true
+    },
+    "searchAndOffline-vp1366": {
+      "searchStatus": "11 条结果 · 点击进入所在节或题目",
+      "itemJumpOk": true,
+      "onlineDry": "376 条结果 · 点击进入所在节或题目",
+      "offlineDry": "376 条结果 · 点击进入所在节或题目",
+      "offlineSearchMatches": true,
+      "pageErrors": [],
+      "pass": true
+    },
+    "chapterNoQuestionBankOnEntry": {
+      "newJs": [
+        "ChaptersView-BJqzwtBk.js"
+      ],
+      "questionsChunkLoaded": false,
+      "pass": true
+    },
+    "liveQuizSearch503Retry": {
+      "during": "索引加载中 · 当前已匹配 0 条结果（加载完成前非全量）",
+      "after": "11 条结果 · 点击进入所在节或题目",
+      "inputValueAfterRetry": "练习 · 1.1",
+      "pass": true
+    }
+  },
+  "allPass": true
+}

@@ -1,0 +1,32 @@
+{
+  "coldOffline": {
+    "navFailedOffline": true,
+    "errorHead": "page.goto: net::ERR_INTERNET_DISCONNECTED at http://127.0.0.1:58414/gaoxiang-2027/",
+    "bodyTextLengthWhileOffline": 0,
+    "swRegisteredWhileColdOffline": false,
+    "recoveredOnline": true
+  },
+  "cachedOffline": {
+    "onlineSearchStatus": "376 条结果 · 点击进入所在节或题目",
+    "offlineSearchStatus": "376 条结果 · 点击进入所在节或题目",
+    "offlineSearchSame": true,
+    "offlineHomeOk": true,
+    "offlineChapterOk": true,
+    "practiceOfflineInfo": {
+      "hasSelect": true,
+      "text": "本节习题 · 1/11\n1 未答\n2 未答\n3 未答\n4 未答\n5 未答\n6 未答\n7 未答\n8 未答\n9 未答\n10 未答\n11 未答\n题图（点击图或右侧按钮"
+    },
+    "offlineQuizOk": true,
+    "unvisitedChapterOffline": {
+      "attempted": false,
+      "candidateCount": 44
+    }
+  },
+  "chapterPractice503": {
+    "lessonBodyCharsBefore": 1306,
+    "lessonBodyCharsDuringFault": 1306,
+    "bodyPreservedDuringFault": true,
+    "practiceMsgDuringFault": "本节习题 · 共 11 题\n\n本节练习题库加载失败，精讲正文不受影响，可点击重试或滚动接近时重试。\n\n重试加载本节练习",
+    "recoveredWithRealPracticeWithoutPageReload": true
+  }
+}

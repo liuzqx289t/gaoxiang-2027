@@ -1,0 +1,284 @@
+{
+  "checkedAtIso": "2026-12-29T03:59:10.893Z",
+  "codeCommitSha": "f757541cee1540121c4f8e55c5ba7aeda5c81b6a",
+  "actionsRunId": 52444914134,
+  "expectedCacheName": "gaoxiang-2027-v79",
+  "liveCacheUpdated": true,
+  "checks": [
+    {
+      "rel": "sw.js",
+      "status": 200,
+      "bytes": 2367,
+      "sha256": "f344b96b47fa72134b8d9b28f85fa7825d21a5d0bbfd0d95c4a515fa9e254820",
+      "matchesLocalBytes": true,
+      "cacheControl": "max-age=600"
+    },
+    {
+      "rel": "assets/index-TGSOXlmR.css",
+      "status": 200,
+      "bytes": 63052,
+      "matchesLocalBytes": "跨平台内容核对",
+      "cacheControl": "max-age=600"
+    },
+    {
+      "rel": "generated-course/1-6dca94970254baa9.json",
+      "status": 200,
+      "bytes": 48825,
+      "sha256": "6dca94970254baa9d5adaaa84bc718d83eee7cb835f45bed5dbcee22d8f3823f",
+      "matchesLocalBytes": true,
+      "cacheControl": "max-age=600"
+    },
+    {
+      "rel": "generated-course/10-aea4e60d88417f5e.json",
+      "status": 200,
+      "bytes": 64464,
+      "sha256": "aea4e60d88417f5e025c666acb7d6a9d14930dd0c65634d7f63d0d3f0c58d779",
+      "matchesLocalBytes": true,
+      "cacheControl": "max-age=600"
+    },
+    {
+      "rel": "generated-course/11-15ec71ab0d789420.json",
+      "status": 200,
+      "bytes": 47071,
+      "sha256": "15ec71ab0d7894208d230760092533073196a2179a974a272bf561bcadd49807",
+      "matchesLocalBytes": true,
+      "cacheControl": "max-age=600"
+    },
+    {
+      "rel": "generated-course/12-e1f325bc6717189a.json",
+      "status": 200,
+      "bytes": 46939,
+      "sha256": "e1f325bc6717189acffd5133eab3fc10ff8083a25ebd970d5e319485fdaadbed",
+      "matchesLocalBytes": true,
+      "cacheControl": "max-age=600"
+    },
+    {
+      "rel": "generated-course/13-a2adf9fc0ac05247.json",
+      "status": 200,
+      "bytes": 68718,
+      "sha256": "a2adf9fc0ac05247089bef5e0931fa6da072b9285698b27d8ccac789e2f75ea2",
+      "matchesLocalBytes": true,
+      "cacheControl": "max-age=600"
+    },
+    {
+      "rel": "generated-course/14-075ad88cea4eec59.json",
+      "status": 200,
+      "bytes": 43124,
+      "sha256": "075ad88cea4eec59ade1158bfe17facacc972335c69d38e2e9030ba969842506",
+      "matchesLocalBytes": true,
+      "cacheControl": "max-age=600"
+    },
+    {
+      "rel": "generated-course/15-13155bedc8faefbe.json",
+      "status": 200,
+      "bytes": 82895,
+      "sha256": "13155bedc8faefbea6da4b89a9d97b6ecca23347a049035df10b892966904722",
+      "matchesLocalBytes": true,
+      "cacheControl": "max-age=600"
+    },
+    {
+      "rel": "generated-course/16-794dec96f649cf5b.json",
+      "status": 200,
+      "bytes": 57233,
+      "sha256": "794dec96f649cf5b0bc01355610ba94196cea38847a2d49273ae542016b31a30",
+      "matchesLocalBytes": true,
+      "cacheControl": "max-age=600"
+    },
+    {
+      "rel": "generated-course/17-78e7f5f909d17301.json",
+      "status": 200,
+      "bytes": 45860,
+      "sha256": "78e7f5f909d1730176435210a4d7a7dae1d89b8cbe1969e565f11727a0a40881",
+      "matchesLocalBytes": true,
+      "cacheControl": "max-age=600"
+    },
+    {
+      "rel": "generated-course/18-15588a27e1ace4f3.json",
+      "status": 200,
+      "bytes": 55406,
+      "sha256": "15588a27e1ace4f340d5ae0c6417456a070d7c487576f09d7091c87853a24f60",
+      "matchesLocalBytes": true,
+      "cacheControl": "max-age=600"
+    },
+    {
+      "rel": "generated-course/19-efbbbe8789219bfb.json",
+      "status": 200,
+      "bytes": 31381,
+      "sha256": "efbbbe8789219bfbc6d65163e635c7b7d0e0a43a205d370c6507b3058d0c3a7b",
+      "matchesLocalBytes": true,
+      "cacheControl": "max-age=600"
+    },
+    {
+      "rel": "generated-course/2-63625587bc089ea5.json",
+      "status": 200,
+      "bytes": 40108,
+      "sha256": "63625587bc089ea51ec1f9a9ab4ed3401b7e3773fe0ceb472f6a050bd08e1d6f",
+      "matchesLocalBytes": true,
+      "cacheControl": "max-age=600"
+    },
+    {
+      "rel": "generated-course/20-ba7e88e2c8662f87.json",
+      "status": 200,
+      "bytes": 33849,
+      "sha256": "ba7e88e2c8662f87c01912cf6470d086a04cc24cf4f913880d31f3a1cfabc557",
+      "matchesLocalBytes": true,
+      "cacheControl": "max-age=600"
+    },
+    {
+      "rel": "generated-course/21-387a5570fb47b4ac.json",
+      "status": 200,
+      "bytes": 38169,
+      "sha256": "387a5570fb47b4ac9e1cfe3544cab0ca82f21914716b3bfc973d8cdd0fc45553",
+      "matchesLocalBytes": true,
+      "cacheControl": "max-age=600"
+    },
+    {
+      "rel": "generated-course/22-174965d66fbfce93.json",
+      "status": 200,
+      "bytes": 24798,
+      "sha256": "174965d66fbfce93d7584ffdc8daa2c32fd37c15677420999897d37e7e57ca1b",
+      "matchesLocalBytes": true,
+      "cacheControl": "max-age=600"
+    },
+    {
+      "rel": "generated-course/23-9bbe7f339173b408.json",
+      "status": 200,
+      "bytes": 35532,
+      "sha256": "9bbe7f339173b4089313b9b1f590462ed40ccda58e64f35a98b238f0e035cbac",
+      "matchesLocalBytes": true,
+      "cacheControl": "max-age=600"
+    },
+    {
+      "rel": "generated-course/24-5b2d7e2bffa0e73f.json",
+      "status": 200,
+      "bytes": 35799,
+      "sha256": "5b2d7e2bffa0e73f3f31b9bce003435ef741613c2eae1c62023b26218af7fae4",
+      "matchesLocalBytes": true,
+      "cacheControl": "max-age=600"
+    },
+    {
+      "rel": "generated-course/3-a17e0e26e4d50315.json",
+      "status": 200,
+      "bytes": 29766,
+      "sha256": "a17e0e26e4d503151d952c021d5df6b299fbda4b38e16e5af1026eb191ed9265",
+      "matchesLocalBytes": true,
+      "cacheControl": "max-age=600"
+    },
+    {
+      "rel": "generated-course/4-69849b5212b152f3.json",
+      "status": 200,
+      "bytes": 27487,
+      "sha256": "69849b5212b152f390e515d20055c94d2ea82cbcfca07aa06bc5a34fab8b2dc7",
+      "matchesLocalBytes": true,
+      "cacheControl": "max-age=600"
+    },
+    {
+      "rel": "generated-course/5-6f016f8081fd0ca9.json",
+      "status": 200,
+      "bytes": 54029,
+      "sha256": "6f016f8081fd0ca97e3a4781763f57a2296b6490bcfde2b8585e56bafedf1b41",
+      "matchesLocalBytes": true,
+      "cacheControl": "max-age=600"
+    },
+    {
+      "rel": "generated-course/6-62407b2b45a039bf.json",
+      "status": 200,
+      "bytes": 33345,
+      "sha256": "62407b2b45a039bfcc13edb8fcb889c5772643ad7bbafca7f4445b2a83682677",
+      "matchesLocalBytes": true,
+      "cacheControl": "max-age=600"
+    },
+    {
+      "rel": "generated-course/7-b13595a7e3fac392.json",
+      "status": 200,
+      "bytes": 22095,
+      "sha256": "b13595a7e3fac39276230b47b92ffe01bad47f9951206be6b6e3fbd06ab4d927",
+      "matchesLocalBytes": true,
+      "cacheControl": "max-age=600"
+    },
+    {
+      "rel": "generated-course/8-e9e890aef94c4dca.json",
+      "status": 200,
+      "bytes": 76239,
+      "sha256": "e9e890aef94c4dcaa2def7aeef5f23bc54fe594a8f7e09ee511a7c81cf4f3457",
+      "matchesLocalBytes": true,
+      "cacheControl": "max-age=600"
+    },
+    {
+      "rel": "generated-course/9-623752e30553cf13.json",
+      "status": 200,
+      "bytes": 52651,
+      "sha256": "623752e30553cf136fa5f445945bf509ebfdaae63ae970b909f2b0c871c96bbc",
+      "matchesLocalBytes": true,
+      "cacheControl": "max-age=600"
+    },
+    {
+      "rel": "generated-course/search-89e40e15491d1548.json",
+      "status": 200,
+      "bytes": 318236,
+      "sha256": "89e40e15491d15487d03754a01793db4ddfcd9897082d7b339b2d006620799ac",
+      "matchesLocalBytes": true,
+      "cacheControl": "max-age=600"
+    },
+    {
+      "rel": "generated-course/quiz-search-29cbdfe937f01afc.json",
+      "status": 200,
+      "bytes": 454684,
+      "sha256": "29cbdfe937f01afc44c380d0092e6722b1837c6b01f7c28422cc4d26cbba93a8",
+      "matchesLocalBytes": true,
+      "cacheControl": "max-age=600"
+    }
+  ],
+  "allOk": true,
+  "ciBuildEvidenceLines": [
+    "##[group]Run npm ci",
+    "npm ci",
+    "added 122 packages, and audited 129 packages in 2s",
+    "questionIndex generated: 2705 entries, 163252 bytes",
+    "Progress storage passed: startup, migration, corruption, explicit recovery, stale tab, quota, blocked access",
+    "Plan entries passed: 483 IDs/minutes preserved, 175 chapter redirects & single pending notice verified, 19 dashboard items resolved (1 export, 4 review, 14 check-only), 468 navigations with 0 self-jumps",
+    "Question index passed: 2705 order/id/chapter/section/real, blanks, shared due rule, static quiz-search JSON, course-only search index",
+    "dist/assets/index-TGSOXlmR.css             63.05 kB │ gzip:  10.66 kB",
+    "dist/assets/LessonPractice-JpHYQcfb.js     20.81 kB │ gzip:   9.93 kB",
+    "dist/assets/QuizView-BNoqS0b8.js           35.14 kB │ gzip:  11.45 kB",
+    "dist/assets/ChaptersView-BJqzwtBk.js      171.31 kB │ gzip:  65.21 kB",
+    "dist/assets/questions-DOMScBlG.js         442.57 kB │ gzip: 134.45 kB",
+    "dist/assets/index-B0JDgiNR.js           1,017.95 kB │ gzip: 297.68 kB"
+  ],
+  "htmlStatus": 200,
+  "mainJsRel": "assets/index-B0JDgiNR.js",
+  "cssRel": "assets/index-TGSOXlmR.css",
+  "mainJsStatus": 200,
+  "mainJsRawBytes": 1017953,
+  "mainJsGzipBytes": 297684,
+  "mainJsSha256": "1d06ee9cdc1885274f23a928b07785aa7fe57f891167d28b0f75df81c6ac9e51",
+  "mainJsContainsQuestionRowsSignature": false,
+  "lazyChunkRefsInMain": [],
+  "allHashedJsRefsInMain": [
+    "QuizView-BNoqS0b8.js",
+    "LessonPractice-JpHYQcfb.js",
+    "questions-DOMScBlG.js",
+    "search-89e40e15491d1548.js",
+    "quiz-search-29cbdfe937f01afc.js",
+    "ChaptersView-BJqzwtBk.js"
+  ],
+  "questionChunkOnLive": {
+    "file": "questions-DOMScBlG.js",
+    "status": 200,
+    "bytes": 442574,
+    "containsQuestionRows": true
+  },
+  "chapterJsonCountLocal": 24,
+  "sampleQuestionImage": {
+    "name": "w1.webp",
+    "status": 200,
+    "bytes": 21110,
+    "matchesLocal": true
+  },
+  "sampleTextbookImage": {
+    "name": "100-0.webp",
+    "status": 200,
+    "bytes": 162472,
+    "matchesLocal": true
+  }
+}
