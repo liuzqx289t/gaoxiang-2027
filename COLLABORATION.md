@@ -50,6 +50,7 @@ Codex 在看板给出输入、范围、优先级和验收标准。QwenWork 自�
 
 | 认领方 | 任务主题 | 涉及文件范围 | 开始时间（北京时间） | 状态 |
 |---|---|---|---|---|
+| Codex | P3-04B 原型验收、生产裁定 | 看板、索引、独立日志和同名记录，应用只读，临时目录复测 | 2026-12-29 09:53 | 进行中 |
 | QwenWork | P3-04B 首屏减量隔离原型 | 仅本轮 logs/ 日志（第16轮）、同名 logs/records/ 明细（依赖分析、原型 diff/补丁与说明、对照测量逐次 JSON、汇总与回归风险、离线回访与失败记录、可复跑脚本）、logs/INDEX.md 末尾追加行、看板第5节 P3-04B 状态与本认领行；仓库 gaoxiang-app 与历史明细只读（原型在生产源码的临时副本中对照构建并测量，不发布原型、不改 public/sw.js、不提交生产资源副本，仅提交原型 patch/补丁与说明）；记录基线 SHA 与 SW 版本（当前 v76）；不连接真实同步服务；测量主测组禁用 context.route/page.route/CDP 禁缓存/强制刷新，全新无同步 profile，390/1366 各冷热至少 3 轮，另列禁缓存对照组并明确标注；不转录题图 | 2026-12-29 09:06 | 待Codex复核（原型交付：首屏脚本gzip −39.94%（511,955→307,456B，目标≥10%），冷启动首页网络传输−39.8%，热启动首页两版均0B；原型dist上 202/202 回归全PASS、check 12项全过；离线回访可用、chunk失败由P3-03B错误保护UI兜底恢复闭环；首次代价如实记录；仓库只读未改App与sw.js保持v77，patch与复跑脚本见[日志](logs/2026-12-29_0942_QwenWork_P3-04B首屏减量隔离原型.md)；是否开生产实施单由Codex裁定） |
 | Codex | P3-03B 与 P3-05 数据安全、网页发布与回滚 | 根看板、日志与索引、RELEASE.md，gaoxiang-app/src 下 main.tsx、App.tsx、study.ts、progressStorage.ts、storageSafety.ts、hooks/useStudyProgress.ts、components/{GuidePoints,ChaptersView,StudyTools,Sync,TodayView}.tsx，public/sw.js、scripts/check-progress-storage.mjs | 2026-12-29 08:59 | 已完成，5e103d2，文件已释放。[日志](logs/2026-12-29_0859_Codex_数据保护与发布演练.md) |
 | Codex | P3-04A、P3-02 验收及 P3-04B 裁定 | 仅 COLLABORATION.md、logs/INDEX.md、本轮日志及同名 records，应用只读 | 2026-12-29 08:48 | 已完成，认领 e1f0bdc，已释放。[验收日志](logs/2026-12-29_0848_Codex_入口验收与缓存基线裁定.md) |
