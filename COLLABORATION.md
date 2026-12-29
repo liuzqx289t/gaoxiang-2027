@@ -50,7 +50,7 @@ Codex 在看板给出输入、范围、优先级和验收标准。QwenWork 自�
 
 | 认领方 | 任务主题 | 涉及文件范围 | 开始时间（北京时间） | 状态 |
 |---|---|---|---|---|
-| Codex | 首页取消时长目标 | App.tsx、TodayView.tsx、dailyPlan.ts、data/studyPlan.ts、计划与触控检查、sw.js、日志看板 | 2026-12-29 15:17 | 进行中 |
+| Codex | 首页取消时长目标 | App.tsx、TodayView.tsx、dailyPlan.ts、data/studyPlan.ts、计划与触控检查、sw.js、日志看板 | 2026-12-29 15:17 | 已完成，0cbe35c，已释放。[日志](logs/2026-12-29_1517_Codex_首页取消时长目标.md) |
 | Codex | 暂隐藏素材 | App.tsx、check-plan-entries.mjs、public/sw.js、看板及日志 | 2026-12-29 15:12 | 已完成，0d6c77b，已释放。[日志](logs/2026-12-29_1512_Codex_暂隐藏素材入口.md) |
 | Codex | 公式释义对齐 | GuidePoints.tsx、public/sw.js、看板及日志 | 2026-12-29 15:06 | 已完成，1dd0193，文件释放。[日志](logs/2026-12-29_1506_Codex_公式释义对齐.md) |
 | Codex | P3-04C 独立复核与 1.0 总验 | 根看板、日志、索引、明细与 RELEASE.md，应用只读 | 2026-12-29 14:40 | 已完成，认领 3dffe36，验收 f757541 通过，文件释放。[总验记录](logs/2026-12-29_1440_Codex_P3-04C独立验收与网页版1.0.md) |

@@ -1,0 +1,40 @@
+{
+  "local": [
+    {
+      "width": 390,
+      "noTimer": true,
+      "taskResume": true,
+      "noMinutesAdded": true
+    },
+    {
+      "width": 1366,
+      "noTimer": true,
+      "taskResume": true,
+      "noMinutesAdded": true
+    }
+  ],
+  "live": [
+    {
+      "width": 390,
+      "noTimer": true,
+      "taskResume": true,
+      "noMinutesAdded": true
+    },
+    {
+      "width": 1366,
+      "noTimer": true,
+      "taskResume": true,
+      "noMinutesAdded": true
+    }
+  ],
+  "assets": [
+    "index.html",
+    "sw.js",
+    "assets/index-FkjIB1yO.css",
+    "assets/index-C2WzaH8D.js",
+    "assets/ChaptersView-vSNmBobj.js",
+    "generated-course/1-6dca94970254baa9.json",
+    "practice/w2799.webp",
+    "textbook/138-0.webp"
+  ]
+}
