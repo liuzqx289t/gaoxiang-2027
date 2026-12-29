@@ -1,0 +1,114 @@
+{
+  "idsAndMinutes": 483,
+  "ordinary": 289,
+  "pending": 175,
+  "reminders": [
+    {
+      "id": "w7-d7-b2",
+      "changed": false,
+      "kind": "check-only"
+    },
+    {
+      "id": "w10-d6-b3",
+      "changed": false,
+      "kind": "navigate",
+      "tab": "quiz",
+      "filter": "mock",
+      "label": "查看模考成绩"
+    },
+    {
+      "id": "w12-d7-b1",
+      "changed": false,
+      "kind": "navigate",
+      "tab": "quiz",
+      "filter": "wrong",
+      "label": "回顾错题本"
+    },
+    {
+      "id": "w13-d7-b2",
+      "changed": false,
+      "kind": "check-only"
+    },
+    {
+      "id": "w14-d7-b1",
+      "changed": false,
+      "kind": "check-only"
+    },
+    {
+      "id": "w16-d7-b1",
+      "changed": false,
+      "kind": "check-only"
+    },
+    {
+      "id": "w16-d7-b2",
+      "changed": true,
+      "kind": "check-only"
+    },
+    {
+      "id": "w18-d6-b2",
+      "changed": false,
+      "kind": "check-only"
+    },
+    {
+      "id": "w19-d7-b1",
+      "changed": true,
+      "kind": "navigate",
+      "tab": "quiz",
+      "filter": "mock",
+      "label": "查看成绩曲线"
+    },
+    {
+      "id": "w20-d6-b3",
+      "changed": false,
+      "kind": "export",
+      "label": "导出进度备份"
+    },
+    {
+      "id": "w20-d7-b1",
+      "changed": false,
+      "kind": "check-only"
+    },
+    {
+      "id": "w21-d7-b1",
+      "changed": false,
+      "kind": "navigate",
+      "tab": "mine",
+      "label": "查看学习统计"
+    },
+    {
+      "id": "w22-d6-b1",
+      "changed": false,
+      "kind": "check-only"
+    },
+    {
+      "id": "w22-d7-b3",
+      "changed": false,
+      "kind": "check-only"
+    },
+    {
+      "id": "w23-d1-b1",
+      "changed": false,
+      "kind": "check-only"
+    },
+    {
+      "id": "w23-d5-b3",
+      "changed": false,
+      "kind": "check-only"
+    },
+    {
+      "id": "w23-d6-b2",
+      "changed": false,
+      "kind": "check-only"
+    },
+    {
+      "id": "w23-d6-b3",
+      "changed": false,
+      "kind": "check-only"
+    },
+    {
+      "id": "w23-d7-b3",
+      "changed": false,
+      "kind": "check-only"
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "75": {
+    "esbuildTotalJsBytes": 1533573,
+    "dataModulesBytes": 1157293,
+    "dataModulesPct": 75.46,
+    "groups": [
+      {
+        "group": "src/data/practice.ts (2704题元数据)",
+        "bytesInOutput": 441708,
+        "pctOfBundle": 28.8,
+        "moduleCount": 1
+      },
+      {
+        "group": "src/catalog.ts (课程骨架与ReviewHub bullets等)",
+        "bytesInOutput": 361004,
+        "pctOfBundle": 23.54,
+        "moduleCount": 1
+      },
+      {
+        "group": "src/data/ 其它数据模块",
+        "bytesInOutput": 275052,
+        "pctOfBundle": 17.94,
+        "moduleCount": 14
+      },
+      {
+        "group": "node_modules (React/Lucide等第三方库)",
+        "bytesInOutput": 231098,
+        "pctOfBundle": 15.07,
+        "moduleCount": 57
+      },
+      {
+        "group": "src/ 业务代码与组件（不含catalog.ts）",
+        "bytesInOutput": 140977,
+        "pctOfBundle": 9.19,
+        "moduleCount": 24
+      },
+      {
+        "group": "src/data/studyPlan.ts (23周483任务)",
+        "bytesInOutput": 79529,
+        "pctOfBundle": 5.19,
+        "moduleCount": 1
+      }
+    ]
+  },
+  "76": {
+    "esbuildTotalJsBytes": 1535940,
+    "dataModulesBytes": 1159071,
+    "dataModulesPct": 75.46,
+    "groups": [
+      {
+        "group": "src/data/practice.ts (2704题元数据)",
+        "bytesInOutput": 441708,
+        "pctOfBundle": 28.76,
+        "moduleCount": 1
+      },
+      {
+        "group": "src/catalog.ts (课程骨架与ReviewHub bullets等)",
+        "bytesInOutput": 361004,
+        "pctOfBundle": 23.5,
+        "moduleCount": 1
+      },
+      {
+        "group": "src/data/ 其它数据模块",
+        "bytesInOutput": 275052,
+        "pctOfBundle": 17.91,
+        "moduleCount": 14
+      },
+      {
+        "group": "node_modules (React/Lucide等第三方库)",
+        "bytesInOutput": 231098,
+        "pctOfBundle": 15.05,
+        "moduleCount": 57
+      },
+      {
+        "group": "src/ 业务代码与组件（不含catalog.ts）",
+        "bytesInOutput": 141566,
+        "pctOfBundle": 9.22,
+        "moduleCount": 24
+      },
+      {
+        "group": "src/data/studyPlan.ts (23周483任务)",
+        "bytesInOutput": 81307,
+        "pctOfBundle": 5.29,
+        "moduleCount": 1
+      }
+    ]
+  }
+}

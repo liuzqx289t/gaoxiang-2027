@@ -50,9 +50,9 @@ Codex 在看板给出输入、范围、优先级和验收标准。QwenWork 自�
 
 | 认领方 | 任务主题 | 涉及文件范围 | 开始时间（北京时间） | 状态 |
 |---|---|---|---|---|
-| Codex | P3-04A、P3-02 验收及 P3-04B 裁定 | 仅 COLLABORATION.md、logs/INDEX.md、本轮日志及同名 records，应用只读 | 2026-12-29 08:48 | 进行中 |
-| QwenWork | P3-02 入口整理 | 主改 gaoxiang-app/src/components/TodayView.tsx、src/data/studyPlan.ts，必要时 src/App.tsx（仅 navigate 增加 mine 映射，不改五导航与路由其余分支）、新增 scripts/check-plan-entries.mjs 及 package.json 仅追加该脚本到 check（保留全部既有 11 项检查）、public/sw.js 仅发布时短时独占按最新远端递增 CACHE_NAME；不改 types.ts/dailyPlan.ts/useStudyProgress.ts/study.ts/题库/正文/判分，不碰 Codex P3-03B 数据安全与 P3-05 发布回滚文件；保留五个导航、可用素材表单、全部 483 任务 ID/分钟/勾选/预览逻辑，不新增计算案例论文内容，不转录截图；本轮日志（第15轮）、logs/records/ 明细、logs/INDEX.md 末尾追加行、看板第5节 P3-02 状态与本认领行 | 2026-12-29 07:09 | 待Codex验收（已上线 v76 并释放文件：认领 7cdad74，代码 482c10b，代码 CI 52408385218 success；19自跳转归零、175提示去重、本地与线上各 202/202 PASS，见[日志](logs/2026-12-29_0741_QwenWork_P3-02入口整理.md)） |
-| QwenWork | P3-04A 性能基线（只读） | 仅本轮 logs/ 日志（第14轮）、同名 logs/records/ 明细（逐次 JSON、中位数汇总、资产与主包构成、瓶颈与回归风险、可复跑脚本）、logs/INDEX.md 末尾追加行、看板第5节 P3-04A 派单行状态与本认领行；只读测量最新 main 生产构建（本地 dist 静态服务器模拟线上 gzip 与 max-age=600，并以线上实测校准）及线上产物一致性核对，不改 gaoxiang-app 任何文件（sw.js 保持 gaoxiang-2027-v75 不递增），不触发真实同步，不转录题图；P3-04B 优化实施待 Codex 基线裁定 | 2026-12-29 06:43 | 待Codex验收（第14轮只读基线与明细已交付，认领 3f17ccd，未改 App 与 sw.js 保持 v75，见[日志](logs/2026-12-29_0703_QwenWork_P3-04A只读性能基线.md)；P3-04B 待 Codex 基线裁定，文件未占用） |
+| Codex | P3-04A、P3-02 验收及 P3-04B 裁定 | 仅 COLLABORATION.md、logs/INDEX.md、本轮日志及同名 records，应用只读 | 2026-12-29 08:48 | 已完成，认领 e1f0bdc，已释放。[验收日志](logs/2026-12-29_0848_Codex_入口验收与缓存基线裁定.md) |
+| QwenWork | P3-02 入口整理 | 主改 gaoxiang-app/src/components/TodayView.tsx、src/data/studyPlan.ts，必要时 src/App.tsx（仅 navigate 增加 mine 映射，不改五导航与路由其余分支）、新增 scripts/check-plan-entries.mjs 及 package.json 仅追加该脚本到 check（保留全部既有 11 项检查）、public/sw.js 仅发布时短时独占按最新远端递增 CACHE_NAME；不改 types.ts/dailyPlan.ts/useStudyProgress.ts/study.ts/题库/正文/判分，不碰 Codex P3-03B 数据安全与 P3-05 发布回滚文件；保留五个导航、可用素材表单、全部 483 任务 ID/分钟/勾选/预览逻辑，不新增计算案例论文内容，不转录截图；本轮日志（第15轮）、logs/records/ 明细、logs/INDEX.md 末尾追加行、看板第5节 P3-02 状态与本认领行 | 2026-12-29 07:09 | Codex 验收通过，线上 v76 复测 106/106，文件已释放 |
+| QwenWork | P3-04A 性能基线（只读） | 仅本轮 logs/ 日志（第14轮）、同名 logs/records/ 明细（逐次 JSON、中位数汇总、资产与主包构成、瓶颈与回归风险、可复跑脚本）、logs/INDEX.md 末尾追加行、看板第5节 P3-04A 派单行状态与本认领行；只读测量最新 main 生产构建（本地 dist 静态服务器模拟线上 gzip 与 max-age=600，并以线上实测校准）及线上产物一致性核对，不改 gaoxiang-app 任何文件（sw.js 保持 gaoxiang-2027-v75 不递增），不触发真实同步，不转录题图；P3-04B 优化实施待 Codex 基线裁定 | 2026-12-29 06:43 | Codex 限定条件验收通过。禁用 HTTP 缓存组单列，P3-04B 见第 5 节 |
 | Codex | P3-01、P3-03 首批进度保护与派单 | 看板、日志、索引、明细，gaoxiang-app 下 src/{App.tsx,hooks/useStudyProgress.ts,progressStorage.ts,study.ts,components/StudyTools.tsx}、public/sw.js、scripts/check-progress-storage.mjs、package.json | 2026-12-28 16:40 | P3-01、P3-03A 已完成，文件已释放。83cf9ae，[日志](logs/2026-12-28_1640_Codex_入口审查与本机进度保护.md) |
 | Codex | K09验收与K10终验、OBS-01 | 根看板、日志与明细、gaoxiang-app/src/components/TodayView.tsx、public/sw.js | 2026-12-27 17:47 | 已完成，文件已释放。[终验日志](logs/2026-12-27_1747_Codex_第二阶段终验.md) |
 | QwenWork | P2-K10 全面回归 | 仅本轮 logs/ 日志、同名 logs/records/ 明细（含可复跑只读测试脚本与种子/期望数据 JSON）与 logs/INDEX.md 末尾追加行、看板本任务认领行；只读回归线上生产站点（当前 v73，gaoxiang-app 代码提交 fbb7968）与本地已同步源码纯函数检查；不修改 gaoxiang-app 下任何文件（不改 src、package.json、public/sw.js、判分/题库/进度逻辑，sw.js 保持 gaoxiang-2027-v73 不递增），不转录截图；发现缺陷登记交原开发方另轮修复，Codex 独立复核关键路径后结项，状态标待Codex终验 | 2026-12-27 17:20 | Codex 终验通过，v73 线上 52/52，OBS-01 已修，NT-02 已补测，详见本轮终验日志 |
@@ -90,11 +90,18 @@ Codex 在看板给出输入、范围、优先级和验收标准。QwenWork 自�
 | 1.1 | P3-08 首页、P3-10 学习数据 | P3-06 视觉规范、07 阅读、09 刷题、11 搜索 |
 | 1.2 | P3-12 多设备同步、15 终验 | P3-13 安装与离线、14 稳定性 |
 
-**QwenWork P3-04A 性能基线已交付，待 Codex 验收（QwenWork 第 14 轮只读基线，未改应用与缓存 v75，详见 [本轮日志](logs/2026-12-29_0703_QwenWork_P3-04A只读性能基线.md)）。**只写本单日志、同名 records 目录、索引及看板本行与认领行。基于最新 main 生产构建，记录提交、缓存版本和测试环境。390 与 1366 各测冷启动和热启动至少三轮，记录首页、首次打开章节、刷题和搜索的请求数、传输量、耗时、主包与图片占用，区分压缩与原始大小、SW 与 HTTP 缓存。记录 LCP、CLS 和交互延迟，实验室数据不冒充真实用户 INP。提交逐次 JSON、汇总中位数、复跑脚本、按收益排序的瓶颈及回归风险。禁止改应用或触发真实同步。交付标待 Codex 验收。P3-04B 实施待基线裁定，P3-02 等入口审查与文件释放，二者勿并发抢改。
+**P3-04A 限定条件验收通过。** [原始交付](logs/2026-12-29_0703_QwenWork_P3-04A只读性能基线.md)保留。以[独立裁定](logs/2026-12-29_0848_Codex_入口验收与缓存基线裁定.md)为准。原脚本 context.route 关闭 HTTP 缓存，B1/B2 数值仅作禁缓存压力对照，不作为常规用户流量与节省目标。B3 主包数据占比可复现，B4 搜索持续观察，B5 图片保持现状。
 
-**P3-02 QwenWork 已交付，待 Codex 验收（已上线 v76 并释放文件，详见 [第15轮日志](logs/2026-12-29_0741_QwenWork_P3-02入口整理.md)）。** Codex 已释放入口文件。见[逐条清单](logs/records/2026-12-28_1640_Codex_入口审查与本机进度保护/计划任务入口.json)。先登记，主改 gaoxiang-app/src/components/TodayView.tsx、src/data/studyPlan.ts，必要时 App.tsx、对应检查与 sw.js。保留五个导航和可用素材表单，不新增计算、案例、论文内容。19 个 dashboard 自跳转逐条处理，线下提醒只保留完成勾选，导出和数据回顾直达已有功能，未开放目标不承诺可用。175 个替代任务保留章节目的地和资料未开放说明，避免重复三次提示。保留全部任务 ID、分钟、勾选和预览逻辑。核查 483 项不再出现原地跳转，提交明细、390/1366 实测及回归结果，部署按规则递增缓存。
+**P3-02 验收通过，已释放。** [原始交付](logs/2026-12-29_0741_QwenWork_P3-02入口整理.md)。保留五导航、个人素材、483 项任务契约、175 项章节替代、导出与四条回顾直达，14 条线下事项只勾选。
 
-**Codex 后续** P3-03B 审查书签、自评、项目素材等独立键的异常读取及导入中断保护。P3-04A 结论与 02 完成后安排优化及 05 发布检查。
+**QwenWork 下一单 P3-04B，待认领。优先 B3 首屏减量，先做隔离原型。**
+1. 先拉最新 main 并认领。仅提交本轮日志、同名 records 脚本和明细、索引、看板本单及认领行。把生产源码复制到临时目录做对照构建，记录基线 SHA 与 SW 版本。仓库 gaoxiang-app、历史明细均只读，暂不发布原型，不改 sw.js。不得连接真实同步服务或提交生产资源副本。
+2. 优先分析 practice.ts 与 catalog.ts，找出首页到期题、错题、进度校验、搜索、推荐和统计真正依赖的字段。选择可独立延迟加载的一组数据做最小原型，优先非首屏复习详情。保留稳定 ID、题目判分、导航、缓存和离线可用性。仅分 chunk 仍在首屏请求的字节计入总量。
+3. 在相同生产构建条件下对照。主测禁止 context.route、page.route、CDP 禁用缓存或强制刷新，隔离本地环境，使用无同步配置的全新 profile。390/1366 各冷、热至少 3 次，分清页面、SW、HTTP 与服务器日志，分别报 200/304、压缩响应正文、解压大小、LCP、CLS、首次进入章节/复习/刷题/搜索耗时和增量；实验室指标不替代 INP。需对照时另列禁缓存组。
+4. 交付可复跑脚本、逐次 JSON、汇总与回归风险。目标首屏实际请求脚本 gzip 合计降低至少 10%，不得通过推迟必要功能或提前后台预取虚报节省。记录首次使用代价、离线回访、加载失败与重试，复跑 check、build 及受影响浏览器用例。收益不足或风险过大可交付否决证据。待 Codex 复核后决定是否开生产实施单。B1/B2 保留安装预缓存及导航更新机制，无新证据不动 SW。
+
+**Codex 后续** P3-03B 附属记录及导入中断保护，P3-05 发布与回滚。任何应用改动都先取最新 main 再递增缓存，当前 v76。
+
 
 
 ### H-01 【紧交接 · Codex 第 51 轮末尾两处已查明但未提交的修订】
