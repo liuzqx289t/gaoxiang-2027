@@ -1,0 +1,279 @@
+{
+  "local86": [
+    {
+      "w": 390,
+      "home": 0,
+      "font": "17px",
+      "lesson": 0,
+      "chapter": 0,
+      "chapterW": 608,
+      "chapterFrame": 368,
+      "chapterMedium": 0,
+      "chapterZoom": 0,
+      "chapterOption": 44,
+      "chapterLabel": [
+        66,
+        32,
+        "14px"
+      ],
+      "chapterSol": 368,
+      "chapterAnswer": 0,
+      "quiz": 0,
+      "quizW": 608,
+      "quizFrame": 368,
+      "quizMedium": 0,
+      "quizZoom": 0,
+      "quizOption": 44,
+      "quizLabel": [
+        66,
+        32,
+        "14px"
+      ],
+      "quizSol": 368,
+      "quizAnswer": 0,
+      "mine": 0
+    },
+    {
+      "w": 320,
+      "home": 0,
+      "font": "17px",
+      "lesson": 0,
+      "chapter": 0,
+      "chapterW": 492,
+      "chapterFrame": 298,
+      "chapterMedium": 0,
+      "chapterZoom": 0,
+      "chapterOption": 44,
+      "chapterLabel": [
+        65,
+        32,
+        "14px"
+      ],
+      "chapterSol": 298,
+      "chapterAnswer": 0,
+      "quiz": 0,
+      "quizW": 492,
+      "quizFrame": 298,
+      "quizMedium": 0,
+      "quizZoom": 0,
+      "quizOption": 44,
+      "quizLabel": [
+        64,
+        32,
+        "14px"
+      ],
+      "quizSol": 298,
+      "quizAnswer": 0,
+      "mine": 0
+    },
+    {
+      "w": 430,
+      "home": 0,
+      "font": "17px",
+      "lesson": 0,
+      "chapter": 0,
+      "chapterW": 674,
+      "chapterFrame": 408,
+      "chapterMedium": 0,
+      "chapterZoom": 0,
+      "chapterOption": 44,
+      "chapterLabel": [
+        66,
+        32,
+        "14px"
+      ],
+      "chapterSol": 408,
+      "chapterAnswer": 0,
+      "quiz": 0,
+      "quizW": 674,
+      "quizFrame": 408,
+      "quizMedium": 0,
+      "quizZoom": 0,
+      "quizOption": 44,
+      "quizLabel": [
+        66,
+        32,
+        "14px"
+      ],
+      "quizSol": 408,
+      "quizAnswer": 0,
+      "mine": 0
+    },
+    {
+      "w": 1366,
+      "home": 0,
+      "font": "15px",
+      "lesson": 0,
+      "chapter": 0,
+      "chapterW": 662,
+      "chapterFrame": 662,
+      "chapterZoom": 0,
+      "chapterOption": 44,
+      "chapterLabel": [
+        66,
+        32,
+        "14px"
+      ],
+      "chapterSol": 628,
+      "chapterAnswer": 0,
+      "quiz": 0,
+      "quizW": 679,
+      "quizFrame": 679,
+      "quizZoom": 0,
+      "quizOption": 44,
+      "quizLabel": [
+        66,
+        32,
+        "14px"
+      ],
+      "quizSol": 645,
+      "quizAnswer": 0,
+      "mine": 0
+    }
+  ],
+  "live86": [
+    {
+      "w": 390,
+      "home": 0,
+      "font": "17px",
+      "lesson": 0,
+      "chapter": 0,
+      "chapterW": 608,
+      "chapterFrame": 368,
+      "chapterMedium": 0,
+      "chapterZoom": 0,
+      "chapterOption": 44,
+      "chapterLabel": [
+        66,
+        32,
+        "14px"
+      ],
+      "chapterSol": 368,
+      "chapterAnswer": 0,
+      "quiz": 0,
+      "quizW": 608,
+      "quizFrame": 368,
+      "quizMedium": 0,
+      "quizZoom": 0,
+      "quizOption": 44,
+      "quizLabel": [
+        66,
+        32,
+        "14px"
+      ],
+      "quizSol": 368,
+      "quizAnswer": 0,
+      "mine": 0
+    },
+    {
+      "w": 320,
+      "home": 0,
+      "font": "17px",
+      "lesson": 0,
+      "chapter": 0,
+      "chapterW": 492,
+      "chapterFrame": 298,
+      "chapterMedium": 0,
+      "chapterZoom": 0,
+      "chapterOption": 44,
+      "chapterLabel": [
+        65,
+        32,
+        "14px"
+      ],
+      "chapterSol": 298,
+      "chapterAnswer": 0,
+      "quiz": 0,
+      "quizW": 492,
+      "quizFrame": 298,
+      "quizMedium": 0,
+      "quizZoom": 0,
+      "quizOption": 44,
+      "quizLabel": [
+        64,
+        32,
+        "14px"
+      ],
+      "quizSol": 298,
+      "quizAnswer": 0,
+      "mine": 0
+    },
+    {
+      "w": 430,
+      "home": 0,
+      "font": "17px",
+      "lesson": 0,
+      "chapter": 0,
+      "chapterW": 674,
+      "chapterFrame": 408,
+      "chapterMedium": 0,
+      "chapterZoom": 0,
+      "chapterOption": 44,
+      "chapterLabel": [
+        66,
+        32,
+        "14px"
+      ],
+      "chapterSol": 408,
+      "chapterAnswer": 0,
+      "quiz": 0,
+      "quizW": 674,
+      "quizFrame": 408,
+      "quizMedium": 0,
+      "quizZoom": 0,
+      "quizOption": 44,
+      "quizLabel": [
+        66,
+        32,
+        "14px"
+      ],
+      "quizSol": 408,
+      "quizAnswer": 0,
+      "mine": 0
+    },
+    {
+      "w": 1366,
+      "home": 0,
+      "font": "15px",
+      "lesson": 0,
+      "chapter": 0,
+      "chapterW": 662,
+      "chapterFrame": 662,
+      "chapterZoom": 0,
+      "chapterOption": 44,
+      "chapterLabel": [
+        66,
+        32,
+        "14px"
+      ],
+      "chapterSol": 628,
+      "chapterAnswer": 0,
+      "quiz": 0,
+      "quizW": 679,
+      "quizFrame": 679,
+      "quizZoom": 0,
+      "quizOption": 44,
+      "quizLabel": [
+        66,
+        32,
+        "14px"
+      ],
+      "quizSol": 645,
+      "quizAnswer": 0,
+      "mine": 0
+    }
+  ],
+  "deployment": [
+    "52552309492\tsuccess\t2026-12-29T15:29:00Z",
+    "index.html",
+    "sw.js",
+    "assets/index-B3uNKVXm.css",
+    "assets/index-D1jxxUY_.js",
+    "assets/QuizView-CGMyRvfm.js",
+    "assets/LessonPractice-BlrrnbTr.js",
+    "assets/ChaptersView--JHiD8VB.js",
+    "generated-course/1-6dca94970254baa9.json",
+    "practice/w2799.webp",
+    "textbook/138-0.webp"
+  ]
+}
